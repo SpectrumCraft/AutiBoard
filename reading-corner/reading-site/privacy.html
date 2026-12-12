@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutiBoard · Privacy</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F6F1E9; color: #2E3A44; font: 1.05rem/1.55 "Andika", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 16px 16px 48px; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.6em; }
+  .langs { display: inline-flex; gap: 4px; background: #F1ECE3; border-radius: 999px; padding: 4px; }
+  .langs button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; min-height: 40px; padding: 6px 14px; background: transparent; color: #2E3A44; cursor: pointer; }
+  .langs button[aria-pressed=true] { background: #2E3A44; color: #fff; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="no">Norsk</button></div>
+<p><a href="account">← Account</a></p>
+
+<!-- TODO before launch: fill in the controller's name and contact email below (both languages). -->
+<article lang="en" data-lang="en">
+<h1>Privacy notice</h1>
+<p>Version 2026-12. AutiBoard is a small, private learning app for families of autistic children in Norway.</p>
+<h2>Who is responsible</h2>
+<p>The data controller is [NAME], [CONTACT EMAIL]. Write to this address for any question or request about your data.</p>
+<h2>What we store</h2>
+<ul>
+  <li>Your email address (to sign you in) and the emails of other parents you add.</li>
+  <li>Your child's first name, and the family photos and words you upload.</li>
+  <li>Progress and settings from the activities (for example which cards you made, reading speed, which words are learned).</li>
+  <li>Only if you give separate, explicit consent: your child's Skill Mapper scores. These describe your child's development and count as health data under GDPR article 9.</li>
+  <li>When you gave or withdrew consent, so we can show it.</li>
+</ul>
+<p>We do not use analytics, advertising or tracking cookies. The only cookie is the sign-in cookie from Cloudflare Access.</p>
+<h2>Why, and on what legal basis</h2>
+<p>To give you the same AutiBoard on every device. The legal basis is your consent (GDPR article 6(1)(a)), and for Skill Mapper scores your explicit consent (article 9(2)(a)). You can withdraw consent at any time on the account page; withdrawing Skill Mapper consent deletes the saved scores straight away.</p>
+<h2>Where it is stored, and who processes it</h2>
+<p>Data is stored with Cloudflare (our data processor) in databases and storage restricted to the EU. Cloudflare also handles sign-in. Nobody else receives your data, and it is never sold.</p>
+<h2>How long</h2>
+<p>As long as your family account exists. When you delete the family on the account page, all names, photos, progress and consent records are deleted at once.</p>
+<h2>Your rights</h2>
+<p>You can see and download all your data (account page → Download my data), correct it, delete it, and withdraw consent. You can also complain to Datatilsynet (datatilsynet.no).</p>
+</article>
+
+<article lang="no" data-lang="no" hidden>
+<h1>Personvernerklæring</h1>
+<p>Versjon 2026-12. AutiBoard er en liten, privat læringsapp for familier med autistiske barn i Norge.</p>
+<h2>Hvem er ansvarlig</h2>
+<p>Behandlingsansvarlig er [NAVN], [KONTAKT-E-POST]. Skriv hit med spørsmål eller forespørsler om dataene dine.</p>
+<h2>Hva vi lagrer</h2>
+<ul>
+  <li>E-postadressen din (for innlogging) og e-postene til andre foreldre du legger til.</li>
+  <li>Barnets fornavn, og familiebildene og ordene du laster opp.</li>
+  <li>Fremgang og innstillinger fra aktivitetene (for eksempel kort du har laget, lesehastighet, hvilke ord som er lært).</li>
+  <li>Bare hvis du gir eget, uttrykkelig samtykke: barnets Skill Mapper-score. Disse beskriver barnets utvikling og regnes som helseopplysninger etter GDPR artikkel 9.</li>
+  <li>Når du ga eller trakk tilbake samtykke, slik at vi kan dokumentere det.</li>
+</ul>
+<p>Vi bruker ikke analyse, reklame eller sporingskapsler. Den eneste informasjonskapselen er innloggingskapselen fra Cloudflare Access.</p>
+<h2>Hvorfor, og rettslig grunnlag</h2>
+<p>For at du skal ha samme AutiBoard på alle enheter. Grunnlaget er samtykke (GDPR artikkel 6 nr. 1 a), og for Skill Mapper-score uttrykkelig samtykke (artikkel 9 nr. 2 a). Du kan trekke samtykket når som helst på kontosiden; trekker du Skill Mapper-samtykket, slettes de lagrede scorene med en gang.</p>
+<h2>Hvor dataene lagres, og hvem som behandler dem</h2>
+<p>Dataene lagres hos Cloudflare (vår databehandler) i databaser og lagring som er begrenset til EU. Cloudflare står også for innloggingen. Ingen andre får dataene dine, og de selges aldri.</p>
+<h2>Hvor lenge</h2>
+<p>Så lenge familiekontoen finnes. Når du sletter familien på kontosiden, slettes alle navn, bilder, fremgang og samtykker med en gang.</p>
+<h2>Dine rettigheter</h2>
+<p>Du kan se og laste ned alle dataene dine (kontosiden → Last ned dataene mine), rette dem, slette dem og trekke tilbake samtykke. Du kan også klage til Datatilsynet (datatilsynet.no).</p>
+</article>
+</main>
+<script>
+(function () {
+  var no = false; try { no = localStorage.getItem("rc.lang2") === "no"; } catch (e) {}
+  function paint() {
+    document.documentElement.lang = no ? "no" : "en";
+    document.querySelectorAll("article").forEach(function (a) { a.hidden = (a.dataset.lang === "no") !== no; });
+    document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.l === "no") === no)); });
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { no = b.dataset.l === "no"; try { localStorage.setItem("rc.lang2", no ? "no" : "en"); } catch (e) {} paint(); });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

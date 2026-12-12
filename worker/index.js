@@ -43,6 +43,12 @@ async function api(req, env, url) {
   const email = await identify(req, env);
   const m = req.method;
   const p = url.pathname.replace(/\/+$/, "");
+  // reached after the Access sign-in page: go back to the page the parent was on (same site only)
+  if (p === "/api/login" && m === "GET") {
+    let next = new URL(url.searchParams.get("next") || "/", url);
+    if (next.origin !== url.origin) next = new URL("/", url);
+    return Response.redirect(next.href, 302);
+  }
   const ctx = await load(env, email);
 
   if (p === "/api/me" && m === "GET") return json(await meFull(env, ctx));

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutiBoard · Account</title>
+<link rel="manifest" href="manifest.json">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F6F1E9; color: #2E3A44; font: 1.05rem/1.5 "Andika", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 1.6rem; margin: 8px 0; }
+  h2 { font-size: 1.2rem; margin: 0 0 8px; }
+  section { background: #FFFDF9; border: 2px solid #E3DACB; border-radius: 20px; padding: 18px; margin: 14px 0; }
+  .muted { color: #5E6B75; font-size: .95rem; }
+  label.check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+  label.check input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+  input[type=text], input[type=email] { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #E3DACB; border-radius: 12px; background: #fff; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 4px solid #2F5F98; outline-offset: 2px; }
+  button, .btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 48px; cursor: pointer; background: #5F8B78; color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  button.plain { background: #F1ECE3; color: #2E3A44; }
+  button.danger { background: #B23A3A; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .row > input { flex: 1; min-width: 140px; }
+  .langs { display: flex; gap: 4px; background: #F1ECE3; border-radius: 999px; padding: 4px; }
+  .langs button { background: transparent; color: #2E3A44; min-height: 40px; padding: 6px 14px; }
+  .langs button[aria-pressed=true] { background: #2E3A44; color: #fff; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 10px 0; }
+  .photos figure { margin: 0; background: #F1ECE3; border-radius: 14px; overflow: hidden; text-align: center; font-size: .9rem; }
+  .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .photos button { min-height: 36px; padding: 4px 12px; margin: 4px 0 8px; font-size: .9rem; }
+  ul.members { padding: 0; list-style: none; margin: 8px 0; }
+  ul.members li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #E3DACB; }
+  .msg { min-height: 1.4em; font-weight: 700; margin: 8px 0 0; }
+  .msg.err { color: #B23A3A; }
+  .msg.ok { color: #3E6B57; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>AutiBoard</h1>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="no">Norsk</button></div>
+  </header>
+  <p class="muted"><span data-t="signedIn"></span> <b id="email"></b> · <a href="/cdn-cgi/access/logout" data-t="signOut"></a></p>
+  <p class="msg err" id="loadErr" role="alert"></p>
+
+  <!-- 1. consent -->
+  <section id="consent" hidden>
+    <h2 data-t="consentTitle"></h2>
+    <p data-t="consentIntro"></p>
+    <p><a href="privacy" data-t="readPrivacy"></a></p>
+    <label class="check"><input type="checkbox" id="cTerms"> <span data-t="consentTerms"></span></label>
+    <label class="check"><input type="checkbox" id="cHealth"> <span data-t="consentHealth"></span></label>
+    <p class="muted" data-t="consentHealthNote"></p>
+    <button type="button" id="cSave" disabled data-t="continue"></button>
+    <p class="msg" id="cMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- 2. family -->
+  <section id="create" hidden>
+    <h2 data-t="createTitle"></h2>
+    <p class="muted" data-t="createNote"></p>
+    <label for="newName" data-t="childName"></label>
+    <div class="row"><input type="text" id="newName" maxlength="40" autocomplete="off"><button type="button" id="createBtn" data-t="create"></button></div>
+    <p class="msg" id="createMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. settings -->
+  <div id="settings" hidden>
+    <p><a class="btn" id="openApp" href="./" data-t="open"></a></p>
+
+    <section>
+      <h2 data-t="childTitle"></h2>
+      <label for="childName" data-t="childName"></label>
+      <div class="row"><input type="text" id="childName" maxlength="40" autocomplete="off"><button type="button" id="nameBtn" class="plain" data-t="save"></button></div>
+      <p class="msg" id="nameMsg" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2 data-t="photosTitle"></h2>
+      <p class="muted" data-t="photosNote"></p>
+      <div class="photos" id="photos"></div>
+      <label for="pFile" data-t="addPhoto"></label>
+      <input type="file" id="pFile" accept="image/jpeg,image/png,image/webp">
+      <div class="row"><input type="text" id="pEn" maxlength="40" data-tp="wordEn"><input type="text" id="pNo" maxlength="40" data-tp="wordNo"></div>
+      <button type="button" id="pAdd" data-t="upload"></button>
+      <p class="msg" id="pMsg" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2 data-t="healthTitle"></h2>
+      <label class="check"><input type="checkbox" id="sHealth"> <span data-t="consentHealth"></span></label>
+      <p class="muted" data-t="healthWithdraw"></p>
+      <p class="msg" id="hMsg" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2 data-t="membersTitle"></h2>
+      <ul class="members" id="members"></ul>
+      <div id="addMember" hidden>
+        <label for="mEmail" data-t="addParent"></label>
+        <div class="row"><input type="email" id="mEmail" autocomplete="off"><button type="button" id="mAdd" class="plain" data-t="add"></button></div>
+        <p class="muted" data-t="addParentNote"></p>
+      </div>
+      <p class="msg" id="mMsg" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2 data-t="dataTitle"></h2>
+      <p><a class="btn plain" href="api/export" download style="background:#F1ECE3;color:#2E3A44" data-t="download"></a></p>
+      <div id="delBox" hidden>
+        <p class="muted" data-t="deleteNote"></p>
+        <div class="row"><input type="text" id="delConfirm" autocomplete="off" data-tp="childName"><button type="button" id="delBtn" class="danger" disabled data-t="delete"></button></div>
+      </div>
+      <p class="msg" id="dMsg" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    signedIn: ["Signed in as", "Logget inn som"], signOut: ["Sign out", "Logg ut"],
+    consentTitle: ["Before you start", "Før du begynner"],
+    consentIntro: ["AutiBoard saves your child's first name, your family photos and your child's progress in your account, so they are the same on every device. The data is stored in the EU and is never shared or sold.",
+                   "AutiBoard lagrer barnets fornavn, familiebildene og barnets fremgang i kontoen din, slik at de er like på alle enheter. Dataene lagres i EU og blir aldri delt eller solgt."],
+    readPrivacy: ["Read the privacy notice", "Les personvernerklæringen"],
+    consentTerms: ["I have read the privacy notice and agree that AutiBoard stores this data for my family.", "Jeg har lest personvernerklæringen og godtar at AutiBoard lagrer disse dataene for familien min."],
+    consentHealth: ["Skill Mapper (optional): I give my explicit consent for AutiBoard to save my child's skill scores in my account. These scores say something about my child's development, so they count as health data.",
+                    "Skill Mapper (valgfritt): Jeg gir uttrykkelig samtykke til at AutiBoard lagrer barnets ferdighetsscore i kontoen min. Disse sier noe om barnets utvikling, og regnes derfor som helseopplysninger."],
+    consentHealthNote: ["Without this, Skill Mapper still works, but the scores stay only on this device. You can change this at any time.", "Uten dette virker Skill Mapper fortsatt, men scorene blir bare på denne enheten. Du kan endre dette når som helst."],
+    continue: ["Continue", "Fortsett"],
+    createTitle: ["Set up your family", "Opprett familien din"],
+    createNote: ["If the other parent already uses AutiBoard, ask them to add your email on their account page instead.", "Hvis den andre forelderen allerede bruker AutiBoard, be dem legge til e-posten din på kontosiden sin i stedet."],
+    childName: ["Child's first name", "Barnets fornavn"], create: ["Create", "Opprett"],
+    open: ["Open AutiBoard", "Åpne AutiBoard"], save: ["Save", "Lagre"], saved: ["Saved", "Lagret"],
+    childTitle: ["Your child", "Barnet ditt"],
+    photosTitle: ["Family photos", "Familiebilder"],
+    photosNote: ["Photos show up in Vocabulary under Family. Add a word (like Mummy / Mamma) to make it a word card, or leave the words empty for a photo only. Only your family can see them.",
+                 "Bildene vises i Ordforråd under Familie. Skriv et ord (som Mummy / Mamma) for å lage et ordkort, eller la ordene stå tomme for bare et bilde. Bare familien din kan se dem."],
+    addPhoto: ["Add a photo", "Legg til et bilde"], wordEn: ["Word in English", "Ord på engelsk"], wordNo: ["Word in Norwegian", "Ord på norsk"],
+    upload: ["Upload", "Last opp"], uploading: ["Uploading…", "Laster opp…"], remove: ["Remove", "Fjern"], choosePhoto: ["Choose a photo first.", "Velg et bilde først."],
+    healthTitle: ["Skill Mapper scores", "Skill Mapper-score"],
+    healthWithdraw: ["Turning this off deletes the saved scores from your account straight away. Scores on this device stay.", "Slår du dette av, slettes de lagrede scorene fra kontoen din med en gang. Scorene på denne enheten blir værende."],
+    membersTitle: ["Parents in this family", "Foreldre i denne familien"],
+    owner: ["owner", "eier"], you: ["you", "deg"], leave: ["Leave", "Forlat"],
+    addParent: ["Add the other parent's email", "Legg til den andre forelderens e-post"], add: ["Add", "Legg til"],
+    addParentNote: ["They sign in with this email. They also need to be on the AutiBoard sign-in list; ask the site owner if they cannot sign in.", "De logger inn med denne e-posten. De må også stå på innloggingslisten til AutiBoard; spør eieren av nettstedet hvis de ikke kommer inn."],
+    dataTitle: ["Your data", "Dataene dine"], download: ["Download my data", "Last ned dataene mine"],
+    deleteNote: ["Delete the family: removes the child's name, all photos, all saved progress and consent records, for every parent in the family. This cannot be undone. Type the child's name to confirm.",
+                 "Slett familien: fjerner barnets navn, alle bilder, all lagret fremgang og samtykker, for alle foreldre i familien. Dette kan ikke angres. Skriv barnets navn for å bekrefte."],
+    delete: ["Delete everything", "Slett alt"], deleted: ["Deleted.", "Slettet."],
+    failed: ["Something went wrong. Check the connection and try again.", "Noe gikk galt. Sjekk nettet og prøv igjen."]
+  };
+  var NO = false; try { NO = localStorage.getItem("rc.lang2") === "no"; } catch (e) {}
+  function t(k) { return T[k][NO ? 1 : 0]; }
+  var $ = function (id) { return document.getElementById(id); };
+  function paint() {
+    document.documentElement.lang = NO ? "no" : "en";
+    document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.dataset.t); });
+    document.querySelectorAll("[data-tp]").forEach(function (n) { n.placeholder = t(n.dataset.tp); n.setAttribute("aria-label", t(n.dataset.tp)); });
+    document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.l === "no") === NO)); });
+    if (ME) render();
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { NO = b.dataset.l === "no"; try { localStorage.setItem("rc.lang2", NO ? "no" : "en"); } catch (e) {} paint(); });
+  });
+
+  function api(path, opts) {
+    opts = opts || {}; opts.credentials = "same-origin";
+    if (opts.json !== undefined) { opts.body = JSON.stringify(opts.json); opts.headers = { "content-type": "application/json" }; }
+    return fetch("api/" + path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.error || r.status);
+        return d;
+      });
+    });
+  }
+  function say(id, text, ok) { var m = $(id); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err"); }
+  function oops(id) { return function (e) { say(id, e && e.message && !/^\d+$/.test(e.message) ? e.message : t("failed")); }; }
+
+  // where to go after: ?next=/page (same site only)
+  var next = new URLSearchParams(location.search).get("next") || "./";
+  try { var nu = new URL(next, location.href); next = nu.origin === location.origin && !/\/account$/.test(nu.pathname) ? nu.href : "./"; } catch (e) { next = "./"; }
+
+  var ME = null;
+  function render() {
+    $("email").textContent = ME.email;
+    var needConsent = !ME.consent.terms, needFamily = !needConsent && !ME.family;
+    $("consent").hidden = !needConsent;
+    $("create").hidden = !needFamily;
+    $("settings").hidden = needConsent || needFamily;
+    if (needConsent || needFamily) return;
+    $("openApp").href = next;
+    if (document.activeElement !== $("childName")) $("childName").value = ME.family.childName;
+    $("sHealth").checked = ME.consent.health;
+    var isOwner = ME.role === "owner";
+    $("addMember").hidden = !isOwner;
+    $("delBox").hidden = !isOwner;
+    var ul = $("members"); ul.textContent = "";
+    ME.family.members.forEach(function (m) {
+      var li = document.createElement("li"), s = document.createElement("span");
+      s.textContent = m.email + (m.role === "owner" ? " (" + t("owner") + ")" : "") + (m.email === ME.email ? " · " + t("you") : "");
+      li.appendChild(s);
+      var canRemove = m.role !== "owner" && (isOwner || m.email === ME.email);
+      if (canRemove) {
+        var b = document.createElement("button"); b.className = "plain"; b.type = "button";
+        b.textContent = m.email === ME.email ? t("leave") : t("remove");
+        b.addEventListener("click", function () {
+          api("family/members/" + encodeURIComponent(m.email), { method: "DELETE" }).then(refresh).catch(oops("mMsg"));
+        });
+        li.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+  }
+  function refresh() {
+    return api("me").then(function (d) {
+      ME = d; render();
+      if (!$("settings").hidden) loadPhotos();
+    });
+  }
+
+  // 1. consent
+  $("cTerms").addEventListener("change", function () { $("cSave").disabled = !this.checked; });
+  $("cSave").addEventListener("click", function () {
+    $("cSave").disabled = true;
+    api("consent", { method: "POST", json: { kind: "terms", granted: true } })
+      .then(function () { return $("cHealth").checked ? api("consent", { method: "POST", json: { kind: "health", granted: true } }) : null; })
+      .then(afterSetup).catch(function (e) { $("cSave").disabled = false; oops("cMsg")(e); });
+  });
+  // 2. family
+  $("createBtn").addEventListener("click", function () {
+    var n = $("newName").value.trim(); if (!n) { $("newName").focus(); return; }
+    api("family", { method: "POST", json: { childName: n } }).then(afterSetup).catch(oops("createMsg"));
+  });
+  // first time through: go straight to the app once both steps are done
+  function afterSetup() {
+    return api("me").then(function (d) {
+      ME = d;
+      if (ME.consent.terms && ME.family && new URLSearchParams(location.search).get("next")) { location.replace(next); return; }
+      render(); if (!$("settings").hidden) loadPhotos();
+    });
+  }
+
+  // 3. settings
+  $("nameBtn").addEventListener("click", function () {
+    api("family", { method: "PATCH", json: { childName: $("childName").value } })
+      .then(function (d) { ME = d; render(); say("nameMsg", t("saved"), true); }).catch(oops("nameMsg"));
+  });
+  $("sHealth").addEventListener("change", function () {
+    var on = this.checked;
+    api("consent", { method: "POST", json: { kind: "health", granted: on } })
+      .then(function (d) { ME = d; render(); say("hMsg", t("saved"), true); })
+      .catch(function (e) { $("sHealth").checked = !on; oops("hMsg")(e); });
+  });
+  $("mAdd").addEventListener("click", function () {
+    api("family/members", { method: "POST", json: { email: $("mEmail").value } })
+      .then(function (d) { ME = d; $("mEmail").value = ""; render(); say("mMsg", t("saved"), true); }).catch(oops("mMsg"));
+  });
+  $("delConfirm").addEventListener("input", function () {
+    $("delBtn").disabled = this.value.trim().toLowerCase() !== ME.family.childName.trim().toLowerCase();
+  });
+  $("delBtn").addEventListener("click", function () {
+    $("delBtn").disabled = true;
+    api("family", { method: "DELETE" }).then(function () {
+      say("dMsg", t("deleted"), true);
+      try { caches.keys().then(function (ks) { ks.forEach(function (k) { if (/runtime/.test(k)) caches.delete(k); }); }); } catch (e) {}   // cached family photos
+      return refresh();
+    }).catch(oops("dMsg"));
+  });
+
+  // photos
+  function loadPhotos() {
+    api("photos").then(function (list) {
+      var g = $("photos"); g.textContent = "";
+      list.forEach(function (p) {
+        var f = document.createElement("figure"), img = document.createElement("img"), c = document.createElement("figcaption");
+        img.src = p.url; img.alt = p.word_en || p.word_no || ""; img.loading = "lazy";
+        c.textContent = [p.word_en, p.word_no].filter(Boolean).join(" / ") || "📷";
+        var b = document.createElement("button"); b.type = "button"; b.className = "plain"; b.textContent = t("remove");
+        b.addEventListener("click", function () { api("photos/" + p.id, { method: "DELETE" }).then(loadPhotos).catch(oops("pMsg")); });
+        f.appendChild(img); f.appendChild(c); f.appendChild(b); g.appendChild(f);
+      });
+    }).catch(oops("pMsg"));
+  }
+  // phone photos are often larger than 5 MB: shrink to at most 1600 px as JPEG before upload
+  function shrink(file) {
+    return new Promise(function (res) {
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function (b) { res(b || file); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); res(file); };
+      img.src = u;
+    });
+  }
+  $("pAdd").addEventListener("click", function () {
+    var file = $("pFile").files[0];
+    if (!file) { say("pMsg", t("choosePhoto")); return; }
+    $("pAdd").disabled = true; say("pMsg", t("uploading"), true);
+    shrink(file).then(function (blob) {
+      var fd = new FormData();
+      fd.append("file", blob, "photo.jpg");
+      fd.append("word_en", $("pEn").value); fd.append("word_no", $("pNo").value);
+      return api("photos", { method: "POST", body: fd });
+    }).then(function () {
+      $("pFile").value = ""; $("pEn").value = ""; $("pNo").value = "";
+      say("pMsg", t("saved"), true); loadPhotos();
+    }).catch(oops("pMsg")).then(function () { $("pAdd").disabled = false; });
+  });
+
+  paint();
+  refresh().catch(function () { $("loadErr").textContent = t("failed"); });
+})();
+</script>
+</body>
+</html>

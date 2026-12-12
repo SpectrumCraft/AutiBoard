@@ -1,15 +1,15 @@
 /* =====================================================================
-   PASSWORD GATE — asks for the family password once per device.
-   This keeps casual visitors out. It is NOT strong security: anyone who
-   knows a picture's exact web address can still open that one file.
-   For real protection also turn on Cloudflare Access (see guide).
-   To change the password: tell Claude, or replace PASS_HASH below.
+   ACCOUNT + OFFLINE — loaded first on every page.
+   Sign-in itself is Cloudflare Access (email code) in front of the whole
+   site, so by the time this runs the parent is signed in.
+   1. registers the service worker (offline app)
+   2. sends parents without a family or consent to account.html
+   3. keeps progress in sync: saved localStorage keys are copied to the
+      account (/api/progress) and pulled back on other devices.
+   Offline, it does nothing and the app works from the cache.
    ===================================================================== */
 (function () {
   "use strict";
-  var PASS_HASH = "23v3szjxkw4";            // hash of the password (lower-case), not the password itself
-  var KEY = "rc.unlocked";
-
   /* ---------- offline app (PWA): register the service worker on every page ---------- */
   var SELF = document.currentScript && document.currentScript.src;
   if ("serviceWorker" in navigator && SELF && (location.protocol === "https:" || location.hostname === "localhost")) {
@@ -42,100 +42,91 @@
     });
   }
 
-  function hash(str) {                   // small non-reversible-looking hash (cyrb53)
-    var h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
-    for (var i = 0, ch; i < str.length; i++) {
-      ch = str.charCodeAt(i);
-      h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
-    }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  var ROOT = SELF ? new URL("./", SELF).pathname : "/";       // site root (gate.js lives there)
+  var page = location.pathname.slice(ROOT.length).replace(/\.html$/, "");
+  if (page === "account" || page === "privacy") return;    // these pages manage the account themselves
+
+  /* ---------- which keys are saved to the account (same rule as worker/index.js) ---------- */
+  var SYNC = /^(rc\.(?!voice\.|unlocked)[\w.-]+|ft\.[\w.-]+|nv\.[\w.-]+|sing\.[\w.-]+|rooms\.[\w.-]+|shapes\.[\w.-]+|isee\.[\w.-]+|count\.[\w.-]+|story\.[\w.-]+|ld_\w+)$/;
+  var HEALTH = /^ld_/;
+  var PEND = "ab.pending";                                   // keys changed here but not yet saved to the account
+  var ls; try { ls = window.localStorage; } catch (e) { return; }
+  if (!ls) return;
+  var rawSet = Storage.prototype.setItem, rawDel = Storage.prototype.removeItem, rawGet = Storage.prototype.getItem;
+  var health = false, ready = false, timer = null;
+  function pending() { try { return JSON.parse(rawGet.call(ls, PEND)) || {}; } catch (e) { return {}; } }
+  function syncable(k) { return SYNC.test(k) && (!HEALTH.test(k) || health); }
+  function mark(k) {
+    if (!SYNC.test(k)) return;                               // health keys are marked too; sent only with consent
+    var p = pending(); p[k] = 1; rawSet.call(ls, PEND, JSON.stringify(p));
+    if (ready) { clearTimeout(timer); timer = setTimeout(push, 1500); }
   }
-  function get() { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) { return null; } }
-  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { try { sessionStorage.setItem(KEY, v); } catch (e2) {} } }
+  Storage.prototype.setItem = function (k, v) { rawSet.call(this, k, v); if (this === ls) mark(String(k)); };
+  Storage.prototype.removeItem = function (k) { rawDel.call(this, k); if (this === ls) mark(String(k)); };
 
-  // Open erisha.xyz/?language to see this screen again and switch language.
-  var ASK = /[?&](language|språk|sprak)\b/i.test(location.search);
-  if (get() === PASS_HASH && !ASK) return;       // already unlocked on this device
+  function api(path, opts) {
+    opts = opts || {}; opts.credentials = "same-origin";
+    opts.headers = { "content-type": "application/json" };
+    return fetch(ROOT + "api/" + path, opts);
+  }
+  function push(keepalive) {
+    clearTimeout(timer);
+    var p = pending(), out = {}, n = 0;
+    for (var k in p) if (syncable(k)) { out[k] = rawGet.call(ls, k); n++; }   // raw string, or null = removed
+    if (!n) return;
+    api("progress", { method: "PUT", body: JSON.stringify(out), keepalive: !!keepalive }).then(function (r) {
+      if (!r.ok) return;
+      var left = pending();
+      for (var k in out) if (rawGet.call(ls, k) === out[k]) delete left[k];   // unchanged since sent
+      rawSet.call(ls, PEND, JSON.stringify(left));
+    }).catch(function () {});                                // offline: stays pending, sent next time
+  }
+  addEventListener("pagehide", function () { if (ready) push(true); });
+  addEventListener("online", function () { if (ready) push(); });
 
-  // hide the page until the password is entered
-  var hide = document.createElement("style");
-  hide.id = "gate-hide";
-  hide.textContent = "body > *:not(#gate){display:none !important}";
-  document.head.appendChild(hide);
+  // the Access sign-in has expired: the app still works from the cache, but offer to sign in so progress is saved
+  function signedOut() {
+    if (document.getElementById("ab-signin")) return;
+    var no = rawGet.call(ls, "rc.lang2") === "no";
+    var a = document.createElement("a");
+    a.id = "ab-signin";
+    a.href = ROOT + "api/login?next=" + encodeURIComponent(location.pathname + location.search);
+    a.textContent = no ? "Logg inn igjen for å lagre fremgang" : "Sign in again to save progress";
+    a.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99998;" +
+      "border-radius:999px;padding:12px 20px;min-height:48px;box-sizing:border-box;background:#2E3A44;color:#fff;" +
+      "font:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)";
+    (document.body ? Promise.resolve() : new Promise(function (r) { addEventListener("DOMContentLoaded", r); }))
+      .then(function () { document.body.appendChild(a); });
+  }
 
-  var NO = false; try { NO = localStorage.getItem("rc.lang2") === "no"; } catch (e) {}
-  var START_NO = NO;
-  var T = {
-    title: ["AutiBoard", "AutiBoard"], ask: ["Enter the family password", "Skriv inn familiepassordet"],
-    open: ["Open", "Åpne"], err: ["That's not right. Try again.", "Det var feil. Prøv igjen."], lang: ["Language", "Språk"]
-  };
-  function t(k) { return T[k][NO ? 1 : 0]; }
-  function show() {
-    var g = document.createElement("div");
-    g.id = "gate";
-    g.innerHTML =
-      '<style>' +
-      '#gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:16px;background:#F6F1E9;' +
-      'font-family:"Andika","Segoe UI",system-ui,sans-serif;color:#2E3A44}' +
-      '#gate form{background:#FFFDF9;border:2px solid #E3DACB;border-radius:24px;padding:28px 24px;width:min(420px,100%);text-align:center}' +
-      '#gate .lock{font-size:56px;line-height:1}' +
-      '#gate h1{margin:10px 0 4px;font-size:1.6rem}' +
-      '#gate p{margin:0 0 18px;color:#5E6B75}' +
-      '#gate input{width:100%;font:inherit;font-size:1.3rem;padding:14px 16px;border:2px solid #E3DACB;border-radius:14px;background:#fff;text-align:center}' +
-      '#gate input:focus{outline:4px solid #2F5F98;outline-offset:2px}' +
-      '#gate button{margin-top:14px;width:100%;min-height:58px;border:0;border-radius:999px;background:#5F8B78;color:#fff;font:inherit;font-size:1.25rem;font-weight:700;cursor:pointer}' +
-      '#gate .err{min-height:1.4em;margin:10px 0 0;color:#B23A3A;font-weight:700}' +
-      '#gate .langs{display:flex;gap:6px;justify-content:center;margin:0 0 18px;background:#F1ECE3;border-radius:999px;padding:5px}' +
-      '#gate .langs button{margin:0;width:auto;flex:1;min-height:48px;background:transparent;color:#2E3A44;font-size:1.1rem}' +
-      '#gate .langs button[aria-pressed=true]{background:#2E3A44;color:#fff}' +
-      '</style>' +
-      '<form autocomplete="off">' +
-      '<div class="lock" aria-hidden="true">🔒</div>' +
-      '<h1 id="gT"></h1>' +
-      '<div class="langs" role="group" id="gL"><button type="button" data-l="en">English</button><button type="button" data-l="no">Norsk</button></div>' +
-      '<p id="gA"></p>' +
-      '<label for="gatePw" style="position:absolute;left:-9999px">Password</label>' +
-      '<input id="gatePw" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false">' +
-      '<button type="submit" id="gO"></button>' +
-      '<p class="err" id="gateErr" aria-live="polite"></p>' +
-      '</form>';
-    document.body.appendChild(g);
-    var input = g.querySelector("input");
-    function paint() {
-      document.getElementById("gT").textContent = t("title");
-      document.getElementById("gA").textContent = t("ask");
-      document.getElementById("gO").textContent = t("open");
-      document.getElementById("gL").setAttribute("aria-label", t("lang"));
-      document.getElementById("gateErr").textContent = "";
-      g.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.l === "no") === NO)); });
+  var touched = false;
+  ["pointerdown", "keydown"].forEach(function (t) { addEventListener(t, function () { touched = true; }, { once: true, capture: true }); });
+
+  api("me", { redirect: "manual" }).then(function (r) {
+    if (r.type === "opaqueredirect" || r.status === 401) { signedOut(); return null; }
+    return r.ok ? r.json() : null;
+  }).then(function (me) {
+    if (!me) return;
+    if (!me.family || !me.consent.terms) {
+      location.replace(ROOT + "account?next=" + encodeURIComponent(location.pathname + location.search + location.hash));
+      return;
     }
-    g.querySelectorAll(".langs button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        NO = b.dataset.l === "no";
-        try { localStorage.setItem("rc.lang2", NO ? "no" : "en"); } catch (e) {}
-        paint(); input.focus();
-      });
-    });
-    paint();
-    setTimeout(function () { input.focus(); }, 50);
-    g.querySelector("form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (hash(input.value.trim().toLowerCase()) === PASS_HASH) {
-        set(PASS_HASH);
-        try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}  // ask the browser to keep saved settings
-        if (NO !== START_NO || ASK) {                 // re-open the page in the chosen language
-          location.replace(location.pathname + location.hash); return;
-        }
-        g.remove();
-        var h = document.getElementById("gate-hide"); if (h) h.remove();
-        window.dispatchEvent(new Event("resize"));   // let games re-measure the screen
-      } else {
-        document.getElementById("gateErr").textContent = t("err");
-        input.select();
+    health = !!me.consent.health;
+    return api("progress").then(function (r) { return r.ok ? r.json() : null; }).then(function (srv) {
+      if (!srv) return;
+      var p = pending(), changed = false;
+      for (var k in srv) {
+        if (p[k] || !syncable(k)) continue;                  // a change made here wins until it is saved
+        var v = srv[k].value;                                // the raw localStorage string
+        if (typeof v === "string" && rawGet.call(ls, k) !== v) { rawSet.call(ls, k, v); changed = true; }
+      }
+      ready = true;
+      push();
+      // pages read their settings when they open: show the saved ones, but never reload once the child is using the page
+      if (changed && !touched && !sessionStorage.getItem("ab.synced")) {
+        sessionStorage.setItem("ab.synced", "1");
+        location.reload();
       }
     });
-  }
-  if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+  }).catch(function () {});                                  // offline or the API is down: keep working locally
 })();
