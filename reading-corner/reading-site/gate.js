@@ -24,7 +24,7 @@
           b.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99998;" +
             "border:0;border-radius:999px;padding:12px 20px;min-height:48px;background:#2E3A44;color:#fff;" +
             "font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer";
-          b.addEventListener("click", function () { w.postMessage("SKIP_WAITING"); });
+          b.addEventListener("click", function () { b.dataset.clicked = "1"; w.postMessage("SKIP_WAITING"); location.reload(); });
           document.body.appendChild(b);
         }
         if (reg.waiting) offer(reg.waiting);
@@ -35,8 +35,9 @@
       }).catch(function () {});
       var reloading = false;
       navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (reloading || !document.getElementById("sw-update")) return;
-        reloading = true; location.reload();
+        var b = document.getElementById("sw-update");
+        if (!b || reloading) return;
+        if (b.dataset.clicked) { reloading = true; location.reload(); } else b.remove();   // never reload mid-activity on its own
       });
     });
   }
