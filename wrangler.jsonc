@@ -1,6 +1,7 @@
 // AutiBoard on Cloudflare Workers: static assets + a small API (worker/index.js) under /api/*.
 // Workers Builds settings: build command `python3 reading-corner/tools/build_sw.py`,
 // deploy command `npx wrangler d1 migrations apply autiboard --remote && npx wrangler deploy`.
+// The custom domain auti-board.eriniklabs.com is set in the dashboard (Settings > Domains), not here.
 // Sign-in is Cloudflare Access on auti-board.eriniklabs.com (see reading-corner/ACCOUNTS-SETUP.md).
 {
   "name": "autiboard",
@@ -8,7 +9,6 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,          // only the Access-protected custom domain serves the app
   "preview_urls": false,
-  "routes": [{ "pattern": "auti-board.eriniklabs.com", "zone_name": "eriniklabs.com", "custom_domain": true }],
   "assets": {
     "directory": "./reading-corner/reading-site",
     "binding": "ASSETS",
