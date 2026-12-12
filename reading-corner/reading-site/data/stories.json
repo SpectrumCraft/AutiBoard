@@ -665,5 +665,49 @@
     "link": "norsk-vocab.html",
     "countLabel": { "en": "145 words · B1", "no": "145 ord · B1" },
     "slides": []
+  },
+  {
+    "id": "together",
+    "category": "together",
+    "goal": { "en": "Doing things together, off screen", "no": "Gjøre ting sammen, uten skjerm" },
+    "skills": ["connect.joining-in", "social.turns", "social.copying"],
+    "title": { "en": "Together", "no": "Sammen" },
+    "cover": "🤝",
+    "link": "together.html",
+    "countLabel": { "en": "14 ideas", "no": "14 ideer" },
+    "slides": []
+  },
+  {
+    "id": "timer",
+    "category": "timer",
+    "goal": { "en": "Waiting and taking turns", "no": "Vente og bytte på" },
+    "skills": ["feelings.change-waiting", "social.turns"],
+    "title": { "en": "Timer", "no": "Tidtaker" },
+    "cover": "⏳",
+    "link": "timer.html",
+    "countLabel": { "en": "Wait & turns", "no": "Vente og tur" },
+    "slides": []
+  },
+  {
+    "id": "calm",
+    "category": "calm",
+    "goal": { "en": "Calming down and naming feelings", "no": "Roe seg og sette ord på følelser" },
+    "skills": ["feelings.calming", "feelings.feelings", "feelings.sensory"],
+    "title": { "en": "Calm corner", "no": "Rolig hjørne" },
+    "cover": "🫧",
+    "link": "calm.html",
+    "countLabel": { "en": "Breathe & feel", "no": "Pust og føl" },
+    "slides": []
+  },
+  {
+    "id": "choice",
+    "category": "choice",
+    "goal": { "en": "Asking for things and saying no", "no": "Be om ting og si nei" },
+    "skills": ["express.asking", "express.saying-no"],
+    "title": { "en": "My words", "no": "Mine ord" },
+    "cover": "🗣️",
+    "link": "choice.html",
+    "countLabel": { "en": "16 words", "no": "16 ord" },
+    "slides": []
   }
 ]

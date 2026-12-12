@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer · AutiBoard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<main class="kp">
+  <div class="kp-top"><a class="kp-home" href="index.html" aria-label="Home">🏠</a><h1 id="h"></h1><div data-lang-toggle></div></div>
+  <div class="kp-row" id="modes"></div>
+  <svg class="kp-dial" viewBox="0 0 200 200" role="img" id="dial"><circle class="rest" cx="100" cy="100" r="80"/><circle class="left" id="arc" cx="100" cy="100" r="80"/><text x="100" y="100" id="num"></text></svg>
+  <p class="kp-say" id="who" aria-live="polite"></p>
+  <div class="kp-row" id="presets"></div>
+  <div class="kp-row"><button class="kp-btn main" type="button" id="go"></button><button class="kp-btn" type="button" id="stop"></button></div>
+</main>
+<script>
+function say(t) {
+  if (!window.speechSynthesis || !t) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t); setVoice(u);
+  u.rate = parseFloat(localStorage.getItem("rc.rate") || "0.9");
+  speechSynthesis.speak(u);
+}
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+var C = 2 * Math.PI * 80, arc = document.getElementById("arc"), num = document.getElementById("num"), who = document.getElementById("who");
+var go = document.getElementById("go"), stop = document.getElementById("stop");
+arc.style.strokeDasharray = C;
+document.getElementById("h").textContent = L("Timer", "Tidtaker");
+go.textContent = L("Start", "Start"); stop.textContent = L("Stop", "Stopp");
+var secs = 60, mode = "wait", turn = 0, end = 0, tick = null;
+var PRE = [[10, "10 s"], [30, "30 s"], [60, "1 min"], [120, "2 min"], [300, "5 min"]];
+var pre = document.getElementById("presets"), modes = document.getElementById("modes");
+function choose(box, sel) { [].forEach.call(box.children, function (b) { b.setAttribute("aria-pressed", b === sel); }); }
+PRE.forEach(function (p) {
+  var b = el("button", "kp-btn", p[1]); b.type = "button"; b.setAttribute("aria-pressed", p[0] === secs);
+  b.addEventListener("click", function () { secs = p[0]; choose(pre, b); reset(); }); pre.appendChild(b);
+});
+[["wait", L("Wait", "Vente")], ["turns", L("My turn / your turn", "Min tur / din tur")]].forEach(function (m) {
+  var b = el("button", "kp-btn", m[1]); b.type = "button"; b.setAttribute("aria-pressed", m[0] === mode);
+  b.addEventListener("click", function () { mode = m[0]; turn = 0; choose(modes, b); reset(); }); modes.appendChild(b);
+});
+function fmt(s) { s = Math.ceil(s); return s >= 60 ? Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2) : String(s); }
+function draw(left) { arc.style.strokeDashoffset = C * (1 - left / secs); num.textContent = fmt(left); }
+function label() { return mode === "turns" ? (turn % 2 ? L("Your turn", "Din tur") : L("My turn", "Min tur")) : L("Wait…", "Vent…"); }
+function reset() { clearInterval(tick); tick = null; draw(secs); who.textContent = mode === "turns" ? label() : ""; go.textContent = L("Start", "Start"); }
+function run() {
+  end = Date.now() + secs * 1000; who.textContent = label(); say(who.textContent);
+  clearInterval(tick);
+  tick = setInterval(function () {
+    var left = Math.max(0, (end - Date.now()) / 1000); draw(left);
+    if (left > 0) return;
+    clearInterval(tick); tick = null;
+    if (mode === "turns") { turn++; who.textContent = L("Swap! ", "Bytt! ") + label(); say(who.textContent); go.textContent = L("Next turn", "Neste tur"); }
+    else { who.textContent = L("All done ✓", "Ferdig ✓"); say(L("All done", "Ferdig")); go.textContent = L("Again", "Igjen"); }
+  }, 250);
+}
+go.addEventListener("click", run);
+stop.addEventListener("click", reset);
+reset();
+</script>
+</body>
+</html>
