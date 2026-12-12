@@ -1,0 +1,148 @@
+[
+  {
+    "id": "routine",
+    "title": { "en": "Daily routine", "no": "Daglig rutine" },
+    "icon": "🏠",
+    "items": [
+      {
+        "id": "eat",
+        "label": { "en": "Eat", "no": "Spise" },
+        "say": { "en": "eat food", "no": "spise mat" },
+        "emoji": "🍽️"
+      },
+      { "id": "drink-water", "label": { "en": "Drink water", "no": "Drikke vann" }, "emoji": "🥛" },
+      {
+        "id": "brush-teeth",
+        "label": { "en": "Brush teeth", "no": "Pusse tenner" },
+        "img": "images/count/toothbrush.png",
+        "emoji": "🪥"
+      },
+      {
+        "id": "bath",
+        "label": { "en": "Bath", "no": "Bade" },
+        "say": { "en": "bath time", "no": "badetid" },
+        "emoji": "🛁"
+      },
+      { "id": "toilet", "label": { "en": "Toilet", "no": "Do" }, "say": { "no": "gå på do" }, "emoji": "🚽" },
+      { "id": "wash-hands", "label": { "en": "Wash hands", "no": "Vaske hender" }, "emoji": "🧼" },
+      {
+        "id": "get-dressed",
+        "label": { "en": "Get dressed", "no": "Kle på seg" },
+        "img": "images/count/t-shirt.png",
+        "emoji": "👕"
+      },
+      { "id": "shoes-on", "label": { "en": "Shoes on", "no": "Sko på" }, "img": "images/count/shoe.png", "emoji": "👟" },
+      { "id": "comb-hair", "label": { "en": "Comb hair", "no": "Gre håret" }, "emoji": "💇" },
+      { "id": "medicine", "label": { "en": "Medicine", "no": "Medisin" }, "emoji": "💊" },
+      {
+        "id": "tidy-up",
+        "label": { "en": "Tidy up", "no": "Rydde" },
+        "say": { "en": "tidy up toys", "no": "rydde leker" },
+        "emoji": "🧺"
+      },
+      { "id": "sleep", "label": { "en": "Sleep", "no": "Sove" }, "emoji": "🛏️" }
+    ]
+  },
+  {
+    "id": "learn",
+    "title": { "en": "Learning", "no": "Læring" },
+    "icon": "✏️",
+    "items": [
+      { "id": "homework", "label": { "en": "Homework", "no": "Lekser" }, "emoji": "✏️" },
+      { "id": "read-a-book", "label": { "en": "Read a book", "no": "Lese bok" }, "emoji": "📖" },
+      { "id": "writing", "label": { "en": "Writing", "no": "Skrive" }, "emoji": "✍️" },
+      { "id": "puzzle", "label": { "en": "Puzzle", "no": "Puslespill" }, "emoji": "🧩" },
+      { "id": "colouring", "label": { "en": "Colouring", "no": "Fargelegge" }, "emoji": "🖍️" },
+      {
+        "id": "therapy",
+        "label": { "en": "Therapy", "no": "Terapi" },
+        "say": { "en": "therapy time", "no": "terapitime" },
+        "emoji": "🗣️"
+      },
+      { "id": "sit-and-wait", "label": { "en": "Sit and wait", "no": "Sitte og vente" }, "emoji": "🪑" },
+      { "id": "quiet-hands", "label": { "en": "Quiet hands", "no": "Rolige hender" }, "emoji": "🙌" },
+      { "id": "listen", "label": { "en": "Listen", "no": "Lytte" }, "emoji": "👂" },
+      { "id": "school", "label": { "en": "School", "no": "Skole" }, "emoji": "🏫" }
+    ]
+  },
+  {
+    "id": "out",
+    "title": { "en": "Going out", "no": "Ut på tur" },
+    "icon": "🚗",
+    "items": [
+      {
+        "id": "car",
+        "label": { "en": "Car", "no": "Bil" },
+        "say": { "en": "car ride", "no": "kjøre bil" },
+        "emoji": "🚗"
+      },
+      { "id": "school-bus", "label": { "en": "School bus", "no": "Skolebuss" }, "emoji": "🚌" },
+      { "id": "doctor", "label": { "en": "Doctor", "no": "Lege" }, "emoji": "🩺" },
+      { "id": "shop", "label": { "en": "Shop", "no": "Butikk" }, "emoji": "🛒" },
+      { "id": "haircut", "label": { "en": "Haircut", "no": "Frisør" }, "emoji": "💈" },
+      { "id": "walk", "label": { "en": "Walk", "no": "Gå tur" }, "emoji": "🚶" },
+      { "id": "park", "label": { "en": "Park", "no": "Park" }, "emoji": "🌳" },
+      {
+        "id": "home",
+        "label": { "en": "Home", "no": "Hjem" },
+        "say": { "en": "go home", "no": "gå hjem" },
+        "emoji": "🏡"
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "title": { "en": "Fun & treats", "no": "Moro og godbiter" },
+    "icon": "⭐",
+    "items": [
+      {
+        "id": "ice-cream",
+        "label": { "en": "Ice cream", "no": "Is" },
+        "img": "images/count/ice-cream.png",
+        "emoji": "🍦"
+      },
+      { "id": "cookie", "label": { "en": "Cookie", "no": "Kjeks" }, "img": "images/count/cookie.png", "emoji": "🍪" },
+      {
+        "id": "cupcake",
+        "label": { "en": "Cupcake", "no": "Cupcake" },
+        "img": "images/count/cupcake.png",
+        "emoji": "🧁"
+      },
+      { "id": "chocolate", "label": { "en": "Chocolate", "no": "Sjokolade" }, "emoji": "🍫" },
+      {
+        "id": "cocomelon",
+        "label": { "en": "CoComelon", "no": "CoComelon" },
+        "img": "images/cocomelon-cover.png",
+        "emoji": "🍉"
+      },
+      {
+        "id": "tablet",
+        "label": { "en": "Tablet", "no": "Nettbrett" },
+        "say": { "en": "tablet time", "no": "nettbrett-tid" },
+        "img": "images/count/tablet.png",
+        "emoji": "📱"
+      },
+      { "id": "tv", "label": { "en": "TV", "no": "TV" }, "say": { "en": "TV time", "no": "TV-tid" }, "emoji": "📺" },
+      { "id": "music", "label": { "en": "Music", "no": "Musikk" }, "emoji": "🎵" },
+      { "id": "dance", "label": { "en": "Dance", "no": "Danse" }, "emoji": "💃" },
+      { "id": "sing", "label": { "en": "Sing", "no": "Synge" }, "emoji": "🎤" },
+      { "id": "bubbles", "label": { "en": "Bubbles", "no": "Såpebobler" }, "emoji": "🫧" },
+      { "id": "swing", "label": { "en": "Swing", "no": "Huske" }, "emoji": "🛝" },
+      {
+        "id": "play",
+        "label": { "en": "Play", "no": "Leke" },
+        "say": { "en": "play time", "no": "leketid" },
+        "emoji": "🧸"
+      },
+      { "id": "ball", "label": { "en": "Ball", "no": "Ball" }, "emoji": "⚽" },
+      {
+        "id": "outside",
+        "label": { "en": "Outside", "no": "Ute" },
+        "say": { "en": "play outside", "no": "leke ute" },
+        "emoji": "🌞"
+      },
+      { "id": "big-hug", "label": { "en": "Big hug", "no": "Stor klem" }, "emoji": "🤗" },
+      { "id": "sticker", "label": { "en": "Sticker", "no": "Klistremerke" }, "emoji": "⭐" }
+    ]
+  }
+]

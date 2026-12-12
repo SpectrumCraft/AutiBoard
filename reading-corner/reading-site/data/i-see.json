@@ -1,0 +1,29 @@
+{
+  "colours": {
+    "yellow": { "en": "yellow", "no": "gul", "noT": "gult", "hex": "#F5B800", "edge": "#9A6B00" },
+    "red": { "en": "red", "no": "rød", "noT": "rødt", "hex": "#E0242E", "edge": "#8A1218" },
+    "orange": { "en": "orange", "no": "oransje", "noT": "oransje", "hex": "#F07A10", "edge": "#9A4600" },
+    "green": { "en": "green", "no": "grønn", "noT": "grønt", "hex": "#2E9E4A", "edge": "#17602A" },
+    "blue": { "en": "blue", "no": "blå", "noT": "blått", "hex": "#1E6FE0", "edge": "#0F3F85" },
+    "pink": { "en": "pink", "no": "rosa", "noT": "rosa", "hex": "#E8407F", "edge": "#8E1D49" },
+    "purple": { "en": "purple", "no": "lilla", "noT": "lilla", "hex": "#8A3FC7", "edge": "#4E1F78" },
+    "brown": { "en": "brown", "no": "brun", "noT": "brunt", "hex": "#8B5A2B", "edge": "#4F3016" }
+  },
+  "slides": [
+    { "id": "banana", "name": { "en": "banana", "no": "banan" }, "colour": "yellow", "emoji": "🍌" },
+    { "id": "apple", "name": { "en": "apple", "no": "eple" }, "colour": "red", "emoji": "🍎", "et": true },
+    { "id": "frog", "name": { "en": "frog", "no": "frosk" }, "colour": "green", "emoji": "🐸" },
+    { "id": "fish", "name": { "en": "fish", "no": "fisk" }, "colour": "orange", "svg": "fish" },
+    { "id": "whale", "name": { "en": "whale", "no": "hval" }, "colour": "blue", "emoji": "🐳" },
+    { "id": "pig", "name": { "en": "pig", "no": "gris" }, "colour": "pink", "emoji": "🐷" },
+    { "id": "sun", "name": { "en": "sun", "no": "sol" }, "colour": "yellow", "emoji": "☀️" },
+    { "id": "strawberry", "name": { "en": "strawberry", "no": "jordbær" }, "colour": "red", "emoji": "🍓", "et": true },
+    { "id": "carrot", "name": { "en": "carrot", "no": "gulrot" }, "colour": "orange", "emoji": "🥕" },
+    { "id": "eggplant", "name": { "en": "eggplant", "no": "aubergine" }, "colour": "purple", "emoji": "🍆" },
+    { "id": "duckling", "name": { "en": "duckling", "no": "andunge" }, "colour": "yellow", "emoji": "🐥" },
+    { "id": "butterfly", "name": { "en": "butterfly", "no": "sommerfugl" }, "colour": "blue", "emoji": "🦋" },
+    { "id": "teddy-bear", "name": { "en": "teddy bear", "no": "teddybjørn" }, "colour": "brown", "emoji": "🧸" },
+    { "id": "broccoli", "name": { "en": "broccoli", "no": "brokkoli" }, "colour": "green", "emoji": "🥦" },
+    { "id": "pumpkin", "name": { "en": "pumpkin", "no": "gresskar" }, "colour": "orange", "emoji": "🎃", "et": true }
+  ]
+}

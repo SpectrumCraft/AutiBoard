@@ -1,4 +1,4 @@
-/* Room pictures (SVG). Each thing has a <g id="obj-..."> that rooms-data.js links to with  scene: "obj-..." */
+/* Room pictures (SVG). Each thing has a <g id="obj-..."> that data/rooms.json links to with  scene: "obj-..." */
 window.ROOM_SCENES = {
   "living-room": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 -60 780 690">
 <defs>

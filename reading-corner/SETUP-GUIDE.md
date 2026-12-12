@@ -66,13 +66,15 @@ To test locally: `cd reading-corner/reading-site && python3 -m http.server 8000`
 
 ## 5. Add or change stories
 
-1. Open `stories.js` in any text editor (TextEdit set to plain text, Notepad, or VS Code).
-2. Copy an existing story block from `{` to `},` and paste it below.
+1. Open `data/stories.json` in any text editor (TextEdit set to plain text, Notepad, or VS Code).
+2. Copy an existing story block from `{` to `},` and paste it below. Keep the commas between blocks: JSON is strict.
 3. Give it a new `id`, set its `category` (`"social"`, `"reading"` or `"favourites"`), and change the text.
-4. **Real photos:** put `kitchen.jpg` into `images/`, then use `{ img: "images/kitchen.jpg", en: "Our kitchen.", hi: "हमारी रसोई।" }` in place of `pic`. Photos of the child's own home, school and people work best for social stories.
-5. Upload the new version: **Workers & Pages → reading-corner → Create deployment** (sometimes labelled "Upload new version"), then drag the whole `reading-site` folder again.
+4. Every text is an object with one key per language: `{ "en": "Our kitchen.", "no": "Kjøkkenet vårt." }`. English (`en`) is required; `no` (Norsk) and `hi` (Hindi) are optional and fall back to English.
+5. Every slide has an `id` that never changes once published (progress will point at it later).
+6. **Real photos:** put `kitchen.jpg` into `images/`, then use `{ "id": "kitchen", "img": "images/kitchen.jpg", "text": { "en": "Our kitchen.", "no": "Kjøkkenet vårt." } }` in place of `pic`. Photos of the child's own home, school and people work best for social stories.
+7. Commit and push to `main`; Cloudflare deploys it.
 
-You can also send me text, photos or topics and I will return an updated `stories.js`.
+You can also send me text, photos or topics and I will return an updated `data/stories.json`.
 
 ## 5B. See & Say pictures
 
@@ -80,7 +82,7 @@ You can also send me text, photos or topics and I will return an updated `storie
 2. Make or find each picture, check the counts and colours, and save it as a 4:3 JPG under 300 KB with the **exact** file name, for example `park-swings.jpg`.
 3. Put the files in `reading-site/images/see-say/` and upload the folder again (step 5.5).
 4. Any card still waiting for its picture shows an emoji stand-in, so you can add pictures a few at a time.
-5. **New card:** copy any `{ img: ... }` block in the See & Say part of `stories.js`, then change the file name, the sentence and the four `q` entries. Each entry needs `en`, `hi`, and an answer `a: { en, hi }`.
+5. **New card:** copy any `{ "id": ..., "img": ... }` block in the See & Say part of `data/stories.json`, then change the id, the file name, the sentence and the four `q` entries. Each entry needs a question `text` and an answer `a`, both as `{ "en": ..., "no": ... }`.
 
 ## 6. Privacy (recommended if you add family photos)
 

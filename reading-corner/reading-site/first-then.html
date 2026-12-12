@@ -208,8 +208,9 @@
   </div>
 </div>
 
-<script src="first-then-data.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("first-then").then(function (d) { window.FT_GROUPS = d;
 (function () {
   "use strict";
   var GROUPS = (window.FT_GROUPS || []).slice();
@@ -232,11 +233,11 @@
     if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
     u.rate = rate; synth.speak(u);
   }
-  function lbl(it) { return window.LANG === "no" && it.labelNo ? it.labelNo : it.label; }
-  function spoken(it) { return (window.LANG === "no" ? (it.sayNo || it.labelNo || it.label) : (it.say || it.label)).toLowerCase(); }
+  function lbl(it) { return tx(it.label); }
+  function spoken(it) { return (tx(it.say) || lbl(it)).toLowerCase(); }
   var W = { first: L("First", "Først"), then: L("Then", "Så") };
-  if (window.LANG === "no") {                      // Norsk group names
-    GROUPS.forEach(function (g) { if (g.titleNo) g.title = g.titleNo; });
+  GROUPS.forEach(function (g) { g.title = tx(g.title); });   // group names in the current language
+  if (window.LANG === "no") {
     var ph = document.getElementById("addName"); if (ph && ph.dataset.phNo) ph.placeholder = ph.dataset.phNo;
   }
 
@@ -429,15 +430,16 @@
     board[picking] = card; board.firstDone = false; closePicker(); render();
   });
 
-  // cards saved before translations existed: pick up their Norsk names
+  // cards saved before data/first-then.json: swap in the current card so both languages work
   ["first", "then"].forEach(function (w) {
-    var c = board[w]; if (!c || c.labelNo) return;
-    GROUPS.forEach(function (g) { g.items.forEach(function (x) { if (x.label === c.label && !c.img === !x.img) board[w] = x; }); });
+    var c = board[w]; if (!c || typeof c.label !== "string") return;
+    GROUPS.forEach(function (g) { g.items.forEach(function (x) { if (tx(x.label, "en") === c.label && !c.img === !x.img) board[w] = x; }); });
   });
   $("timerLbl").textContent = L("Timer for Then:", "Tidtaker for Så:");
   window.addEventListener("resize", render);
   render();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

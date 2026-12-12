@@ -151,8 +151,9 @@
   </div>
 </div>
 
-<script src="sing-data.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("sing").then(function (d) { window.SING_RHYMES = d;
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -305,6 +306,7 @@
 
   build();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

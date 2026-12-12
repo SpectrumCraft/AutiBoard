@@ -187,9 +187,11 @@
   </footer>
 </div>
 
-<script src="rooms-data.js"></script>
+<script src="rooms-svg.js"></script>
 <script src="rooms-scenes.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("rooms").then(function (d) { window.ROOMS = localize(d);
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -259,7 +261,7 @@
       var li = el("li"), a = el("a", "room-card"); a.href = "#" + rm.id;
       a.style.setProperty("--room", rm.colour); a.style.setProperty("--wall", rm.wall); a.style.setProperty("--floor", rm.floor);
       a.appendChild(scene(rm, false));
-      var rt = el("div", "rt"); rt.appendChild(el("span", "", NO ? rm.titleNo : rm.title));
+      var rt = el("div", "rt"); rt.appendChild(el("span", "", rm.title));
       rt.appendChild(el("small", "", rm.items.length + (NO ? " ord" : " words")));
       a.appendChild(rt); li.appendChild(a); g.appendChild(li);
     });
@@ -337,7 +339,7 @@
     $("list").hidden = true; $("show").hidden = false;
     document.documentElement.style.setProperty("--room", room.colour);
     document.documentElement.style.setProperty("--room-bg", room.bg);
-    $("rTitle").textContent = NO ? room.titleNo : room.title;
+    $("rTitle").textContent = room.title;
     document.documentElement.style.setProperty("--wall", room.wall);
     document.documentElement.style.setProperty("--floor", room.floor);
     slides = [{ t: "scene" }];                 // one screen: the room picture with its things down both sides
@@ -522,6 +524,7 @@
   if (NO) { $("speak").setAttribute("aria-label", "Les høyt"); }
   route();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

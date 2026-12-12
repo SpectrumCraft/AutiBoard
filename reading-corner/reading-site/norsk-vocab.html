@@ -169,8 +169,9 @@
   </section>
 </div>
 
-<script src="norsk-vocab-data.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("norsk-vocab").then(function (d) { window.NORSK_VOCAB = d;
 (function () {
   "use strict";
   var TOPICS = window.NORSK_VOCAB || [];
@@ -345,6 +346,7 @@
   window.addEventListener("hashchange", route);
   route();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

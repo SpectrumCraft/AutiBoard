@@ -144,8 +144,9 @@
   </section>
 </div>
 
-<script src="shape-objects.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("shape-objects").then(function (d) { window.SHAPE_OBJECTS = localize(d);
 (function () {
   "use strict";
   var ROUNDS = 10, FIELD = 8;            // rounds per game, shapes on screen
@@ -181,7 +182,7 @@
                 star: ["stjerne", "stjernene", "en"], heart: ["hjerte", "hjertene", "et"], hexagon: ["sekskant", "sekskantene", "en"],
                 pentagon: ["femkant", "femkantene", "en"] };
     Object.keys(NOS).forEach(function (k) { if (SHAPES[k]) { SHAPES[k].one = NOS[k][0]; SHAPES[k].many = NOS[k][1]; NOART[NOS[k][0]] = NOS[k][2]; } });
-    Object.keys(OBJ).forEach(function (k) { OBJ[k].forEach(function (o) { if (o.nameNo) o.name = o.nameNo; }); });
+    /* names are already in the current language (localize) */
   }
   function pieceHTML(it) {
     if (it.img) return '<img src="' + it.img + '" alt="" draggable="false">';
@@ -448,6 +449,7 @@
   setMode(mode === "hard" ? "hard" : "easy");
   newRound();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

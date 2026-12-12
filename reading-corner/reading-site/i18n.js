@@ -21,6 +21,15 @@
     return field ? obj[field] : obj.en;
   };
 
+  /* text in the current language: tx({ en: "Hello", no: "Hei" }) gives "Hei" when Norsk.
+     Falls back to English, so a new language is just a new key in the data. */
+  window.tx = function (o, l) {
+    if (o == null) return "";
+    if (typeof o !== "object") return String(o);
+    l = l || lang;
+    return o[l] != null && o[l] !== "" ? o[l] : (o.en || "");
+  };
+
   /* ---------- speech: pick the most natural voice on this device ----------
      A grown-up can choose a voice and speed on voice.html (saved as
      rc.voice.en / rc.voice.no and rc.rate). Otherwise the best-sounding

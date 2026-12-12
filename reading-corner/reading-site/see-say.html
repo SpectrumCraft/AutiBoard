@@ -114,8 +114,9 @@
   </div>
 </div>
 
-<script src="see-say-data.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("see-say").then(function (d) { window.SEE_SAY = localize(d);
 (function () {
   "use strict";
   var PAGES = window.SEE_SAY || [];
@@ -138,7 +139,7 @@
   /* the words of "I see a red apple" / "Jeg ser et rødt eple" (Norsk changes with en/et) */
   function art(p, d) { return NO ? (d && d.et ? "et" : "en") : article(p.colour); }
   function colWord(p, d) { return NO ? (d && d.et ? p.noT : p.no) : p.colour; }
-  function nameOf(d) { return NO && d.nameNo ? d.nameNo : d.name; }
+  function nameOf(d) { return d.name; }
   function sentenceFor(p, d) { return L("I see ", "Jeg ser ") + art(p, d) + " " + colWord(p, d) + (d ? " " + nameOf(d) + "." : "..."); }
   function showWords(p, d) { $("article").textContent = art(p, d); $("colourWord").textContent = colWord(p, d); }
 
@@ -319,6 +320,7 @@
 
   load(0);
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

@@ -148,8 +148,9 @@
   </section>
 </div>
 
-<script src="count-objects.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("count-objects").then(function (d) { window.COUNT_OBJECTS = localize(d);
 (function () {
   "use strict";
   var ROUND = 20;                      // slides per game
@@ -227,7 +228,7 @@
 
     $("step").textContent = (i + 1) + " / " + ROUND;
     $("barFill").style.width = (i / ROUND * 100) + "%";
-    $("question").textContent = L("Count " + s.obj.many, "Tell " + (s.obj.manyNo || s.obj.many));
+    $("question").textContent = L("Count ", "Tell ") + s.obj.many;
     $("feedback").textContent = ""; $("feedback").className = "feedback";
     $("next").hidden = true;
 
@@ -260,7 +261,7 @@
 
   function makeObj(obj, isTarget) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "obj"; b.setAttribute("aria-label", L(obj.one, obj.oneNo));
+    b.type = "button"; b.className = "obj"; b.setAttribute("aria-label", obj.one);
     function emoji() { b.innerHTML = ""; var e = document.createElement("span"); e.className = "emo"; e.textContent = obj.emoji || "⭐"; b.appendChild(e); }
     if (obj.img && !missing[obj.img]) {
       var im = document.createElement("img"); im.alt = "";
@@ -286,7 +287,7 @@
       answered = true;
       btn.classList.add("right");
       if (!s.missed) firstTry++;
-      var word = s.count === 1 ? L(s.obj.one, s.obj.oneNo) : L(s.obj.many, s.obj.manyNo);
+      var word = s.count === 1 ? s.obj.one : s.obj.many;
       $("feedback").textContent = L("Yes! ", "Ja! ") + s.count + " " + word + "!";
       $("feedback").className = "feedback good";
       say(s.count + " " + word + "!");
@@ -341,6 +342,7 @@
   setMode(mode === "hard" ? "hard" : "easy");
   newGame();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

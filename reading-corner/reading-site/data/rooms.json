@@ -1,0 +1,274 @@
+[
+  {
+    "id": "living-room",
+    "title": { "en": "Living room", "no": "Stue" },
+    "inNo": "i stua",
+    "colour": "#4F8FC0",
+    "bg": "#EEF5FB",
+    "wall": "#E3EEF7",
+    "floor": "#E9D6BE",
+    "shelves": [[56.5, 33, 13]],
+    "cover": "🛋️",
+    "items": [
+      {
+        "id": "sofa",
+        "en": "Sofa",
+        "no": "en sofa",
+        "icon": "🛋️",
+        "at": [40, 86, 26],
+        "scene": "obj-sofa",
+        "easy": true
+      },
+      {
+        "id": "coffee-table",
+        "en": "Coffee table",
+        "no": "et salongbord",
+        "icon": "svg:coffee-table",
+        "at": [46, 100, 16],
+        "scene": "obj-coffee-table"
+      },
+      {
+        "id": "television",
+        "en": "Television",
+        "no": "en TV",
+        "icon": "📺",
+        "at": [66, 54, 11],
+        "scene": "obj-tv",
+        "easy": true
+      },
+      {
+        "id": "armchair",
+        "en": "Armchair",
+        "no": "en lenestol",
+        "icon": "svg:armchair",
+        "at": [70, 92, 12],
+        "scene": "obj-armchair"
+      },
+      {
+        "id": "lamp",
+        "en": "Lamp",
+        "no": "en lampe",
+        "icon": "svg:floor-lamp",
+        "at": [83, 86, 11],
+        "scene": "obj-lamp",
+        "easy": true
+      },
+      {
+        "id": "window",
+        "en": "Window",
+        "no": "et vindu",
+        "icon": "🪟",
+        "at": [18, 48, 12],
+        "scene": "obj-window",
+        "easy": true
+      },
+      {
+        "id": "wall-picture",
+        "en": "Wall picture",
+        "no": "et bilde",
+        "icon": "🖼️",
+        "at": [40, 40, 9],
+        "scene": "obj-wall-art"
+      },
+      {
+        "id": "clock",
+        "en": "Clock",
+        "no": "en klokke",
+        "icon": "🕰️",
+        "at": [53, 33, 5],
+        "scene": "obj-clock",
+        "easy": true
+      },
+      {
+        "id": "bookshelf",
+        "en": "Bookshelf",
+        "no": "en bokhylle",
+        "icon": "📚",
+        "at": [60, 33, 5],
+        "scene": "obj-bookshelf"
+      },
+      {
+        "id": "indoor-plant",
+        "en": "Indoor plant",
+        "no": "en potteplante",
+        "icon": "🪴",
+        "at": [22, 97, 8],
+        "scene": "obj-plant",
+        "easy": true
+      },
+      { "id": "mirror", "en": "Mirror", "no": "et speil", "icon": "🪞", "at": [80, 42, 6], "scene": "obj-mirror" },
+      {
+        "id": "rug",
+        "en": "Rug",
+        "no": "et teppe",
+        "icon": "svg:rug",
+        "at": [46, 105, 30],
+        "flat": true,
+        "scene": "obj-rug"
+      },
+      {
+        "id": "remote-control",
+        "en": "Remote control",
+        "no": "en fjernkontroll",
+        "icon": "svg:remote",
+        "at": [52, 85.5, 3.5],
+        "on": true,
+        "scene": "obj-remote"
+      },
+      {
+        "id": "speaker",
+        "en": "Speaker",
+        "no": "en høyttaler",
+        "icon": "svg:speaker",
+        "at": [77, 54, 5],
+        "scene": "obj-speaker"
+      },
+      {
+        "id": "flower-vase",
+        "en": "Flower vase",
+        "no": "en blomstervase",
+        "icon": "svg:vase",
+        "at": [10, 79.5, 7],
+        "on": true,
+        "scene": "obj-vase"
+      },
+      {
+        "id": "cushion",
+        "en": "Cushion",
+        "no": "en pute",
+        "icon": "svg:cushion",
+        "at": [32, 72, 6],
+        "on": true,
+        "scene": "obj-cushion"
+      },
+      {
+        "id": "door",
+        "en": "Door",
+        "no": "en dør",
+        "icon": "🚪",
+        "at": [94, 90, 13],
+        "scene": "obj-door",
+        "easy": true
+      },
+      {
+        "id": "candle",
+        "en": "Candle",
+        "no": "et lys",
+        "icon": "🕯️",
+        "at": [48, 85, 3],
+        "on": true,
+        "scene": "obj-candle"
+      },
+      {
+        "id": "magazine",
+        "en": "Magazine",
+        "no": "et blad",
+        "icon": "svg:magazine",
+        "at": [42, 85.5, 4],
+        "on": true,
+        "scene": "obj-magazine"
+      },
+      {
+        "id": "side-table",
+        "en": "Side table",
+        "no": "et sidebord",
+        "icon": "svg:side-table",
+        "at": [10, 88, 9],
+        "scene": "obj-side-table"
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "title": { "en": "Kitchen", "no": "Kjøkken" },
+    "inNo": "på kjøkkenet",
+    "colour": "#5E8B6A",
+    "bg": "#EEF5EF",
+    "wall": "#EEF3EC",
+    "floor": "#E7E2D8",
+    "cover": "🍳",
+    "items": [
+      { "id": "fridge", "en": "Fridge", "no": "et kjøleskap", "icon": "🧊", "scene": "obj-fridge", "easy": true },
+      { "id": "stove", "en": "Stove", "no": "en komfyr", "icon": "🍳", "scene": "obj-stove", "easy": true },
+      { "id": "cooker-hood", "en": "Cooker hood", "no": "en kjøkkenvifte", "icon": "💨", "scene": "obj-hood" },
+      { "id": "sink", "en": "Sink", "no": "en vask", "icon": "🚰", "scene": "obj-sink", "easy": true },
+      { "id": "tap", "en": "Tap", "no": "en kran", "icon": "🚰", "scene": "obj-tap", "easy": true },
+      {
+        "id": "cupboards",
+        "en": "Cupboards",
+        "no": "kjøkkenskap",
+        "icon": "🗄️",
+        "scene": "obj-cabinets",
+        "easy": true
+      },
+      { "id": "window", "en": "Window", "no": "et vindu", "icon": "🪟", "scene": "obj-window", "easy": true },
+      { "id": "herbs", "en": "Herbs", "no": "urter", "icon": "🌿", "scene": "obj-herbs" },
+      {
+        "id": "coffee-machine",
+        "en": "Coffee machine",
+        "no": "en kaffemaskin",
+        "icon": "☕",
+        "scene": "obj-coffee-station"
+      },
+      { "id": "kitchen-island", "en": "Kitchen island", "no": "en kjøkkenøy", "icon": "🟫", "scene": "obj-island" },
+      { "id": "cutting-board", "en": "Cutting board", "no": "et skjærebrett", "icon": "🪵", "scene": "obj-board" },
+      { "id": "fruit-bowl", "en": "Fruit bowl", "no": "en fruktskål", "icon": "🍊", "scene": "obj-bowl" },
+      { "id": "frying-pan", "en": "Frying pan", "no": "en stekepanne", "icon": "🍳", "scene": "obj-pan", "easy": true },
+      { "id": "stools", "en": "Stools", "no": "krakker", "icon": "🪑", "scene": "obj-bar-stools" },
+      { "id": "lamps", "en": "Lamps", "no": "lamper", "icon": "💡", "scene": "obj-pendant-lights" },
+      { "id": "rug", "en": "Rug", "no": "et teppe", "icon": "🟨", "scene": "obj-runner-rug" }
+    ]
+  },
+  {
+    "id": "kids-room",
+    "title": { "en": "Kids' room", "no": "Barnerom" },
+    "inNo": "på barnerommet",
+    "colour": "#D07A62",
+    "bg": "#FBEFEA",
+    "wall": "#F7F2EA",
+    "floor": "#EAD7BC",
+    "cover": "🧸",
+    "items": [
+      { "id": "bed", "en": "Bed", "no": "en seng", "icon": "🛏️", "scene": "obj-bunk-bed", "easy": true },
+      { "id": "pillow", "en": "Pillow", "no": "en pute", "icon": "svg:pillow", "scene": "obj-pillow", "easy": true },
+      { "id": "ladder", "en": "Ladder", "no": "en stige", "icon": "🪜", "scene": "obj-ladder" },
+      { "id": "window", "en": "Window", "no": "et vindu", "icon": "🪟", "scene": "obj-window", "easy": true },
+      { "id": "curtains", "en": "Curtains", "no": "gardiner", "icon": "svg:curtains", "scene": "obj-curtains" },
+      {
+        "id": "wardrobe",
+        "en": "Wardrobe",
+        "no": "et klesskap",
+        "icon": "svg:wardrobe",
+        "scene": "obj-wardrobe",
+        "easy": true
+      },
+      {
+        "id": "bookshelf",
+        "en": "Bookshelf",
+        "no": "en bokhylle",
+        "icon": "📚",
+        "scene": "obj-bookshelf",
+        "easy": true
+      },
+      { "id": "pictures", "en": "Pictures", "no": "bilder", "icon": "🖼️", "scene": "obj-pictures" },
+      { "id": "flags", "en": "Flags", "no": "flagg", "icon": "🎏", "scene": "obj-flags" },
+      { "id": "desk", "en": "Desk", "no": "et skrivebord", "icon": "svg:study-table", "scene": "obj-desk" },
+      { "id": "chair", "en": "Chair", "no": "en stol", "icon": "🪑", "scene": "obj-chair", "easy": true },
+      { "id": "lamp", "en": "Lamp", "no": "en lampe", "icon": "svg:table-lamp", "scene": "obj-desk-lamp" },
+      { "id": "pencils", "en": "Pencils", "no": "blyanter", "icon": "✏️", "scene": "obj-pencils" },
+      { "id": "drawing-book", "en": "Drawing book", "no": "en tegnebok", "icon": "📒", "scene": "obj-drawing-book" },
+      { "id": "tent", "en": "Tent", "no": "et telt", "icon": "⛺", "scene": "obj-play-tent" },
+      { "id": "toy-box", "en": "Toy box", "no": "en lekekasse", "icon": "svg:toy-box", "scene": "obj-toy-chest" },
+      {
+        "id": "teddy-bear",
+        "en": "Teddy bear",
+        "no": "en teddybjørn",
+        "icon": "🧸",
+        "scene": "obj-teddy",
+        "easy": true
+      },
+      { "id": "easel", "en": "Easel", "no": "et staffeli", "icon": "🎨", "scene": "obj-easel" },
+      { "id": "rug", "en": "Rug", "no": "et teppe", "icon": "svg:rug", "scene": "obj-rug" }
+    ]
+  }
+]

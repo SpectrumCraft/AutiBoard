@@ -1,0 +1,647 @@
+[
+  {
+    "id": "see-and-say",
+    "category": "seesay",
+    "title": { "en": "CoComelon", "no": "CoComelon", "hi": "कोकोमेलन" },
+    "cover": "🖼️",
+    "coverImg": "images/cocomelon-cover.png",
+    "slides": [
+      {
+        "id": "potty-time",
+        "pic": "👩🚽\n👶",
+        "img": "images/see-say/potty-time.jpg",
+        "text": { "en": "Mom shows JJ his new potty.", "no": "Mamma viser JJ den nye potten hans.", "hi": "माँ जेजे को उसकी नई पॉटी दिखाती हैं।" },
+        "q": [
+          {
+            "text": { "en": "Where are they?", "no": "Hvor er de?", "hi": "वे कहाँ हैं?" },
+            "a": { "en": "In the bathroom.", "no": "På badet.", "hi": "बाथरूम में।" }
+          },
+          {
+            "text": { "en": "What is Mom showing JJ?", "no": "Hva viser mamma JJ?", "hi": "माँ जेजे को क्या दिखा रही हैं?" },
+            "a": { "en": "The potty.", "no": "Potten.", "hi": "पॉटी।" }
+          },
+          {
+            "text": { "en": "What colour is the potty?", "no": "Hvilken farge har potten?", "hi": "पॉटी किस रंग की है?" },
+            "a": { "en": "Blue.", "no": "Blå.", "hi": "नीली।" }
+          },
+          {
+            "text": { "en": "What is on the wall?", "no": "Hva er på veggen?", "hi": "दीवार पर क्या है?" },
+            "a": { "en": "An octopus and fish.", "no": "En blekksprut og fisker.", "hi": "ऑक्टोपस और मछलियाँ।" }
+          }
+        ]
+      },
+      {
+        "id": "watermelon-park",
+        "pic": "👶🍉\n🌳🎒",
+        "img": "images/see-say/watermelon-park.jpg",
+        "text": { "en": "JJ is eating watermelon in the park.", "no": "JJ spiser vannmelon i parken.", "hi": "जेजे पार्क में तरबूज़ खा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the park.", "no": "I parken.", "hi": "पार्क में।" }
+          },
+          {
+            "text": { "en": "What is JJ doing?", "no": "Hva gjør JJ?", "hi": "जेजे क्या कर रहा है?" },
+            "a": { "en": "Eating watermelon.", "no": "Spiser vannmelon.", "hi": "तरबूज़ खा रहा है।" }
+          },
+          {
+            "text": { "en": "What's the weather like?", "no": "Hvordan er været?", "hi": "मौसम कैसा है?" },
+            "a": { "en": "Sunny.", "no": "Sol.", "hi": "धूप वाला।" }
+          },
+          {
+            "text": { "en": "What colour is the bag?", "no": "Hvilken farge har sekken?", "hi": "बैग किस रंग का है?" },
+            "a": { "en": "Blue.", "no": "Blå.", "hi": "नीला।" }
+          }
+        ]
+      },
+      {
+        "id": "beach-play",
+        "pic": "👶🏖️\n🪣🐚",
+        "img": "images/see-say/beach-play.jpg",
+        "text": { "en": "JJ is playing in the sand at the beach.", "no": "JJ leker i sanden på stranden.", "hi": "जेजे समुद्र किनारे रेत में खेल रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "At the beach.", "no": "På stranden.", "hi": "समुद्र किनारे।" }
+          },
+          {
+            "text": { "en": "What is JJ doing?", "no": "Hva gjør JJ?", "hi": "जेजे क्या कर रहा है?" },
+            "a": { "en": "Playing in the sand.", "no": "Leker i sanden.", "hi": "रेत में खेल रहा है।" }
+          },
+          {
+            "text": { "en": "What colour is the bucket?", "no": "Hvilken farge har bøtta?", "hi": "बाल्टी किस रंग की है?" },
+            "a": { "en": "Green.", "no": "Grønn.", "hi": "हरी।" }
+          },
+          {
+            "text": { "en": "What can you see in the sand?", "no": "Hva ser du i sanden?", "hi": "रेत में क्या दिख रहा है?" },
+            "a": { "en": "Seashells.", "no": "Skjell.", "hi": "सीपियाँ।" }
+          }
+        ]
+      },
+      {
+        "id": "broccoli-lunch",
+        "pic": "👶🥦\n🍽️",
+        "img": "images/see-say/broccoli-lunch.jpg",
+        "text": { "en": "JJ eats broccoli in his high chair.", "no": "JJ spiser brokkoli i barnestolen sin.", "hi": "जेजे अपनी ऊँची कुर्सी पर बैठकर ब्रोकली खा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ sitting?", "no": "Hvor sitter JJ?", "hi": "जेजे कहाँ बैठा है?" },
+            "a": { "en": "In his high chair.", "no": "I barnestolen sin.", "hi": "अपनी ऊँची कुर्सी पर।" }
+          },
+          {
+            "text": { "en": "What is JJ eating?", "no": "Hva spiser JJ?", "hi": "जेजे क्या खा रहा है?" },
+            "a": { "en": "Broccoli.", "no": "Brokkoli.", "hi": "ब्रोकली।" }
+          },
+          {
+            "text": { "en": "What colour is the broccoli?", "no": "Hvilken farge har brokkolien?", "hi": "ब्रोकली किस रंग की है?" },
+            "a": { "en": "Green.", "no": "Grønn.", "hi": "हरी।" }
+          },
+          {
+            "text": { "en": "What is JJ holding?", "no": "Hva holder JJ?", "hi": "जेजे के हाथ में क्या है?" },
+            "a": { "en": "A fork.", "no": "En gaffel.", "hi": "काँटा।" }
+          }
+        ]
+      },
+      {
+        "id": "snowman",
+        "pic": "👶⛄\n❄️🥕",
+        "img": "images/see-say/snowman.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is building a snowman.", "no": "JJ lager en snømann.", "hi": "जेजे बर्फ़ का पुतला बना रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the snow.", "no": "I snøen.", "hi": "बर्फ़ में।" }
+          },
+          {
+            "text": { "en": "What is JJ doing?", "no": "Hva gjør JJ?", "hi": "जेजे क्या कर रहा है?" },
+            "a": { "en": "Building a snowman.", "no": "Lager en snømann.", "hi": "बर्फ़ का पुतला बना रहा है।" }
+          },
+          {
+            "text": { "en": "What is the snowman's nose?", "no": "Hva er nesen til snømannen?", "hi": "पुतले की नाक किससे बनी है?" },
+            "a": { "en": "A carrot.", "no": "En gulrot.", "hi": "गाजर से।" }
+          },
+          {
+            "text": { "en": "What colour is JJ's hat?", "no": "Hvilken farge har lua til JJ?", "hi": "जेजे की टोपी किस रंग की है?" },
+            "a": { "en": "Blue.", "no": "Blå.", "hi": "नीली।" }
+          }
+        ]
+      },
+      {
+        "id": "christmas-tree",
+        "pic": "👶🎄\n🎁",
+        "img": "images/see-say/christmas-tree.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ decorates the Christmas tree.", "no": "JJ pynter juletreet.", "hi": "जेजे क्रिसमस ट्री सजा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "What festival is it?", "no": "Hvilken høytid er det?", "hi": "कौन सा त्योहार है?" },
+            "a": { "en": "Christmas.", "no": "Jul.", "hi": "क्रिसमस।" }
+          },
+          {
+            "text": { "en": "What is JJ doing?", "no": "Hva gjør JJ?", "hi": "जेजे क्या कर रहा है?" },
+            "a": { "en": "Decorating the tree.", "no": "Pynter treet.", "hi": "पेड़ सजा रहा है।" }
+          },
+          {
+            "text": { "en": "What colour is the ball in his hand?", "no": "Hvilken farge har kula i hånden hans?", "hi": "उसके हाथ वाली गेंद किस रंग की है?" },
+            "a": { "en": "Red.", "no": "Rød.", "hi": "लाल।" }
+          },
+          {
+            "text": { "en": "What is under the tree?", "no": "Hva er under treet?", "hi": "पेड़ के नीचे क्या है?" },
+            "a": { "en": "Presents.", "no": "Gaver.", "hi": "तोहफ़े।" }
+          }
+        ]
+      },
+      {
+        "id": "washing-dishes",
+        "pic": "👶🍽️\n🧽🚰",
+        "img": "images/see-say/washing-dishes.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is washing the dishes.", "no": "JJ vasker opp.", "hi": "जेजे बर्तन धो रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the kitchen.", "no": "På kjøkkenet.", "hi": "रसोई में।" }
+          },
+          {
+            "text": { "en": "What is JJ doing?", "no": "Hva gjør JJ?", "hi": "जेजे क्या कर रहा है?" },
+            "a": { "en": "Washing the dishes.", "no": "Vasker opp.", "hi": "बर्तन धो रहा है।" }
+          },
+          {
+            "text": { "en": "What is JJ using?", "no": "Hva bruker JJ?", "hi": "जेजे किससे धो रहा है?" },
+            "a": { "en": "A sponge.", "no": "En svamp.", "hi": "स्पंज से।" }
+          },
+          {
+            "text": { "en": "What colour is the sponge?", "no": "Hvilken farge har svampen?", "hi": "स्पंज किस रंग का है?" },
+            "a": { "en": "Blue and yellow.", "no": "Blå og gul.", "hi": "नीला और पीला।" }
+          }
+        ]
+      },
+      {
+        "id": "piano",
+        "pic": "👶🎹\n🥁",
+        "img": "images/see-say/piano.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is playing the piano.", "no": "JJ spiller piano.", "hi": "जेजे पियानो बजा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the playroom.", "no": "På lekerommet.", "hi": "खेलने वाले कमरे में।" }
+          },
+          {
+            "text": { "en": "What is JJ playing?", "no": "Hva spiller JJ?", "hi": "जेजे क्या बजा रहा है?" },
+            "a": { "en": "The piano.", "no": "Piano.", "hi": "पियानो।" }
+          },
+          {
+            "text": { "en": "What colour is the piano?", "no": "Hvilken farge har pianoet?", "hi": "पियानो किस रंग का है?" },
+            "a": { "en": "Yellow.", "no": "Gul.", "hi": "पीला।" }
+          },
+          {
+            "text": { "en": "What other instrument is on the floor?", "no": "Hvilket annet instrument ligger på gulvet?", "hi": "ज़मीन पर और कौन सा बाजा है?" },
+            "a": { "en": "A drum.", "no": "En tromme.", "hi": "ढोल।" }
+          }
+        ]
+      },
+      {
+        "id": "dragon-boat",
+        "pic": "👶🚣\n🐉🌊",
+        "img": "images/see-say/dragon-boat.jpg",
+        "shape": "tall",
+        "text": { "en": "The children are rowing a dragon boat.", "no": "Barna padler en dragebåt.", "hi": "बच्चे ड्रैगन नाव चला रहे हैं।" },
+        "q": [
+          {
+            "text": { "en": "Where are the children?", "no": "Hvor er barna?", "hi": "बच्चे कहाँ हैं?" },
+            "a": { "en": "On the water.", "no": "På vannet.", "hi": "पानी पर।" }
+          },
+          {
+            "text": { "en": "What are the children doing?", "no": "Hva gjør barna?", "hi": "बच्चे क्या कर रहे हैं?" },
+            "a": { "en": "Rowing a boat.", "no": "Padler en båt.", "hi": "नाव चला रहे हैं।" }
+          },
+          {
+            "text": { "en": "What is JJ holding?", "no": "Hva holder JJ?", "hi": "जेजे के हाथ में क्या है?" },
+            "a": { "en": "A paddle.", "no": "En padleåre.", "hi": "चप्पू।" }
+          },
+          {
+            "text": { "en": "What colour is the dragon's head?", "no": "Hvilken farge har drakehodet?", "hi": "ड्रैगन का सिर किस रंग का है?" },
+            "a": { "en": "Blue.", "no": "Blå.", "hi": "नीला।" }
+          }
+        ]
+      },
+      {
+        "id": "camping",
+        "pic": "👶🏕️\n🔥🍢",
+        "img": "images/see-say/camping.jpg",
+        "shape": "tall",
+        "text": { "en": "The children are camping by the lake.", "no": "Barna er på telttur ved vannet.", "hi": "बच्चे झील के किनारे कैंपिंग कर रहे हैं।" },
+        "q": [
+          {
+            "text": { "en": "Where are the children?", "no": "Hvor er barna?", "hi": "बच्चे कहाँ हैं?" },
+            "a": { "en": "By the lake.", "no": "Ved vannet.", "hi": "झील के किनारे।" }
+          },
+          {
+            "text": { "en": "What is JJ cooking?", "no": "Hva lager JJ?", "hi": "जेजे क्या पका रहा है?" },
+            "a": { "en": "Food on the grill.", "no": "Mat på grillen.", "hi": "ग्रिल पर खाना।" }
+          },
+          {
+            "text": { "en": "What is the girl playing?", "no": "Hva spiller jenta på?", "hi": "लड़की क्या बजा रही है?" },
+            "a": { "en": "A guitar.", "no": "En gitar.", "hi": "गिटार।" }
+          },
+          {
+            "text": { "en": "What colours is the tent?", "no": "Hvilke farger har teltet?", "hi": "तंबू किस रंग का है?" },
+            "a": { "en": "Green, orange and blue.", "no": "Grønn, oransje og blå.", "hi": "हरा, नारंगी और नीला।" }
+          }
+        ]
+      },
+      {
+        "id": "park-walk",
+        "pic": "👶🌳\n🦋🚂",
+        "img": "images/see-say/park-walk.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is walking in the park.", "no": "JJ går tur i parken.", "hi": "जेजे पार्क में घूम रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the park.", "no": "I parken.", "hi": "पार्क में।" }
+          },
+          {
+            "text": { "en": "What toy is on the path?", "no": "Hvilken leke ligger på stien?", "hi": "रास्ते पर कौन सा खिलौना है?" },
+            "a": { "en": "A train.", "no": "Et tog.", "hi": "रेलगाड़ी।" }
+          },
+          {
+            "text": { "en": "What is flying near the flower?", "no": "Hva flyr ved blomsten?", "hi": "फूल के पास क्या उड़ रहा है?" },
+            "a": { "en": "A butterfly.", "no": "En sommerfugl.", "hi": "तितली।" }
+          },
+          {
+            "text": { "en": "What is next to the path?", "no": "Hva står ved siden av stien?", "hi": "रास्ते के पास क्या है?" },
+            "a": { "en": "A bench.", "no": "En benk.", "hi": "बेंच।" }
+          }
+        ]
+      },
+      {
+        "id": "kite-flying",
+        "pic": "👶🪁\n🌳",
+        "img": "images/see-say/kite-flying.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is flying a kite in the park.", "no": "JJ flyr med drage i parken.", "hi": "जेजे पार्क में पतंग उड़ा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the park.", "no": "I parken.", "hi": "पार्क में।" }
+          },
+          {
+            "text": { "en": "What is JJ flying?", "no": "Hva flyr JJ med?", "hi": "जेजे क्या उड़ा रहा है?" },
+            "a": { "en": "A kite.", "no": "En drage.", "hi": "पतंग।" }
+          },
+          {
+            "text": { "en": "What is JJ holding?", "no": "Hva holder JJ?", "hi": "जेजे के हाथ में क्या है?" },
+            "a": { "en": "The kite string.", "no": "Dragesnora.", "hi": "पतंग की डोर।" }
+          },
+          {
+            "text": { "en": "What colours is the kite?", "no": "Hvilke farger har dragen?", "hi": "पतंग किस रंग की है?" },
+            "a": { "en": "Many colours.", "no": "Mange farger.", "hi": "कई रंगों की।" }
+          }
+        ]
+      },
+      {
+        "id": "swimming-pool",
+        "pic": "👶🏊\n🐙🦆",
+        "img": "images/see-say/swimming-pool.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is playing in the swimming pool.", "no": "JJ leker i svømmebassenget.", "hi": "जेजे स्विमिंग पूल में खेल रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "In the swimming pool.", "no": "I svømmebassenget.", "hi": "स्विमिंग पूल में।" }
+          },
+          {
+            "text": { "en": "What animal is on his swim ring?", "no": "Hvilket dyr er på baderingen hans?", "hi": "उसके तैरने वाले छल्ले पर कौन सा जानवर है?" },
+            "a": { "en": "An octopus.", "no": "En blekksprut.", "hi": "ऑक्टोपस।" }
+          },
+          {
+            "text": { "en": "How many ducks can you see?", "no": "Hvor mange ender ser du?", "hi": "कितनी बत्तखें दिख रही हैं?" },
+            "a": { "en": "Two.", "no": "To.", "hi": "दो।" }
+          },
+          {
+            "text": { "en": "What colour are the ducks?", "no": "Hvilken farge har endene?", "hi": "बत्तखें किस रंग की हैं?" },
+            "a": { "en": "Yellow.", "no": "Gul.", "hi": "पीली।" }
+          }
+        ]
+      },
+      {
+        "id": "sandcastle",
+        "pic": "👶🏰\n🪣🏖️",
+        "img": "images/see-say/sandcastle.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is building a sandcastle at the beach.", "no": "JJ bygger et sandslott på stranden.", "hi": "जेजे समुद्र किनारे रेत का किला बना रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "At the beach.", "no": "På stranden.", "hi": "समुद्र किनारे।" }
+          },
+          {
+            "text": { "en": "What is JJ making?", "no": "Hva lager JJ?", "hi": "जेजे क्या बना रहा है?" },
+            "a": { "en": "A sandcastle.", "no": "Et sandslott.", "hi": "रेत का किला।" }
+          },
+          {
+            "text": { "en": "What is on top of the castle?", "no": "Hva er på toppen av slottet?", "hi": "किले के ऊपर क्या है?" },
+            "a": { "en": "A flag.", "no": "Et flagg.", "hi": "झंडा।" }
+          },
+          {
+            "text": { "en": "What colour is the spade?", "no": "Hvilken farge har spaden?", "hi": "फावड़ा किस रंग का है?" },
+            "a": { "en": "Yellow.", "no": "Gul.", "hi": "पीला।" }
+          }
+        ]
+      },
+      {
+        "id": "ice-cream",
+        "pic": "👶🍦\n🏖️",
+        "img": "images/see-say/ice-cream.jpg",
+        "shape": "tall",
+        "text": { "en": "JJ is eating ice cream at the beach.", "no": "JJ spiser is på stranden.", "hi": "जेजे समुद्र किनारे आइसक्रीम खा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where is JJ?", "no": "Hvor er JJ?", "hi": "जेजे कहाँ है?" },
+            "a": { "en": "At the beach.", "no": "På stranden.", "hi": "समुद्र किनारे।" }
+          },
+          {
+            "text": { "en": "What is JJ eating?", "no": "Hva spiser JJ?", "hi": "जेजे क्या खा रहा है?" },
+            "a": { "en": "Ice cream.", "no": "Is.", "hi": "आइसक्रीम।" }
+          },
+          {
+            "text": { "en": "What is JJ sitting on?", "no": "Hva sitter JJ på?", "hi": "जेजे किस पर बैठा है?" },
+            "a": { "en": "A wooden bench.", "no": "En trebenk.", "hi": "लकड़ी की बेंच पर।" }
+          },
+          {
+            "text": { "en": "What colour is the bucket?", "no": "Hvilken farge har bøtta?", "hi": "बाल्टी किस रंग की है?" },
+            "a": { "en": "Blue.", "no": "Blå.", "hi": "नीली।" }
+          }
+        ]
+      },
+      {
+        "id": "polar-express",
+        "pic": "🚂❄️\n👨‍👩‍👦",
+        "img": "images/see-say/polar-express.jpg",
+        "shape": "wide",
+        "text": { "en": "JJ and his family wait for the train in the snow.", "no": "JJ og familien venter på toget i snøen.", "hi": "जेजे और उसका परिवार बर्फ़ में ट्रेन का इंतज़ार कर रहे हैं।" },
+        "q": [
+          {
+            "text": { "en": "Where are they?", "no": "Hvor er de?", "hi": "वे कहाँ हैं?" },
+            "a": { "en": "At the train station.", "no": "På togstasjonen.", "hi": "रेलवे स्टेशन पर।" }
+          },
+          {
+            "text": { "en": "What is coming?", "no": "Hva kommer?", "hi": "क्या आ रहा है?" },
+            "a": { "en": "A big black train.", "no": "Et stort, svart tog.", "hi": "एक बड़ी काली ट्रेन।" }
+          },
+          {
+            "text": { "en": "Is it day or night?", "no": "Er det dag eller natt?", "hi": "दिन है या रात?" },
+            "a": { "en": "Night.", "no": "Natt.", "hi": "रात।" }
+          },
+          {
+            "text": { "en": "What is falling from the sky?", "no": "Hva faller fra himmelen?", "hi": "आसमान से क्या गिर रहा है?" },
+            "a": { "en": "Snow.", "no": "Snø.", "hi": "बर्फ़।" }
+          }
+        ]
+      },
+      {
+        "id": "cabin-window",
+        "pic": "👶🪟\n❄️🌲",
+        "img": "images/see-say/cabin-window.jpg",
+        "shape": "wide",
+        "text": { "en": "JJ looks out of the window at the snow.", "no": "JJ ser ut av vinduet på snøen.", "hi": "जेजे खिड़की से बाहर बर्फ़ देख रहा है।" },
+        "q": [
+          {
+            "text": { "en": "What is JJ standing on?", "no": "Hva står JJ på?", "hi": "जेजे किस पर खड़ा है?" },
+            "a": { "en": "A stool.", "no": "En krakk.", "hi": "एक स्टूल पर।" }
+          },
+          {
+            "text": { "en": "What is JJ looking at?", "no": "Hva ser JJ på?", "hi": "जेजे क्या देख रहा है?" },
+            "a": { "en": "The snow.", "no": "Snøen.", "hi": "बर्फ़।" }
+          },
+          {
+            "text": { "en": "Who is holding JJ?", "no": "Hvem holder JJ?", "hi": "जेजे को किसने पकड़ा है?" },
+            "a": { "en": "Mom.", "no": "Mamma.", "hi": "माँ ने।" }
+          },
+          {
+            "text": { "en": "What is TomTom playing with?", "no": "Hva leker TomTom med?", "hi": "टॉमटॉम किससे खेल रहा है?" },
+            "a": { "en": "A red truck.", "no": "En rød lastebil.", "hi": "एक लाल ट्रक से।" }
+          }
+        ]
+      },
+      {
+        "id": "winter-picnic",
+        "pic": "🧺☕\n🌲❄️",
+        "img": "images/see-say/winter-picnic.jpg",
+        "shape": "wide",
+        "text": { "en": "The family has a picnic in the snow.", "no": "Familien har piknik i snøen.", "hi": "परिवार बर्फ़ में पिकनिक कर रहा है।" },
+        "q": [
+          {
+            "text": { "en": "Where are they?", "no": "Hvor er de?", "hi": "वे कहाँ हैं?" },
+            "a": { "en": "In the forest.", "no": "I skogen.", "hi": "जंगल में।" }
+          },
+          {
+            "text": { "en": "What is Dad pouring?", "no": "Hva heller pappa?", "hi": "पापा क्या डाल रहे हैं?" },
+            "a": { "en": "Hot cocoa.", "no": "Varm kakao.", "hi": "गरम कोको।" }
+          },
+          {
+            "text": { "en": "What is Mom holding?", "no": "Hva holder mamma?", "hi": "माँ ने क्या पकड़ा है?" },
+            "a": { "en": "A sandwich.", "no": "En sandwich.", "hi": "एक सैंडविच।" }
+          },
+          {
+            "text": { "en": "What colour is the blanket?", "no": "Hvilken farge har teppet?", "hi": "कंबल किस रंग का है?" },
+            "a": { "en": "Red and blue.", "no": "Rødt og blått.", "hi": "लाल और नीला।" }
+          }
+        ]
+      },
+      {
+        "id": "christmas-decorating",
+        "pic": "🎄⭐\n🎁",
+        "img": "images/see-say/christmas-decorating.jpg",
+        "shape": "wide",
+        "text": { "en": "The family decorates the Christmas tree.", "no": "Familien pynter juletreet.", "hi": "परिवार क्रिसमस ट्री सजा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "What is Dad putting on top?", "no": "Hva setter pappa på toppen?", "hi": "पापा ऊपर क्या लगा रहे हैं?" },
+            "a": { "en": "A star.", "no": "En stjerne.", "hi": "एक तारा।" }
+          },
+          {
+            "text": { "en": "Where are the presents?", "no": "Hvor er gavene?", "hi": "तोहफ़े कहाँ हैं?" },
+            "a": { "en": "Under the tree.", "no": "Under treet.", "hi": "पेड़ के नीचे।" }
+          },
+          {
+            "text": { "en": "What is JJ holding?", "no": "Hva holder JJ?", "hi": "जेजे ने क्या पकड़ा है?" },
+            "a": { "en": "A present.", "no": "En gave.", "hi": "एक तोहफ़ा।" }
+          },
+          {
+            "text": { "en": "What is in the fireplace?", "no": "Hva er i peisen?", "hi": "चिमनी में क्या है?" },
+            "a": { "en": "Fire.", "no": "Ild.", "hi": "आग।" }
+          }
+        ]
+      },
+      {
+        "id": "ice-skating",
+        "pic": "⛸️👶\n🐧❄️",
+        "img": "images/see-say/ice-skating.jpg",
+        "shape": "wide",
+        "text": { "en": "JJ is ice skating with his family.", "no": "JJ går på skøyter med familien sin.", "hi": "जेजे अपने परिवार के साथ आइस स्केटिंग कर रहा है।" },
+        "q": [
+          {
+            "text": { "en": "What is JJ doing?", "no": "Hva gjør JJ?", "hi": "जेजे क्या कर रहा है?" },
+            "a": { "en": "Ice skating.", "no": "Går på skøyter.", "hi": "आइस स्केटिंग।" }
+          },
+          {
+            "text": { "en": "Who is skating with JJ?", "no": "Hvem går på skøyter med JJ?", "hi": "जेजे के साथ कौन स्केटिंग कर रहा है?" },
+            "a": { "en": "The penguin.", "no": "Pingvinen.", "hi": "पेंगुइन।" }
+          },
+          {
+            "text": { "en": "What colour is YoYo's coat?", "no": "Hvilken farge har jakken til YoYo?", "hi": "योयो का कोट किस रंग का है?" },
+            "a": { "en": "Pink.", "no": "Rosa.", "hi": "गुलाबी।" }
+          },
+          {
+            "text": { "en": "Is it cold or hot?", "no": "Er det kaldt eller varmt?", "hi": "ठंड है या गर्मी?" },
+            "a": { "en": "Cold.", "no": "Kaldt.", "hi": "ठंड।" }
+          }
+        ]
+      },
+      {
+        "id": "sledging",
+        "pic": "🛷👨‍👩‍👧‍👦\n❄️",
+        "img": "images/see-say/sledging.jpg",
+        "shape": "wide",
+        "text": { "en": "The family goes down the hill on a sled.", "no": "Familien aker ned bakken på kjelke.", "hi": "परिवार स्लेज पर पहाड़ी से नीचे जा रहा है।" },
+        "q": [
+          {
+            "text": { "en": "What are they sitting on?", "no": "Hva sitter de på?", "hi": "वे किस पर बैठे हैं?" },
+            "a": { "en": "A sled.", "no": "En kjelke.", "hi": "स्लेज पर।" }
+          },
+          {
+            "text": { "en": "How many people are on the sled?", "no": "Hvor mange er på kjelken?", "hi": "स्लेज पर कितने लोग हैं?" },
+            "a": { "en": "Five.", "no": "Fem.", "hi": "पाँच।" }
+          },
+          {
+            "text": { "en": "Who is waving?", "no": "Hvem vinker?", "hi": "कौन हाथ हिला रहा है?" },
+            "a": { "en": "Dad.", "no": "Pappa.", "hi": "पापा।" }
+          },
+          {
+            "text": { "en": "Is JJ happy?", "no": "Er JJ glad?", "hi": "क्या जेजे खुश है?" },
+            "a": { "en": "Yes!", "no": "Ja!", "hi": "हाँ!" }
+          }
+        ]
+      },
+      {
+        "id": "building-snowman",
+        "pic": "⛄👶\n🥕❄️",
+        "img": "images/see-say/building-snowman.jpg",
+        "shape": "wide",
+        "text": { "en": "JJ, YoYo and TomTom build a snowman.", "no": "JJ, YoYo og TomTom lager en snømann.", "hi": "जेजे, योयो और टॉमटॉम स्नोमैन बना रहे हैं।" },
+        "q": [
+          {
+            "text": { "en": "What are they making?", "no": "Hva lager de?", "hi": "वे क्या बना रहे हैं?" },
+            "a": { "en": "A snowman.", "no": "En snømann.", "hi": "एक स्नोमैन।" }
+          },
+          {
+            "text": { "en": "What is the snowman's nose?", "no": "Hva er nesen til snømannen?", "hi": "स्नोमैन की नाक किसकी है?" },
+            "a": { "en": "A carrot.", "no": "En gulrot.", "hi": "गाजर।" }
+          },
+          {
+            "text": { "en": "Who is waving?", "no": "Hvem vinker?", "hi": "कौन हाथ हिला रहा है?" },
+            "a": { "en": "Dad.", "no": "Pappa.", "hi": "पापा।" }
+          },
+          {
+            "text": { "en": "What colour is YoYo's hat?", "no": "Hvilken farge har lua til YoYo?", "hi": "योयो की टोपी किस रंग की है?" },
+            "a": { "en": "Pink.", "no": "Rosa.", "hi": "गुलाबी।" }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "count-1-to-10",
+    "category": "count",
+    "title": { "en": "Counting", "no": "Telling", "hi": "गिनती" },
+    "cover": "🔢",
+    "link": "counting.html",
+    "countLabel": { "en": "3 games", "no": "3 spill" },
+    "slides": []
+  },
+  {
+    "id": "vocabulary",
+    "category": "vocab",
+    "title": { "en": "Vocabulary", "no": "Ord", "hi": "शब्द" },
+    "cover": "🗂️",
+    "link": "vocab.html",
+    "countLabel": { "en": "4 groups", "no": "4 grupper" },
+    "slides": []
+  },
+  {
+    "id": "match-shapes",
+    "category": "shapes",
+    "title": { "en": "Match the Shapes", "no": "Finn formene", "hi": "आकार मिलाओ" },
+    "cover": "🔷",
+    "link": "shapes.html",
+    "countLabel": { "en": "10 per game", "no": "10 per spill", "hi": "हर खेल में 10" },
+    "slides": []
+  },
+  {
+    "id": "i-see-colours",
+    "category": "seesay-colours",
+    "title": { "en": "See & Say", "no": "Se og si", "hi": "देखो और बोलो" },
+    "cover": "🔴",
+    "link": "see-say-folder.html",
+    "countLabel": { "en": "1 game", "no": "1 spill" },
+    "slides": []
+  },
+  {
+    "id": "colours",
+    "category": "colours",
+    "title": { "en": "Colours", "no": "Farger" },
+    "cover": "🎨",
+    "link": "colours.html",
+    "countLabel": { "en": "12 colours", "no": "12 farger" },
+    "slides": []
+  },
+  {
+    "id": "first-then",
+    "category": "first-then",
+    "title": { "en": "First & Then", "no": "Først og så", "hi": "पहले और फिर" },
+    "cover": "➡️",
+    "link": "first-then.html",
+    "countLabel": { "en": "Picture board", "no": "Bildetavle", "hi": "चित्र बोर्ड" },
+    "slides": []
+  },
+  {
+    "id": "reading",
+    "category": "reading",
+    "title": { "en": "Reading", "no": "Lesing" },
+    "cover": "📖",
+    "link": "reading.html",
+    "countLabel": { "en": "1 book", "no": "1 bok" },
+    "slides": []
+  },
+  {
+    "id": "story-book",
+    "category": "stories",
+    "title": { "en": "Story Book", "no": "Eventyrbok" },
+    "cover": "📚",
+    "link": "storybook.html",
+    "countLabel": { "en": "1 story", "no": "1 eventyr" },
+    "slides": []
+  },
+  {
+    "id": "games",
+    "category": "games",
+    "title": { "en": "Games", "no": "Spill" },
+    "cover": "🎮",
+    "link": "games.html",
+    "countLabel": { "en": "1 game", "no": "1 spill" },
+    "slides": []
+  },
+  {
+    "id": "norsk-vocab",
+    "category": "norsk",
+    "title": { "en": "Norsk Vocabulary", "no": "Norsk ordforråd" },
+    "cover": "🇳🇴",
+    "link": "norsk-vocab.html",
+    "countLabel": { "en": "145 words · B1", "no": "145 ord · B1" },
+    "slides": []
+  }
+]

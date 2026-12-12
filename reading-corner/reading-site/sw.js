@@ -4,7 +4,7 @@
    - Everything else (images, data) is network-first, cached as it is viewed.
    - Old caches are deleted on activate.
    VERSION and SHELL are filled in by reading-corner/tools/build_sw.py. */
-const VERSION = "a1d581a2";
+const VERSION = "88edba4b";
 const SHELL_CACHE = "autiboard-shell-" + VERSION;
 const RUNTIME_CACHE = "autiboard-runtime-v2";
 const SHELL = [
@@ -15,10 +15,19 @@ const SHELL = [
   "color-count.html",
   "colours.html",
   "count-images.html",
-  "count-objects.js",
   "count.html",
   "counting.html",
-  "first-then-data.js",
+  "data/count-objects.json",
+  "data/first-then.json",
+  "data/i-see.json",
+  "data/norsk-vocab.json",
+  "data/rooms.json",
+  "data/see-say.json",
+  "data/shape-objects.json",
+  "data/sing.json",
+  "data/stories.json",
+  "data/vocab.json",
+  "data.js",
   "first-then.html",
   "fonts/andika-latin-1.woff2",
   "fonts/andika-latin-3.woff2",
@@ -32,7 +41,6 @@ const SHELL = [
   "fonts/nunito-latin-ext-7.woff2",
   "games.html",
   "gate.js",
-  "i-see-data.js",
   "i-see.html",
   "i18n.js",
   "icons/icon-192.png",
@@ -41,19 +49,14 @@ const SHELL = [
   "icons/icon.svg",
   "index.html",
   "manifest.json",
-  "no-text.js",
-  "norsk-vocab-data.js",
   "norsk-vocab.html",
   "reading.html",
-  "rooms-data.js",
   "rooms-scenes.js",
+  "rooms-svg.js",
   "rooms.html",
-  "see-say-data.js",
   "see-say-folder.html",
   "see-say.html",
-  "shape-objects.js",
   "shapes.html",
-  "sing-data.js",
   "sing.html",
   "skill-mapper/assets/index-Cvtfj3Pm.css",
   "skill-mapper/assets/index-D2kSw-Hp.js",
@@ -62,12 +65,10 @@ const SHELL = [
   "skill-mapper-assessment.json",
   "sounds/correct.mp3",
   "sounds/wrong.mp3",
-  "stories.js",
   "story-bear-bee.js",
   "story.html",
   "storybook.html",
   "styles.css",
-  "vocab-data.js",
   "vocab.html",
   "voice.html",
   // SHELL-END

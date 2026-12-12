@@ -1,0 +1,275 @@
+[
+  {
+    "id": "strawberry",
+    "one": { "en": "strawberry", "no": "jordbær" },
+    "many": { "en": "strawberries", "no": "jordbær" },
+    "img": "images/count/strawberry.png",
+    "emoji": "🍓"
+  },
+  {
+    "id": "monkey",
+    "one": { "en": "monkey", "no": "ape" },
+    "many": { "en": "monkeys", "no": "aper" },
+    "img": "images/count/monkey.png",
+    "emoji": "🐒"
+  },
+  {
+    "id": "apple",
+    "one": { "en": "apple", "no": "eple" },
+    "many": { "en": "apples", "no": "epler" },
+    "img": "images/count/apple.png",
+    "emoji": "🍎"
+  },
+  {
+    "id": "balloon",
+    "one": { "en": "balloon", "no": "ballong" },
+    "many": { "en": "balloons", "no": "ballonger" },
+    "img": "images/count/balloon.png",
+    "emoji": "🎈"
+  },
+  {
+    "id": "star",
+    "one": { "en": "star", "no": "stjerne" },
+    "many": { "en": "stars", "no": "stjerner" },
+    "img": "images/count/star.png",
+    "emoji": "⭐"
+  },
+  {
+    "id": "duck",
+    "one": { "en": "duck", "no": "and" },
+    "many": { "en": "ducks", "no": "ender" },
+    "img": "images/count/duck.png",
+    "emoji": "🦆"
+  },
+  {
+    "id": "car",
+    "one": { "en": "car", "no": "bil" },
+    "many": { "en": "cars", "no": "biler" },
+    "img": "images/count/car.png",
+    "emoji": "🚗"
+  },
+  {
+    "id": "butterfly",
+    "one": { "en": "butterfly", "no": "sommerfugl" },
+    "many": { "en": "butterflies", "no": "sommerfugler" },
+    "img": "images/count/butterfly.png",
+    "emoji": "🦋"
+  },
+  {
+    "id": "watermelon",
+    "one": { "en": "watermelon", "no": "vannmelon" },
+    "many": { "en": "watermelons", "no": "vannmeloner" },
+    "img": "images/count/watermelon.png",
+    "emoji": "🍉"
+  },
+  {
+    "id": "fish",
+    "one": { "en": "fish", "no": "fisk" },
+    "many": { "en": "fish", "no": "fisker" },
+    "img": "images/count/fish.png",
+    "emoji": "🐟"
+  },
+  {
+    "id": "avocado",
+    "one": { "en": "avocado", "no": "avokado" },
+    "many": { "en": "avocados", "no": "avokadoer" },
+    "img": "images/count/avocado.png",
+    "emoji": "🥑"
+  },
+  {
+    "id": "pumpkin",
+    "one": { "en": "pumpkin", "no": "gresskar" },
+    "many": { "en": "pumpkins", "no": "gresskar" },
+    "img": "images/count/pumpkin.png",
+    "emoji": "🎃"
+  },
+  {
+    "id": "toast",
+    "one": { "en": "toast", "no": "brødskive" },
+    "many": { "en": "toasts", "no": "brødskiver" },
+    "img": "images/count/toast.png",
+    "emoji": "🍞"
+  },
+  {
+    "id": "cupcake",
+    "one": { "en": "cupcake", "no": "cupcake" },
+    "many": { "en": "cupcakes", "no": "cupcakes" },
+    "img": "images/count/cupcake.png",
+    "emoji": "🧁"
+  },
+  {
+    "id": "potato",
+    "one": { "en": "potato", "no": "potet" },
+    "many": { "en": "potatoes", "no": "poteter" },
+    "img": "images/count/potato.png",
+    "emoji": "🥔"
+  },
+  {
+    "id": "cookie",
+    "one": { "en": "cookie", "no": "kjeks" },
+    "many": { "en": "cookies", "no": "kjeks" },
+    "img": "images/count/cookie.png",
+    "emoji": "🍪"
+  },
+  {
+    "id": "carrot",
+    "one": { "en": "carrot", "no": "gulrot" },
+    "many": { "en": "carrots", "no": "gulrøtter" },
+    "img": "images/count/carrot.png",
+    "emoji": "🥕"
+  },
+  {
+    "id": "banana",
+    "one": { "en": "banana", "no": "banan" },
+    "many": { "en": "bananas", "no": "bananer" },
+    "img": "images/count/banana.png",
+    "emoji": "🍌"
+  },
+  {
+    "id": "mango",
+    "one": { "en": "mango", "no": "mango" },
+    "many": { "en": "mangoes", "no": "mangoer" },
+    "img": "images/count/mango.png",
+    "emoji": "🥭"
+  },
+  {
+    "id": "donut",
+    "one": { "en": "donut", "no": "smultring" },
+    "many": { "en": "donuts", "no": "smultringer" },
+    "img": "images/count/donut.png",
+    "emoji": "🍩"
+  },
+  {
+    "id": "broccoli",
+    "one": { "en": "broccoli", "no": "brokkoli" },
+    "many": { "en": "broccoli", "no": "brokkoli" },
+    "img": "images/count/broccoli.png",
+    "emoji": "🥦"
+  },
+  {
+    "id": "orange",
+    "one": { "en": "orange", "no": "appelsin" },
+    "many": { "en": "oranges", "no": "appelsiner" },
+    "img": "images/count/orange.png",
+    "emoji": "🍊"
+  },
+  {
+    "id": "lollipop",
+    "one": { "en": "lollipop", "no": "slikkepinne" },
+    "many": { "en": "lollipops", "no": "slikkepinner" },
+    "img": "images/count/lollipop.png",
+    "emoji": "🍭"
+  },
+  {
+    "id": "corn",
+    "one": { "en": "corn", "no": "maiskolbe" },
+    "many": { "en": "corn cobs", "no": "maiskolber" },
+    "img": "images/count/corn.png",
+    "emoji": "🌽"
+  },
+  {
+    "id": "ice-cream",
+    "one": { "en": "ice cream", "no": "is" },
+    "many": { "en": "ice creams", "no": "is" },
+    "img": "images/count/ice-cream.png",
+    "emoji": "🍧"
+  },
+  {
+    "id": "helicopter",
+    "one": { "en": "helicopter", "no": "helikopter" },
+    "many": { "en": "helicopters", "no": "helikoptre" },
+    "img": "images/count/helicopter.png",
+    "emoji": "🚁"
+  },
+  {
+    "id": "airplane",
+    "one": { "en": "airplane", "no": "fly" },
+    "many": { "en": "airplanes", "no": "fly" },
+    "img": "images/count/airplane.png",
+    "emoji": "✈️"
+  },
+  {
+    "id": "toothbrush",
+    "one": { "en": "toothbrush", "no": "tannbørste" },
+    "many": { "en": "toothbrushes", "no": "tannbørster" },
+    "img": "images/count/toothbrush.png",
+    "emoji": "🪥"
+  },
+  {
+    "id": "bucket",
+    "one": { "en": "bucket", "no": "bøtte" },
+    "many": { "en": "buckets", "no": "bøtter" },
+    "img": "images/count/bucket.png",
+    "emoji": "🪣"
+  },
+  {
+    "id": "pair-of-scissors",
+    "one": { "en": "pair of scissors", "no": "saks" },
+    "many": { "en": "pairs of scissors", "no": "sakser" },
+    "img": "images/count/scissors.png",
+    "emoji": "✂️"
+  },
+  {
+    "id": "tablet",
+    "one": { "en": "tablet", "no": "nettbrett" },
+    "many": { "en": "tablets", "no": "nettbrett" },
+    "img": "images/count/tablet.png",
+    "emoji": "📱"
+  },
+  {
+    "id": "bell",
+    "one": { "en": "bell", "no": "bjelle" },
+    "many": { "en": "bells", "no": "bjeller" },
+    "img": "images/count/bell.png",
+    "emoji": "🔔"
+  },
+  {
+    "id": "lipstick",
+    "one": { "en": "lipstick", "no": "leppestift" },
+    "many": { "en": "lipsticks", "no": "leppestifter" },
+    "img": "images/count/lipstick.png",
+    "emoji": "💄"
+  },
+  {
+    "id": "shoe",
+    "one": { "en": "shoe", "no": "sko" },
+    "many": { "en": "shoes", "no": "sko" },
+    "img": "images/count/shoe.png",
+    "emoji": "👟"
+  },
+  {
+    "id": "slipper",
+    "one": { "en": "slipper", "no": "tøffel" },
+    "many": { "en": "slippers", "no": "tøfler" },
+    "img": "images/count/slipper.png",
+    "emoji": "🩴"
+  },
+  {
+    "id": "pair-of-socks",
+    "one": { "en": "pair of socks", "no": "par sokker" },
+    "many": { "en": "pairs of socks", "no": "par sokker" },
+    "img": "images/count/socks.png",
+    "emoji": "🧦"
+  },
+  {
+    "id": "pair-of-gloves",
+    "one": { "en": "pair of gloves", "no": "par votter" },
+    "many": { "en": "pairs of gloves", "no": "par votter" },
+    "img": "images/count/gloves.png",
+    "emoji": "🧤"
+  },
+  {
+    "id": "pair-of-jeans",
+    "one": { "en": "pair of jeans", "no": "olabukse" },
+    "many": { "en": "pairs of jeans", "no": "olabukser" },
+    "img": "images/count/jeans.png",
+    "emoji": "👖"
+  },
+  {
+    "id": "t-shirt",
+    "one": { "en": "T-shirt", "no": "T-skjorte" },
+    "many": { "en": "T-shirts", "no": "T-skjorter" },
+    "img": "images/count/t-shirt.png",
+    "emoji": "👕"
+  }
+]
