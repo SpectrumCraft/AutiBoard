@@ -8,6 +8,7 @@ Errors (exit code 1):
   - a file is not valid JSON, or does not match its entry in schema/data.schema.json
   - two items in the same list share an id
   - a picture path does not exist and there is no emoji to show instead
+  - an activity's "skills" names a skill that is not in framework.json
   - framework.json: ids don't nest (dimension > skill > question), a source is unknown,
     or a text lacks English or Norwegian
 Warnings: a picture is missing but an emoji / pic is shown until it is added.
@@ -113,6 +114,31 @@ for path in files:
     walk(path, data, "")
     if path.name == "framework.json":
         check_framework(path, data)
+
+# every "skills" list in any file must name skills that exist in framework.json
+fw_path = DATA / "framework.json"
+if fw_path.is_file():
+    try:
+        known = {sk["id"] for d in json.loads(fw_path.read_text(encoding="utf-8"))["dimensions"] for sk in d["skills"]}
+    except Exception:
+        known = None
+    def skill_refs(path, v, where):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k == "skills" and isinstance(x, list) and path.name != "framework.json":
+                    for sid in x:
+                        if known is not None and sid not in known:
+                            errors.append(f"{path.relative_to(SITE)}: {where}/skills: unknown skill id {sid!r} (see framework.json)")
+                else:
+                    skill_refs(path, x, f"{where}/{k}")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                skill_refs(path, x, f"{where}/{i}")
+    for path in files:
+        try:
+            skill_refs(path, json.loads(path.read_text(encoding="utf-8")), "")
+        except Exception:
+            pass
 
 for w in sorted(set(warnings)):
     print("warning:", w)

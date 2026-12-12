@@ -19,15 +19,39 @@
 </head>
 <body>
 
-  <!-- ============ LIBRARY ============ -->
+  <!-- ============ GROWN-UP HOME (modes.js) ============ -->
+  <div id="grown" class="grown" hidden>
+    <header class="g-head">
+      <h1><span aria-hidden="true">📚</span> AutiBoard</h1>
+      <p class="g-sub" id="gHello"></p>
+    </header>
+    <section class="g-panel" id="tab-today" aria-labelledby="tb-today"></section>
+    <section class="g-panel" id="tab-progress" aria-labelledby="tb-progress" hidden></section>
+    <section class="g-panel" id="tab-activities" aria-labelledby="tb-activities" hidden></section>
+    <section class="g-panel" id="tab-family" aria-labelledby="tb-family" hidden></section>
+    <nav class="g-tabs" aria-label="Grown-up sections">
+      <button type="button" id="tb-today" data-tab="today"></button>
+      <button type="button" id="tb-progress" data-tab="progress"></button>
+      <button type="button" id="tb-activities" data-tab="activities"></button>
+      <button type="button" id="tb-family" data-tab="family"></button>
+    </nav>
+  </div>
+
+  <!-- grown-up check before leaving child mode -->
+  <div id="gate" class="g-gate" role="dialog" aria-modal="true" aria-labelledby="gateQ" hidden>
+    <div class="g-gate-box">
+      <p class="g-gate-t" id="gateT"></p>
+      <p class="g-gate-q" id="gateQ"></p>
+      <div class="g-gate-opts" id="gateOpts"></div>
+      <button type="button" class="g-btn plain" id="gateCancel"></button>
+    </div>
+  </div>
+
+  <!-- ============ LIBRARY (child mode) ============ -->
   <main id="library" class="screen" aria-label="Story library">
     <header class="lib-head">
       <h1><span aria-hidden="true">📚</span> <span data-en="AutiBoard" data-no="AutiBoard">AutiBoard</span></h1>
-      <div class="grown-links">
-        <a class="voice-link" href="skill-mapper/" aria-label="Skill Evaluator (grown-ups)" title="Skill Evaluator">📊</a>
-        <a class="voice-link" href="voice.html" aria-label="Voice settings (grown-ups)" title="Voice">🎙️</a>
-        <a class="voice-link" href="account" aria-label="Account and family photos (grown-ups)" title="Account">👤</a>
-      </div>
+      <button type="button" class="exit-hold" id="exitHold"><span aria-hidden="true">🔒</span></button>
     </header>
 
 
@@ -64,5 +88,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="modes.js"></script>
 </body>
 </html>

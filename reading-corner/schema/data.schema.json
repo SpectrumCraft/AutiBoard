@@ -27,6 +27,8 @@
         "required": ["id", "category", "title", "slides"],
         "properties": {
           "title": { "$ref": "#/$defs/text" },
+          "goal": { "description": "What the activity builds, shown to grown-ups (the child sees title).", "$ref": "#/$defs/text" },
+          "skills": { "description": "Skill ids from framework.json that this activity practises.", "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z-]*\\.[a-z][a-z-]*$" }, "uniqueItems": true },
           "countLabel": { "$ref": "#/$defs/text" },
           "coverImg": { "$ref": "#/$defs/img" },
           "link": { "type": "string" },
