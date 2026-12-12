@@ -1,0 +1,10 @@
+// AutiBoard is served as static assets on Cloudflare Workers.
+// Workers Builds settings: build command `python3 reading-corner/tools/build_sw.py`,
+// deploy command `npx wrangler deploy` (the default).
+{
+  "name": "autiboard",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./reading-corner/reading-site"
+  }
+}

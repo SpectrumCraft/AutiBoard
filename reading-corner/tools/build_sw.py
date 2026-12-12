@@ -3,7 +3,7 @@
 
 Run before every release (Cloudflare Pages runs it as the build command):
     python3 reading-corner/tools/build_sw.py
-VERSION is the git commit (CF_PAGES_COMMIT_SHA on Cloudflare), so every
+VERSION is the git commit (WORKERS_CI_COMMIT_SHA or CF_PAGES_COMMIT_SHA on Cloudflare), so every
 deploy gets a new cache name and old caches are deleted on activate.
 """
 import os, re, subprocess, pathlib
@@ -14,7 +14,7 @@ SKIP_DIRS = {"images", "images-for-see-say-folder"}  # images are cached as they
 SKIP_FILES = {"sw.js"}
 
 def version():
-    v = os.environ.get("CF_PAGES_COMMIT_SHA")
+    v = os.environ.get("WORKERS_CI_COMMIT_SHA") or os.environ.get("CF_PAGES_COMMIT_SHA")
     if not v:
         try:
             v = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SITE, text=True).strip()
