@@ -23,7 +23,7 @@
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "autiboard-photos", "jurisdiction": "eu" }],
   "vars": {
     "ACCESS_TEAM": "withered-cloud-536d.cloudflareaccess.com",   // Zero Trust > Settings > Team domain
-    "ACCESS_AUD": "PASTE-ACCESS-AUD-TAG"                // Access > Applications > AutiBoard > Overview > Application Audience (AUD) Tag
+    "ACCESS_AUD": "1f0ac582261ab57c7f307bec28f0fd9c321716e5590644466c93d3fa468be038"                // Access > Applications > AutiBoard > Overview > Application Audience (AUD) Tag
   },
   "observability": { "enabled": true }
 }
