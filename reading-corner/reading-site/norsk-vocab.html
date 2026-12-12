@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Norsk Vocabulary · B1</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F6FB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6FB; --panel: #FFFFFF; --ink: #1B2440; --ink-soft: #5A6482; --line: #DFE4F0;
+    --red: #BA0C2F; --blue: #00205B; --blue-soft: #E8EDF8; --green: #2E9E6A; --green-bg: #E5F5EC; --amber: #C77700; --amber-bg: #FFF3DD;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: "Andika", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .round { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-size: 24px; background: var(--panel); border: 1px solid var(--line); }
+  .top h1 { margin: 0; flex: 1; font-size: clamp(1.3rem, 3.6vw, 1.9rem); line-height: 1.15; }
+  .top h1 small { display: block; font-size: .55em; color: var(--ink-soft); font-weight: 400; margin-top: 2px; }
+  .flag { width: 34px; height: 25px; border-radius: 4px; flex: none; box-shadow: 0 0 0 1px var(--line); }
+
+  /* ---------- topic list ---------- */
+  .summary { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: .95rem; color: var(--ink-soft); }
+  .chip b { color: var(--ink); }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .topic {
+    width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; min-height: 110px;
+  }
+  .topic:hover { border-color: var(--blue); box-shadow: 0 6px 18px rgba(0,32,91,.08); }
+  .topic .ic { grid-row: span 2; font-size: 40px; line-height: 1; }
+  .topic .t { font-weight: 700; font-size: 1.15rem; }
+  .topic .e { color: var(--ink-soft); font-size: .95rem; }
+  .topic .bar { grid-column: 1 / -1; height: 8px; background: var(--blue-soft); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .topic .bar span { display: block; height: 100%; background: var(--green); }
+  .topic .n { grid-column: 1 / -1; font-size: .85rem; color: var(--ink-soft); }
+  .topic.all { background: linear-gradient(135deg, var(--blue) 0%, #1D3B7A 100%); color: #fff; border-color: transparent; }
+  .topic.all .e, .topic.all .n { color: #D5DDF0; }
+  .topic.all .bar { background: rgba(255,255,255,.2); }
+  .reset { margin-top: 22px; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font-size: .9rem; }
+
+  /* ---------- study view ---------- */
+  .study { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; gap: 14px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; background: transparent; border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: .9rem; font-weight: 700; color: var(--ink-soft); }
+  .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .tool { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; min-height: 42px; font-size: .9rem; font-weight: 700; color: var(--ink-soft); }
+  .tool[aria-pressed="true"] { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+  .count { margin-left: auto; font-weight: 700; color: var(--ink-soft); }
+  .progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--blue); }
+
+  .scene { flex: 1; min-height: 360px; perspective: 1400px; display: flex; }
+  .card { position: relative; flex: 1; border: 0; padding: 0; background: none; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,.7,.2,1); text-align: center; }
+  .card.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--panel); border-radius: 28px; box-shadow: 0 10px 34px rgba(27,36,64,.10); border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 26px 22px; overflow: hidden;
+  }
+  .face::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(90deg, var(--red) 0 30%, #fff 30% 36%, var(--blue) 36% 46%, #fff 46% 52%, var(--red) 52%); }
+  .back { transform: rotateY(180deg); background: #FBFCFF; }
+  .pic { font-size: clamp(84px, 18vh, 150px); line-height: 1; }
+  .pic img { width: clamp(110px, 22vh, 200px); height: clamp(110px, 22vh, 200px); object-fit: contain; }
+  .word { font-size: clamp(2rem, 6.4vw, 3.4rem); font-weight: 700; line-height: 1.1; }
+  .word .art { color: var(--red); }
+  .hint { color: var(--ink-soft); font-size: .95rem; }
+  .tag { position: absolute; top: 22px; left: 22px; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+  .status { position: absolute; top: 22px; right: 22px; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .status.known { background: var(--green-bg); color: var(--green); }
+  .status.learning { background: var(--amber-bg); color: var(--amber); }
+  .back .small-no { font-size: clamp(1.2rem, 3.4vw, 1.6rem); font-weight: 700; color: var(--blue); }
+  .back .meaning { font-size: clamp(1.8rem, 5.6vw, 2.8rem); font-weight: 700; line-height: 1.15; }
+  .gram { font-size: .95rem; color: var(--ink-soft); background: var(--blue-soft); border-radius: 12px; padding: 6px 12px; }
+  .ex { max-width: 620px; border-left: 4px solid var(--red); text-align: left; padding: 6px 0 6px 14px; }
+  .ex .n { font-size: 1.15rem; font-weight: 700; }
+  .ex .e { color: var(--ink-soft); margin-top: 2px; }
+  .say { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 16px; min-height: 44px; font-weight: 700; color: var(--blue); }
+
+  .actions { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 10px; align-items: stretch; }
+  .nav { width: 60px; min-height: 60px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); font-size: 22px; color: var(--ink-soft); }
+  .mark { min-height: 60px; border-radius: 18px; border: 2px solid; font-size: 1.1rem; font-weight: 700; background: var(--panel); }
+  .mark.again { border-color: var(--amber); color: var(--amber); }
+  .mark.know { border-color: var(--green); background: var(--green); color: #fff; }
+  .keys { text-align: center; font-size: .8rem; color: var(--ink-soft); }
+
+  .done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+  .done .big { font-size: 90px; line-height: 1; }
+  .done h2 { margin: 0; font-size: 2rem; }
+  .done .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .pill { min-height: 54px; padding: 8px 22px; border-radius: 999px; border: 2px solid var(--blue); background: var(--panel); color: var(--blue); font-weight: 700; font-size: 1.05rem; }
+  .pill.primary { background: var(--blue); color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  @media (max-width: 560px) {
+    .actions { grid-template-columns: 1fr 1fr; }
+    .actions .nav { display: none; }
+    .count { width: 100%; margin-left: 0; }
+    .keys { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== topics ===== -->
+  <section id="home">
+    <header class="top">
+      <a class="round" href="index.html" aria-label="Back to home">🏠</a>
+      <h1>Norsk Vocabulary <small>Flashcards for the B1 norskprøve</small></h1>
+      <svg class="flag" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" fill="#BA0C2F"/><path d="M6 0h4v16H6zM0 6h22v4H0z" fill="#fff"/><path d="M7 0h2v16H7zM0 7h22v2H0z" fill="#00205B"/></svg>
+    </header>
+    <div class="summary" id="summary"></div>
+    <ul class="topics" id="topics"></ul>
+    <button type="button" class="reset" id="reset">Reset my progress</button>
+  </section>
+
+  <!-- ===== study ===== -->
+  <section class="study" id="study" hidden>
+    <header class="top" style="margin-bottom:0">
+      <button type="button" class="round" id="back" aria-label="Back to topics">↩</button>
+      <h1 id="sTitle"></h1>
+    </header>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Card front">
+        <button type="button" data-dir="no">Norsk → English</button>
+        <button type="button" data-dir="en">English → Norsk</button>
+      </div>
+      <button type="button" class="tool" id="shuffle">🔀 Shuffle</button>
+      <button type="button" class="tool" id="onlyLearning" aria-pressed="false">Only words to practise</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+    <div class="scene" id="scene">
+      <button type="button" class="card" id="card" aria-label="Flashcard, tap to flip">
+        <div class="face front" id="front"></div>
+        <div class="face back" id="backFace"></div>
+      </button>
+    </div>
+    <div class="actions" id="actions">
+      <button type="button" class="nav" id="prev" aria-label="Previous card">◀</button>
+      <button type="button" class="mark again" id="again">↺ Øv mer <span style="font-weight:400">· practise</span></button>
+      <button type="button" class="mark know" id="know">✓ Kan <span style="font-weight:400">· I know it</span></button>
+      <button type="button" class="nav" id="next" aria-label="Next card">▶</button>
+    </div>
+    <div class="keys">Space = flip · ← → = previous / next · K = Kan · Ø or A = Øv mer · S = say it</div>
+
+    <div class="done" id="done" hidden>
+      <div class="big">🎉</div>
+      <h2>Bra jobba!</h2>
+      <p id="doneText"></p>
+      <div class="btns">
+        <button type="button" class="pill primary" id="practise">Practise the tricky ones</button>
+        <button type="button" class="pill" id="restart">Go through all again</button>
+        <button type="button" class="pill" id="toTopics">All topics</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="norsk-vocab-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TOPICS = window.NORSK_VOCAB || [];
+  var $ = function (id) { return document.getElementById(id); };
+  TOPICS.forEach(function (t) { t.words.forEach(function (w) { w.key = t.id + "|" + w.no; w.topic = t; }); });
+  var ALL = { id: "all", title: "Alle ord", en: "All words, mixed", icon: "🇳🇴", words: [].concat.apply([], TOPICS.map(function (t) { return t.words; })) };
+
+  /* ---------- saved progress (this device) ---------- */
+  function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var marks = load("nv.marks", {});           // key -> "known" | "learning"
+  var dir = load("nv.dir", "no");
+
+  /* ---------- speech ---------- */
+  var synth = window.speechSynthesis;
+  function voiceFor(lang) {
+    var v = synth ? synth.getVoices() || [] : [];
+    var re = lang === "no" ? /^(nb|no|nn)([-_]|$)/i : /^en/i;
+    return v.filter(function (x) { return re.test(x.lang); })[0] || null;
+  }
+  function say(text, lang) {
+    if (!synth || !text) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/\s\/\s/g, ", "));
+    if (window.setVoice) window.setVoice(u, lang === "no" ? "no" : "en");
+    else { u.lang = lang === "no" ? "nb-NO" : "en-GB"; var v = voiceFor(lang); if (v) u.voice = v; }
+    u.rate = 0.9; synth.speak(u);
+  }
+  if (synth) { try { synth.getVoices(); } catch (e) {} }
+
+  function wordHTML(no) {   // colour the article: en / ei / et / å
+    var m = no.match(/^(en|ei|et|å|ei\/en)\s+(.*)$/);
+    return m ? '<span class="art">' + m[1] + '</span> ' + esc(m[2]) : esc(no);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pic(w) { return w.img ? '<img src="' + w.img + '" alt="">' : (w.e || "📘"); }
+
+  /* ---------- topic list ---------- */
+  function stats(words) {
+    var k = 0, l = 0;
+    words.forEach(function (w) { if (marks[w.key] === "known") k++; else if (marks[w.key] === "learning") l++; });
+    return { known: k, learning: l, total: words.length };
+  }
+  function showHome() {
+    if (synth) synth.cancel();
+    $("study").hidden = true; $("home").hidden = false;
+    var s = stats(ALL.words);
+    $("summary").innerHTML =
+      '<span class="chip"><b>' + s.total + '</b> words</span>' +
+      '<span class="chip">✓ Kan: <b>' + s.known + '</b></span>' +
+      '<span class="chip">↺ Øv mer: <b>' + s.learning + '</b></span>' +
+      '<span class="chip">New: <b>' + (s.total - s.known - s.learning) + '</b></span>';
+    var ul = $("topics"); ul.innerHTML = "";
+    [ALL].concat(TOPICS).forEach(function (t) {
+      var st = stats(t.words), li = document.createElement("li");
+      var b = document.createElement("button"); b.type = "button"; b.className = "topic" + (t === ALL ? " all" : "");
+      b.innerHTML = '<span class="ic" aria-hidden="true">' + t.icon + '</span><span class="t">' + esc(t.title) + '</span><span class="e">' + esc(t.en) + '</span>' +
+        '<span class="bar"><span style="width:' + Math.round(st.known / st.total * 100) + '%"></span></span>' +
+        '<span class="n">' + st.known + ' of ' + st.total + ' known</span>';
+      b.addEventListener("click", function () { location.hash = t.id; });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  $("reset").addEventListener("click", function () {
+    if (!confirm("Clear all ✓ Kan / ↺ Øv mer marks on this device?")) return;
+    marks = {}; save("nv.marks", marks); showHome();
+  });
+
+  /* ---------- study ---------- */
+  var topic = null, deck = [], i = 0, flipped = false, onlyLearning = false;
+  function openTopic(id) {
+    topic = id === "all" ? ALL : TOPICS.filter(function (t) { return t.id === id; })[0];
+    if (!topic) { showHome(); return; }
+    $("home").hidden = true; $("study").hidden = false;
+    $("sTitle").innerHTML = topic.icon + " " + esc(topic.title) + ' <small>' + esc(topic.en) + '</small>';
+    onlyLearning = false; $("onlyLearning").setAttribute("aria-pressed", "false");
+    build(id === "all");
+  }
+  function build(shuffle) {
+    deck = topic.words.filter(function (w) { return !onlyLearning || marks[w.key] !== "known"; });
+    if (shuffle) shuffleArr(deck);
+    i = 0; render();
+  }
+  function shuffleArr(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+  function render() {
+    if (synth) synth.cancel();
+    document.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.dir === dir)); });
+    var finished = i >= deck.length;
+    $("scene").hidden = finished; $("actions").hidden = finished; $("done").hidden = !finished;
+    $("count").textContent = deck.length ? Math.min(i + 1, deck.length) + " / " + deck.length : "0 / 0";
+    $("bar").style.width = (deck.length ? i / deck.length * 100 : 100) + "%";
+    if (finished) {
+      var st = stats(deck);
+      $("doneText").textContent = deck.length
+        ? "You know " + st.known + " of " + deck.length + " words here. " + (st.learning ? st.learning + " to practise again." : "Nothing left to practise! 🌟")
+        : "No words left to practise in this topic. 🌟";
+      $("practise").hidden = !st.learning;
+      return;
+    }
+    flipped = false; $("card").classList.remove("flipped");
+    var w = deck[i], m = marks[w.key];
+    var status = m ? '<span class="status ' + m + '">' + (m === "known" ? "✓ Kan" : "↺ Øv mer") + '</span>' : "";
+    var tag = '<span class="tag">' + esc(w.topic.title) + '</span>';
+    var noFront = '<div class="pic">' + pic(w) + '</div><div class="word" lang="nb">' + wordHTML(w.no) + '</div>';
+    var enFront = '<div class="pic">' + pic(w) + '</div><div class="word">' + esc(w.en) + '</div>';
+    $("front").innerHTML = tag + status + (dir === "no" ? noFront : enFront) +
+      '<div class="hint">Tap the card to flip</div>';
+    $("backFace").innerHTML = tag + status +
+      (dir === "no"
+        ? '<div class="small-no" lang="nb">' + wordHTML(w.no) + '</div><div class="meaning">' + esc(w.en) + '</div>'
+        : '<div class="small-no">' + esc(w.en) + '</div><div class="meaning" lang="nb">' + wordHTML(w.no) + '</div>') +
+      (w.g ? '<div class="gram" lang="nb">' + esc(w.g) + '</div>' : "") +
+      (w.ex ? '<div class="ex"><div class="n" lang="nb">' + esc(w.ex) + '</div><div class="e">' + esc(w.exEn || "") + '</div></div>' : "") +
+      '<span class="say" role="button" tabindex="0" id="sayEx">🔊 Hør setningen · hear sentence</span>';
+    var sx = $("sayEx");
+    sx.addEventListener("click", function (e) { e.stopPropagation(); say(w.ex || w.no, "no"); });
+    sx.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.stopPropagation(); say(w.ex || w.no, "no"); } });
+  }
+  function flip() {
+    if (i >= deck.length) return;
+    flipped = !flipped; $("card").classList.toggle("flipped", flipped);
+    var w = deck[i];
+    if (flipped && dir === "en") say(w.no, "no");            // hear the answer in Norwegian
+  }
+  function mark(v) {
+    if (i >= deck.length) return;
+    marks[deck[i].key] = v; save("nv.marks", marks);
+    i++; render();
+  }
+  function go(d) { var n = i + d; if (n < 0 || n > deck.length) return; i = n; render(); }
+
+  $("card").addEventListener("click", flip);
+  $("know").addEventListener("click", function () { mark("known"); });
+  $("again").addEventListener("click", function () { mark("learning"); });
+  $("prev").addEventListener("click", function () { go(-1); });
+  $("next").addEventListener("click", function () { go(1); });
+  $("shuffle").addEventListener("click", function () { build(true); });
+  $("onlyLearning").addEventListener("click", function () {
+    onlyLearning = !onlyLearning; this.setAttribute("aria-pressed", String(onlyLearning)); build(false);
+  });
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () { dir = b.dataset.dir; save("nv.dir", dir); render(); });
+  });
+  $("practise").addEventListener("click", function () { onlyLearning = true; $("onlyLearning").setAttribute("aria-pressed", "true"); build(true); });
+  $("restart").addEventListener("click", function () { onlyLearning = false; $("onlyLearning").setAttribute("aria-pressed", "false"); build(false); });
+  $("toTopics").addEventListener("click", function () { location.hash = ""; });
+  $("back").addEventListener("click", function () { location.hash = ""; });
+
+  document.addEventListener("keydown", function (e) {
+    if ($("study").hidden || e.target.tagName === "INPUT") return;
+    var k = e.key.toLowerCase();
+    if (k === " ") { e.preventDefault(); flip(); }
+    else if (k === "arrowright") go(1);
+    else if (k === "arrowleft") go(-1);
+    else if (k === "k") mark("known");
+    else if (k === "ø" || k === "a") mark("learning");
+    else if (k === "s" && deck[i]) say(deck[i].no, "no");
+    else if (k === "escape") location.hash = "";
+  });
+  // swipe left/right on the card
+  (function () {
+    var x0 = null, s = $("scene");
+    s.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    s.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 70) { go(dx < 0 ? 1 : -1); }
+    });
+  })();
+
+  function route() { var id = location.hash.slice(1); if (id) openTopic(id); else showHome(); }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Count 1 to 10</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F6FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F6FF; --panel: #FFFFFF; --ink: #1F2A44; --ink-soft: #5B6684; --line: #DCE3F5;
+    --blue: #1E6FE0; --pink: #E8407F; --yellow: #FFD23F; --green: #2E9E6A; --green-bg: #E3F5EC;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* top bar */
+  .top { display: flex; align-items: center; gap: 12px;
+         margin-left: calc(50% - 50vw + 16px); margin-right: calc(50% - 50vw + 16px); }   /* full width: back button at the far left */
+  html, body { overflow-x: hidden; }
+  .home {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); }
+  /* small grown-up switch */
+  .mode { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px; flex: none; opacity: .85; margin-left: auto; }
+  .mode button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-weight: 700; font-size: .78rem; color: var(--ink-soft); }
+  .mode button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .mode button[data-mode="hard"][aria-pressed="true"] { background: var(--pink); }
+
+  /* progress */
+  .progress { display: flex; align-items: center; gap: 12px; }
+  .bar { flex: 1; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--yellow); border-radius: 999px; }
+  .step { font-weight: 700; color: var(--ink-soft); min-width: 64px; text-align: right; }
+
+  /* objects */
+  .tray {
+    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: 12px;
+  }
+  .row5 { display: flex; justify-content: center; gap: var(--gap); }
+  .obj {
+    width: var(--obj); height: var(--obj); padding: 0; border: 0; background: transparent;
+    position: relative; display: grid; place-items: center; border-radius: 18px;
+  }
+  .obj img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  .obj .emo { font-size: calc(var(--obj) * .82); line-height: 1; }
+  .obj .tag {
+    position: absolute; right: -4px; top: -4px; min-width: 30px; height: 30px; border-radius: 999px;
+    background: var(--blue); color: #fff; font-weight: 700; font-size: 1rem; display: grid; place-items: center; padding: 0 6px;
+  }
+  .obj.counted { background: #EEF4FF; }
+
+  .question { text-align: center; font-weight: 700; font-size: clamp(1.4rem, 4.4vw, 2rem); margin: 0; }
+
+  /* answers */
+  .answers { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .num {
+    width: clamp(72px, 20vw, 130px); height: clamp(84px, 16vh, 120px);
+    border-radius: 26px; border: 3px solid var(--blue); background: var(--panel);
+    font-size: clamp(2.6rem, 8vw, 3.6rem); font-weight: 700; color: var(--blue);
+  }
+  .num.right { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 0 0 6px var(--yellow); }
+  .num.wrong { opacity: .3; }
+  .feedback { text-align: center; min-height: 1.6em; font-size: clamp(1.1rem, 3.4vw, 1.4rem); font-weight: 700; color: var(--ink-soft); margin: 0; }
+  .feedback.good { color: var(--green); }
+
+  .bottom { display: flex; justify-content: center; }
+  .next {
+    min-width: 200px; min-height: 68px; border-radius: 999px; border: 0;
+    background: var(--blue); color: #fff; font-size: 1.4rem; font-weight: 700;
+  }
+
+  /* end screen */
+  .end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+  .end .big { font-size: clamp(5rem, 20vw, 9rem); line-height: 1; }
+  .end h2 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); }
+  .end p { margin: 0; font-size: clamp(1.2rem, 4vw, 1.6rem); color: var(--ink-soft); }
+  .end .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pill { min-height: 64px; padding: 10px 26px; border-radius: 999px; font-size: 1.25rem; font-weight: 700; border: 3px solid var(--blue); background: var(--panel); color: var(--blue); text-decoration: none; display: inline-grid; place-items: center; }
+  .pill.primary { background: var(--blue); color: #fff; }
+
+  .spark { position: fixed; pointer-events: none; font-size: 30px; line-height: 1; animation: fly .9s ease-out forwards; z-index: 5; }
+  @keyframes fly {
+    0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .spark { animation-duration: .4s; } }
+  @media (max-width: 480px) {
+    .home { width: 48px; height: 48px; font-size: 22px; }
+    .mode button { padding: 4px 9px; font-size: .75rem; }
+    .answers { gap: 10px; }
+  }
+  @media (max-width: 400px) { .top h1 { display: none; } .top { gap: 6px; } .mode button { padding: 4px 8px; font-size: .72rem; } .round, .home { width: 44px; height: 44px; font-size: 20px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="home" href="counting.html" aria-label="Back to Counting">↩</a>
+    <h1 data-no="Tell 1 til 10">Count 1 to 10</h1>
+    <div class="mode" role="group" aria-label="Level">
+      <button type="button" data-mode="easy" data-no="Lett">Easy</button>
+      <button type="button" data-mode="hard" data-no="Vanskelig">Hard</button>
+    </div>
+  </header>
+
+  <div id="game" style="display:contents">
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+      <div class="step" id="step" aria-live="polite">1 / 20</div>
+    </div>
+    <section class="tray" id="tray" aria-label="Things to count"></section>
+    <p class="question" id="question"></p>
+    <div class="answers" id="answers"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="bottom"><button type="button" class="next" id="next" hidden>Next ▶</button></div>
+  </div>
+
+  <section class="end" id="end" hidden>
+    <div class="big" aria-hidden="true">🌟</div>
+    <h2 data-no="Ferdig!">All done!</h2>
+    <p id="score"></p>
+    <div class="btns">
+      <button type="button" class="pill primary" id="again" data-no="🔁 Spill igjen">🔁 Play again</button>
+      <a class="pill" href="counting.html" data-no="↩ Telling">↩ Counting</a>
+    </div>
+  </section>
+</div>
+
+<script src="count-objects.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ROUND = 20;                      // slides per game
+  var OPTIONS = { easy: 3, hard: 4 };  // number buttons per slide
+  var OBJECTS = window.COUNT_OBJECTS || [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  var mode = "easy";
+  try { mode = localStorage.getItem("count.mode") || "easy"; } catch (e) {}
+  var slides = [], i = 0, firstTry = 0, answered = false, tapCount = 0;
+  var missing = {};                    // pictures that aren't there yet -> use emoji
+
+  /* ---------- speech: only when she taps ---------- */
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(text) {
+    if (!synth) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var v = (synth.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+    if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
+    u.rate = rate; synth.speak(u);
+  }
+
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = rnd(k + 1), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- build a game of 20 slides ---------- */
+  function newGame() {
+    slides = []; firstTry = 0; i = 0;
+    var lastCount = 0, lastObj = -1;
+    for (var k = 0; k < ROUND; k++) {
+      var c; do { c = 1 + rnd(10); } while (c === lastCount);
+      var o; do { o = rnd(OBJECTS.length); } while (OBJECTS.length > 1 && o === lastObj);
+      slides.push({ count: c, obj: OBJECTS[o], options: null, items: null, builtFor: null, missed: false });
+      lastCount = c; lastObj = o;
+    }
+    $("end").hidden = true; $("game").hidden = false;
+    show();
+  }
+
+  /* Easy: only the object to count, in tidy rows of 5.
+     Hard: 1 or 2 other kinds of objects are mixed in (each 1–5 of them), all shuffled. */
+  function buildItems(s) {
+    var items = [];
+    for (var k = 0; k < s.count; k++) items.push(s.obj);
+    if (mode === "hard") {
+      var others = shuffle(OBJECTS.filter(function (o) { return o !== s.obj; })).slice(0, 1 + rnd(2));
+      others.forEach(function (o) { var n = 1 + rnd(5); for (var k = 0; k < n; k++) items.push(o); });
+      shuffle(items);
+    }
+    return items;
+  }
+
+  function makeOptions(c) {
+    var n = OPTIONS[mode], set = [c], pool = [];
+    // Easy: the other numbers are clearly different (at least 2 away). Hard: close numbers allowed.
+    for (var v = 1; v <= 10; v++) if (v !== c && (mode === "hard" || Math.abs(v - c) >= 2)) pool.push(v);
+    shuffle(pool);
+    if (mode === "hard") pool.sort(function (a, b) { return Math.abs(a - c) - Math.abs(b - c) + (Math.random() - .5) * 3; });
+    else { // keep easy options spread out from each other too
+      var spread = [];
+      pool.forEach(function (v) { if (spread.length < n - 1 && spread.every(function (w) { return Math.abs(w - v) >= 2; })) spread.push(v); });
+      pool = spread.concat(pool.filter(function (v) { return spread.indexOf(v) < 0; }));
+    }
+    while (set.length < n && pool.length) set.push(pool.shift());
+    return shuffle(set);
+  }
+
+  /* ---------- draw one slide ---------- */
+  function show() {
+    var s = slides[i];
+    answered = false; tapCount = 0;
+    if (s.builtFor !== mode) { s.items = buildItems(s); s.options = makeOptions(s.count); s.builtFor = mode; }
+
+    $("step").textContent = (i + 1) + " / " + ROUND;
+    $("barFill").style.width = (i / ROUND * 100) + "%";
+    $("question").textContent = L("Count " + s.obj.many, "Tell " + (s.obj.manyNo || s.obj.many));
+    $("feedback").textContent = ""; $("feedback").className = "feedback";
+    $("next").hidden = true;
+
+    var tray = $("tray"); tray.innerHTML = "";
+    var r = tray.getBoundingClientRect();
+    var total = s.items.length;
+    function fit(c) { var rw = Math.ceil(total / c); return Math.floor(Math.min((r.width - 40) / c * 0.8, (r.height - 40) / rw * 0.78, 150)); }
+    var cols = Math.min(total, 5);                          // easy: tidy rows of 5
+    if (mode === "hard") {                                  // hard: pick the column count that gives the biggest pictures
+      for (var c = 2; c <= Math.min(total, 6); c++) if (fit(c) > fit(cols)) cols = c;
+    }
+    var rows = Math.ceil(total / cols), sz = fit(cols);
+    tray.style.setProperty("--obj", sz + "px");
+    tray.style.setProperty("--gap", Math.round(sz * 0.22) + "px");
+    for (var row = 0; row < rows; row++) {
+      var line = document.createElement("div"); line.className = "row5";
+      s.items.slice(row * cols, row * cols + cols).forEach(function (o) { line.appendChild(makeObj(o, o === s.obj)); });
+      tray.appendChild(line);
+    }
+
+    var box = $("answers"); box.innerHTML = "";
+    s.options.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "num"; b.textContent = v;
+      b.setAttribute("aria-label", String(v));
+      b.addEventListener("click", function () { pick(b, v); });
+      box.appendChild(b);
+    });
+  }
+
+  function makeObj(obj, isTarget) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "obj"; b.setAttribute("aria-label", L(obj.one, obj.oneNo));
+    function emoji() { b.innerHTML = ""; var e = document.createElement("span"); e.className = "emo"; e.textContent = obj.emoji || "⭐"; b.appendChild(e); }
+    if (obj.img && !missing[obj.img]) {
+      var im = document.createElement("img"); im.alt = "";
+      im.onerror = function () { missing[obj.img] = true; emoji(); };
+      im.src = obj.img; b.appendChild(im);
+    } else emoji();
+    // tap each one she is counting to number it out loud: 1, 2, 3...
+    b.addEventListener("click", function () {
+      if (!isTarget) return;                       // the other objects don't count
+      if (b.classList.contains("counted")) return;
+      tapCount++;
+      b.classList.add("counted");
+      var t = document.createElement("span"); t.className = "tag"; t.textContent = tapCount; b.appendChild(t);
+      say(String(tapCount));
+    });
+    return b;
+  }
+
+  function pick(btn, v) {
+    if (answered) return;
+    var s = slides[i];
+    if (v === s.count) {
+      answered = true;
+      btn.classList.add("right");
+      if (!s.missed) firstTry++;
+      var word = s.count === 1 ? L(s.obj.one, s.obj.oneNo) : L(s.obj.many, s.obj.manyNo);
+      $("feedback").textContent = L("Yes! ", "Ja! ") + s.count + " " + word + "!";
+      $("feedback").className = "feedback good";
+      say(s.count + " " + word + "!");
+      burst(btn);
+      $("barFill").style.width = ((i + 1) / ROUND * 100) + "%";
+      $("next").hidden = false;
+      $("next").textContent = i + 1 < ROUND ? L("Next ▶", "Neste ▶") : L("Finish ⭐", "Ferdig ⭐");
+    } else {
+      s.missed = true;
+      btn.classList.add("wrong"); btn.disabled = true;
+      $("feedback").textContent = L("Let's count again 🙂", "La oss telle igjen 🙂");
+      $("feedback").className = "feedback";
+    }
+  }
+
+  function burst(el) {
+    var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var icons = ["⭐", "💖", "✨", "💙", "💛"];
+    for (var k = 0; k < 12; k++) {
+      var s = document.createElement("span"); s.className = "spark"; s.textContent = icons[k % icons.length];
+      var a = Math.PI * 2 * k / 12, d = 70 + Math.random() * 50;
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s);
+      setTimeout(function (n) { return function () { n.remove(); }; }(s), 950);
+    }
+  }
+
+  $("next").addEventListener("click", function () {
+    if (synth) synth.cancel();
+    if (i + 1 < ROUND) { i++; show(); return; }
+    $("game").hidden = true; $("end").hidden = false;
+    $("score").textContent = L("You got " + firstTry + " of " + ROUND + " right on the first try.", "Du fikk " + firstTry + " av " + ROUND + " riktig på første forsøk.");
+  });
+  $("again").addEventListener("click", newGame);
+
+  /* ---------- Easy / Hard toggle ---------- */
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem("count.mode", m); } catch (e) {}
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
+  }
+  document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.mode === mode) return;
+      setMode(b.dataset.mode);
+      if (!$("game").hidden && !answered) show();   // redraw this slide for the new level
+    });
+  });
+  window.addEventListener("resize", function () { if (!$("game").hidden && !answered) show(); });
+
+  setMode(mode === "hard" ? "hard" : "easy");
+  newGame();
+})();
+</script>
+</body>
+</html>

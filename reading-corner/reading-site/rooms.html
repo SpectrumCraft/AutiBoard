@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rooms</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  [hidden] { display: none !important; }
+  body { -webkit-tap-highlight-color: transparent; }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; font-size: 26px; text-decoration: none;
+    background: var(--card); border: 2px solid var(--line); color: inherit;
+  }
+  /* list of rooms */
+  #list main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+  .v-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .v-head h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); flex: 1; }
+  .pick { margin: -8px 0 16px; color: var(--ink-soft); font-weight: 700; }
+
+  /* slideshow */
+  #show { height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+          padding: max(10px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top h2 { flex: 1; margin: 0; text-align: center; font-size: clamp(1.05rem, 3vw, 1.4rem); color: var(--ink-soft); }
+  .stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; touch-action: pan-y; }
+  .slide {
+    width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; container-type: inline-size;
+    background: var(--card); border: 2px solid var(--line); border-radius: 24px; overflow: hidden;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .ico { display: grid; place-items: center; line-height: 1; }
+  .ico svg { width: 100%; height: 100%; }
+  .one .pic .ico, .choice .ico { position: relative; }
+  .one .pic .ico svg[viewBox]:not([viewBox="0 0 100 100"]), .choice .ico svg[viewBox]:not([viewBox="0 0 100 100"]) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tile .ico svg, .choice .ico svg { width: 128%; height: 128%; flex: none; }
+
+  /* the room picture: every thing placed in the room, tap one to hear it */
+  .scene { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden;
+           background: linear-gradient(var(--wall) 0 58%, #D9C3A8 58% 58.6%, var(--floor) 58.6% 100%); }
+  .slide > .scene { flex: 1; aspect-ratio: auto; }
+  .scene.drawn { background: #F3EEE6; }
+  .scene.drawn svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .scene.drawn .hit { cursor: pointer; transition: filter .2s; }
+  .scene.drawn .hit:focus { outline: none; }
+  .scene.drawn .hit.on, .scene.drawn .hit:focus-visible { filter: drop-shadow(0 0 5px var(--room)) drop-shadow(0 0 2px var(--room)); }
+  .thing { position: absolute; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0;
+           aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.2cqi; }
+  .thing .ico { width: 100%; height: 100%; }
+  .thing .ico:not(:has(svg)) { font-size: var(--fs); }
+  .shelf { position: absolute; height: .9cqi; background: #B98A5E; border-radius: .3cqi; transform: translateX(-50%); z-index: 30; }
+  .thing.on { outline: .5cqi solid var(--room); outline-offset: .3cqi; }
+  .label { position: absolute; transform: translate(-50%, -100%); background: #fff; color: var(--ink); font-weight: 700;
+           font-size: 2.2cqi; padding: .4cqi 1.2cqi; border-radius: 99px; border: .25cqi solid var(--room);
+           white-space: nowrap; pointer-events: none; z-index: 200; box-shadow: 0 .4cqi 1cqi rgba(0,0,0,.12); }
+  .scene-title { position: absolute; left: 2cqi; top: 2cqi; z-index: 150; background: rgba(255,255,255,.9);
+                 border-radius: 99px; padding: .5cqi 1.6cqi; font-weight: 700; font-size: 2.4cqi; }
+  .scene-title b { color: var(--room); }
+  /* room picker cards */
+  .room-card { text-decoration: none; color: inherit; display: block; background: var(--card); border: 2px solid var(--line);
+               border-radius: 22px; overflow: hidden; }
+  .room-card:hover { border-color: var(--accent); }
+  .room-card .scene { pointer-events: none; }
+  .room-card .rt { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 16px; font-weight: 700; font-size: 1.3rem; }
+  .room-card .rt small { font-size: .95rem; color: var(--ink-soft); font-weight: 700; }
+  .rooms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+
+  /* overview: all things in the room */
+  .ov-title { text-align: center; font-weight: 700; font-size: 3.6cqi; margin: 1.6cqi 0 1cqi; letter-spacing: .01em; }
+  .ov-title b { color: var(--room); }
+  .ov-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 1cqi; padding: 0 2cqi 2cqi; }
+  .tile {
+    position: relative; border: 2px solid var(--line); border-radius: 1.6cqi; background: #fff; padding: .6cqi;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3cqi; min-height: 0;
+  }
+  .tile .ico { width: 5.6cqi; height: 5.6cqi; font-size: 4.6cqi; }
+  .tile .w { font-weight: 700; font-size: 1.55cqi; line-height: 1.1; text-align: center; color: var(--ink); }
+  .tile .n { position: absolute; left: .5cqi; top: .5cqi; width: 2cqi; height: 2cqi; border-radius: 50%; background: var(--room); color: #fff; font-size: 1.1cqi; font-weight: 700; display: grid; place-items: center; }
+  .tile.on { border-color: var(--room); background: var(--room-bg); }
+
+  /* one thing */
+  .one { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3cqi; padding: 4cqi 6cqi; }
+  .one .pic { aspect-ratio: 1; border: 0; border-radius: 50%; background: var(--room-bg); padding: 5cqi; display: grid; place-items: center; }
+  .one .pic .ico { width: 100%; height: 100%; font-size: 22cqi; }
+  .one .txt { display: flex; flex-direction: column; gap: 1.6cqi; align-items: flex-start; }
+  .one .num { font-weight: 700; color: var(--room); font-size: 2.2cqi; }
+  .one .word { border: 0; background: transparent; padding: 0 .2em; border-radius: 1.4cqi; font-weight: 700; font-size: 7.4cqi; line-height: 1.05; text-align: left; color: var(--ink); }
+  .one .word.on { background: var(--room-bg); }
+  .one .sub { font-size: 2.6cqi; color: var(--ink-soft); font-weight: 700; }
+
+  /* find it game */
+  .game { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqi; padding: 3cqi; }
+  .ask { border: 0; background: transparent; font-weight: 700; font-size: 4.4cqi; display: flex; align-items: center; gap: 1.4cqi; border-radius: 2cqi; padding: .4cqi 1.4cqi; }
+  .ask b { color: var(--room); }
+  .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4cqi; width: 100%; max-width: 86cqi; }
+  .choice { aspect-ratio: 1; min-width: 0; overflow: hidden; border: 3px solid var(--line); background: #fff; border-radius: 2.4cqi; padding: 2.4cqi; display: grid; place-items: center; }
+  .choice .ico { width: 100%; height: 100%; font-size: 10.5cqi; }
+  .choice.right { border-color: #3BA55C; background: #E7F6EC; }
+  .choice.miss { animation: nudge .35s; }
+  @keyframes nudge { 30% { transform: translateX(-6px); } 70% { transform: translateX(6px); } }
+  .round-dots { display: flex; gap: 1cqi; }
+  .round-dots i { width: 1.6cqi; height: 1.6cqi; border-radius: 50%; background: var(--line); }
+  .round-dots i.done { background: var(--room); }
+  .end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4cqi; }
+  .end .big { font-size: 14cqi; line-height: 1; }
+  .end h3 { margin: 0; font-size: 5cqi; }
+  .end .btns { display: flex; gap: 2cqi; }
+  .pill { min-height: 52px; padding: 8px 22px; border-radius: 999px; font-size: 1.1rem; font-weight: 700; border: 3px solid var(--room); background: #fff; color: var(--room); text-decoration: none; display: inline-grid; place-items: center; }
+  .pill.primary { background: var(--room); color: #fff; }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav { width: 84px; height: 60px; flex: none; border-radius: 20px; border: 2px solid var(--line); background: var(--card); font-size: 26px; color: var(--ink-soft); }
+  .nav.next { background: var(--room); border-color: var(--room); color: #fff; }
+  .nav:disabled { opacity: .35; }
+  .dots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0; }
+  .dots li { width: 22px; height: 24px; display: grid; place-items: center; cursor: pointer; border-radius: 8px; }
+  .dots li, .dots li.seen, .dots li.now { background: transparent; border: 0; }
+  .dots li:hover { background: var(--room-bg); }
+  .dots li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dots li.seen::before { background: var(--room-bg); box-shadow: inset 0 0 0 2px var(--room); }
+  .dots li.now::before { background: var(--room); width: 13px; height: 13px; }
+  /* small grown-up Easy / Hard switch */
+  .mode { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px; flex: none; opacity: .85; }
+  .mode button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-weight: 700; font-size: .78rem; color: var(--ink-soft); }
+  .mode button[aria-pressed="true"] { background: var(--room); color: #fff; }
+  /* room picture in the middle, its things down both sides */
+  .rails.easy { grid-template-columns: 13cqi 1fr 13cqi; }
+  .rails > .scene { min-width: 0; aspect-ratio: auto; height: 100%; }
+  .rails.easy .thumb { aspect-ratio: auto; width: 100%; display: flex; flex-direction: column; gap: .3cqi; padding: .5cqi; }
+  .rails.easy .thumb .ico { flex: 1; min-height: 0; width: 100%; }
+  .thumb .tw { font-size: 1.35cqi; font-weight: 700; line-height: 1.1; color: var(--ink); text-align: center; }
+  .rail .thumb.now { border-color: var(--room); background: #fff; box-shadow: 0 0 0 .4cqi var(--room-bg), 0 .3cqi 1cqi rgba(0,0,0,.12); }
+  /* thumbnails of every thing, down the left and right sides of the one-by-one slides */
+  .rails { flex: 1; min-height: 0; display: grid; grid-template-columns: 8.5cqi 1fr 8.5cqi; }
+  .rails > .one { min-width: 0; padding: 3cqi 3cqi; }
+  .rail { display: grid; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); gap: .6cqi; padding: 1.4cqi .9cqi; background: var(--room-bg); }
+  .rail.left { border-right: 2px solid var(--line); } .rail.right { border-left: 2px solid var(--line); }
+  .thumb { min-height: 0; height: 100%; aspect-ratio: 1; justify-self: center; border: 2px solid transparent; background: #fff; border-radius: 1cqi; padding: .4cqi; display: grid; place-items: center; overflow: hidden; }
+  .thumb .ico { width: 100%; height: 100%; font-size: 3.4cqi; position: relative; }
+  .thumb .ico svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .thumb.now { border-color: var(--room); box-shadow: 0 0 0 .3cqi var(--room-bg); }
+  .thumb.seen { opacity: .75; }
+  .turn { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 0; display: none; }
+  @media (orientation: portrait) and (max-width: 700px) { .turn { display: block; } }
+  @media (max-width: 480px) { .round { width: 46px; height: 46px; font-size: 20px; } .nav { width: 68px; height: 52px; } }
+  .spark { position: fixed; pointer-events: none; font-size: 26px; animation: fly .9s ease-out forwards; z-index: 5; }
+  @keyframes fly { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .spark { display: none; } .choice.miss { animation: none; } }
+</style>
+</head>
+<body>
+<!-- list of rooms -->
+<div id="list">
+  <main>
+    <header class="v-head">
+      <a class="round" href="vocab.html" aria-label="Back to Vocabulary">↩</a>
+      <h1 data-no="Rom">Rooms</h1>
+    </header>
+    <p class="pick" data-no="Velg et rom">Pick a room</p>
+    <ul class="rooms" id="roomGrid"></ul>
+  </main>
+</div>
+
+<!-- slideshow -->
+<div id="show" hidden>
+  <header class="top">
+    <a class="round" href="#" id="back" aria-label="Back to Rooms">↩</a>
+    <h2 id="rTitle"></h2>
+    <div class="mode" role="group" aria-label="Level">
+      <button type="button" data-mode="easy" data-no="Lett">Easy</button>
+      <button type="button" data-mode="hard" data-no="Vanskelig">Hard</button>
+    </div>
+    <button type="button" class="round" id="speak" aria-label="Read aloud">🔊</button>
+  </header>
+  <section class="stage" id="stage"></section>
+  <p class="turn" data-no="Snu telefonen for større bilder">Turn your phone sideways for bigger slides</p>
+  <footer class="foot" id="foot">
+    <button type="button" class="nav" id="prev" aria-label="Previous">◀</button>
+    <ol class="dots" id="dots" aria-label="Slides"></ol>
+    <button type="button" class="nav next" id="next" aria-label="Next">▶</button>
+  </footer>
+</div>
+
+<script src="rooms-data.js"></script>
+<script src="rooms-scenes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NO = window.LANG === "no";
+  var ROOMS = window.ROOMS || [], SVG = window.ROOM_SVG || {};
+  var room = null, i = 0, slides = [];
+
+  /* ---------- speech: only when tapped ---------- */
+  var synth = window.speechSynthesis, rate = 0.85;
+  try { var r = Number(localStorage.getItem("rc.rate")); if (r > 0) rate = r; } catch (e) {}
+  function say(t) {
+    if (!synth || !t) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    if (window.setVoice) window.setVoice(u); else u.lang = "en-IN";
+    u.rate = rate; synth.speak(u);
+  }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function word(it) { return NO ? it.no : it.en; }
+  /* in a room with a drawn picture, each word's picture is cut out of that drawing */
+  var cutCache = {};
+  function cutOut(rm, it) {
+    var key = rm.id + "|" + it.scene;
+    if (cutCache[key] !== undefined) return cutCache[key];
+    var text = (window.ROOM_SCENES || {})[rm.id], out = null;
+    if (text && it.scene) {
+      var holder = el("div"); holder.style.cssText = "position:absolute;left:-9999px;top:0;width:900px;height:660px;visibility:hidden";
+      holder.innerHTML = text; document.body.appendChild(holder);
+      var svg = holder.querySelector("svg"), g = svg.querySelector("#" + it.scene);
+      if (g) {
+        var wrap = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.parentNode.insertBefore(wrap, g); wrap.appendChild(g);
+        var b = wrap.getBBox(), pad = Math.max(b.width, b.height) * 0.08;
+        var defs = svg.querySelector("defs");
+        out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (b.x - pad) + " " + (b.y - pad) + " " + (b.width + pad * 2) + " " + (b.height + pad * 2) +
+              '" aria-hidden="true">' + (defs ? defs.outerHTML : "") + wrap.innerHTML + "</svg>";
+      }
+      holder.remove();
+    }
+    cutCache[key] = out;
+    return out;
+  }
+  function icon(it) {
+    var d = el("span", "ico");
+    var cut = room && it.scene ? cutOut(room, it) : null;
+    if (cut) d.innerHTML = cut;
+    else if (it.icon.indexOf("svg:") === 0) d.innerHTML = SVG[it.icon.slice(4)] || "";
+    else d.textContent = it.icon;
+    return d;
+  }
+  function flash(n) { n.classList.add("on"); setTimeout(function () { n.classList.remove("on"); }, 600); }
+  function sparkle(x, y) {
+    ["✨", "⭐", "✨", "💛", "✨"].forEach(function (s, k) {
+      var n = el("span", "spark", s), a = (k / 5) * Math.PI * 2;
+      n.style.left = x + "px"; n.style.top = y + "px";
+      n.style.setProperty("--dx", Math.cos(a) * 60 + "px"); n.style.setProperty("--dy", Math.sin(a) * 60 + "px");
+      document.body.appendChild(n); setTimeout(function () { n.remove(); }, 950);
+    });
+  }
+
+  /* ---------- list of rooms ---------- */
+  function showList() {
+    if (synth) synth.cancel();
+    room = null; $("show").hidden = true; $("list").hidden = false;
+    var g = $("roomGrid"); g.innerHTML = "";
+    ROOMS.forEach(function (rm) {
+      var li = el("li"), a = el("a", "room-card"); a.href = "#" + rm.id;
+      a.style.setProperty("--room", rm.colour); a.style.setProperty("--wall", rm.wall); a.style.setProperty("--floor", rm.floor);
+      a.appendChild(scene(rm, false));
+      var rt = el("div", "rt"); rt.appendChild(el("span", "", NO ? rm.titleNo : rm.title));
+      rt.appendChild(el("small", "", rm.items.length + (NO ? " ord" : " words")));
+      a.appendChild(rt); li.appendChild(a); g.appendChild(li);
+    });
+  }
+
+  /* ---------- a drawn room picture (SVG): each thing is a <g id="obj-..."> ---------- */
+  function drawnScene(rm, svgText, live, items, onPick) {
+    var sc = el("div", "scene drawn"), label = null, tm = null;
+    sc._pick = {};
+    sc.innerHTML = svgText;
+    var svg = sc.querySelector("svg"); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    (items || rm.items).forEach(function (it) {
+      var g = it.scene && svg.querySelector("#" + it.scene);
+      if (!g) return;
+      g.classList.add("hit");
+      if (!live) return;
+      g.setAttribute("role", "button"); g.setAttribute("tabindex", "0"); g.setAttribute("aria-label", word(it));
+      function tap(fromRail) {
+        say(word(it));
+        if (onPick && !fromRail) onPick(it);
+        svg.querySelectorAll(".hit.on").forEach(function (o) { o.classList.remove("on"); });
+        g.classList.add("on");
+        if (label) label.remove();
+        var r = g.getBoundingClientRect(), s = sc.getBoundingClientRect();
+        label = el("span", "label", word(it));
+        label.style.left = ((r.left + r.width / 2 - s.left) / s.width * 100) + "%";
+        label.style.top = Math.max(r.top - s.top - 6, 28) + "px";
+        sc.appendChild(label);
+        clearTimeout(tm); tm = setTimeout(function () { if (label) label.remove(); }, 3000);
+      }
+      sc._pick[it.scene] = tap;
+      g.addEventListener("click", function () { tap(false); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } });
+    });
+    return sc;
+  }
+
+  /* ---------- the room picture ---------- */
+  function scene(rm, live) {
+    var drawn = (window.ROOM_SCENES || {})[rm.id];
+    if (drawn) return drawnScene(rm, drawn, live, live ? levelItems(rm) : null, live ? pickThumb : null);
+    var sc = el("div", "scene"), label = null, tm = null;
+    sc.style.setProperty("--wall", rm.wall); sc.style.setProperty("--floor", rm.floor);
+    (rm.shelves || []).forEach(function (f) {
+      var d = el("span", "shelf"); d.style.left = f[0] + "%"; d.style.top = f[1] + "%"; d.style.width = f[2] + "%"; sc.appendChild(d);
+    });
+    rm.items.forEach(function (it) {
+      if (!it.at) return;
+      var b = el(live ? "button" : "span", "thing" + (it.flat ? " flat" : ""));
+      if (live) { b.type = "button"; b.setAttribute("aria-label", word(it)); }
+      var x = it.at[0], y = it.at[1], sz = it.at[2];
+      b.style.left = x + "%"; b.style.top = y + "%"; b.style.width = sz + "%";
+      b.style.setProperty("--fs", (sz * 0.82) + "cqi");
+      b.style.zIndex = it.flat ? 1 : it.on ? 140 : Math.round(y + 10);
+      b.appendChild(icon(it));
+      if (live) b.addEventListener("click", function () {
+        say(word(it));
+        if (label) label.remove();
+        sc.querySelectorAll(".thing.on").forEach(function (o) { o.classList.remove("on"); });
+        b.classList.add("on");
+        label = el("span", "label", word(it));
+        label.style.left = x + "%"; label.style.top = "calc(" + y + "% - " + sz + "cqi - 0.6cqi)";
+        sc.appendChild(label);
+        clearTimeout(tm); tm = setTimeout(function () { if (label) label.remove(); b.classList.remove("on"); }, 2500);
+      });
+      sc.appendChild(b);
+    });
+    return sc;
+  }
+
+  /* ---------- a room ---------- */
+  function openRoom(id) {
+    room = ROOMS.filter(function (x) { return x.id === id; })[0];
+    if (!room) { showList(); return; }
+    $("list").hidden = true; $("show").hidden = false;
+    document.documentElement.style.setProperty("--room", room.colour);
+    document.documentElement.style.setProperty("--room-bg", room.bg);
+    $("rTitle").textContent = NO ? room.titleNo : room.title;
+    document.documentElement.style.setProperty("--wall", room.wall);
+    document.documentElement.style.setProperty("--floor", room.floor);
+    slides = [{ t: "scene" }];                 // one screen: the room picture with its things down both sides
+    var d = $("dots"); d.innerHTML = "";
+    slides.forEach(function (sl0, k) {
+      var li = el("li"); li.setAttribute("role", "button"); li.setAttribute("tabindex", "0");
+      li.setAttribute("aria-label", sl0.t === "one" ? word(sl0.it) : sl0.t === "game" ? (NO ? "Finn den" : "Find it") : (NO ? "Rommet" : "The room"));
+      li.addEventListener("click", function () { go(k); });
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(k); } });
+      d.appendChild(li);
+    });
+    $("foot").hidden = slides.length < 2;
+    i = 0; show();
+  }
+
+  /* ---------- Easy (6–7 things) / Hard (all things) ---------- */
+  var mode = "easy";
+  try { mode = localStorage.getItem("rooms.mode") === "hard" ? "hard" : "easy"; } catch (e) {}
+  function levelItems(rm) {
+    if (mode === "hard") return rm.items;
+    var e = rm.items.filter(function (it) { return it.easy; });
+    return e.length ? e : rm.items.slice(0, 7);
+  }
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem("rooms.mode", m); } catch (e) {}
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
+  }
+  document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.mode === mode) return; setMode(b.dataset.mode); if (room) show(); });
+  });
+  setMode(mode);
+  var pickThumb = function () {};
+
+  function titleText() { return NO ? "Ting " + room.inNo : "Things in the " + room.title.toLowerCase(); }
+
+  function show() {
+    var s = slides[i], stage = $("stage");
+    stage.innerHTML = "";
+    var sl = el("div", "slide"); stage.appendChild(sl);
+
+    if (s.t === "scene") {
+      var list = levelItems(room), thumbs = {};
+      pickThumb = function (it) {
+        Object.keys(thumbs).forEach(function (k) { thumbs[k].classList.toggle("now", k === it.scene); });
+      };
+      var sc = scene(room, true);
+      var st = el("span", "scene-title"); st.innerHTML = NO ? "Ting <b></b>" : "Things in the <b></b>";
+      st.querySelector("b").textContent = NO ? room.inNo : room.title.toLowerCase();
+      sc.appendChild(st);
+      var easy = mode === "easy", rails2 = el("div", "rails" + (easy ? " easy" : "")), half2 = Math.ceil(list.length / 2);
+      function sideRail(from, to, side) {
+        var r = el("div", "rail " + side); r.style.setProperty("--n", half2);
+        list.slice(from, to).forEach(function (it) {
+          var b = el("button", "thumb"); b.type = "button"; b.setAttribute("aria-label", word(it));
+          b.appendChild(icon(it));
+          if (easy) b.appendChild(el("span", "tw", word(it)));
+          b.addEventListener("click", function () {
+            pickThumb(it);
+            if (sc._pick && sc._pick[it.scene]) sc._pick[it.scene](true); else say(word(it));
+          });
+          thumbs[it.scene] = b; r.appendChild(b);
+        });
+        return r;
+      }
+      rails2.appendChild(sideRail(0, half2, "left")); rails2.appendChild(sc); rails2.appendChild(sideRail(half2, list.length, "right"));
+      sl.appendChild(rails2);
+    } else if (s.t === "all") {
+      var h = el("p", "ov-title");
+      h.innerHTML = NO ? "Ting <b></b>" : "Things in the <b></b>";
+      h.querySelector("b").textContent = NO ? room.inNo : room.title.toLowerCase();
+      sl.appendChild(h);
+      var g = el("div", "ov-grid");
+      room.items.forEach(function (it, k) {
+        var t = el("button", "tile"); t.type = "button"; t.setAttribute("aria-label", word(it));
+        t.appendChild(el("span", "n", String(k + 1))); t.appendChild(icon(it)); t.appendChild(el("span", "w", word(it)));
+        t.addEventListener("click", function () { flash(t); say(word(it)); });
+        g.appendChild(t);
+      });
+      sl.appendChild(g);
+    } else if (s.t === "one") {
+      var one = el("div", "one");
+      var pic = el("button", "pic"); pic.type = "button"; pic.setAttribute("aria-label", word(s.it));
+      pic.appendChild(icon(s.it)); pic.addEventListener("click", function () { say(word(s.it)); });
+      var tx = el("div", "txt");
+      tx.appendChild(el("span", "num", (s.k + 1) + " / " + room.items.length));
+      var w = el("button", "word", word(s.it)); w.type = "button";
+      w.addEventListener("click", function () { flash(w); say(word(s.it)); });
+      tx.appendChild(w);
+      if (NO) tx.appendChild(el("span", "sub", s.it.en));
+      one.appendChild(pic); one.appendChild(tx);
+      var rails = el("div", "rails"), half = Math.ceil(room.items.length / 2);
+      function rail(from, to, side) {
+        var r = el("div", "rail " + side); r.style.setProperty("--n", half);
+        room.items.slice(from, to).forEach(function (it, j) {
+          var k = from + j, b = el("button", "thumb" + (k === s.k ? " now" : k < s.k ? " seen" : ""));
+          b.type = "button"; b.setAttribute("aria-label", word(it)); b.appendChild(icon(it));
+          b.addEventListener("click", function () { go(k + 1); });
+          r.appendChild(b);
+        });
+        return r;
+      }
+      rails.appendChild(rail(0, half, "left")); rails.appendChild(one); rails.appendChild(rail(half, room.items.length, "right"));
+      sl.appendChild(rails);
+    } else {
+      startGame(sl);
+    }
+
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === slides.length - 1;
+    [].forEach.call($("dots").children, function (li, k) { li.className = k < i ? "seen" : k === i ? "now" : ""; });
+  }
+
+  /* ---------- "Find the ..." game: 5 gentle rounds, nothing ever says wrong ---------- */
+  function startGame(sl) {
+    var ROUNDS = 5, n = 0, used = {};
+    function pick(k) { var a = room.items.slice().sort(function () { return Math.random() - .5; }); return a.slice(0, k); }
+    function round() {
+      sl.innerHTML = "";
+      if (n >= ROUNDS) {
+        var e = el("div", "end");
+        e.appendChild(el("div", "big", "⭐"));
+        e.appendChild(el("h3", "", NO ? "Bra jobbet!" : "Well done!"));
+        var b = el("div", "btns");
+        var again = el("button", "pill primary", NO ? "Spill igjen" : "Play again"); again.type = "button";
+        again.addEventListener("click", function () { n = 0; used = {}; round(); });
+        var back = el("a", "pill", NO ? "Alle rom" : "All rooms"); back.href = "#";
+        b.appendChild(again); b.appendChild(back); e.appendChild(b); sl.appendChild(e);
+        return;
+      }
+      var four = pick(4), target;
+      do { target = four[Math.floor(Math.random() * 4)]; } while (used[target.en] && Object.keys(used).length < room.items.length);
+      used[target.en] = 1;
+      var g = el("div", "game");
+      var dots = el("div", "round-dots"); for (var k = 0; k < ROUNDS; k++) dots.appendChild(el("i", k < n ? "done" : ""));
+      var askTxt = NO ? "Finn " + target.no : "Find the " + target.en.toLowerCase();
+      var ask = el("button", "ask"); ask.type = "button";
+      ask.innerHTML = "🔊 <span></span>"; ask.querySelector("span").textContent = askTxt;
+      ask.addEventListener("click", function () { say(askTxt); });
+      var ch = el("div", "choices"), done = false;
+      four.forEach(function (it) {
+        var c = el("button", "choice"); c.type = "button"; c.setAttribute("aria-label", word(it));
+        c.appendChild(icon(it));
+        c.addEventListener("click", function (ev) {
+          if (done) return;
+          if (it === target) {
+            done = true; c.classList.add("right"); sparkle(ev.clientX, ev.clientY);
+            say(word(it) + "!"); n++;
+            setTimeout(round, 1300);
+          } else { c.classList.remove("miss"); void c.offsetWidth; c.classList.add("miss"); say(word(it)); }
+        });
+        ch.appendChild(c);
+      });
+      g.appendChild(dots); g.appendChild(ask); g.appendChild(ch); sl.appendChild(g);
+    }
+    round();
+  }
+
+  function go(k) { if (k < 0 || k >= slides.length) return; if (synth) synth.cancel(); i = k; show(); }
+  $("prev").addEventListener("click", function () { go(i - 1); });
+  $("next").addEventListener("click", function () { go(i + 1); });
+  $("speak").addEventListener("click", function () {
+    var s = slides[i];
+    if (s.t === "scene" || s.t === "all") say(titleText());
+    else if (s.t === "one") say(word(s.it));
+    else { var a = document.querySelector(".ask span"); if (a) say(a.textContent); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if ($("show").hidden) return;
+    if (e.key === "ArrowRight") go(i + 1);
+    if (e.key === "ArrowLeft") go(i - 1);
+  });
+  var sx = null, sy = null;
+  $("stage").addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
+  $("stage").addEventListener("pointerup", function (e) {
+    if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? i + 1 : i - 1);
+  });
+
+  function route() { var id = location.hash.slice(1); if (id) openRoom(id); else showList(); }
+  window.addEventListener("hashchange", route);
+  if (NO) { $("speak").setAttribute("aria-label", "Les høyt"); }
+  route();
+})();
+</script>
+</body>
+</html>

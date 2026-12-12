@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match the Shapes</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F6FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F6FF; --panel: #FFFFFF; --ink: #1F2A44; --ink-soft: #5B6684; --line: #DCE3F5;
+    --blue: #1E6FE0; --pink: #E8407F; --yellow: #FFD23F; --green: #2E9E6A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); overflow: hidden;
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1200px; margin: 0 auto;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); }
+  .mode { display: flex; background: var(--panel); border: 2px solid var(--line); border-radius: 999px; padding: 4px; flex: none; }
+  .mode button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-weight: 700; font-size: 1rem; color: var(--ink-soft); }
+  .mode button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .mode button[data-mode="hard"][aria-pressed="true"] { background: var(--pink); }
+
+  .progress { display: flex; align-items: center; gap: 12px; }
+  .bar { flex: 1; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--yellow); border-radius: 999px; }
+  .step { font-weight: 700; color: var(--ink-soft); min-width: 64px; text-align: right; }
+
+  /* play area */
+  .board { position: relative; flex: 1; min-height: 0; touch-action: none; }
+  .box {
+    position: absolute; border: 4px dashed #9DB4E8; border-radius: 28px; background: var(--panel);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px;
+  }
+  .box.hot { border-color: var(--blue); background: #EEF4FF; }
+  .box.done { border-style: solid; border-color: var(--yellow); box-shadow: 0 0 0 6px #FFF3C4; }
+  .box .label { font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.5rem); text-align: center; line-height: 1.2; }
+  .box .tally { color: var(--ink-soft); font-weight: 700; font-size: 1.05rem; }
+  .box .main { flex: none; display: grid; place-items: center; }
+  .box .main img { height: 100%; width: auto; max-width: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(31,42,68,.15)); }
+  .box .main svg { display: block; width: 100%; height: 100%; }
+  .box .info { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+  .box.row { flex-direction: row; gap: 14px; }
+  .box.row .info { align-items: flex-start; flex: 1; }
+  .box.row .label { text-align: left; }
+  .box.row .collected { justify-content: flex-start; }
+  .collected { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 10px; }
+  .collected svg, .collected img { width: var(--mini); height: var(--mini); object-fit: contain; }
+
+  .shape {
+    position: absolute; left: 0; top: 0; width: var(--sz); height: var(--sz);
+    border: 0; background: transparent; padding: 0; touch-action: none; cursor: grab; will-change: transform;
+  }
+  .shape svg, .shape img { width: 100%; height: 100%; display: block; pointer-events: none; filter: drop-shadow(0 4px 0 rgba(0,0,0,.12)); object-fit: contain; -webkit-user-drag: none; }
+  .shape.dragging { cursor: grabbing; z-index: 5; }
+  .shape.dragging svg { filter: drop-shadow(0 10px 6px rgba(0,0,0,.18)); }
+  .shape.glide { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+
+  .feedback { text-align: center; min-height: 1.5em; margin: 0; font-weight: 700; font-size: clamp(1.05rem, 3.2vw, 1.35rem); color: var(--ink-soft); }
+  .feedback.good { color: var(--green); }
+  .bottom { display: flex; justify-content: center; min-height: 68px; }
+  .next { min-width: 200px; min-height: 64px; border-radius: 999px; border: 0; background: var(--blue); color: #fff; font-size: 1.35rem; font-weight: 700; }
+
+  .end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+  .end .big { font-size: clamp(5rem, 20vw, 9rem); line-height: 1; }
+  .end h2 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); }
+  .end .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pill { min-height: 64px; padding: 10px 26px; border-radius: 999px; font-size: 1.25rem; font-weight: 700; border: 3px solid var(--blue); background: var(--panel); color: var(--blue); text-decoration: none; display: inline-grid; place-items: center; }
+  .pill.primary { background: var(--blue); color: #fff; }
+
+  .spark { position: fixed; pointer-events: none; font-size: 28px; line-height: 1; animation: fly .9s ease-out forwards; z-index: 9; }
+  @keyframes fly {
+    0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shape.glide { transition-duration: .15s; } .spark { animation-duration: .4s; } }
+  @media (max-width: 480px) {
+    .round { width: 48px; height: 48px; font-size: 22px; }
+    .mode button { padding: 6px 12px; font-size: .95rem; }
+  }
+  @media (max-width: 480px) { .top h1 { display: none; } .top { gap: 8px; } }
+  @media (max-width: 400px) { .top h1 { display: none; } .top { gap: 6px; } .mode button { padding: 6px 9px; font-size: .88rem; } .round, .home { width: 44px; height: 44px; font-size: 20px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="index.html" aria-label="Back to home">🏠</a>
+    <h1 data-no="Finn formene">Match the Shapes</h1>
+    <button type="button" class="round" id="btnSpeak" aria-label="Say what to find">🔊</button>
+    <div class="mode" role="group" aria-label="Level">
+      <button type="button" data-mode="easy" data-no="Lett">Easy</button>
+      <button type="button" data-mode="hard" data-no="Vanskelig">Hard</button>
+    </div>
+  </header>
+
+  <div id="game" style="display:contents">
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+      <div class="step" id="step" aria-live="polite">1 / 10</div>
+    </div>
+    <main class="board" id="board" aria-label="Drag the matching shapes into the box">
+      <div class="box" id="box">
+        <div class="main" id="mainShape"></div>
+        <div class="info">
+          <div class="label" id="label"></div>
+          <div class="tally" id="tally" aria-live="polite"></div>
+          <div class="collected" id="collected"></div>
+        </div>
+      </div>
+    </main>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="bottom"><button type="button" class="next" id="next" hidden>Next ▶</button></div>
+  </div>
+
+  <section class="end" id="end" hidden>
+    <div class="big" aria-hidden="true">🌟</div>
+    <h2 data-no="Ferdig!">All done!</h2>
+    <div class="btns">
+      <button type="button" class="pill primary" id="again" data-no="🔁 Spill igjen">🔁 Play again</button>
+      <a class="pill" href="index.html" data-no="🏠 Hjem">🏠 Home</a>
+    </div>
+  </section>
+</div>
+
+<script src="shape-objects.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ROUNDS = 10, FIELD = 8;            // rounds per game, shapes on screen
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- shapes (drawn in a 100 x 100 box) ---------- */
+  /* card = flashcard picture shown in the box; colour = matches the card; fam = colour family */
+  var SHAPES = {
+    circle:    { one: "circle",    many: "circles",    colour: "#6F7BD6", fam: "purple", svg: '<circle cx="50" cy="50" r="44"/>' },
+    oval:      { one: "oval",      many: "ovals",      colour: "#29B6F6", fam: "blue",   svg: '<ellipse cx="50" cy="50" rx="46" ry="30"/>' },
+    triangle:  { one: "triangle",  many: "triangles",  colour: "#8BC34A", fam: "green",  svg: '<path d="M50 6 L95 90 L5 90 Z" stroke-linejoin="round"/>' },
+    diamond:   { one: "diamond",   many: "diamonds",   colour: "#F5C518", fam: "yellow", svg: '<path d="M50 3 L88 50 L50 97 L12 50 Z" stroke-linejoin="round"/>' },
+    square:    { one: "square",    many: "squares",    colour: "#3FA99E", fam: "green",  svg: '<rect x="8" y="8" width="84" height="84" rx="6"/>' },
+    rectangle: { one: "rectangle", many: "rectangles", colour: "#8BC34A", fam: "green",  svg: '<rect x="3" y="24" width="94" height="52" rx="6"/>' },
+    star:      { one: "star",      many: "stars",      colour: "#F5C518", fam: "yellow", svg: '<path d="M50 4 L62 37 L97 38 L69 59 L79 94 L50 73 L21 94 L31 59 L3 38 L38 37 Z" stroke-linejoin="round"/>' },
+    heart:     { one: "heart",     many: "hearts",     colour: "#F28BA8", fam: "pink",   svg: '<path d="M50 90 C20 70 4 52 4 32 C4 16 16 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C84 6 96 16 96 32 C96 52 80 70 50 90 Z"/>' },
+    hexagon:   { one: "hexagon",   many: "hexagons",   colour: "#3FA99E", fam: "green",  svg: '<path d="M27 8 L73 8 L96 50 L73 92 L27 92 L4 50 Z" stroke-linejoin="round"/>' },
+    pentagon:  { one: "pentagon",  many: "pentagons",  colour: "#FFA726", fam: "orange", svg: '<path d="M50 5 L95 38 L78 93 L22 93 L5 38 Z" stroke-linejoin="round"/>' }
+  };
+  var NAMES = Object.keys(SHAPES);
+  var LOOKALIKE = { circle: ["oval"], oval: ["circle"], square: ["rectangle", "diamond"], rectangle: ["square"], diamond: ["square"],
+                    triangle: ["diamond"], star: ["heart"], heart: ["star"], hexagon: ["pentagon"], pentagon: ["hexagon"] };
+  var COLOURS = [
+    { c: "#1E6FE0", fam: "blue" }, { c: "#E8407F", fam: "pink" }, { c: "#FFC21A", fam: "yellow" },
+    { c: "#2E9E6A", fam: "green" }, { c: "#7A5AE0", fam: "purple" }, { c: "#F28C28", fam: "orange" }
+  ];
+
+  var OBJ = window.SHAPE_OBJECTS || {};
+  var NOART = {};                                   // Norsk "en"/"et"
+  if (window.LANG === "no") {
+    var NOS = { circle: ["sirkel", "sirklene", "en"], oval: ["oval", "ovalene", "en"], triangle: ["trekant", "trekantene", "en"],
+                diamond: ["rombe", "rombene", "en"], square: ["kvadrat", "kvadratene", "et"], rectangle: ["rektangel", "rektanglene", "et"],
+                star: ["stjerne", "stjernene", "en"], heart: ["hjerte", "hjertene", "et"], hexagon: ["sekskant", "sekskantene", "en"],
+                pentagon: ["femkant", "femkantene", "en"] };
+    Object.keys(NOS).forEach(function (k) { if (SHAPES[k]) { SHAPES[k].one = NOS[k][0]; SHAPES[k].many = NOS[k][1]; NOART[NOS[k][0]] = NOS[k][2]; } });
+    Object.keys(OBJ).forEach(function (k) { OBJ[k].forEach(function (o) { if (o.nameNo) o.name = o.nameNo; }); });
+  }
+  function pieceHTML(it) {
+    if (it.img) return '<img src="' + it.img + '" alt="" draggable="false">';
+    return svgOf(it.name, it.colour);
+  }
+  function svgOf(name, colour) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="' + colour + '" stroke="rgba(31,42,68,.25)" stroke-width="2">' + SHAPES[name].svg + '</g></svg>';
+  }
+
+  var mode = "easy";
+  try { mode = localStorage.getItem("shapes.mode") || "easy"; } catch (e) {}
+  var round = 0, target = null, targetColour = null, need = 0, got = 0, lastTarget = null;
+  var pieces = [];                        // {el, name, x, y}
+  var size = 100;
+
+  /* ---------- speech: only when tapped ---------- */
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(t) {
+    if (!synth) return; synth.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    var v = (synth.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+    if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
+    u.rate = rate; synth.speak(u);
+  }
+
+  function an(w) {
+    if (window.LANG === "no") return (NOART[w] || "en") + " " + w;
+    return (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
+  }
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  /* "wrong" sound — plays only when she picks a shape that doesn't match */
+  var wrongSound = new Audio("sounds/wrong.mp3");
+  wrongSound.preload = "auto"; wrongSound.volume = 0.7;
+  function playWrong() { try { wrongSound.pause(); wrongSound.currentTime = 0; var pr = wrongSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+  function stopWrong() { try { wrongSound.pause(); wrongSound.currentTime = 0; } catch (e) {} }
+
+  /* "correct" sound — plays when she puts a matching shape in the box */
+  var rightSound = new Audio("sounds/correct.mp3");
+  rightSound.preload = "auto"; rightSound.volume = 0.7;
+  function playRight() { try { rightSound.pause(); rightSound.currentTime = 0; var pr = rightSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = rnd(k + 1), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- a new round ---------- */
+  function newRound() {
+    do { target = NAMES[rnd(NAMES.length)]; } while (target === lastTarget);
+    lastTarget = target;
+    targetColour = SHAPES[target].colour;
+    need = 2 + rnd(3);                    // 2, 3 or 4 to find
+    got = 0;
+
+    // pick the other shapes
+    var avoid = [target].concat(mode === "easy" ? (LOOKALIKE[target] || []) : []);
+    var others = NAMES.filter(function (n) { return avoid.indexOf(n) < 0; });
+    var list = [];
+    function anyColour() { return COLOURS[rnd(COLOURS.length)].c; }
+    var tObjs = shuffle((OBJ[target] || []).slice());
+    var nObj = tObjs.length ? Math.ceil(need / 2) : 0;          // e.g. 2 of 3 circles are a clock, a ball…
+    for (var k = 0; k < need; k++) {
+      var o = k < nObj ? tObjs[k % tObjs.length] : null;
+      list.push({ name: target, colour: mode === "easy" ? targetColour : anyColour(), img: o && o.img, obj: o && o.name });
+    }
+    // Easy: other shapes never share the target's colour family, so colour helps her.
+    var otherColours = COLOURS.filter(function (c) { return c.fam !== SHAPES[target].fam; }).map(function (c) { return c.c; });
+    if (mode === "hard") { // make sure a look-alike shows up to make her look closely
+      (LOOKALIKE[target] || []).slice(0, 1).forEach(function (n) { list.push({ name: n, colour: anyColour() }); });
+    }
+    while (list.length < FIELD) {
+      list.push({ name: others[rnd(others.length)],
+                  colour: mode === "easy" ? otherColours[rnd(otherColours.length)] : anyColour() });
+    }
+    // other shapes that have pictures sometimes show as an object (so pictures aren't always the answer)
+    list.forEach(function (it) {
+      if (it.name !== target && !it.img && (OBJ[it.name] || []).length && Math.random() < 0.6) {
+        var o = OBJ[it.name][rnd(OBJ[it.name].length)]; it.img = o.img; it.obj = o.name;
+      }
+    });
+    shuffle(list);
+
+    // header / box text
+    $("step").textContent = (round + 1) + " / " + ROUNDS;
+    $("barFill").style.width = (round / ROUNDS * 100) + "%";
+    $("label").textContent = L("Find all the ", "Finn alle ") + SHAPES[target].many;
+    $("feedback").textContent = ""; $("feedback").className = "feedback";
+    $("next").hidden = true;
+    $("box").classList.remove("done");
+    $("collected").innerHTML = "";
+    $("mainShape").innerHTML = '<img src="images/shapes/' + target + '.png" alt="' + SHAPES[target].one + '">';
+    $("mainShape").querySelector("img").onerror = function () { $("mainShape").innerHTML = svgOf(target, targetColour); };
+    updateTally();
+
+    // pieces
+    pieces.forEach(function (p) { p.el.remove(); });
+    pieces = list.map(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "shape" + (it.img ? " obj" : ""); b.innerHTML = pieceHTML(it);
+      b.setAttribute("aria-label", it.obj ? it.obj : SHAPES[it.name].one);
+      b.dataset.shape = it.name;
+      $("board").appendChild(b);
+      var p = { el: b, name: it.name, colour: it.colour, img: it.img, obj: it.obj, x: 0, y: 0, home: { x: 0, y: 0 } };
+      wire(p);
+      return p;
+    });
+    layout();
+  }
+
+  function updateTally() { $("tally").textContent = got + L(" of ", " av ") + need; }
+
+  /* ---------- layout: box on the left (wide screens) or on top (tall screens) ---------- */
+  function layout() {
+    var b = $("board").getBoundingClientRect(), W = b.width, H = b.height, box = $("box");
+    var wide = W >= H * 1.05, f;
+    if (wide) {
+      var bw = Math.round(W * 0.3);
+      box.style.cssText = "left:0;top:0;width:" + bw + "px;height:" + H + "px";
+      f = { x: bw + 16, y: 0, w: W - bw - 16, h: H, cols: 4, rows: 2 };
+    } else {
+      var bh = Math.round(H * 0.36);
+      box.style.cssText = "left:0;top:0;width:" + W + "px;height:" + bh + "px";
+      f = { x: 0, y: bh + 14, w: W, h: H - bh - 14, cols: 3, rows: 3 };
+    }
+    var cw = f.w / f.cols, ch = f.h / f.rows;
+    size = Math.floor(Math.min(cw, ch) * 0.72);
+    $("board").style.setProperty("--sz", size + "px");
+    // flashcard (about 7 wide : 10 tall)
+    var cardH;
+    if (wide) { cardH = Math.floor(Math.min(H * 0.62, (W * 0.3 - 30) / 0.71)); box.classList.remove("row"); }
+    else      { cardH = Math.floor(Math.min(H * 0.36 - 24, 260)); box.classList.add("row"); }
+    $("mainShape").style.cssText = "height:" + cardH + "px;width:" + Math.floor(cardH * 0.71) + "px";
+    box.style.setProperty("--mini", Math.max(26, Math.floor(cardH * (wide ? 0.13 : 0.18))) + "px");
+
+    var cells = [];
+    for (var r = 0; r < f.rows; r++) for (var c = 0; c < f.cols; c++) cells.push({ r: r, c: c });
+    shuffle(cells);
+    var k = 0;
+    pieces.forEach(function (p) {
+      if (p.done) return;
+      var cell = cells[k++ % cells.length];
+      var jx = (cw - size) * (0.25 + Math.random() * 0.5), jy = (ch - size) * (0.25 + Math.random() * 0.5);
+      p.home = { x: Math.round(f.x + cell.c * cw + jx), y: Math.round(f.y + cell.r * ch + jy) };
+      p.x = p.home.x; p.y = p.home.y; place(p, false);
+    });
+  }
+  function place(p, glide) {
+    p.el.classList.toggle("glide", !!glide);
+    p.el.style.transform = "translate(" + p.x + "px," + p.y + "px)";
+  }
+
+  /* ---------- drag (mouse, pen, touch) — or just tap a shape ---------- */
+  function overBox(p) {
+    var b = $("board").getBoundingClientRect(), r = $("box").getBoundingClientRect();
+    var cx = b.left + p.x + size / 2, cy = b.top + p.y + size / 2;
+    return cx > r.left && cx < r.right && cy > r.top && cy < r.bottom;
+  }
+  function wire(p) {
+    var s = null, el = p.el;
+    el.addEventListener("pointerdown", function (e) {
+      if (p.done || got >= need) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      s = { px: e.clientX, py: e.clientY, x: p.x, y: p.y, moved: false };
+      el.classList.add("dragging"); el.classList.remove("glide");
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!s) return;
+      var dx = e.clientX - s.px, dy = e.clientY - s.py;
+      if (Math.abs(dx) + Math.abs(dy) > 8) s.moved = true;
+      var b = $("board").getBoundingClientRect();
+      p.x = Math.min(Math.max(s.x + dx, 0), b.width - size);
+      p.y = Math.min(Math.max(s.y + dy, 0), b.height - size);
+      place(p, false);
+      $("box").classList.toggle("hot", overBox(p));
+    });
+    function end() {
+      if (!s) return;
+      var moved = s.moved; s = null;
+      el.classList.remove("dragging"); $("box").classList.remove("hot");
+      if (!moved) { tryPiece(p); return; }          // a tap works too
+      if (overBox(p)) tryPiece(p); else goHome(p);
+    }
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", function () { s = null; el.classList.remove("dragging"); goHome(p); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tryPiece(p); } });
+  }
+  function goHome(p) { p.x = p.home.x; p.y = p.home.y; place(p, true); }
+
+  function tryPiece(p) {
+    if (p.done) return;
+    if (p.name === target) {
+      stopWrong();
+      playRight();
+      p.done = true; got++;
+      var r = p.el.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+      p.el.remove();
+      var mini = document.createElement("span"); mini.innerHTML = p.img ? '<img src="' + p.img + '" alt="">' : svgOf(p.name, p.colour);
+      $("collected").appendChild(mini.firstChild);
+      updateTally();
+      if (got >= need) roundDone();
+      else {
+        $("feedback").textContent = window.LANG === "no"
+          ? (p.obj ? "Ja! " + cap(p.obj) + " er " : "Ja! Det er ") + an(SHAPES[target].one) + "."
+          : (p.obj ? "Yes! The " + p.obj + " is " : "Yes! That's ") + an(SHAPES[target].one) + ".";
+        $("feedback").className = "feedback good";
+      }
+    } else {
+      try { rightSound.pause(); } catch (e) {}
+      playWrong();
+      goHome(p);
+      $("feedback").textContent = window.LANG === "no"
+        ? (p.obj ? cap(p.obj) + " er " : "Det er ") + an(SHAPES[p.name].one) + ". Se etter " + an(SHAPES[target].one) + " 🙂"
+        : (p.obj ? "The " + p.obj + " is " : "That's ") + an(SHAPES[p.name].one) + ". Look for " + an(SHAPES[target].one) + " 🙂";
+      $("feedback").className = "feedback";
+    }
+  }
+
+  function roundDone() {
+    $("box").classList.add("done");
+    $("feedback").textContent = L("You found all the ", "Du fant alle ") + SHAPES[target].many + "! 🌟";
+    $("feedback").className = "feedback good";
+    $("barFill").style.width = ((round + 1) / ROUNDS * 100) + "%";
+    $("next").hidden = false;
+    $("next").textContent = round + 1 < ROUNDS ? L("Next ▶", "Neste ▶") : L("Finish ⭐", "Ferdig ⭐");
+    var r = $("box").getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+  }
+
+  function burst(x, y) {
+    var icons = ["⭐", "💖", "✨", "💙", "💛"];
+    for (var k = 0; k < 12; k++) {
+      var s = document.createElement("span"); s.className = "spark"; s.textContent = icons[k % icons.length];
+      var a = Math.PI * 2 * k / 12, d = 60 + Math.random() * 50;
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s);
+      setTimeout(function (n) { return function () { n.remove(); }; }(s), 950);
+    }
+  }
+
+  /* ---------- buttons ---------- */
+  $("next").addEventListener("click", function () {
+    if (synth) synth.cancel();
+    stopWrong();
+    if (round + 1 < ROUNDS) { round++; newRound(); return; }
+    $("game").hidden = true; $("end").hidden = false;
+  });
+  $("again").addEventListener("click", function () { round = 0; $("end").hidden = true; $("game").hidden = false; newRound(); });
+  $("btnSpeak").addEventListener("click", function () { if (target) say(L("Find all the ", "Finn alle ") + SHAPES[target].many); });
+
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem("shapes.mode", m); } catch (e) {}
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
+  }
+  document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.mode === mode) return;
+      setMode(b.dataset.mode);
+      if (!$("game").hidden) newRound();         // redraw this round at the new level
+    });
+  });
+  window.addEventListener("resize", function () { if (!$("game").hidden) layout(); });
+
+  setMode(mode === "hard" ? "hard" : "easy");
+  newRound();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First &amp; Then</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F6FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F6FF; --panel: #FFFFFF; --ink: #1F2A44; --ink-soft: #5B6684; --line: #DCE3F5;
+    --first: #1E6FE0; --first-bg: #EAF2FF; --then: #2E9E6A; --then-bg: #E6F6EE; --yellow: #FFD23F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid var(--first); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    min-height: 100dvh; display: flex; flex-direction: column; gap: 12px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1100px; margin: 0 auto;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); }
+  .mode { display: flex; background: var(--panel); border: 2px solid var(--line); border-radius: 999px; padding: 4px; flex: none; }
+  .mode button { border: 0; background: transparent; border-radius: 999px; padding: 8px 14px; min-height: 44px; font-weight: 700; font-size: .98rem; color: var(--ink-soft); }
+  .mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* ---------- the board ---------- */
+  .board { flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; min-height: 0; }
+  .arrow { align-self: center; font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--ink-soft); }
+  .panel {
+    position: relative; border-radius: 28px; border: 5px solid var(--first); background: var(--panel);
+    display: flex; flex-direction: column; overflow: hidden; min-height: 300px; padding: 0; text-align: center;
+  }
+  .panel.then { border-color: var(--then); }
+  .panel .head {
+    background: var(--first); color: #fff; font-weight: 700; letter-spacing: .02em;
+    font-size: clamp(1.6rem, 4.6vw, 2.4rem); padding: 8px 0;
+  }
+  .panel.then .head { background: var(--then); }
+  .panel .body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; }
+  .panel .pic { width: min(100%, var(--pic)); height: var(--pic); display: grid; place-items: center; }
+  .panel .pic img { width: 100%; height: 100%; object-fit: contain; }
+  .panel .pic .emo { font-size: calc(var(--pic) * .78); line-height: 1; }
+  .panel .word { font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; }
+  .panel .empty { color: var(--ink-soft); font-size: clamp(1.1rem, 3vw, 1.4rem); display: grid; gap: 10px; place-items: center; }
+  .panel .empty .plus {
+    width: 84px; height: 84px; border-radius: 50%; border: 4px dashed currentColor; display: grid; place-items: center; font-size: 46px; line-height: 1;
+  }
+  .panel.first { background: linear-gradient(var(--panel), var(--panel)); }
+  .panel.done .body::after {
+    content: "✓"; position: absolute; inset: 56px 0 0 0; display: grid; place-items: center;
+    font-size: min(40vw, 220px); color: rgba(46,158,106,.85); font-weight: 700;
+    background: rgba(255,255,255,.55);
+  }
+  .panel.now { box-shadow: 0 0 0 8px var(--yellow); }
+  .panel .badge {
+    position: absolute; top: 64px; right: 12px; background: var(--yellow); color: var(--ink);
+    font-weight: 700; border-radius: 999px; padding: 4px 12px; font-size: 1rem;
+  }
+
+  /* ---------- controls ---------- */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn {
+    min-height: 60px; padding: 10px 22px; border-radius: 999px; font-size: 1.15rem; font-weight: 700;
+    border: 3px solid var(--line); background: var(--panel);
+  }
+  .btn.say { border-color: var(--first); color: var(--first); }
+  .btn.done { background: var(--first); border-color: var(--first); color: #fff; }
+  .btn.finish { background: var(--then); border-color: var(--then); color: #fff; }
+  .btn:disabled { opacity: .35; cursor: default; }
+
+  .timer { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .timer .lbl { font-weight: 700; color: var(--ink-soft); }
+  .timer .t { min-height: 48px; min-width: 64px; border-radius: 999px; border: 2px solid var(--then); background: var(--panel); color: var(--then); font-weight: 700; }
+  .clock { width: var(--clock); height: var(--clock); }
+  .clock .rest { fill: var(--then-bg); stroke: var(--then); stroke-width: 2; }
+  .clock .left { fill: var(--then); }
+  .timeLeft { font-weight: 700; font-size: 1.1rem; color: var(--then); }
+
+  /* ---------- picker ---------- */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(31,42,68,.35); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet {
+    background: var(--panel); width: min(1000px, 100%); max-height: 88dvh; border-radius: 28px 28px 0 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px 6px; }
+  .sheet-head h2 { flex: 1; margin: 0; font-size: 1.4rem; }
+  .sheet-head h2 .tag { color: #fff; border-radius: 999px; padding: 2px 12px; margin-right: 6px; }
+  .tabs { display: flex; gap: 8px; padding: 6px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { flex: none; border: 2px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 16px; min-height: 46px; font-weight: 700; font-size: 1rem; }
+  .tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .choices { overflow-y: auto; padding: 4px 16px 20px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .choice {
+    border: 2px solid var(--line); background: var(--panel); border-radius: 20px; padding: 10px 6px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 140px;
+  }
+  .choice:hover { border-color: var(--first); }
+  .choice .pic { width: 76px; height: 76px; display: grid; place-items: center; }
+  .choice .pic img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+  .choice .pic .emo { font-size: 58px; line-height: 1; }
+  .choice .l { font-weight: 700; font-size: 1.02rem; line-height: 1.15; }
+  .choice.add { border-style: dashed; color: var(--ink-soft); }
+  .choice .del { margin-top: auto; font-size: .85rem; color: #B23A3A; background: none; border: 0; text-decoration: underline; }
+
+  .addform { padding: 6px 16px 20px; display: grid; gap: 12px; }
+  .addform label { font-weight: 700; }
+  .addform input[type=text] { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; font-size: 1.15rem; }
+  .addform .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .addform .preview { width: 90px; height: 90px; border-radius: 14px; border: 2px dashed var(--line); display: grid; place-items: center; font-size: 46px; overflow: hidden; }
+  .addform .preview img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* show mode: hide grown-up controls */
+  body.show .edit-only { display: none !important; }
+
+  @media (max-width: 720px), (orientation: portrait) {
+    .board { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    .panel { min-height: 200px; }
+  }
+  @media (max-width: 480px) {
+    .round { width: 48px; height: 48px; font-size: 22px; }
+    .top h1 { display: none; }
+    .btn { min-height: 54px; padding: 8px 16px; font-size: 1.05rem; }
+  }
+  @media (max-width: 480px) { .top { gap: 8px; } .mode button { padding: 6px 9px; font-size: .85rem; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="index.html" aria-label="Back to home">🏠</a>
+    <h1 data-no="Først og så">First &amp; Then</h1>
+    <div class="mode" role="group" aria-label="Mode">
+      <button type="button" data-mode="edit" data-no="✏️ Lag">✏️ Set up</button>
+      <button type="button" data-mode="show" data-no="👀 Vis Erisha">👀 Show Erisha</button>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <button type="button" class="panel first" id="pFirst" aria-label="First"></button>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <button type="button" class="panel then" id="pThen" aria-label="Then"></button>
+  </main>
+
+  <div class="controls">
+    <button type="button" class="btn say" id="btnSay" data-no="🔊 Si det">🔊 Say it</button>
+    <button type="button" class="btn done" id="btnDone" data-no="✓ Først er ferdig">✓ First is done</button>
+    <button type="button" class="btn finish" id="btnFinish" hidden data-no="✓ Ferdig">✓ All done</button>
+    <button type="button" class="btn edit-only" id="btnClear" data-no="↺ Tøm">↺ Clear</button>
+  </div>
+
+  <div class="timer" id="timerRow" hidden>
+    <span class="lbl" id="timerLbl"></span>
+    <span id="timerBtns">
+      <button type="button" class="t" data-min="1">1 min</button>
+      <button type="button" class="t" data-min="2">2 min</button>
+      <button type="button" class="t" data-min="5">5 min</button>
+      <button type="button" class="t" data-min="10">10 min</button>
+    </span>
+    <svg class="clock" id="clock" viewBox="0 0 100 100" hidden aria-hidden="true">
+      <circle class="rest" cx="50" cy="50" r="46"/><path class="left" id="clockLeft" d=""/>
+    </svg>
+    <span class="timeLeft" id="timeLeft" aria-live="polite"></span>
+  </div>
+</div>
+
+<!-- picker -->
+<div class="sheet-bg" id="sheetBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button type="button" class="round" id="sheetClose" aria-label="Close">✕</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="choices" id="choices"></div>
+    <form class="addform" id="addForm" hidden autocomplete="off">
+      <label for="addName" data-no="Navn på aktiviteten">Name of the activity</label>
+      <input type="text" id="addName" maxlength="30" placeholder="e.g. Swimming, Nani's house" data-ph-no="f.eks. Svømming, hos mormor">
+      <label data-no="Bilde (valgfritt — et ekte bilde virker best)">Photo (optional — a real photo works best)</label>
+      <div class="row">
+        <div class="preview" id="addPreview">📷</div>
+        <input type="file" id="addPhoto" accept="image/*">
+      </div>
+      <div class="row">
+        <button type="submit" class="btn finish" data-no="Legg til kort">Add card</button>
+        <button type="button" class="btn" id="addCancel" data-no="Avbryt">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="first-then-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var GROUPS = (window.FT_GROUPS || []).slice();
+  var $ = function (id) { return document.getElementById(id); };
+  function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  var custom = load("ft.custom", []);                 // cards added on this device
+  var board = load("ft.board", { first: null, then: null, firstDone: false });
+  var mode = load("ft.mode", "edit");
+  var picking = null, tab = null, timerEnd = 0, tick = null;
+
+  /* ---------- speech (only when tapped) ---------- */
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(t) {
+    if (!synth) return; synth.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    var v = (synth.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+    if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
+    u.rate = rate; synth.speak(u);
+  }
+  function lbl(it) { return window.LANG === "no" && it.labelNo ? it.labelNo : it.label; }
+  function spoken(it) { return (window.LANG === "no" ? (it.sayNo || it.labelNo || it.label) : (it.say || it.label)).toLowerCase(); }
+  var W = { first: L("First", "Først"), then: L("Then", "Så") };
+  if (window.LANG === "no") {                      // Norsk group names
+    GROUPS.forEach(function (g) { if (g.titleNo) g.title = g.titleNo; });
+    var ph = document.getElementById("addName"); if (ph && ph.dataset.phNo) ph.placeholder = ph.dataset.phNo;
+  }
+
+  function picHTML(it) {
+    if (it.img) return '<img src="' + it.img + '" alt="" data-emoji="' + (it.emoji || "") + '">';
+    return '<span class="emo">' + (it.emoji || "⭐") + '</span>';
+  }
+  function fixBroken(root) {
+    root.querySelectorAll("img[data-emoji]").forEach(function (im) {
+      im.onerror = function () { var s = document.createElement("span"); s.className = "emo"; s.textContent = im.dataset.emoji || "⭐"; im.replaceWith(s); };
+    });
+  }
+
+  /* ---------- draw the board ---------- */
+  function drawPanel(el, which) {
+    var it = board[which], isFirst = which === "first";
+    var head = '<div class="head">' + (isFirst ? W.first : W.then) + '</div>';
+    var body;
+    if (it) {
+      body = '<div class="body"><div class="pic">' + picHTML(it) + '</div><div class="word">' + lbl(it) + '</div></div>';
+    } else {
+      body = '<div class="body"><div class="empty" style="color:var(--' + (isFirst ? "first" : "then") + ')">' +
+             '<span class="plus">+</span><span>' + (mode === "edit" ? L("Tap to choose", "Trykk for å velge") : "") + '</span></div></div>';
+    }
+    el.innerHTML = head + body;
+    fixBroken(el);
+    el.setAttribute("aria-label", (isFirst ? W.first : W.then) + ": " + (it ? lbl(it) : L("empty, tap to choose", "tom, trykk for å velge")));
+  }
+  function render() {
+    drawPanel($("pFirst"), "first");
+    drawPanel($("pThen"), "then");
+    var both = board.first && board.then;
+    $("pFirst").classList.toggle("done", !!board.firstDone);
+    $("pThen").classList.toggle("now", !!board.firstDone && !!board.then);
+    var badge = $("pThen").querySelector(".badge"); if (badge) badge.remove();
+    if (board.firstDone && board.then) {
+      var b = document.createElement("span"); b.className = "badge"; b.textContent = L("Now!", "Nå!"); $("pThen").appendChild(b);
+    }
+    $("btnSay").disabled = !board.first && !board.then;
+    $("btnDone").hidden = !!board.firstDone;
+    $("btnDone").disabled = !both;
+    $("btnFinish").hidden = !board.firstDone;
+    $("timerRow").hidden = !board.firstDone;
+    document.body.classList.toggle("show", mode === "show");
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+    var size = Math.min(window.innerHeight * (window.innerWidth > window.innerHeight && window.innerWidth > 720 ? 0.36 : 0.17), 300);
+    document.documentElement.style.setProperty("--pic", Math.round(size) + "px");
+    document.documentElement.style.setProperty("--clock", window.innerWidth < 480 ? "44px" : "56px");
+    save("ft.board", board);
+  }
+
+  /* ---------- panels: grown-up picks, Erisha hears ---------- */
+  ["first", "then"].forEach(function (which) {
+    $(which === "first" ? "pFirst" : "pThen").addEventListener("click", function () {
+      var it = board[which];
+      if (mode === "show") { if (it) say((which === "first" ? W.first : W.then) + " " + spoken(it)); return; }
+      openPicker(which);
+    });
+  });
+
+  $("btnSay").addEventListener("click", function () {
+    var f = board.first, t = board.then;
+    if (board.firstDone && t) say(L("First is done. Now ", "Først er ferdig. Nå ") + spoken(t) + "!");
+    else say((f ? W.first + " " + spoken(f) + ". " : "") + (t ? W.then + " " + spoken(t) + "." : ""));
+  });
+  $("btnDone").addEventListener("click", function () {
+    board.firstDone = true; render();
+    say(L("Good job! Now ", "Bra jobba! Nå ") + spoken(board.then) + "!");
+  });
+  $("btnFinish").addEventListener("click", function () {
+    stopTimer();
+    board.firstDone = false; render();
+    say(L("All done.", "Ferdig."));
+  });
+  $("btnClear").addEventListener("click", function () {
+    stopTimer(); board = { first: null, then: null, firstDone: false }; render();
+  });
+  document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () { mode = b.dataset.mode; save("ft.mode", mode); render(); });
+  });
+
+  /* ---------- visual timer for the "Then" time (no alarm sound) ---------- */
+  document.querySelectorAll("#timerBtns .t").forEach(function (b) {
+    b.addEventListener("click", function () { startTimer(Number(b.dataset.min)); });
+  });
+  function startTimer(min) {
+    stopTimer();
+    var total = min * 60000; timerEnd = Date.now() + total;
+    $("timerBtns").hidden = true; $("clock").removeAttribute("hidden"); $("timerLbl").textContent = board.then ? lbl(board.then) + ":" : L("Time:", "Tid:");
+    tick = setInterval(function () { drawClock(total); }, 250); drawClock(total);
+  }
+  function drawClock(total) {
+    var left = Math.max(0, timerEnd - Date.now()), f = left / total;
+    var a = f * 2 * Math.PI, x = 50 + 46 * Math.sin(a), y = 50 - 46 * Math.cos(a);
+    $("clockLeft").setAttribute("d", f <= 0 ? "" : f >= 0.9999 ? "M50 4 A46 46 0 1 1 49.99 4 Z" :
+      "M50 50 L50 4 A46 46 0 " + (f > 0.5 ? 1 : 0) + " 1 " + x.toFixed(2) + " " + y.toFixed(2) + " Z");
+    var s = Math.ceil(left / 1000);
+    $("timeLeft").textContent = left > 0 ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : L("Time's up 🌟", "Tiden er ute 🌟");
+    if (left <= 0) { clearInterval(tick); tick = null; }
+  }
+  function stopTimer() {
+    clearInterval(tick); tick = null; timerEnd = 0;
+    $("timerBtns").hidden = false; $("clock").setAttribute("hidden", ""); $("timeLeft").textContent = ""; $("timerLbl").textContent = L("Timer for Then:", "Tidtaker for Så:");
+  }
+
+  /* ---------- the card picker ---------- */
+  function allGroups() {
+    var g = GROUPS.slice();
+    g.push({ id: "mine", title: L("My cards", "Mine kort"), icon: "📷", items: custom });
+    return g;
+  }
+  function openPicker(which) {
+    picking = which;
+    var isFirst = which === "first";
+    $("sheetTitle").innerHTML = '<span class="tag" style="background:var(--' + (isFirst ? "first" : "then") + ')">' + (isFirst ? W.first : W.then) + '</span> ' + L("Choose a card", "Velg et kort");
+    tab = isFirst ? "routine" : "fun";          // First = the task, Then = the reward
+    $("addForm").hidden = true; $("choices").hidden = false; $("tabs").hidden = false;
+    drawTabs(); drawChoices();
+    $("sheetBg").hidden = false;
+  }
+  function closePicker() { $("sheetBg").hidden = true; picking = null; }
+  function drawTabs() {
+    var t = $("tabs"); t.innerHTML = "";
+    allGroups().forEach(function (g) {
+      var b = document.createElement("button"); b.type = "button";
+      b.textContent = g.icon + " " + g.title; b.setAttribute("aria-pressed", String(g.id === tab));
+      b.addEventListener("click", function () { tab = g.id; drawTabs(); drawChoices(); });
+      t.appendChild(b);
+    });
+  }
+  function drawChoices() {
+    var box = $("choices"); box.innerHTML = "";
+    var g = allGroups().filter(function (x) { return x.id === tab; })[0];
+    g.items.forEach(function (it, idx) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "choice";
+      b.innerHTML = '<span class="pic">' + picHTML(it) + '</span><span class="l">' + lbl(it) + '</span>';
+      fixBroken(b);
+      b.addEventListener("click", function (e) {
+        if (e.target.classList.contains("del")) return;
+        board[picking] = it; board.firstDone = false; stopTimer(); closePicker(); render();
+      });
+      if (g.id === "mine") {
+        var d = document.createElement("span"); d.className = "del"; d.textContent = L("remove", "fjern"); d.setAttribute("role", "button");
+        d.addEventListener("click", function (e) { e.stopPropagation(); custom.splice(idx, 1); save("ft.custom", custom); drawChoices(); });
+        b.appendChild(d);
+      }
+      box.appendChild(b);
+    });
+    if (g.id === "mine") {
+      var add = document.createElement("button"); add.type = "button"; add.className = "choice add";
+      add.innerHTML = '<span class="pic"><span class="emo">➕</span></span><span class="l">' + L("Add my own", "Lag mitt eget") + '</span>';
+      add.addEventListener("click", openAdd);
+      box.appendChild(add);
+    }
+  }
+  $("sheetClose").addEventListener("click", closePicker);
+  $("sheetBg").addEventListener("click", function (e) { if (e.target === $("sheetBg")) closePicker(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("sheetBg").hidden) closePicker(); });
+
+  /* ---------- add my own card (photo is shrunk and kept on this device) ---------- */
+  var photoData = null;
+  function openAdd() {
+    photoData = null; $("addName").value = ""; $("addPhoto").value = ""; $("addPreview").innerHTML = "📷";
+    $("choices").hidden = true; $("tabs").hidden = true; $("addForm").hidden = false;
+    setTimeout(function () { $("addName").focus(); }, 50);
+  }
+  $("addCancel").addEventListener("click", function () { $("addForm").hidden = true; $("choices").hidden = false; $("tabs").hidden = false; });
+  $("addPhoto").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var s = 240, c = document.createElement("canvas"); c.width = s; c.height = s;
+        var k = Math.max(s / im.width, s / im.height), w = im.width * k, h = im.height * k;
+        c.getContext("2d").drawImage(im, (s - w) / 2, (s - h) / 2, w, h);
+        photoData = c.toDataURL("image/jpeg", 0.8);
+        $("addPreview").innerHTML = '<img src="' + photoData + '" alt="">';
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+  $("addForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("addName").value.trim(); if (!name) { $("addName").focus(); return; }
+    var card = { label: name, emoji: "⭐" }; if (photoData) card.img = photoData;
+    custom.push(card);
+    if (!save("ft.custom", custom)) { custom.pop(); alert(L("This device is out of space for more photos. Try removing a card.", "Det er ikke plass til flere bilder. Prøv å fjerne et kort.")); return; }
+    board[picking] = card; board.firstDone = false; closePicker(); render();
+  });
+
+  // cards saved before translations existed: pick up their Norsk names
+  ["first", "then"].forEach(function (w) {
+    var c = board[w]; if (!c || c.labelNo) return;
+    GROUPS.forEach(function (g) { g.items.forEach(function (x) { if (x.label === c.label && !c.img === !x.img) board[w] = x; }); });
+  });
+  $("timerLbl").textContent = L("Timer for Then:", "Tidtaker for Så:");
+  window.addEventListener("resize", render);
+  render();
+})();
+</script>
+</body>
+</html>

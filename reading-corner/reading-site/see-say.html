@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>See &amp; Say</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F6FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F3F6FF; --panel: #FFFFFF; --ink: #1F2A44; --ink-soft: #5B6684; --line: #DCE3F5; --blue: #1E6FE0; --yellow: #FFD23F; --c: #E0242E; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); overflow: hidden;
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1200px; margin: 0 auto;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .chip { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); padding: 0; }
+  .chip[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--ink); }
+
+  .board { position: relative; flex: 1; min-height: 0; touch-action: none; }
+
+  /* the sentence card, like the flip book */
+  .sentence {
+    position: absolute; background: var(--panel); border: 3px solid var(--ink); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .3em .45em;
+    padding: 18px 20px; font-size: var(--fs); line-height: 1.1; text-align: center;
+  }
+  .sentence .w { font-weight: 400; }
+  .sentence .colour { font-weight: 700; color: var(--c); font-family: "Arial Black", "Andika", sans-serif; font-size: 1.35em; }
+  .slot-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+  .slot {
+    width: var(--slot); height: var(--slot); border: 4px dashed #9AA6C2; border-radius: 14px;
+    display: grid; place-items: center; background: #FAFBFF;
+  }
+  .slot.hot { border-color: var(--c); background: #FFF7F7; }
+  .slot.filled { border-style: solid; border-color: var(--c); }
+  .slot img, .slot .emo { width: 86%; height: 86%; object-fit: contain; display: grid; place-items: center; }
+  .slot .emo { font-size: calc(var(--slot) * .66); line-height: 1; }
+  .slot .fade { transition: opacity .6s ease; }
+  .slot .fade.out { opacity: 0; }
+  .name { min-height: 1.2em; font-size: .62em; }
+
+  /* the things to drag */
+  .item {
+    position: absolute; left: 0; top: 0; width: var(--sz); height: calc(var(--sz) + 28px);
+    border: 0; background: transparent; padding: 0; touch-action: none; cursor: grab;
+    display: flex; flex-direction: column; align-items: center; will-change: transform;
+  }
+  .item .pic { width: var(--sz); height: var(--sz); display: grid; place-items: center; }
+  .item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 4px 0 rgba(0,0,0,.10)); }
+  .item .emo { font-size: calc(var(--sz) * .8); line-height: 1; pointer-events: none; }
+  .item .lbl { font-size: 1.05rem; color: var(--ink-soft); pointer-events: none; }
+  .item.dragging { cursor: grabbing; z-index: 5; }
+  .item.glide { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+
+  .bottom { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 68px; }
+  .feedback { margin: 0; text-align: center; font-weight: 700; font-size: clamp(1.1rem, 3.2vw, 1.4rem); color: var(--ink-soft); }
+  .next { min-width: 200px; min-height: 64px; border-radius: 999px; border: 0; background: var(--blue); color: #fff; font-size: 1.3rem; font-weight: 700; }
+
+  .spark { position: fixed; pointer-events: none; font-size: 28px; line-height: 1; animation: fly .9s ease-out forwards; z-index: 9; }
+  @keyframes fly {
+    0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .item.glide { transition-duration: .15s; } .spark { animation-duration: .4s; } }
+  @media (max-width: 480px) {
+    .round { width: 48px; height: 48px; font-size: 22px; }
+    .chip { width: 30px; height: 30px; }
+    .top h1 { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="see-say-folder.html" aria-label="Back to See &amp; Say">↩</a>
+    <h1 data-no="Morsom lek">Fun game</h1>
+    <div class="chips" id="chips" role="group" aria-label="Colours"></div>
+    <button type="button" class="round" id="btnSpeak" aria-label="Read the sentence">🔊</button>
+  </header>
+
+  <main class="board" id="board" aria-label="Drag a picture into the empty box">
+    <div class="sentence" id="sentence">
+      <span class="w" data-no="Jeg ser">I see</span><span class="w" id="article">a</span>
+      <span class="colour" id="colourWord"></span>
+      <span class="slot-wrap"><span class="slot" id="slot" aria-label="Empty box"></span><span class="name" id="slotName"></span></span>
+    </div>
+  </main>
+
+  <div class="bottom">
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <button type="button" class="next" id="next" hidden data-no="Neste farge ▶">Next colour ▶</button>
+  </div>
+</div>
+
+<script src="see-say-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PAGES = window.SEE_SAY || [];
+  var SHOW_MS = 4500;                          // how long a picture stays in the box
+  var $ = function (id) { return document.getElementById(id); };
+  var page = 0, items = [], current = null, timer = null, size = 100;
+
+  /* ---------- speech (only after she drags or taps) ---------- */
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(t) {
+    if (!synth) return; synth.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    var v = (synth.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+    if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
+    u.rate = rate; synth.speak(u);
+  }
+  function article(word) { return /^[aeiou]/i.test(word) ? "an" : "a"; }
+  var NO = window.LANG === "no";
+  /* the words of "I see a red apple" / "Jeg ser et rødt eple" (Norsk changes with en/et) */
+  function art(p, d) { return NO ? (d && d.et ? "et" : "en") : article(p.colour); }
+  function colWord(p, d) { return NO ? (d && d.et ? p.noT : p.no) : p.colour; }
+  function nameOf(d) { return NO && d.nameNo ? d.nameNo : d.name; }
+  function sentenceFor(p, d) { return L("I see ", "Jeg ser ") + art(p, d) + " " + colWord(p, d) + (d ? " " + nameOf(d) + "." : "..."); }
+  function showWords(p, d) { $("article").textContent = art(p, d); $("colourWord").textContent = colWord(p, d); }
+
+  function pictureHTML(it) {
+    return it.img ? '<img src="' + it.img + '" alt="" draggable="false" data-emoji="' + (it.emoji || "") + '">'
+                  : '<span class="emo">' + (it.emoji || "🖼️") + '</span>';
+  }
+  function fixBroken(root) {   // picture missing → show its emoji
+    root.querySelectorAll("img[data-emoji]").forEach(function (im) {
+      im.onerror = function () { var s = document.createElement("span"); s.className = "emo"; s.textContent = im.dataset.emoji || "🖼️"; im.replaceWith(s); };
+    });
+  }
+
+  /* ---------- colour chips ---------- */
+  PAGES.forEach(function (p, k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.style.background = p.hex;
+    b.setAttribute("aria-label", NO ? p.no : p.colour);
+    b.addEventListener("click", function () { load(k); });
+    $("chips").appendChild(b);
+  });
+
+  /* ---------- load a colour page ---------- */
+  function load(k) {
+    page = (k + PAGES.length) % PAGES.length;
+    var p = PAGES[page];
+    clearTimeout(timer); current = null;
+    document.documentElement.style.setProperty("--c", p.hex);
+    showWords(p, null);
+    $("slot").innerHTML = ""; $("slot").className = "slot"; $("slotName").textContent = "";
+    $("feedback").textContent = ""; $("next").hidden = true;
+    document.querySelectorAll(".chip").forEach(function (c, i) { c.setAttribute("aria-pressed", String(i === page)); });
+
+    items.forEach(function (it) { it.el.remove(); });
+    items = p.items.map(function (data) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "item";
+      b.innerHTML = '<span class="pic">' + pictureHTML(data) + '</span><span class="lbl">' + nameOf(data) + '</span>';
+      b.setAttribute("aria-label", nameOf(data));
+      fixBroken(b);
+      $("board").appendChild(b);
+      var it = { el: b, data: data, x: 0, y: 0, home: { x: 0, y: 0 }, used: false };
+      wire(it);
+      return it;
+    });
+    layout();
+  }
+
+  /* ---------- layout: sentence in the middle, pictures around it ---------- */
+  function layout() {
+    var b = $("board").getBoundingClientRect(), W = b.width, H = b.height, s = $("sentence");
+    var wide = W > H * 1.1;
+    var spots = [], n = items.length;
+    if (wide) {
+      var sw = W * 0.5, sh = Math.min(H * 0.46, 300);
+      s.style.cssText = "left:" + (W - sw) / 2 + "px;top:" + (H - sh) / 2 + "px;width:" + sw + "px;height:" + sh + "px";
+      $("board").style.setProperty("--fs", Math.round(Math.min(sh * 0.2, sw * 0.075)) + "px");
+      $("board").style.setProperty("--slot", Math.round(sh * 0.55) + "px");
+      var colW = (W - sw) / 2, perSide = Math.ceil(n / 2);
+      size = Math.floor(Math.min(colW * 0.7, (H / perSide) - 40, 150));
+      for (var k = 0; k < n; k++) {
+        var left = k % 2 === 0, row = Math.floor(k / 2), rows = left ? Math.ceil(n / 2) : Math.floor(n / 2);
+        var cy = (H / rows) * (row + 0.5);
+        spots.push({ x: (left ? colW / 2 : W - colW / 2) - size / 2, y: cy - (size + 28) / 2 });
+      }
+    } else {
+      var sw2 = W, sh2 = Math.min(H * 0.32, 260);
+      s.style.cssText = "left:0;top:" + (H - sh2) / 2 + "px;width:" + sw2 + "px;height:" + sh2 + "px";
+      $("board").style.setProperty("--fs", Math.round(Math.min(sh2 * 0.17, sw2 * 0.075)) + "px");
+      $("board").style.setProperty("--slot", Math.round(sh2 * 0.5) + "px");
+      var band = (H - sh2) / 2, perRow = Math.ceil(n / 2);
+      size = Math.floor(Math.min(W / perRow * 0.72, band - 46, 130));
+      for (var j = 0; j < n; j++) {
+        var top = j % 2 === 0, idx = Math.floor(j / 2), cnt = top ? Math.ceil(n / 2) : Math.floor(n / 2);
+        var cx = (W / cnt) * (idx + 0.5);
+        spots.push({ x: cx - size / 2, y: (top ? band / 2 : H - band / 2) - (size + 28) / 2 });
+      }
+    }
+    $("board").style.setProperty("--sz", size + "px");
+    items.forEach(function (it, k) {
+      it.home = { x: Math.round(spots[k].x), y: Math.round(spots[k].y) };
+      if (!it.dragging) { it.x = it.home.x; it.y = it.home.y; place(it, false); }
+    });
+  }
+  function place(it, glide) {
+    it.el.classList.toggle("glide", !!glide);
+    it.el.style.transform = "translate(" + it.x + "px," + it.y + "px)";
+  }
+
+  /* ---------- drag into the box (or tap) ---------- */
+  function overSlot(it) {
+    var b = $("board").getBoundingClientRect(), r = $("slot").getBoundingClientRect();
+    var cx = b.left + it.x + size / 2, cy = b.top + it.y + size / 2, pad = 30;
+    return cx > r.left - pad && cx < r.right + pad && cy > r.top - pad && cy < r.bottom + pad;
+  }
+  function wire(it) {
+    var s = null, el = it.el;
+    el.addEventListener("pointerdown", function (e) {
+      if (it.used) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      s = { px: e.clientX, py: e.clientY, x: it.x, y: it.y, moved: false }; it.dragging = true;
+      el.classList.add("dragging"); el.classList.remove("glide");
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!s) return;
+      var dx = e.clientX - s.px, dy = e.clientY - s.py;
+      if (Math.abs(dx) + Math.abs(dy) > 8) s.moved = true;
+      it.x = s.x + dx; it.y = s.y + dy; place(it, false);
+      $("slot").classList.toggle("hot", overSlot(it));
+    });
+    function end() {
+      if (!s) return;
+      var moved = s.moved; s = null; it.dragging = false;
+      el.classList.remove("dragging"); $("slot").classList.remove("hot");
+      if (!moved || overSlot(it)) drop(it); else goHome(it);
+    }
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", function () { s = null; it.dragging = false; el.classList.remove("dragging"); goHome(it); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(it); } });
+  }
+  function goHome(it) { it.x = it.home.x; it.y = it.home.y; place(it, true); }
+
+  function drop(it) {
+    if (it.used) return;
+    if (current) clearSlot(true);              // a new picture replaces the one in the box
+    it.used = true; current = it;
+    it.el.style.visibility = "hidden";
+    var p = PAGES[page], slot = $("slot");
+    slot.className = "slot filled";
+    slot.innerHTML = '<span class="fade">' + pictureHTML(it.data) + '</span>';
+    slot.firstChild.style.cssText = "width:100%;height:100%;display:grid;place-items:center";
+    fixBroken(slot);
+    $("slotName").textContent = nameOf(it.data) + ".";
+    showWords(p, it.data);
+    var sentence = sentenceFor(p, it.data);
+    say(sentence);
+    var r = slot.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+    timer = setTimeout(function () { clearSlot(false); }, SHOW_MS);
+  }
+
+  function clearSlot(now) {
+    clearTimeout(timer);
+    var it = current; current = null;
+    var slot = $("slot"), fade = slot.firstChild;
+    function empty() {
+      slot.innerHTML = ""; slot.className = "slot"; $("slotName").textContent = "";
+      if (!current) showWords(PAGES[page], null);
+      if (it) it.el.remove();                  // the picture is gone for good
+      if (items.every(function (x) { return x.used; }) && !current) finished();
+    }
+    if (now || !fade) { empty(); return; }
+    fade.classList.add("out"); setTimeout(empty, 600);
+  }
+
+  function finished() {
+    $("feedback").textContent = L("You saw all the " + PAGES[page].colour + " things! 🌟", "Du så alle de " + PAGES[page].noPl + " tingene! 🌟");
+    $("next").hidden = false;
+  }
+
+  function burst(x, y) {
+    var icons = ["⭐", "💖", "✨", "💙", "💛"];
+    for (var k = 0; k < 12; k++) {
+      var s = document.createElement("span"); s.className = "spark"; s.textContent = icons[k % icons.length];
+      var a = Math.PI * 2 * k / 12, d = 60 + Math.random() * 50;
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s);
+      setTimeout(function (n) { return function () { n.remove(); }; }(s), 950);
+    }
+  }
+
+  $("next").addEventListener("click", function () { if (synth) synth.cancel(); load(page + 1); });
+  $("btnSpeak").addEventListener("click", function () {
+    var p = PAGES[page];
+    say(sentenceFor(p, current ? current.data : null));
+  });
+  window.addEventListener("resize", layout);
+
+  load(0);
+})();
+</script>
+</body>
+</html>

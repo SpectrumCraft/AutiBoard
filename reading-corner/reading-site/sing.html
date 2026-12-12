@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sing Along</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDFBF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FDFBF7; --card: #FFFFFF; --sage: #A3C4BC; --sage-bg: #E7F0EE; --lav: #B8B8D1; --lav-bg: #EFEFF6;
+    --ink: #2D3142; --ink-soft: #5F6475; --line: #E6E2DA; --gold: #E9C46A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+         -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid var(--lav); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app { min-height: 100dvh; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+         padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .round { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 24px;
+           text-decoration: none; background: var(--card); border: 2px solid var(--line); padding: 0; color: var(--ink); }
+  .top h1 { flex: 1; margin: 0; text-align: center; font-size: clamp(1.2rem, 3.4vw, 1.6rem); color: var(--ink-soft); font-weight: 800; }
+  .gear { width: 40px; height: 40px; font-size: 18px; opacity: .55; }
+  .stars { font-weight: 800; color: var(--ink-soft); min-width: 56px; text-align: right; }
+
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: clamp(16px, 3vw, 28px);
+          display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.5vh, 22px); }
+  .scene { font-size: clamp(64px, 14vh, 120px); line-height: 1; }
+  .line { margin: 0; text-align: center; font-weight: 800; line-height: 1.3; font-size: clamp(1.6rem, 4.6vw, 2.6rem); max-width: 860px; }
+  .blank { display: inline-block; min-width: 3.2em; border-bottom: 5px dashed var(--lav); color: transparent; transition: color .4s; }
+  .blank.filled { color: #4E7F74; border-bottom-color: var(--sage); }
+  .rest { margin: -6px 0 0; text-align: center; font-weight: 700; color: var(--ink-soft); font-size: clamp(1.1rem, 3vw, 1.6rem); }
+
+  .btn { min-height: 64px; padding: 10px 26px; border-radius: 999px; border: 3px solid var(--sage); background: var(--card);
+         font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.35rem); display: inline-flex; align-items: center; gap: 10px; }
+  .btn.sage { background: var(--sage); color: var(--ink); }
+  .btn.lav { border-color: var(--lav); background: var(--lav-bg); }
+  .turn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px;
+          background: var(--lav-bg); border-radius: 22px; padding: 12px 18px; width: 100%; }
+  .turn p { margin: 0; font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.3rem); text-align: center; }
+
+  .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 22px); }
+  .choice { border: 3px solid var(--line); background: var(--card); border-radius: 26px; padding: 14px 8px 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 150px; transition: transform .2s, border-color .2s; }
+  .choice .e { font-size: clamp(56px, 11vh, 92px); line-height: 1; }
+  .choice .w { font-weight: 800; font-size: clamp(1.3rem, 3.6vw, 1.8rem); }
+  .choice:active { transform: scale(.97); }
+  .choice.said { border-color: var(--lav); }
+  .choice.right { border-color: var(--sage); background: var(--sage-bg); box-shadow: 0 0 0 6px rgba(163,196,188,.35); }
+  .next-row { display: flex; justify-content: center; }
+  .dots { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dots i.done { background: var(--sage); } .dots i.now { background: var(--lav); transform: scale(1.3); }
+
+  .end { text-align: center; } .end .big { font-size: clamp(80px, 18vh, 140px); line-height: 1; }
+  .end h2 { margin: 8px 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+
+  /* gentle star sparkle (no flashing) */
+  .spark { position: fixed; pointer-events: none; font-size: 28px; line-height: 1; z-index: 20; animation: rise 1.4s ease-out forwards; }
+  @keyframes rise { 0% { transform: translate(-50%,-50%) scale(.5); opacity: 0; } 20% { opacity: 1; }
+                    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .spark { animation-duration: .01s; } .blank { transition: none; } }
+
+  /* grown-up panel */
+  .panel { position: fixed; inset: 0; background: rgba(45,49,66,.35); display: grid; place-items: center; padding: 16px; z-index: 30; }
+  .sheet { background: var(--card); border-radius: 24px; width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; padding: 20px 22px; }
+  .sheet h2 { margin: 0 0 12px; font-size: 1.4rem; } .sheet h3 { margin: 18px 0 8px; font-size: 1.1rem; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-weight: 700; }
+  .seg { display: flex; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: 800; }
+  .seg button[aria-pressed="true"] { background: var(--sage); }
+  .list label { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-weight: 700; }
+  .list input[type=checkbox] { width: 22px; height: 22px; accent-color: #6F9F94; }
+  .list .del { margin-left: auto; border: 0; background: transparent; font-size: 1.1rem; }
+  .form { display: grid; gap: 8px; }
+  .form input { font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; width: 100%; }
+  .form .two { display: grid; grid-template-columns: 1fr 90px; gap: 8px; }
+  .hint { color: var(--ink-soft); font-size: .92rem; margin: 4px 0 0; }
+
+  @media (max-width: 520px) {
+    .choice { min-height: 120px; padding: 10px 4px; border-radius: 20px; }
+    .round { width: 48px; height: 48px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="games.html" aria-label="Back to Games">↩</a>
+    <h1>Sing Along</h1>
+    <span class="stars" id="stars" aria-label="Stars">⭐ 0</span>
+    <button type="button" class="round gear" id="gear" aria-label="Grown-up settings">⚙️</button>
+  </header>
+
+  <section class="card" id="game" aria-live="polite">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <p class="line" id="line"></p>
+    <p class="rest" id="rest" hidden></p>
+    <button type="button" class="btn sage" id="read">🔊 Read to Me</button>
+    <div class="turn" id="turn">
+      <p>Your turn! Say the missing word with Mom or Dad 💬</p>
+      <button type="button" class="btn lav" id="said">🎉 We Said It!</button>
+    </div>
+  </section>
+
+  <section class="choices" id="choices" aria-label="Pick the missing word"></section>
+  <div class="next-row"><button type="button" class="btn sage" id="next" hidden>Next Rhyme ▶</button></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <section class="card end" id="end" hidden>
+    <div class="big" aria-hidden="true">🌟</div>
+    <h2>We sang them all!</h2>
+    <button type="button" class="btn sage" id="again">🔁 Sing again</button>
+  </section>
+</div>
+
+<!-- grown-up panel -->
+<div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="sheet">
+    <h2 id="pTitle">Grown-up settings</h2>
+    <div class="row"><span>Sounds (chime)</span>
+      <div class="seg" id="segSound"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+    <div class="row"><span>Voice speed</span>
+      <div class="seg" id="segSpeed"><button type="button" data-v="slow">Slow</button><button type="button" data-v="normal">Normal</button></div></div>
+    <div class="row"><span>Order</span>
+      <div class="seg" id="segOrder"><button type="button" data-v="same">Same</button><button type="button" data-v="mix">Mixed</button></div></div>
+
+    <h3>Rhymes to play</h3>
+    <div class="list" id="rList"></div>
+
+    <h3>Add your own rhyme</h3>
+    <div class="form">
+      <input id="fLead" placeholder="Words before the missing word, e.g. Erisha has a little">
+      <div class="two"><input id="fAns" placeholder="Missing word, e.g. teddy"><input id="fAnsE" placeholder="🧸" maxlength="8"></div>
+      <input id="fRest" placeholder="Rest of the line (optional)">
+      <div class="two"><input id="fO1" placeholder="Other card 1, e.g. cup"><input id="fO1E" placeholder="☕" maxlength="8"></div>
+      <div class="two"><input id="fO2" placeholder="Other card 2, e.g. shoe"><input id="fO2E" placeholder="👟" maxlength="8"></div>
+      <input id="fScene" placeholder="Big picture at the top (emoji), e.g. 🌈" maxlength="8">
+      <button type="button" class="btn sage" id="fAdd">➕ Add rhyme</button>
+      <p class="hint" id="fMsg">Tip: use her favourite people, toys or characters. On iPad, press 🌐 on the keyboard to type emoji.</p>
+    </div>
+    <p style="text-align:right;margin:16px 0 0"><button type="button" class="btn" id="pClose">Done</button></p>
+  </div>
+</div>
+
+<script src="sing-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function get(k, d) { try { var v = localStorage.getItem("sing." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem("sing." + k, JSON.stringify(v)); } catch (e) {} }
+
+  var opt = { sound: get("sound", "on"), speed: get("speed", "slow"), order: get("order", "same") };
+  var custom = get("custom", []), off = get("off", {});
+  var stars = 0, list = [], i = 0, cur = null, solved = false;
+
+  /* ---------- voice: English (rhymes are English), only when tapped ---------- */
+  var synth = window.speechSynthesis;
+  function say(text, then) {
+    if (!synth || !text) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    if (window.setVoice) window.setVoice(u, "en"); else u.lang = "en-GB";
+    u.rate = opt.speed === "slow" ? 0.72 : 0.9; u.pitch = 1.05;
+    if (then) u.onend = then;
+    synth.speak(u);
+  }
+
+  /* ---------- soft chime (Web Audio, quiet sine bells) ---------- */
+  var ctx = null;
+  function chime(big) {
+    if (opt.sound !== "on") return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var notes = big ? [659, 784, 988] : [784, 988];
+      notes.forEach(function (f, k) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + k * 0.14;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1);
+      });
+    } catch (e) {}
+  }
+  function sparkle(x, y) {
+    ["⭐", "✨", "🌟", "✨", "⭐", "✨"].forEach(function (s, k) {
+      var n = document.createElement("span"); n.className = "spark"; n.textContent = s;
+      var a = (k / 6) * Math.PI * 2;
+      n.style.left = x + "px"; n.style.top = y + "px";
+      n.style.setProperty("--dx", Math.cos(a) * 80 + "px"); n.style.setProperty("--dy", Math.sin(a) * 70 - 40 + "px");
+      document.body.appendChild(n); setTimeout(function () { n.remove(); }, 1500);
+    });
+  }
+  function addStar() { stars++; $("stars").textContent = "⭐ " + stars; }
+
+  /* ---------- the rhymes ---------- */
+  function all() { return (window.SING_RHYMES || []).concat(custom); }
+  function build() {
+    list = all().filter(function (r) { return !off[r.id]; });
+    if (!list.length) list = all();
+    if (opt.order === "mix") list.sort(function () { return Math.random() - 0.5; });
+    var d = $("dots"); d.innerHTML = ""; list.forEach(function () { d.appendChild(document.createElement("i")); });
+    i = 0; show();
+  }
+
+  function show() {
+    if (synth) synth.cancel();
+    $("end").hidden = true; $("game").hidden = false; $("choices").hidden = false; $("dots").hidden = false;
+    cur = list[i]; solved = false;
+    $("scene").textContent = cur.scene || "🎵";
+    $("line").innerHTML = "";
+    $("line").appendChild(document.createTextNode(cur.lead + " "));
+    var b = document.createElement("span"); b.className = "blank"; b.id = "blank"; b.textContent = cur.answer;
+    $("line").appendChild(b);
+    $("rest").textContent = cur.rest || ""; $("rest").hidden = true;
+    $("turn").hidden = false; $("next").hidden = true;
+
+    var cards = [[cur.answer, cur.pic, true]].concat((cur.others || []).map(function (o) { return [o[0], o[1], false]; }));
+    cards.sort(function () { return Math.random() - 0.5; });
+    var box = $("choices"); box.innerHTML = "";
+    cards.forEach(function (c) {
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "choice";
+      btn.innerHTML = '<span class="e" aria-hidden="true"></span><span class="w"></span>';
+      btn.querySelector(".e").textContent = c[1] || "🔹"; btn.querySelector(".w").textContent = c[0];
+      btn.addEventListener("click", function (ev) {
+        if (c[2]) {
+          if (solved) { say(cur.lead + " " + cur.answer + ". " + (cur.rest || "")); return; }
+          solved = true; btn.classList.add("right");
+          $("blank").classList.add("filled"); $("rest").hidden = !cur.rest; $("turn").hidden = true;
+          chime(true); sparkle(ev.clientX || innerWidth / 2, ev.clientY || innerHeight / 2); addStar();
+          say(cur.lead + " " + cur.answer + ". " + (cur.rest || ""));
+          $("next").hidden = false;
+          [].forEach.call($("dots").children, function (d, k) { if (k === i) d.className = "done"; });
+        } else {
+          btn.classList.add("said"); say(c[0]);           // just says the word – no buzzer, nothing "wrong"
+        }
+      });
+      box.appendChild(btn);
+    });
+    [].forEach.call($("dots").children, function (d, k) { if (d.className !== "done") d.className = k === i ? "now" : ""; });
+  }
+
+  $("read").addEventListener("click", function () { say(cur.lead + " ..."); });
+  $("said").addEventListener("click", function (ev) {
+    chime(false); sparkle(ev.clientX || innerWidth / 2, ev.clientY || innerHeight / 2); addStar();
+    say("Yay! Well done!");
+  });
+  $("next").addEventListener("click", function () {
+    if (i + 1 < list.length) { i++; show(); return; }
+    if (synth) synth.cancel();
+    $("game").hidden = true; $("choices").hidden = true; $("next").hidden = true; $("dots").hidden = true; $("end").hidden = false;
+    chime(true);
+  });
+  $("again").addEventListener("click", build);
+
+  /* ---------- grown-up panel ---------- */
+  function seg(id, key) {
+    var box = $(id);
+    function paint() { box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === opt[key])); }); }
+    box.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { opt[key] = b.dataset.v; put(key, opt[key]); paint(); if (key === "sound") chime(false); });
+    });
+    paint();
+  }
+  seg("segSound", "sound"); seg("segSpeed", "speed"); seg("segOrder", "order");
+
+  function drawList() {
+    var box = $("rList"); box.innerHTML = "";
+    all().forEach(function (r) {
+      var l = document.createElement("label");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !off[r.id];
+      cb.addEventListener("change", function () { if (cb.checked) delete off[r.id]; else off[r.id] = true; put("off", off); });
+      l.appendChild(cb);
+      l.appendChild(document.createTextNode((r.scene || "🎵") + "  " + r.lead + " … " + r.answer));
+      if (r.custom) {
+        var d = document.createElement("button"); d.type = "button"; d.className = "del"; d.textContent = "🗑️"; d.setAttribute("aria-label", "Delete");
+        d.addEventListener("click", function (e) { e.preventDefault(); custom = custom.filter(function (c) { return c.id !== r.id; }); put("custom", custom); drawList(); });
+        l.appendChild(d);
+      }
+      box.appendChild(l);
+    });
+  }
+  $("fAdd").addEventListener("click", function () {
+    var v = function (id) { return $(id).value.trim(); };
+    if (!v("fLead") || !v("fAns")) { $("fMsg").textContent = "Please fill in the words before the missing word, and the missing word."; return; }
+    var others = [[v("fO1"), v("fO1E")], [v("fO2"), v("fO2E")]].filter(function (o) { return o[0]; });
+    custom.push({ id: "c" + Date.now(), custom: true, scene: v("fScene") || "🌈", lead: v("fLead"), answer: v("fAns"),
+                  pic: v("fAnsE") || "⭐", rest: v("fRest"), others: others });
+    put("custom", custom);
+    ["fLead", "fAns", "fAnsE", "fRest", "fO1", "fO1E", "fO2", "fO2E", "fScene"].forEach(function (id) { $(id).value = ""; });
+    $("fMsg").textContent = "Added! It's at the end of the list.";
+    drawList();
+  });
+  $("gear").addEventListener("click", function () { drawList(); $("panel").hidden = false; });
+  $("pClose").addEventListener("click", function () { $("panel").hidden = true; build(); });
+  $("panel").addEventListener("click", function (e) { if (e.target === $("panel")) { $("panel").hidden = true; build(); } });
+
+  build();
+})();
+</script>
+</body>
+</html>

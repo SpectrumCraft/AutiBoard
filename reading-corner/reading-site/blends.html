@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two-Letter Blends</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F6FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F6FF;          /* soft pastel blue-white */
+    --panel: #FFFFFF;
+    --ink: #1F2A44;
+    --ink-soft: #5B6684;
+    --blue: #1E6FE0;        /* Erisha's bright blue */
+    --pink: #E8407F;        /* Erisha's pink */
+    --yellow: #FFD23F;      /* Erisha's yellow */
+    --line: #DCE3F5;
+    --radius: 28px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* top bar */
+  .top { display: flex; align-items: center; gap: 12px; }
+  .home {
+    width: 60px; height: 60px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 28px;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .top h1 { flex: 1; margin: 0; text-align: center; font-size: clamp(1.2rem, 3.6vw, 1.7rem); color: var(--ink-soft); }
+  .count { width: 60px; text-align: center; font-weight: 700; color: var(--ink-soft); font-size: 1.05rem; }
+
+  /* play area */
+  .board { position: relative; flex: 1; min-height: 0; touch-action: none; }
+  .card {
+    position: absolute; left: 0; top: 0;
+    width: var(--size); height: var(--size);
+    display: grid; place-items: center;
+    font-size: calc(var(--size) * 0.62); font-weight: 700; line-height: 1;
+    color: #fff; border-radius: var(--radius); border: 0;
+    box-shadow: 0 6px 0 rgba(0,0,0,.12);
+    touch-action: none; cursor: grab;
+    will-change: transform;
+  }
+  .card.c0 { background: var(--blue); }
+  .card.c1 { background: var(--pink); }
+  .card.dragging { cursor: grabbing; box-shadow: 0 12px 0 rgba(0,0,0,.14); z-index: 3; }
+  .card.glide { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .card.joined { box-shadow: 0 0 0 8px var(--yellow), 0 6px 0 rgba(0,0,0,.12); }
+  .card.joined.c0 { border-radius: var(--radius) 0 0 var(--radius); }
+  .card.joined.c1 { border-radius: 0 var(--radius) var(--radius) 0; }
+
+  .hint, .result {
+    position: absolute; left: 0; right: 0; text-align: center; pointer-events: none;
+  }
+  .hint { bottom: 6%; font-size: clamp(1.1rem, 3.4vw, 1.5rem); color: var(--ink-soft); }
+  .result { bottom: 4%; font-size: clamp(2.6rem, 9vw, 4.4rem); font-weight: 700; letter-spacing: .02em; }
+  .result .l0 { color: var(--blue); }
+  .result .l1 { color: var(--pink); }
+
+  /* star / heart burst */
+  .spark {
+    position: absolute; pointer-events: none; font-size: 34px; line-height: 1;
+    animation: fly .95s ease-out forwards;
+  }
+  @keyframes fly {
+    0%   { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+  }
+
+  /* bottom controls */
+  .controls { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .row { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+  .nav {
+    width: 88px; height: 76px; flex: none; border-radius: 24px; font-size: 32px;
+    background: var(--panel); border: 3px solid var(--blue); color: var(--blue);
+  }
+  .nav.next { background: var(--blue); color: #fff; }
+  .nav:disabled { opacity: .3; cursor: default; }
+  .pair {
+    min-width: 120px; text-align: center; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700;
+  }
+  .pair .l0 { color: var(--blue); } .pair .l1 { color: var(--pink); }
+  .dots { display: flex; gap: 8px; justify-content: center; }
+  .dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+  .dots span.now { background: var(--pink); }
+  .dots span.done { background: var(--yellow); }
+  .big {
+    min-height: 64px; padding: 10px 26px; border-radius: 999px; font-size: 1.25rem; font-weight: 700;
+    border: 3px solid var(--line); background: var(--panel);
+  }
+  .big.celebrate { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card.glide { transition-duration: .2s; }
+    .spark { animation-duration: .5s; }
+  }
+  @media (max-width: 480px) {
+    .nav { width: 72px; height: 64px; font-size: 26px; }
+    .big { min-height: 56px; padding: 8px 18px; font-size: 1.1rem; }
+    .home { width: 52px; height: 52px; font-size: 24px; }
+    .count { width: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="home" href="index.html" aria-label="Back to all stories">🏠</a>
+    <h1 data-no="Bokstavlyder">Two-Letter Blends</h1>
+    <div class="count" id="count" aria-live="polite">1/10</div>
+  </header>
+
+  <main class="board" id="board" aria-label="Drag the two letters together">
+    <button type="button" class="card c0" id="card0" aria-label="Letter"></button>
+    <button type="button" class="card c1" id="card1" aria-label="Letter"></button>
+    <div class="hint" id="hint" data-no="👉 Skyv bokstavene sammen 👈">👉 Push the letters together 👈</div>
+    <div class="result" id="result" hidden></div>
+  </main>
+
+  <footer class="controls">
+    <div class="row">
+      <button type="button" class="nav" id="prev" aria-label="Previous pair">◀</button>
+      <div class="pair" id="pairLabel"></div>
+      <button type="button" class="nav next" id="next" aria-label="Next pair">▶</button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="row">
+      <button type="button" class="big" id="again" data-no="↺ Igjen">↺ Again</button>
+      <button type="button" class="big celebrate" id="celebrate" data-no="🎉 Feire">🎉 Celebrate</button>
+    </div>
+  </footer>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- the letter pairs ----------
+     word   = what is shown
+     parts  = how each letter sound is stretched when spoken
+     say    = the blended word, spoken at the end                    */
+  var PAIRS = [
+    { word: "am", parts: ["aah", "mmmm"], say: "am" },   // a-mmm
+    { word: "an", parts: ["aah", "nnnn"], say: "an" },   // a-nnn
+    { word: "at", parts: ["aah", "t"],    say: "at" },   // a-t (t is a stop sound)
+    { word: "in", parts: ["ih",  "nnnn"], say: "in" },   // i-nnn
+    { word: "is", parts: ["ih",  "ssss"], say: "is" },   // i-sss
+    { word: "it", parts: ["ih",  "t"],    say: "it" },   // i-t
+    { word: "on", parts: ["aw",  "nnnn"], say: "on" },   // o-nnn
+    { word: "ma", parts: ["mmmm", "aah"], say: "ma" },   // mmm-aaa
+    { word: "sa", parts: ["ssss", "aah"], say: "sa" },   // sss-aaa
+    { word: "no", parts: ["nnnn", "oh"],  say: "no" }    // nnn-ooo
+  ];
+  var NAME = "Erisha";
+
+  var board = document.getElementById("board");
+  var cards = [document.getElementById("card0"), document.getElementById("card1")];
+  var hint = document.getElementById("hint");
+  var result = document.getElementById("result");
+  var idx = 0, joined = false, size = 160;
+  var pos = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
+  var doneSet = {};
+
+  /* ---------- speech (built into the browser, free) ---------- */
+  var synth = window.speechSynthesis;
+  var rate = 0.75;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function voice() {
+    if (!synth) return null;
+    var v = synth.getVoices() || [];
+    return v.filter(function (x) { return /en[-_]IN/i.test(x.lang); })[0] ||
+           v.filter(function (x) { return /^en/i.test(x.lang); })[0] || null;
+  }
+  function say(list) {             // list of [text, rateFactor]
+    if (!synth) return;
+    synth.cancel();
+    var vo = voice();
+    list.forEach(function (it) {
+      var u = new SpeechSynthesisUtterance(it[0]);
+      if (window.LANG === "no" && window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (vo) u.voice = vo; }
+      u.rate = Math.max(0.4, rate * (it[1] || 1)); u.pitch = 1.1;
+      synth.speak(u);
+    });
+  }
+  function sayBlend(p) {
+    var parts = window.LANG === "no" ? noParts(p) : p.parts;
+    say([[parts[0], 0.7], [parts[1], 0.7], [cap(p.say) + "!", 1]]);
+  }
+  /* Norsk letter sounds: a = "aaa", i = "iii", o = "ooo", m/n/s held, t short */
+  function noParts(p) {
+    var S = { a: "aaa", i: "iii", o: "ooo", m: "mmm", n: "nnn", s: "sss", t: "t" };
+    return [S[p.word.charAt(0)] || p.parts[0], S[p.word.charAt(1)] || p.parts[1]];
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- layout ---------- */
+  function measure() {
+    var b = board.getBoundingClientRect();
+    size = Math.round(Math.min(b.width * 0.34, b.height * 0.55, 240));
+    board.style.setProperty("--size", size + "px");
+    return b;
+  }
+  function place(i, glide) {
+    cards[i].classList.toggle("glide", !!glide);
+    cards[i].style.transform = "translate(" + pos[i].x + "px," + pos[i].y + "px)";
+  }
+  function startPositions() {
+    var b = measure();
+    var y = Math.max(0, (b.height - size) / 2 - b.height * 0.06);
+    pos[0] = { x: Math.round(b.width * 0.18 - size / 2 + size * 0.2), y: y };
+    pos[1] = { x: Math.round(b.width * 0.82 - size / 2 - size * 0.2), y: y };
+    if (pos[1].x - pos[0].x < size * 1.6) {           // narrow screens: keep a clear gap
+      pos[0].x = Math.max(4, b.width / 2 - size * 1.45);
+      pos[1].x = Math.min(b.width - size - 4, b.width / 2 + size * 0.45);
+    }
+    place(0, false); place(1, false);
+  }
+
+  function load(i) {
+    idx = (i + PAIRS.length) % PAIRS.length;
+    var p = PAIRS[idx];
+    joined = false;
+    cards.forEach(function (c, k) {
+      c.textContent = p.word.charAt(k).toUpperCase();
+      c.setAttribute("aria-label", "Letter " + p.word.charAt(k).toUpperCase() + ". Tap to hear it, or drag it to the other letter.");
+      c.classList.remove("joined");
+    });
+    hint.hidden = false; result.hidden = true;
+    document.getElementById("pairLabel").innerHTML =
+      '<span class="l0">' + p.word.charAt(0) + '</span><span class="l1">' + p.word.charAt(1) + '</span>';
+    document.getElementById("count").textContent = (idx + 1) + "/" + PAIRS.length;
+    var d = document.getElementById("dots"); d.innerHTML = "";
+    PAIRS.forEach(function (_, k) {
+      var s = document.createElement("span");
+      s.className = k === idx ? "now" : doneSet[k] ? "done" : "";
+      d.appendChild(s);
+    });
+    startPositions();
+  }
+
+  /* ---------- snapping ---------- */
+  function centre(i) { return { x: pos[i].x + size / 2, y: pos[i].y + size / 2 }; }
+  function closeEnough() {
+    var a = centre(0), b = centre(1);
+    return Math.hypot(a.x - b.x, a.y - b.y) < size * 1.35;
+  }
+  function snap() {
+    if (joined) return;
+    joined = true;
+    var b = board.getBoundingClientRect();
+    var mid = b.width / 2;                                // joined pair sits in the middle
+    var y = Math.min(Math.max((pos[0].y + pos[1].y) / 2, 0), b.height - size);
+    pos[0] = { x: Math.round(mid - size), y: y };      // first letter always on the left
+    pos[1] = { x: Math.round(mid), y: y };
+    place(0, true); place(1, true);
+    setTimeout(function () {
+      cards.forEach(function (c) { c.classList.add("joined"); });
+      burst(mid, y + size / 2);
+      var p = PAIRS[idx];
+      result.innerHTML = '<span class="l0">' + cap(p.word).charAt(0) + '</span><span class="l1">' + p.word.charAt(1) + '</span>';
+      hint.hidden = true; result.hidden = false;
+      doneSet[idx] = true;
+      sayBlend(p);
+    }, 420);
+  }
+
+  function burst(x, y) {
+    var icons = ["⭐", "💖", "✨", "💙", "⭐", "💛"];
+    for (var k = 0; k < 14; k++) {
+      var s = document.createElement("span");
+      s.className = "spark";
+      s.textContent = icons[k % icons.length];
+      var ang = (Math.PI * 2 * k) / 14, dist = size * (0.9 + Math.random() * 0.5);
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      s.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+      board.appendChild(s);
+      setTimeout(function (n) { return function () { n.remove(); }; }(s), 1000);
+    }
+  }
+
+  /* ---------- drag (mouse, pen and touch via pointer events) ---------- */
+  cards.forEach(function (card, i) {
+    var start = null;
+    card.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      card.setPointerCapture(e.pointerId);
+      start = { px: e.clientX, py: e.clientY, x: pos[i].x, y: pos[i].y, moved: false };
+      card.classList.add("dragging"); card.classList.remove("glide");
+    });
+    card.addEventListener("pointermove", function (e) {
+      if (!start || joined) return;
+      var dx = e.clientX - start.px, dy = e.clientY - start.py;
+      if (Math.abs(dx) + Math.abs(dy) > 8) start.moved = true;
+      var b = board.getBoundingClientRect();
+      pos[i].x = Math.min(Math.max(start.x + dx, 0), b.width - size);
+      pos[i].y = Math.min(Math.max(start.y + dy, 0), b.height - size);
+      place(i, false);
+      if (closeEnough()) { card.classList.remove("dragging"); start = null; snap(); }
+    });
+    function end() {
+      if (!start) return;
+      card.classList.remove("dragging");
+      var tapped = !start.moved;
+      start = null;
+      if (tapped) {                                      // a tap: hear the sound
+        var p = PAIRS[idx];
+        if (joined) sayBlend(p); else say([[(window.LANG === "no" ? noParts(p) : p.parts)[i], 0.7]]);
+      }
+    }
+    card.addEventListener("pointerup", end);
+    card.addEventListener("pointercancel", function () { start = null; card.classList.remove("dragging"); });
+    card.addEventListener("keydown", function (e) {     // keyboard: Enter/Space joins the letters
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); snap(); }
+    });
+  });
+
+  /* ---------- buttons ---------- */
+  document.getElementById("prev").addEventListener("click", function () { if (synth) synth.cancel(); load(idx - 1); });
+  document.getElementById("next").addEventListener("click", function () { if (synth) synth.cancel(); load(idx + 1); });
+  document.getElementById("again").addEventListener("click", function () { if (synth) synth.cancel(); load(idx); });
+  document.getElementById("celebrate").addEventListener("click", function () {
+    confetti();
+    say([[L("Great job, ", "Bra jobba, ") + NAME + "!", 1]]);
+  });
+  window.addEventListener("resize", function () { load(idx); });
+
+  /* ---------- confetti (blue, pink, yellow) ---------- */
+  var cv = document.getElementById("confetti"), cx = cv.getContext("2d"), bits = [], raf = null;
+  function confetti() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    var cols = ["#1E6FE0", "#E8407F", "#FFD23F", "#7FB2FF", "#FF9CC2"];
+    var n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 40 : 120;
+    for (var k = 0; k < n; k++) {
+      bits.push({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.4,
+        w: 8 + Math.random() * 8, h: 10 + Math.random() * 10, c: cols[k % cols.length],
+        vy: 2.5 + Math.random() * 3, vx: -1.5 + Math.random() * 3, r: Math.random() * 6, vr: -.15 + Math.random() * .3 });
+    }
+    var t0 = performance.now();
+    cancelAnimationFrame(raf);
+    (function tick(t) {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      bits.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+        cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      });
+      bits = bits.filter(function (p) { return p.y < cv.height + 30; });
+      if (bits.length && t - t0 < 4000) raf = requestAnimationFrame(tick);
+      else { bits = []; cx.clearRect(0, 0, cv.width, cv.height); }
+    })(t0);
+  }
+
+  if (synth) synth.onvoiceschanged = function () {};
+  load(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colour &amp; Count</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF7FB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #FFF7FB; --panel: #FFFFFF; --ink: #1F2A44; --ink-soft: #5B6684; --line: #EADCE6; --c: #2E9E4A; --blue: #1E6FE0; --yellow: #FFD23F; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); overflow: hidden;
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 12px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1100px; margin: 0 auto;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); }
+  .progress { display: flex; align-items: center; gap: 12px; }
+  .bar { flex: 1; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--yellow); border-radius: 999px; }
+  .step { font-weight: 700; color: var(--ink-soft); min-width: 64px; text-align: right; }
+
+  /* the row: number circle + box of outlines (like the worksheet) */
+  .row { flex: 1; min-height: 0; display: flex; align-items: center; gap: clamp(12px, 3vw, 28px); }
+  .num {
+    flex: none; width: var(--numsz); height: var(--numsz); border-radius: 50%;
+    border: 6px solid var(--c); background: var(--panel); color: var(--c);
+    display: grid; place-items: center; font-weight: 700; font-size: calc(var(--numsz) * .62); line-height: 1;
+  }
+  .box {
+    flex: 1; align-self: stretch; border: 4px solid var(--c); border-radius: 26px; background: var(--panel);
+    display: flex; flex-direction: column; justify-content: center; gap: 2vh; padding: 12px;
+  }
+  .line5 { display: flex; justify-content: center; gap: var(--gap); }
+  .obj { width: var(--osz); height: var(--osz); padding: 0; border: 0; background: transparent; position: relative; touch-action: manipulation; }
+  .obj svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .obj .tag {
+    position: absolute; right: -6px; top: -6px; min-width: 28px; height: 28px; border-radius: 999px;
+    background: var(--c); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .95rem; padding: 0 6px;
+  }
+  .obj.no { animation: nope .35s; }
+  @keyframes nope { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  .say { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .say p { margin: 0; font-weight: 700; font-size: clamp(1.3rem, 4vw, 1.9rem); text-align: center; }
+  .say p b { color: var(--c); }
+  .feedback { text-align: center; min-height: 1.5em; margin: 0; font-weight: 700; font-size: clamp(1.05rem, 3.2vw, 1.35rem); color: var(--ink-soft); }
+  .feedback.good { color: #2E9E6A; }
+  .feedback.stop { color: #C2410C; }
+
+  .end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+  .end .big { font-size: clamp(5rem, 20vw, 9rem); line-height: 1; }
+  .end h2 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); }
+  .end .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pill { min-height: 64px; padding: 10px 26px; border-radius: 999px; font-size: 1.25rem; font-weight: 700; border: 3px solid var(--blue); background: var(--panel); color: var(--blue); text-decoration: none; display: inline-grid; place-items: center; }
+  .pill.primary { background: var(--blue); color: #fff; }
+
+  .spark { position: fixed; pointer-events: none; font-size: 30px; line-height: 1; animation: fly .9s ease-out forwards; z-index: 9; }
+  @keyframes fly {
+    0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .obj.no { animation: none; } .spark { animation-duration: .4s; } }
+  @media (orientation: portrait) {
+    .row { flex-direction: column; align-items: stretch; }
+    .num { align-self: center; }
+  }
+  @media (max-width: 480px) { .round { width: 48px; height: 48px; font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="counting.html" aria-label="Back to Counting">↩</a>
+    <h1 data-no="Fargelegg og tell">Colour &amp; Count</h1>
+    <button type="button" class="round" id="btnSpeak" aria-label="Say what to do">🔊</button>
+  </header>
+
+  <div id="game" style="display:contents">
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+      <div class="step" id="step" aria-live="polite">1 / 10</div>
+    </div>
+    <div class="say"><p id="ask"></p></div>
+    <main class="row" id="row">
+      <div class="num" id="num" aria-hidden="true"></div>
+      <section class="box" id="box" aria-label="Pictures to colour"></section>
+    </main>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+  </div>
+
+  <section class="end" id="end" hidden>
+    <div class="big" aria-hidden="true">🌟</div>
+    <h2 data-no="Ferdig!">All done!</h2>
+    <div class="btns">
+      <button type="button" class="pill primary" id="again" data-no="🔁 Spill igjen">🔁 Play again</button>
+      <a class="pill" href="counting.html" data-no="↩ Telling">↩ Counting</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SLIDES = 10, NEXT_MS = 4000;
+  var $ = function (id) { return document.getElementById(id); };
+  var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  var RING = ["#2E9E4A", "#E8407F", "#F08A16", "#1E6FE0", "#7E57C2"];      // number-circle colours, like the worksheet
+
+  /* ---------- outline pictures (F = main colour, L = leaf colour) ---------- */
+  var K = 'stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  var OUT = {
+    apple: { one: "apple", many: "apples", fill: "#E53935", leaf: "#43A047", svg:
+      '<path ' + K + ' fill="F" d="M50 30 C40 22 16 22 15 46 C14 70 31 91 42 91 C46 91 48 88 50 88 C52 88 54 91 58 91 C69 91 86 70 85 46 C84 22 60 22 50 30 Z"/>' +
+      '<path ' + K + ' fill="none" d="M50 30 C50 22 51 16 55 10"/>' +
+      '<path ' + K + ' fill="L" d="M54 21 C60 11 72 10 78 14 C72 23 61 26 54 21 Z"/>' },
+    star: { one: "star", many: "stars", fill: "#FFC107", leaf: "#FFC107", svg:
+      '<path ' + K + ' fill="F" d="M50 7 L62 36 L93 38 L69 58 L77 90 L50 72 L23 90 L31 58 L7 38 L38 36 Z"/>' +
+      '<circle cx="42" cy="51" r="3" fill="#2B2B2B"/><circle cx="58" cy="51" r="3" fill="#2B2B2B"/>' +
+      '<path ' + K + ' fill="none" d="M44 59 Q50 65 56 59"/>' },
+    flower: { one: "flower", many: "flowers", fill: "#F06292", leaf: "#43A047", svg:
+      '<path ' + K + ' fill="none" d="M50 52 L50 95"/>' +
+      '<path ' + K + ' fill="L" d="M50 82 C40 70 28 72 24 78 C32 86 44 86 50 82 Z"/><path ' + K + ' fill="L" d="M50 82 C60 70 72 72 76 78 C68 86 56 86 50 82 Z"/>' +
+      '<circle ' + K + ' fill="F" cx="50" cy="16" r="12"/><circle ' + K + ' fill="F" cx="67" cy="29" r="12"/><circle ' + K + ' fill="F" cx="60" cy="48" r="12"/>' +
+      '<circle ' + K + ' fill="F" cx="40" cy="48" r="12"/><circle ' + K + ' fill="F" cx="33" cy="29" r="12"/>' +
+      '<circle ' + K + ' fill="#FFD54F" cx="50" cy="34" r="10"/>' },
+    balloon: { one: "balloon", many: "balloons", fill: "#42A5F5", leaf: "#42A5F5", svg:
+      '<ellipse ' + K + ' fill="F" cx="50" cy="38" rx="27" ry="33"/>' +
+      '<path ' + K + ' fill="F" d="M45 71 L55 71 L50 77 Z"/>' +
+      '<path ' + K + ' fill="none" d="M50 77 C43 84 57 89 50 97"/>' },
+    carrot: { one: "carrot", many: "carrots", fill: "#FB8C00", leaf: "#43A047", svg:
+      '<path ' + K + ' fill="L" d="M50 30 C42 22 38 12 42 6 C48 10 50 18 50 30 Z"/><path ' + K + ' fill="L" d="M50 30 C56 18 64 12 70 14 C68 22 60 28 50 30 Z"/><path ' + K + ' fill="L" d="M50 30 C44 22 34 18 28 20 C32 28 42 32 50 30 Z"/>' +
+      '<path ' + K + ' fill="F" d="M50 96 C40 72 33 52 36 38 C38 30 62 30 64 38 C67 52 60 72 50 96 Z"/>' +
+      '<path ' + K + ' fill="none" d="M40 50 L47 52 M56 62 L61 60 M44 72 L50 74"/>' },
+    heart: { one: "heart", many: "hearts", fill: "#E91E63", leaf: "#E91E63", svg:
+      '<path ' + K + ' fill="F" d="M50 88 C22 68 8 52 8 34 C8 20 18 12 30 12 C40 12 46 18 50 26 C54 18 60 12 70 12 C82 12 92 20 92 34 C92 52 78 68 50 88 Z"/>' },
+    fish: { one: "fish", many: "fish", fill: "#26A69A", leaf: "#26A69A", svg:
+      '<path ' + K + ' fill="F" d="M72 50 L94 32 L89 50 L94 68 Z"/>' +
+      '<path ' + K + ' fill="F" d="M10 50 C24 26 58 24 74 50 C58 76 24 74 10 50 Z"/>' +
+      '<circle cx="28" cy="46" r="3.5" fill="#2B2B2B"/><path ' + K + ' fill="none" d="M44 38 C50 46 50 54 44 62"/>' },
+    butterfly: { one: "butterfly", many: "butterflies", fill: "#AB47BC", leaf: "#AB47BC", svg:
+      '<path ' + K + ' fill="F" d="M48 46 C36 20 12 14 10 30 C8 46 30 52 48 50 Z"/><path ' + K + ' fill="F" d="M52 46 C64 20 88 14 90 30 C92 46 70 52 52 50 Z"/>' +
+      '<path ' + K + ' fill="F" d="M48 52 C32 54 18 66 26 78 C34 86 44 72 48 58 Z"/><path ' + K + ' fill="F" d="M52 52 C68 54 82 66 74 78 C66 86 56 72 52 58 Z"/>' +
+      '<path ' + K + ' fill="#5D4037" d="M50 34 C54 34 54 74 50 76 C46 74 46 34 50 34 Z"/>' +
+      '<path ' + K + ' fill="none" d="M49 34 C46 26 42 22 38 20 M51 34 C54 26 58 22 62 20"/>' }
+  };
+  var NAMES = Object.keys(OUT);
+  if (window.LANG === "no") {            // Norsk names and number words
+    var NOR = { apple: ["eple", "epler"], star: ["stjerne", "stjerner"], flower: ["blomst", "blomster"], balloon: ["ballong", "ballonger"],
+                carrot: ["gulrot", "gulrøtter"], heart: ["hjerte", "hjerter"], fish: ["fisk", "fisker"], butterfly: ["sommerfugl", "sommerfugler"] };
+    NAMES.forEach(function (n) { OUT[n].one = NOR[n][0]; OUT[n].many = NOR[n][1]; });
+    WORDS = ["null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"];
+  }
+  function svg(name, coloured) {
+    var o = OUT[name];
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+      o.svg.replace(/fill="F"/g, 'fill="' + (coloured ? o.fill : "#FFFFFF") + '"')
+           .replace(/fill="L"/g, 'fill="' + (coloured ? o.leaf : "#FFFFFF") + '"') + '</svg>';
+  }
+
+  /* ---------- sounds + speech (only after she taps) ---------- */
+  function snd(src) { var a = new Audio(src); a.preload = "auto"; a.volume = 0.7; return a; }
+  var okSound = snd("sounds/correct.mp3"), noSound = snd("sounds/wrong.mp3");
+  function play(a) { try { a.pause(); a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(t) {
+    if (!synth) return; synth.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    var v = (synth.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+    if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
+    u.rate = rate; synth.speak(u);
+  }
+
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = rnd(k + 1), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- game ---------- */
+  var slides = [], i = 0, count = 0, done = false, timer = null;
+  function newGame() {
+    var nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);   // every number once, in a random order
+    var last = null;
+    slides = nums.map(function (n, k) {
+      var o; do { o = NAMES[rnd(NAMES.length)]; } while (o === last); last = o;
+      return { n: n, obj: o, ring: RING[k % RING.length] };
+    });
+    i = 0; $("end").hidden = true; $("game").hidden = false; show();
+  }
+
+  function show() {
+    clearTimeout(timer);
+    var s = slides[i], o = OUT[s.obj];
+    count = 0; done = false; s.on = {};
+    document.documentElement.style.setProperty("--c", s.ring);
+    $("step").textContent = (i + 1) + " / " + SLIDES;
+    $("barFill").style.width = (i / SLIDES * 100) + "%";
+    $("num").textContent = s.n;
+    $("ask").innerHTML = L("Colour", "Fargelegg") + " <b>" + s.n + "</b> " + (s.n === 1 ? o.one : o.many);
+    $("feedback").textContent = ""; $("feedback").className = "feedback";
+    layout();
+  }
+
+  function layout() {
+    var s = slides[i]; if (!s) return;
+    var total = s.n <= 4 ? 5 : 10;                         // always more pictures than the number
+    var portrait = innerHeight > innerWidth;
+    var numsz = Math.round(Math.min(portrait ? innerHeight * 0.16 : innerHeight * 0.3, portrait ? innerWidth * 0.34 : innerWidth * 0.18, 200));
+    document.documentElement.style.setProperty("--numsz", numsz + "px");
+    var box = $("box");
+    box.innerHTML = "";
+    var r = box.getBoundingClientRect();
+    function fit(c) { var rw = Math.ceil(total / c); return Math.floor(Math.min((r.width - 30) / c * 0.82, (r.height - 30) / rw * 0.8, 170)); }
+    var cols = 5;                                          // rows of 5, like the worksheet…
+    if (portrait) for (var c2 = 2; c2 <= 4; c2++) if (fit(c2) > fit(cols)) cols = c2;   // …but bigger pictures on a phone
+    var rows = Math.ceil(total / cols), osz = fit(cols);
+    document.documentElement.style.setProperty("--osz", osz + "px");
+    document.documentElement.style.setProperty("--gap", Math.round(osz * 0.18) + "px");
+    var k = 0;
+    for (var row = 0; row < rows; row++) {
+      var line = document.createElement("div"); line.className = "line5";
+      for (var c = 0; c < cols && k < total; c++, k++) line.appendChild(makeObj(s, k));
+      box.appendChild(line);
+    }
+  }
+
+  function makeObj(s, k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "obj"; b.setAttribute("aria-label", OUT[s.obj].one);
+    b.dataset.k = k;
+    b.innerHTML = svg(s.obj, false);
+    if (s.on[k]) colourIn(b, s.on[k]);                       // keep colours after a screen turn
+    b.addEventListener("click", function () { tap(b); });
+    return b;
+  }
+  function colourIn(b, n) {
+    var s = slides[i];
+    b.dataset.on = "1";
+    b.innerHTML = svg(s.obj, true) + (n ? '<span class="tag">' + n + '</span>' : "");
+  }
+
+  function tap(b) {
+    var s = slides[i];
+    if (b.dataset.on) return;                               // already coloured
+    if (count >= s.n) {                                     // one too many
+      play(noSound);
+      b.classList.remove("no"); void b.offsetWidth; b.classList.add("no");
+      $("feedback").textContent = L("Only " + s.n + "! Stop at " + s.n + " ✋", "Bare " + s.n + "! Stopp på " + s.n + " ✋");
+      $("feedback").className = "feedback stop";
+      return;
+    }
+    count++;
+    s.on[b.dataset.k] = count; colourIn(b, count);
+    say(WORDS[count]);
+    if (count === s.n) {
+      done = true;
+      play(okSound);
+      var o = OUT[s.obj];
+      $("feedback").textContent = L("Yes! ", "Ja! ") + s.n + " " + (s.n === 1 ? o.one : o.many) + "! 🌟";
+      $("feedback").className = "feedback good";
+      $("barFill").style.width = ((i + 1) / SLIDES * 100) + "%";
+      var rc = $("box").getBoundingClientRect(); burst(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      timer = setTimeout(next, NEXT_MS);                     // moves on by itself after 4 seconds
+    }
+  }
+
+  function next() {
+    if (synth) synth.cancel();
+    if (i + 1 < SLIDES) { i++; show(); }
+    else { $("game").hidden = true; $("end").hidden = false; }
+  }
+
+  function burst(x, y) {
+    var icons = ["⭐", "💖", "✨", "💙", "💛"];
+    for (var k = 0; k < 14; k++) {
+      var s = document.createElement("span"); s.className = "spark"; s.textContent = icons[k % icons.length];
+      var a = Math.PI * 2 * k / 14, d = 80 + Math.random() * 60;
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s);
+      setTimeout(function (n) { return function () { n.remove(); }; }(s), 950);
+    }
+  }
+
+  $("again").addEventListener("click", newGame);
+  $("btnSpeak").addEventListener("click", function () {
+    var s = slides[i]; if (!s) return; var o = OUT[s.obj];
+    say(L("Colour ", "Fargelegg ") + WORDS[s.n] + " " + (s.n === 1 ? o.one : o.many));
+  });
+  window.addEventListener("resize", function () { if (!$("game").hidden) layout(); });
+
+  newGame();
+})();
+</script>
+</body>
+</html>

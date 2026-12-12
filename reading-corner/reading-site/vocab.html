@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocabulary</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* top bar shared by both views */
+  .v-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .v-head h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); flex: 1; }
+  .round {
+    width: 60px; height: 60px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; font-size: 28px; text-decoration: none;
+    background: var(--card); border: 2px solid var(--line);
+  }
+  #groups { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+
+  /* word cards viewer */
+  #viewer {
+    height: 100dvh; display: flex; flex-direction: column;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1100px; margin: 0 auto;
+  }
+  #viewer .v-head { margin-bottom: 8px; }
+  #viewer .v-head h1 { text-align: center; font-size: clamp(1.1rem, 3.2vw, 1.5rem); color: var(--ink-soft); }
+  .stage-v {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(10px, 3vh, 26px); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .pic {
+    border: 0; background: transparent; padding: 0;
+    width: min(58vh, 80vw, 520px); height: min(58vh, 80vw, 520px);
+    display: grid; place-items: center;
+  }
+  .pic img { width: 100%; height: 100%; object-fit: contain; }
+  .pic.photo { flex: 1; min-height: 0; width: 100%; height: auto; position: relative; cursor: default; }
+  .pic.photo > span { position: absolute !important; inset: 0; }
+  .pic.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .pic .emo { font-size: min(40vh, 56vw); line-height: 1; }
+  .word {
+    border: 0; background: transparent; padding: 4px 14px; border-radius: 16px;
+    font-weight: 700; font-size: clamp(2.6rem, 9vw, 4.8rem); line-height: 1.15;
+  }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav {
+    width: 96px; height: 80px; flex: none; border-radius: 24px; font-size: 34px;
+    border: 2px solid var(--line); background: var(--card); color: var(--ink-soft);
+  }
+  .nav.next { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .dots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .dots li { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+  .dots li.seen { background: var(--accent-bg); border: 2px solid var(--accent); }
+  .dots li.now { background: var(--accent); }
+  .done { font-size: min(26vh, 40vw); line-height: 1; }
+  .done-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .big-btn {
+    border: 2px solid var(--accent); background: var(--card); text-decoration: none; color: var(--ink);
+    padding: 14px 26px; min-height: 64px; border-radius: 999px; font-size: 1.3rem; font-weight: 700;
+    display: inline-grid; place-items: center;
+  }
+  .big-btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .speaking { border-color: var(--accent); background: var(--accent-bg); }
+  @media (max-width: 480px) {
+    .nav { width: 76px; height: 68px; font-size: 28px; }
+    .round { width: 52px; height: 52px; font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ GROUPS (Clothes, Daily objects …) ============ -->
+  <main id="groups" aria-label="Vocabulary groups">
+    <header class="v-head">
+      <a class="round" href="index.html" aria-label="Back to home">🏠</a>
+      <h1 data-no="Ord">Vocabulary</h1>
+    </header>
+    <ul class="grid" id="groupGrid"></ul>
+  </main>
+
+  <!-- ============ WORD CARDS ============ -->
+  <section id="viewer" hidden aria-label="Word cards">
+    <header class="v-head">
+      <button type="button" class="round" id="btnBack" aria-label="Back to vocabulary">↩</button>
+      <h1 id="vTitle"></h1>
+      <button type="button" class="round" id="btnSpeak" aria-label="Say the word">🔊</button>
+    </header>
+    <div class="stage-v" id="stage" aria-live="polite"></div>
+    <footer class="foot">
+      <button type="button" class="nav" id="btnPrev" aria-label="Previous word">◀</button>
+      <ol class="dots" id="dots" aria-hidden="true"></ol>
+      <button type="button" class="nav next" id="btnNext" aria-label="Next word">▶</button>
+    </footer>
+  </section>
+
+<script src="vocab-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var GROUPS = window.VOCAB || [];
+  if (window.LANG === "no") GROUPS.forEach(function (g) {      // Norsk words from vocab-data.js
+    if (g.titleNo) g.title = g.titleNo;
+    g.words.forEach(function (w) { if (w.wordNo) w.word = w.wordNo; });
+  });
+  var $ = function (id) { return document.getElementById(id); };
+  var group = null, i = 0;
+
+  /* ---------- speech: only when tapped ---------- */
+  var synth = window.speechSynthesis, rate = 0.75;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(text) {
+    if (!synth || !text) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var v = (synth.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+    if (window.setVoice) window.setVoice(u); else { u.lang = "en-IN"; if (v.length) u.voice = v[0]; }
+    u.rate = rate;
+    var b = $("btnSpeak"); b.classList.add("speaking");
+    u.onend = u.onerror = function () { b.classList.remove("speaking"); };
+    synth.speak(u);
+  }
+
+  function picture(item, cls) {
+    var wrap = document.createElement("span"); if (cls) wrap.className = cls;
+    function emoji() { wrap.innerHTML = ""; var e = document.createElement("span"); e.className = "emo"; e.textContent = item.emoji || "🖼️"; wrap.appendChild(e); }
+    if (item.img) { var im = document.createElement("img"); im.alt = ""; im.onerror = emoji; im.src = item.img; wrap.appendChild(im); }
+    else emoji();
+    return wrap;
+  }
+
+  /* ---------- group cards ---------- */
+  function showGroups() {
+    if (synth) synth.cancel();
+    group = null;
+    $("viewer").hidden = true; $("groups").hidden = false;
+    var grid = $("groupGrid"); grid.innerHTML = "";
+    GROUPS.forEach(function (g) {
+      var li = document.createElement("li");
+      var b = document.createElement("button"); b.type = "button"; b.className = "card";
+      var cov = document.createElement("span"); cov.className = "cover"; cov.setAttribute("aria-hidden", "true");
+      if (g.emoji && !g.cover) cov.textContent = g.emoji;
+      else {
+        var im = document.createElement("img"); im.alt = ""; im.src = g.cover || (g.words[0] && g.words[0].img) || "";
+        im.onerror = function () { cov.textContent = (g.words[0] && g.words[0].emoji) || "📖"; };
+        cov.appendChild(im);
+      }
+      b.appendChild(cov);
+      var t = document.createElement("span"); t.className = "t"; t.textContent = g.title; b.appendChild(t);
+      var n = document.createElement("span"); n.className = "n"; n.textContent = g.countLabel ? L(g.countLabel, g.countLabelNo) : g.words.length + L(" words", " ord"); b.appendChild(n);
+      b.addEventListener("click", function () { if (g.link) location.href = g.link; else location.hash = g.id; });
+      li.appendChild(b); grid.appendChild(li);
+    });
+  }
+
+  /* ---------- word cards ---------- */
+  function openGroup(id) {
+    var g = GROUPS.filter(function (x) { return x.id === id; })[0];
+    if (!g) { showGroups(); return; }
+    group = g; i = 0;
+    $("groups").hidden = true; $("viewer").hidden = false;
+    $("vTitle").textContent = g.title;
+    var d = $("dots"); d.innerHTML = "";
+    g.words.forEach(function () { d.appendChild(document.createElement("li")); });
+    render();
+  }
+
+  function render() {
+    if (synth) synth.cancel();
+    var n = group.words.length, stage = $("stage");
+    stage.innerHTML = "";
+    document.querySelectorAll("#dots li").forEach(function (li, k) { li.className = k === i ? "now" : k < i ? "seen" : ""; });
+    $("btnPrev").disabled = i === 0;
+    $("btnNext").disabled = i >= n;
+    $("btnSpeak").style.visibility = i >= n ? "hidden" : "visible";
+
+    if (i >= n) {
+      var star = document.createElement("div"); star.className = "done"; star.textContent = "🌟"; star.setAttribute("aria-hidden", "true");
+      var w = document.createElement("div"); w.className = "word"; w.textContent = L("All done!", "Ferdig!");
+      var acts = document.createElement("div"); acts.className = "done-actions";
+      var again = document.createElement("button"); again.type = "button"; again.className = "big-btn"; again.textContent = L("🔁 Again", "🔁 Igjen");
+      again.addEventListener("click", function () { i = 0; render(); });
+      var back = document.createElement("button"); back.type = "button"; back.className = "big-btn primary"; back.textContent = L("🗂️ Vocabulary", "🗂️ Ord");
+      back.addEventListener("click", function () { toGroups(); });
+      acts.appendChild(again); acts.appendChild(back);
+      stage.appendChild(star); stage.appendChild(w); stage.appendChild(acts);
+      return;
+    }
+
+    var item = group.words[i];
+    var pic = document.createElement("button"); pic.type = "button"; pic.className = "pic" + (item.word ? "" : " photo");
+    pic.setAttribute("aria-label", item.word ? "Say " + item.word : L("Photo", "Bilde"));
+    pic.appendChild(picture(item));
+    pic.firstChild.style.cssText = "width:100%;height:100%;display:grid;place-items:center";
+    pic.addEventListener("click", function () { say(item.word); });
+    var word = document.createElement("button"); word.type = "button"; word.className = "word"; word.textContent = item.word;
+    word.addEventListener("click", function () { say(item.word); });
+    stage.appendChild(pic);
+    if (item.word) stage.appendChild(word);       // photos without a name show just the picture
+  }
+
+  function go(d) {
+    if (!group) return;
+    var next = i + d;
+    if (next < 0 || next > group.words.length) return;
+    i = next; render();
+  }
+
+  $("btnPrev").addEventListener("click", function () { go(-1); });
+  $("btnNext").addEventListener("click", function () { go(1); });
+  $("btnBack").addEventListener("click", function () { toGroups(); });
+  $("btnSpeak").addEventListener("click", function () { if (group && i < group.words.length) say(group.words[i].word); });
+  document.addEventListener("keydown", function (e) {
+    if (!group) return;
+    if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") toGroups();
+  });
+  (function () { // swipe
+    var s = $("stage"), x0 = null, y0 = null;
+    s.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+    s.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    });
+  })();
+
+  function toGroups() { if (location.hash) location.hash = ""; else showGroups(); }
+  function route() { var id = location.hash.slice(1); if (id) openGroup(id); else showGroups(); }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

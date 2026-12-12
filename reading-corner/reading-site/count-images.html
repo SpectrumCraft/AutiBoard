@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Images</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E9; --panel: #FFFDF8; --ink: #2A2A2A; --ink-soft: #5E6670; --line: #E4DACB;
+    --accent: #5E8B74; --accent-bg: #E6F0EA; --pink: #E8407F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow-x: hidden; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  /* top bar: back at the far left, small grown-up Easy/Hard switch at the right */
+  .top { display: flex; align-items: center; gap: 12px;
+         margin-left: calc(50% - 50vw + 16px); margin-right: calc(50% - 50vw + 16px); }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line); padding: 0;
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); text-align: center; }
+  .mode { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px; flex: none; opacity: .85; }
+  .mode button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-weight: 700; font-size: .78rem; color: var(--ink-soft); }
+  .mode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .mode button[data-mode="hard"][aria-pressed="true"] { background: var(--pink); }
+
+  /* the slide */
+  .slide {
+    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(8px, 2.5vh, 24px); padding: 14px; touch-action: pan-y;
+  }
+  .pic {
+    flex: 1; min-height: 0; width: 100%; border: 0; background: transparent; padding: 0;
+    display: grid; place-items: center; line-height: 1;
+  }
+  .pic .emo { font-size: min(38vh, 52vw, 340px); }
+  .pic svg, .pic img { height: min(38vh, 52vw, 340px); width: auto; max-width: 100%; }
+
+  .sentence {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+    gap: 0 .35em; margin: 0; text-align: center; line-height: 1.15;
+    font-size: clamp(2.2rem, 7.5vw, 4.6rem); font-weight: 700;
+  }
+  .w { border: 0; background: transparent; padding: 0 .04em; border-radius: 12px; font-weight: 700; }
+  .w:active, .w.on { background: var(--accent-bg); }
+  .w.col {
+    font-size: 1.22em; letter-spacing: .01em;
+    -webkit-text-stroke: .045em var(--edge); paint-order: stroke fill;
+  }
+
+  /* bottom: back / dots / next */
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav {
+    width: 96px; height: 76px; flex: none; border-radius: 24px;
+    border: 2px solid var(--line); background: var(--panel); font-size: 32px; color: var(--ink-soft);
+  }
+  .nav.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .dots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .dots li { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+  .dots li.seen { background: var(--accent-bg); border: 2px solid var(--accent); }
+  .dots li.now { background: var(--accent); }
+
+  /* end */
+  .end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+  .end .big { font-size: clamp(5rem, 20vw, 9rem); line-height: 1; }
+  .end h2 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); }
+  .end .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pill { min-height: 64px; padding: 10px 26px; border-radius: 999px; font-size: 1.25rem; font-weight: 700; border: 3px solid var(--accent); background: var(--panel); color: var(--accent); text-decoration: none; display: inline-grid; place-items: center; }
+  .pill.primary { background: var(--accent); color: #fff; }
+
+  @media (max-width: 480px) {
+    .round { width: 48px; height: 48px; font-size: 22px; }
+    .nav { width: 76px; height: 64px; font-size: 26px; }
+    .dots { gap: 6px; } .dots li { width: 10px; height: 10px; }
+  }
+  @media (max-width: 400px) { .top { gap: 6px; } .top h1 { font-size: 1.05rem; } .round { width: 44px; height: 44px; font-size: 20px; } }
+  /* picture slideshow */
+  .slide { padding: 10px; container-type: size; }
+  .photo { width: min(100cqw, 100cqh * 1408 / 768); aspect-ratio: 1408 / 768; border-radius: 20px; overflow: hidden; border: 0; padding: 0; background: transparent; }
+  .photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="counting.html" aria-label="Back to Counting">↩</a>
+    <h1 data-no="Bilder">Images</h1>
+    <span style="width:56px;flex:none"></span>
+  </header>
+
+  <section class="slide" id="slide">
+    <div class="photo" id="photo"></div>
+  </section>
+
+  <section class="end" id="end" hidden>
+    <div class="big" aria-hidden="true">⭐</div>
+    <h2 data-no="Bra jobbet!">Well done!</h2>
+    <div class="btns">
+      <button type="button" class="pill primary" id="again" data-no="En gang til">See again</button>
+      <a class="pill" href="counting.html" data-no="Tilbake">Back</a>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot">
+    <button type="button" class="nav" id="prev" aria-label="Previous">◀</button>
+    <ol class="dots" id="dots" aria-hidden="true"></ol>
+    <button type="button" class="nav next" id="next" aria-label="Next">▶</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* the pictures, in order — add a line to add a picture (put the file in images/count-pics) */
+  var PICS = [
+    "images/count-pics/farm-sheep.jpg",
+    "images/count-pics/farm-ducks-tractors.jpg",
+    "images/count-pics/jungle-pond.jpg",
+    "images/count-pics/jungle-frogs.jpg",
+    "images/count-pics/jungle-bears-crocodiles.jpg",
+    "images/count-pics/jungle-ducks.jpg",
+    "images/count-pics/dinosaurs-boats.jpg",
+    "images/count-pics/dinosaurs-river.jpg",
+    "images/count-pics/jungle-monkeys.jpg"
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var i = 0;
+
+  function show() {
+    $("slide").hidden = false; $("foot").hidden = false; $("end").hidden = true;
+    $("photo").innerHTML = '<img alt="" src="' + PICS[i] + '">';
+    $("prev").disabled = i === 0;
+    var dots = $("dots"); dots.innerHTML = "";
+    PICS.forEach(function (_, k) { var li = document.createElement("li"); li.className = k < i ? "seen" : k === i ? "now" : ""; dots.appendChild(li); });
+  }
+  function go(n) {
+    if (n < 0) return;
+    if (n >= PICS.length) { $("slide").hidden = true; $("foot").hidden = true; $("end").hidden = false; return; }
+    i = n; show();
+  }
+  $("prev").addEventListener("click", function () { go(i - 1); });
+  $("next").addEventListener("click", function () { go(i + 1); });
+  $("again").addEventListener("click", function () { go(0); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(i + 1);
+    if (e.key === "ArrowLeft") go(i - 1);
+  });
+  var sx = null, sy = null;
+  $("slide").addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
+  $("slide").addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? i + 1 : i - 1);
+  });
+  /* load the next picture early so it appears straight away */
+  PICS.forEach(function (p) { var im = new Image(); im.src = p; });
+  show();
+})();
+</script>
+</body>
+</html>

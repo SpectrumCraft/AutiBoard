@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colours</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E9; --panel: #FFFDF8; --ink: #2A2A2A; --ink-soft: #5E6670; --line: #E4DACB;
+    --accent: #5E8B74; --accent-bg: #E6F0EA;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow-x: hidden; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 12px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1200px; margin: 0 auto;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line); padding: 0;
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); text-align: center; }
+  .spacer { width: 56px; flex: none; }
+
+  /* ---------- the table of 12 circles ---------- */
+  .table {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
+    border: 2px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--panel);
+  }
+  .cell {
+    border: 0; background: transparent; padding: 4px; min-height: 0;
+    border-right: 2px solid var(--line); border-bottom: 2px solid var(--line);
+    display: grid; place-items: center;
+  }
+  .cell:nth-child(4n) { border-right: 0; }
+  .cell:nth-child(n+9) { border-bottom: 0; }
+  .dot {
+    display: block; aspect-ratio: 1;
+    border-radius: 50%; border: 3px solid rgba(0,0,0,.18);
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.08);
+  }
+  .cell { container-type: size; }
+  .cell .dot { width: min(90cqw, 90cqh); height: min(90cqw, 90cqh); }
+  .cell:active .dot { transform: scale(.94); }
+
+  /* ---------- one colour: big word + circle ---------- */
+  .detail {
+    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 4vh, 36px); padding: 16px;
+  }
+  .spell { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(5px, 1.6vw, 16px); }
+  .letter {
+    --lw: clamp(36px, min(12vw, calc((100vw - 120px) / 7)), 120px);
+    width: var(--lw); height: calc(var(--lw) * 1.2); padding: 0;
+    border-radius: clamp(10px, 1.6vw, 18px); border: 3px solid var(--line); background: #fff;
+    font-size: calc(var(--lw) * .78); font-weight: 700; line-height: 1;
+    -webkit-text-stroke: .04em var(--edge); paint-order: stroke fill;
+  }
+  .letter.on, .word.on { background: var(--accent-bg); }
+  .row { display: flex; align-items: center; justify-content: center; gap: .45em; max-width: 100%;
+         font-size: clamp(2.2rem, min(11vw, 17vh), 9rem); }
+  .word {
+    border: 0; background: transparent; border-radius: 18px; padding: 0 .1em;
+    font-size: 1em; font-weight: 700; line-height: 1.1; white-space: nowrap;
+    color: #1E1E1E; text-transform: uppercase; letter-spacing: .03em;
+  }
+  .big { width: .75em; height: .75em; padding: 0; flex: none; }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav {
+    width: 96px; height: 76px; flex: none; border-radius: 24px;
+    border: 2px solid var(--line); background: var(--panel); font-size: 32px; color: var(--ink-soft);
+  }
+  .nav.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mini { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 560px; }
+  .mini button { width: 40px; height: 40px; border: 0; background: transparent; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+  .mini i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(0,0,0,.2); opacity: .5; transition: transform .15s; }
+  .mini button.now i { opacity: 1; transform: scale(1.3); border-color: rgba(0,0,0,.45); }
+
+  @media (max-width: 700px) and (orientation: portrait) {
+    .table { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
+    .cell { border-right: 2px solid var(--line) !important; border-bottom: 2px solid var(--line) !important; }
+    .cell:nth-child(3n) { border-right: 0 !important; }
+    .cell:nth-child(n+10) { border-bottom: 0 !important; }
+  }
+  @media (max-width: 480px) {
+    .round { width: 48px; height: 48px; font-size: 22px; } .spacer { width: 48px; }
+    .nav { width: 76px; height: 64px; font-size: 26px; }
+    .mini { gap: 0; max-width: 150px; } .mini button { width: 25px; height: 32px; } .mini i { width: 17px; height: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" id="back" href="index.html" aria-label="Back to home">🏠</a>
+    <h1 id="title" data-no="Farger">Colours</h1>
+    <button type="button" class="round" id="speak" aria-label="Read aloud" hidden>🔊</button>
+    <span class="spacer" id="spacer"></span>
+  </header>
+
+  <section class="table" id="table" aria-label="Colours"></section>
+
+  <section class="detail" id="detail" hidden aria-live="polite">
+    <div class="row">
+      <button type="button" class="word" id="word"></button>
+      <button type="button" class="dot big" id="big" aria-label="Hear the colour"></button>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot" hidden>
+    <button type="button" class="nav" id="prev" aria-label="Previous colour">◀</button>
+    <div class="mini" id="mini" role="group" aria-label="Colours"></div>
+    <button type="button" class="nav next" id="next" aria-label="Next colour">▶</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* the 12 colours: en / no = word, hex = fill, edge = outline for the letters */
+  var COLOURS = [
+    { en: "red",    no: "rød",     hex: "#E0242E", edge: "#8A1218" },
+    { en: "orange", no: "oransje", hex: "#F07A10", edge: "#9A4600" },
+    { en: "yellow", no: "gul",     hex: "#FFD21F", edge: "#9A6B00" },
+    { en: "green",  no: "grønn",   hex: "#2E9E4A", edge: "#17602A" },
+    { en: "blue",   no: "blå",     hex: "#1E6FE0", edge: "#0F3F85" },
+    { en: "purple", no: "lilla",   hex: "#8A3FC7", edge: "#4E1F78" },
+    { en: "pink",   no: "rosa",    hex: "#F06BA0", edge: "#8E1D49" },
+    { en: "brown",  no: "brun",    hex: "#8B5A2B", edge: "#4F3016" },
+    { en: "black",  no: "svart",   hex: "#222222", edge: "#000000" },
+    { en: "white",  no: "hvit",    hex: "#FFFFFF", edge: "#7A7A7A" },
+    { en: "grey",   no: "grå",     hex: "#9AA0A6", edge: "#4A4F55" },
+    { en: "gold",   no: "gull",    hex: "#D4A62A", edge: "#7A5A0A",
+      fill: "radial-gradient(circle at 35% 30%, #FFF3B0 0 12%, #E9C24A 40%, #B8861B 100%)" }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var NO = window.LANG === "no";
+  var cur = -1;
+  function name(c) { return NO ? c.no : c.en; }
+  function paint(el, c) { el.style.background = c.fill || c.hex; }
+
+  /* ---------- speech: only when she taps ---------- */
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(text, slow) {
+    if (!synth) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    if (window.setVoice) window.setVoice(u); else u.lang = "en-IN";
+    u.rate = slow ? rate * 0.85 : rate; synth.speak(u);
+  }
+  function spellOut(c) {           // "R. E. D. Red."
+    var w = name(c);
+    return w.split("").map(function (ch) { return ch.toUpperCase(); }).join(". ") + ". " + w + ".";
+  }
+  function flash(el) { el.classList.add("on"); setTimeout(function () { el.classList.remove("on"); }, 500); }
+
+  /* ---------- table ---------- */
+  COLOURS.forEach(function (c, k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cell"; b.setAttribute("aria-label", name(c));
+    var d = document.createElement("span"); d.className = "dot"; paint(d, c);
+    b.appendChild(d);
+    b.addEventListener("click", function () { open(k); say(name(c)); });
+    $("table").appendChild(b);
+
+    var m = document.createElement("button"); m.type = "button"; m.setAttribute("aria-label", name(c));
+    var mi = document.createElement("i"); paint(mi, c); m.appendChild(mi);
+    m.addEventListener("click", function () { if (synth) synth.cancel(); open(k); say(name(c)); });
+    $("mini").appendChild(m);
+  });
+
+  /* ---------- one colour ---------- */
+  function open(k) {
+    cur = k; var c = COLOURS[k], w = name(c);
+    $("table").hidden = true; $("detail").hidden = false; $("foot").hidden = false;
+    $("speak").hidden = false; $("spacer").hidden = true;
+    $("title").textContent = w;
+    $("back").setAttribute("href", "#"); $("back").textContent = "↩"; $("back").setAttribute("aria-label", NO ? "Alle farger" : "All colours");
+
+    var wd = $("word"); wd.textContent = w;
+    paint($("big"), c);
+
+    [].forEach.call($("mini").children, function (m, j) { m.className = j === k ? "now" : ""; m.setAttribute("aria-current", j === k ? "true" : "false"); });
+  }
+  function closeDetail() {
+    if (synth) synth.cancel();
+    cur = -1;
+    $("table").hidden = false; $("detail").hidden = true; $("foot").hidden = true;
+    $("speak").hidden = true; $("spacer").hidden = false;
+    $("title").textContent = NO ? "Farger" : "Colours";
+    $("back").setAttribute("href", "index.html"); $("back").setAttribute("aria-label", "Back to home"); $("back").textContent = "🏠";
+  }
+
+  $("back").addEventListener("click", function (e) { if (cur >= 0) { e.preventDefault(); closeDetail(); } });
+  $("word").addEventListener("click", function () { flash($("word")); say(name(COLOURS[cur])); });
+  $("big").addEventListener("click", function () { say(name(COLOURS[cur])); });
+  $("speak").addEventListener("click", function () { if (cur >= 0) say(name(COLOURS[cur])); });
+  $("prev").addEventListener("click", function () { if (synth) synth.cancel(); open((cur + COLOURS.length - 1) % COLOURS.length); });
+  $("next").addEventListener("click", function () { if (synth) synth.cancel(); open((cur + 1) % COLOURS.length); });
+  document.addEventListener("keydown", function (e) {
+    if (cur < 0) return;
+    if (e.key === "ArrowRight") $("next").click();
+    if (e.key === "ArrowLeft") $("prev").click();
+    if (e.key === "Escape") closeDetail();
+  });
+  if (NO) $("speak").setAttribute("aria-label", "Les høyt");
+})();
+</script>
+</body>
+</html>

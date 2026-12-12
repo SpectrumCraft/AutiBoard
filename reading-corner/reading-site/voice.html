@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F6F1E9; --panel: #FFFDF8; --ink: #2A2A2A; --ink-soft: #5E6670; --line: #E4DACB; --accent: #5E8B74; --accent-bg: #E6F0EA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Andika", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  main { max-width: 760px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 48px; }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .head h1 { flex: 1; margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); }
+  .round { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 26px; text-decoration: none; background: var(--panel); border: 2px solid var(--line); }
+  section { background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; margin-bottom: 16px; }
+  h2 { margin: 0 0 10px; font-size: 1.2rem; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .name { flex: 1; min-width: 0; }
+  .name b { display: block; overflow-wrap: anywhere; }
+  .name small { color: var(--ink-soft); }
+  .best { display: inline-block; margin-left: 6px; font-size: .75rem; font-weight: 700; color: #7A5A0A; background: #FFF4CC; border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+  .btn { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 700; white-space: nowrap; }
+  .btn.use[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .speeds { display: flex; gap: 8px; flex-wrap: wrap; }
+  .speeds .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .empty { color: var(--ink-soft); margin: 0; }
+  .help { font-size: .95rem; line-height: 1.45; }
+  .help p { margin: 0 0 10px; }
+  .help b { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <a class="round" href="index.html" aria-label="Back to home">🏠</a>
+    <h1 data-no="Stemme">Voice</h1>
+  </header>
+
+  <section>
+    <h2 data-no="Fart">Speed</h2>
+    <div class="speeds" id="speeds"></div>
+  </section>
+
+  <section id="secNo">
+    <h2 data-no="Norsk stemme">Norsk voice</h2>
+    <div id="listNo"></div>
+  </section>
+
+  <section id="secEn">
+    <h2 data-no="Engelsk stemme">English voice</h2>
+    <div id="listEn"></div>
+  </section>
+
+  <section class="help">
+    <h2 data-no="Få en mer naturlig stemme">Get a more natural voice</h2>
+    <p data-no="Nettsiden kan bare bruke stemmer som er lastet ned på enheten. De beste heter «Premium» eller «Enhanced». Last ned én, åpne nettsiden på nytt og trykk «Bruk».">The website can only use voices that are downloaded on this device. The best ones are called “Premium” or “Enhanced”. Download one, open the website again, then tap “Use”.</p>
+    <p><b>iPad / iPhone:</b> Settings → Accessibility → Spoken Content → Voices → English → e.g. <b>Isha (Premium)</b> or <b>Ava (Premium)</b> → tap ☁️ to download. For Norsk: Voices → Norwegian Bokmål → <b>Nora (Enhanced)</b>.</p>
+    <p><b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices… → tick e.g. <b>Isha (Premium)</b> and <b>Nora (Enhanced)</b>. Open the website in <b>Safari</b>.</p>
+    <p><b>Windows:</b> open the website in <b>Microsoft Edge</b> — it has natural “Online (Natural)” voices built in.</p>
+    <p><b>Android:</b> Settings → search “Text-to-speech” → Google → Install voice data → English (India) / Norwegian.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var NO = window.LANG === "no";
+  var synth = window.speechSynthesis;
+  var SAMPLE = {
+    en: "Hello! Let's read a story together. Bear finds a beehive. Mmm, honey!",
+    no: "Hei! La oss lese en historie sammen. Bjørnen finner en bikube. Mmm, honning!"
+  };
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function rate() { var r = Number(get("rc.rate")); return r > 0 ? r : 0.9; }
+
+  function test(v, l) {
+    if (!synth) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(SAMPLE[l]);
+    if (v) { u.voice = v; u.lang = v.lang; } else window.setVoice(u, l);
+    u.rate = rate(); u.pitch = 1;
+    synth.speak(u);
+  }
+
+  /* speed */
+  var SPEEDS = [["Slow", "Sakte", 0.75], ["Normal", "Normal", 0.9], ["Quick", "Rask", 1]];
+  function drawSpeeds() {
+    var box = document.getElementById("speeds"); box.innerHTML = "";
+    SPEEDS.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn"; b.textContent = NO ? s[1] : s[0];
+      b.setAttribute("aria-pressed", String(Math.abs(rate() - s[2]) < 0.04));
+      b.addEventListener("click", function () { set("rc.rate", String(s[2])); drawSpeeds(); test(null, NO ? "no" : "en"); });
+      box.appendChild(b);
+    });
+  }
+
+  function drawList(l, boxId) {
+    var box = document.getElementById(boxId), list = window.voiceList(l), cur = window.bestVoice(l);
+    box.innerHTML = "";
+    if (!list.length) {
+      var p = document.createElement("p"); p.className = "empty";
+      p.textContent = NO ? "Ingen stemme funnet på denne enheten. Se hjelpen nederst." : "No voice found on this device. See the help at the bottom.";
+      box.appendChild(p); return;
+    }
+    list.forEach(function (v, k) {
+      var row = document.createElement("div"); row.className = "row";
+      var nm = document.createElement("div"); nm.className = "name";
+      nm.innerHTML = "<b></b><small></small>";
+      nm.querySelector("b").textContent = v.name;
+      if (k === 0) { var t = document.createElement("span"); t.className = "best"; t.textContent = NO ? "Mest naturlig" : "Most natural"; nm.querySelector("b").appendChild(t); }
+      nm.querySelector("small").textContent = v.lang;
+      var play = document.createElement("button"); play.type = "button"; play.className = "btn"; play.textContent = NO ? "▶ Test" : "▶ Test";
+      play.addEventListener("click", function () { test(v, l); });
+      var use = document.createElement("button"); use.type = "button"; use.className = "btn use";
+      var on = cur && cur.name === v.name;
+      use.textContent = on ? (NO ? "✓ Valgt" : "✓ Chosen") : (NO ? "Bruk" : "Use");
+      use.setAttribute("aria-pressed", String(!!on));
+      use.addEventListener("click", function () { set("rc.voice." + l, v.name); drawAll(); test(v, l); });
+      row.appendChild(nm); row.appendChild(play); row.appendChild(use);
+      box.appendChild(row);
+    });
+  }
+
+  function drawAll() {
+    drawSpeeds();
+    drawList("no", "listNo");
+    drawList("en", "listEn");
+    // show the language in use first
+    if (!NO) document.querySelector("main").insertBefore(document.getElementById("secEn"), document.getElementById("secNo"));
+  }
+  drawAll();
+  if (synth) synth.addEventListener ? synth.addEventListener("voiceschanged", drawAll) : (synth.onvoiceschanged = drawAll);
+  setTimeout(drawAll, 800);      // some browsers load the voices a moment later
+})();
+</script>
+</body>
+</html>

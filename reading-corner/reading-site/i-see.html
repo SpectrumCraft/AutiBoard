@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I see</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E9; --panel: #FFFDF8; --ink: #2A2A2A; --ink-soft: #5E6670; --line: #E4DACB;
+    --accent: #5E8B74; --accent-bg: #E6F0EA; --pink: #E8407F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow-x: hidden; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Andika", "Segoe UI", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  /* top bar: back at the far left, small grown-up Easy/Hard switch at the right */
+  .top { display: flex; align-items: center; gap: 12px;
+         margin-left: calc(50% - 50vw + 16px); margin-right: calc(50% - 50vw + 16px); }
+  .round {
+    width: 56px; height: 56px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 26px;
+    background: var(--panel); border: 2px solid var(--line); padding: 0;
+  }
+  .top h1 { flex: 1; margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--ink-soft); text-align: center; }
+  .mode { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px; flex: none; opacity: .85; }
+  .mode button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-weight: 700; font-size: .78rem; color: var(--ink-soft); }
+  .mode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .mode button[data-mode="hard"][aria-pressed="true"] { background: var(--pink); }
+
+  /* the slide */
+  .slide {
+    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(8px, 2.5vh, 24px); padding: 14px; touch-action: pan-y;
+  }
+  .pic {
+    flex: 1; min-height: 0; width: 100%; border: 0; background: transparent; padding: 0;
+    display: grid; place-items: center; line-height: 1;
+  }
+  .pic .emo { font-size: min(38vh, 52vw, 340px); }
+  .pic svg, .pic img { height: min(38vh, 52vw, 340px); width: auto; max-width: 100%; }
+
+  .sentence {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+    gap: 0 .35em; margin: 0; text-align: center; line-height: 1.15;
+    font-size: clamp(2.2rem, 7.5vw, 4.6rem); font-weight: 700;
+  }
+  .w { border: 0; background: transparent; padding: 0 .04em; border-radius: 12px; font-weight: 700; }
+  .w:active, .w.on { background: var(--accent-bg); }
+  .w.col {
+    font-size: 1.22em; letter-spacing: .01em;
+    -webkit-text-stroke: .045em var(--edge); paint-order: stroke fill;
+  }
+
+  /* bottom: back / dots / next */
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav {
+    width: 96px; height: 76px; flex: none; border-radius: 24px;
+    border: 2px solid var(--line); background: var(--panel); font-size: 32px; color: var(--ink-soft);
+  }
+  .nav.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .dots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .dots li { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+  .dots li.seen { background: var(--accent-bg); border: 2px solid var(--accent); }
+  .dots li.now { background: var(--accent); }
+
+  /* end */
+  .end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+  .end .big { font-size: clamp(5rem, 20vw, 9rem); line-height: 1; }
+  .end h2 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); }
+  .end .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pill { min-height: 64px; padding: 10px 26px; border-radius: 999px; font-size: 1.25rem; font-weight: 700; border: 3px solid var(--accent); background: var(--panel); color: var(--accent); text-decoration: none; display: inline-grid; place-items: center; }
+  .pill.primary { background: var(--accent); color: #fff; }
+
+  @media (max-width: 480px) {
+    .round { width: 48px; height: 48px; font-size: 22px; }
+    .nav { width: 76px; height: 64px; font-size: 26px; }
+    .dots { gap: 6px; } .dots li { width: 10px; height: 10px; }
+  }
+  @media (max-width: 400px) { .top { gap: 6px; } .top h1 { font-size: 1.05rem; } .round { width: 44px; height: 44px; font-size: 20px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="round" href="reading.html" aria-label="Back to Reading">↩</a>
+    <h1 data-no="Jeg ser">I see</h1>
+    <button type="button" class="round" id="speak" aria-label="Read aloud">🔊</button>
+    <div class="mode" role="group" aria-label="Level">
+      <button type="button" data-mode="easy" data-no="Lett">Easy</button>
+      <button type="button" data-mode="hard" data-no="Vanskelig">Hard</button>
+    </div>
+  </header>
+
+  <section class="slide" id="slide" aria-live="polite">
+    <button type="button" class="pic" id="pic" aria-label="Hear the sentence"></button>
+    <p class="sentence" id="sentence"></p>
+  </section>
+
+  <section class="end" id="end" hidden>
+    <div class="big" aria-hidden="true">⭐</div>
+    <h2 data-no="Bra jobbet!">Well done!</h2>
+    <div class="btns">
+      <button type="button" class="pill primary" id="again" data-no="En gang til">Read again</button>
+      <a class="pill" href="reading.html" data-no="Tilbake">Back</a>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot">
+    <button type="button" class="nav" id="prev" aria-label="Previous">◀</button>
+    <ol class="dots" id="dots" aria-hidden="true"></ol>
+    <button type="button" class="nav next" id="next" aria-label="Next">▶</button>
+  </footer>
+</div>
+
+<script src="i-see-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var SLIDES = window.I_SEE || [], COL = window.I_SEE_COLOURS || {};
+  var NO = window.LANG === "no";
+  var i = 0, mode = "easy";
+  try { mode = localStorage.getItem("isee.mode") === "hard" ? "hard" : "easy"; } catch (e) {}
+
+  /* ---------- speech: only when she taps ---------- */
+  var synth = window.speechSynthesis, rate = 0.8;
+  try { var r = JSON.parse(localStorage.getItem("rc.rate")); if (r) rate = Number(r); } catch (e) {}
+  function say(text) {
+    if (!synth) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    if (window.setVoice) window.setVoice(u); else u.lang = "en-IN";
+    u.rate = rate; synth.speak(u);
+  }
+
+  /* drawn orange fish (there's no orange fish emoji) */
+  var FISH = '<svg viewBox="0 0 240 160" role="img" aria-label="fish">' +
+    '<path d="M196 80 L236 40 Q226 80 236 120 Z" fill="#F07A10" stroke="#9A4600" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M110 22 Q130 4 150 26" fill="#F7A04B" stroke="#9A4600" stroke-width="6" stroke-linecap="round"/>' +
+    '<ellipse cx="112" cy="80" rx="92" ry="56" fill="#F07A10" stroke="#9A4600" stroke-width="6"/>' +
+    '<path d="M150 50 Q164 80 150 110" fill="none" stroke="#9A4600" stroke-width="5" stroke-linecap="round" opacity=".6"/>' +
+    '<path d="M110 92 Q122 112 132 96" fill="#F7A04B" stroke="#9A4600" stroke-width="5" stroke-linejoin="round"/>' +
+    '<circle cx="62" cy="66" r="15" fill="#fff" stroke="#3A2A1A" stroke-width="4"/><circle cx="58" cy="66" r="7" fill="#1E1E1E"/>' +
+    '<path d="M28 94 Q38 102 48 96" fill="none" stroke="#3A2A1A" stroke-width="5" stroke-linecap="round"/>' +
+    '</svg>';
+
+  /* ---------- the sentence as words ---------- */
+  function words(s) {
+    var c = COL[s.colour] || {}, hard = mode === "hard", out;
+    if (NO) {
+      out = [{ t: "Jeg" }, { t: "ser" }, { t: s.et ? "et" : "en" }];
+      if (hard) out.push({ t: s.et ? c.noT : c.no, col: c });
+      out.push({ t: s.nameNo + "." });
+    } else {
+      var next = hard ? c.en : s.name;
+      out = [{ t: "I" }, { t: "see" }, { t: /^[aeiou]/i.test(next) ? "an" : "a" }];
+      if (hard) out.push({ t: c.en, col: c });
+      out.push({ t: s.name + "." });
+    }
+    return out;
+  }
+  function sentenceText(s) { return words(s).map(function (w) { return w.t; }).join(" "); }
+
+  function show() {
+    var s = SLIDES[i];
+    $("slide").hidden = false; $("foot").hidden = false; $("end").hidden = true;
+
+    var pic = $("pic"); pic.innerHTML = "";
+    if (s.svg === "fish") pic.innerHTML = FISH;
+    else if (s.img) {
+      var im = document.createElement("img"); im.alt = s.name; im.src = s.img;
+      im.onerror = function () { pic.innerHTML = '<span class="emo">' + (s.emoji || "🖼️") + "</span>"; };
+      pic.appendChild(im);
+    } else pic.innerHTML = '<span class="emo" aria-hidden="true">' + s.emoji + "</span>";
+
+    var box = $("sentence"); box.innerHTML = "";
+    words(s).forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "w" + (w.col ? " col" : ""); b.textContent = w.t;
+      if (w.col) { b.style.color = w.col.hex; b.style.setProperty("--edge", w.col.edge); }
+      b.addEventListener("click", function () {
+        b.classList.add("on"); setTimeout(function () { b.classList.remove("on"); }, 500);
+        say(w.t.replace(/[.]/g, ""));
+      });
+      box.appendChild(b);
+    });
+
+    $("prev").disabled = i === 0;
+    var dots = $("dots"); dots.innerHTML = "";
+    SLIDES.forEach(function (_, k) { var li = document.createElement("li"); li.className = k < i ? "seen" : k === i ? "now" : ""; dots.appendChild(li); });
+  }
+
+  function go(n) {
+    if (synth) synth.cancel();
+    if (n < 0) return;
+    if (n >= SLIDES.length) { $("slide").hidden = true; $("foot").hidden = true; $("end").hidden = false; return; }
+    i = n; show();
+  }
+
+  $("pic").addEventListener("click", function () { say(sentenceText(SLIDES[i])); });
+  $("speak").addEventListener("click", function () { if (!$("end").hidden) return; say(sentenceText(SLIDES[i])); });
+  $("prev").addEventListener("click", function () { go(i - 1); });
+  $("next").addEventListener("click", function () { go(i + 1); });
+  $("again").addEventListener("click", function () { go(0); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(i + 1);
+    if (e.key === "ArrowLeft") go(i - 1);
+  });
+
+  /* swipe left / right */
+  var sx = null, sy = null;
+  $("slide").addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
+  $("slide").addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? i + 1 : i - 1);
+  });
+
+  /* ---------- Easy / Hard ---------- */
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem("isee.mode", m); } catch (e) {}
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
+  }
+  document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.mode === mode) return; setMode(b.dataset.mode); if ($("end").hidden) show(); });
+  });
+
+  if (NO) { $("speak").setAttribute("aria-label", "Les høyt"); }
+  setMode(mode);
+  show();
+})();
+</script>
+</body>
+</html>
