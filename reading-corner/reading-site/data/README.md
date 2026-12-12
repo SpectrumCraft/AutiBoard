@@ -7,14 +7,14 @@ Rules for every file:
 - Text is an object keyed by language: `{ "en": "Clothes", "no": "Klær" }`. English (`en`) is the main language and the fallback; Norsk (`no`) is the second; other codes such as `hi` are optional.
 - Every item has an `id`. Never change an id once it is published (saved progress will point at it). New items need a new, unique id.
 - JSON is strict: double quotes, commas between items, no comma after the last one.
-- `{child}` in any text is replaced by the child's name from `family/profile.json`.
+- `{child}` in any text is replaced by the child's name from the parent's account.
 - Check your edit with `python3 reading-corner/tools/check_data.py` (GitHub runs it on every pull request): it validates each file against `reading-corner/schema/data.schema.json`, finds duplicate ids, and checks that picture files exist.
 
-## family/ (this family's own content)
+## Family content (from the account, not this folder)
 
-- `profile.json`: `{ "child": { "name": "…" }, "packs": { "vocab": "family/vocab.json" } }`.
+- The child's name and family photos are private, so they live in each parent's account (D1 + R2), not in git. Parents manage them on `account.html`.
+- `/api/profile` returns `{ "child": { "name": "…" }, "packs": { "vocab": "/api/vocab" } }`; `/api/vocab` is a pack built from the family's photos.
 - A pack adds items to a shared file: `{ "before": "rooms", "items": [ … ] }` puts the items before the item with id `rooms` (or at the end).
-- Shared files hold content any family can use; family photos and the child's name belong here.
 
 ## Other files
 

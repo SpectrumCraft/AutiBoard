@@ -22,8 +22,6 @@ const SHELL = [
   "data/colours.json",
   "data/count-images.json",
   "data/count-objects.json",
-  "data/family/profile.json",
-  "data/family/vocab.json",
   "data/first-then.json",
   "data/i-see.json",
   "data/norsk-vocab.json",
@@ -120,6 +118,9 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;            // fonts etc. go straight to the network
+  // account data is never served from the cache (stale progress would overwrite newer progress);
+  // family photos, profile and vocab pack are cached so the app works offline
+  if (url.pathname.includes("/api/") && !/\/api\/(photos\/|profile$|vocab$)/.test(url.pathname)) return;
 
   e.respondWith(
     caches.open(SHELL_CACHE).then((shell) =>

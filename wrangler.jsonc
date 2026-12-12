@@ -1,10 +1,29 @@
-// AutiBoard is served as static assets on Cloudflare Workers.
+// AutiBoard on Cloudflare Workers: static assets + a small API (worker/index.js) under /api/*.
 // Workers Builds settings: build command `python3 reading-corner/tools/build_sw.py`,
-// deploy command `npx wrangler deploy` (the default).
+// deploy command `npx wrangler d1 migrations apply autiboard --remote && npx wrangler deploy`.
+// Sign-in is Cloudflare Access on auti-board.eriniklabs.com (see reading-corner/ACCOUNTS-SETUP.md).
 {
   "name": "autiboard",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,          // only the Access-protected custom domain serves the app
+  "preview_urls": false,
+  "routes": [{ "pattern": "auti-board.eriniklabs.com", "custom_domain": true }],
   "assets": {
-    "directory": "./reading-corner/reading-site"
-  }
+    "directory": "./reading-corner/reading-site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "autiboard",
+    "database_id": "ab155851-c6dc-455d-b765-78a302ef854d",     // D1 "autiboard", EU jurisdiction
+    "migrations_dir": "migrations"
+  }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "autiboard-photos", "jurisdiction": "eu" }],
+  "vars": {
+    "ACCESS_TEAM": "withered-cloud-536d.cloudflareaccess.com",   // Zero Trust > Settings > Team domain
+    "ACCESS_AUD": "1f0ac582261ab57c7f307bec28f0fd9c321716e5590644466c93d3fa468be038"                // Access > Applications > AutiBoard > Overview > Application Audience (AUD) Tag
+  },
+  "observability": { "enabled": true }
 }

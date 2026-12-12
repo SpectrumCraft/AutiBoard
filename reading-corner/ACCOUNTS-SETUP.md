@@ -1,0 +1,53 @@
+# Accounts setup (Phase 3)
+
+Do these once, in order, **before merging** the accounts pull request. About 20 minutes.
+Run the commands on your Mac from the repo folder (`npx wrangler login` first if asked).
+
+## 1. Create the database and photo storage in the EU
+
+```sh
+npx wrangler d1 create autiboard --jurisdiction eu
+npx wrangler r2 bucket create autiboard-photos --jurisdiction eu
+```
+
+Copy the `database_id` the first command prints into `wrangler.jsonc` (replace `PASTE-D1-DATABASE-ID`).
+
+## 2. Turn on sign-in (Cloudflare Access, free up to 50 users)
+
+1. Cloudflare dashboard → **Zero Trust**. If asked, pick a team name and the **Free** plan.
+2. **Settings → Authentication → Login methods**: check that **One-time PIN** is there (add it if not).
+3. **Access → Applications → Add an application → Self-hosted**.
+   - Name: `AutiBoard`. Session duration: **1 month** (so parents rarely sign in again).
+   - Public hostname: `auti-board.eriniklabs.com`, path empty.
+   - Add a policy: name `Parents`, action **Allow**, include **Emails** → your email and each parent's email.
+   - Login method: One-time PIN. Save.
+4. Open the new application and copy its **Application Audience (AUD) Tag**.
+5. **Settings** (Zero Trust): copy your **team domain** (`<name>.cloudflareaccess.com`).
+6. Paste both into `wrangler.jsonc` → `vars` (`ACCESS_AUD`, `ACCESS_TEAM`).
+
+To let a new parent in later: add their email to the `Parents` policy (step 3). Remove it to lock them out.
+
+## 3. Change the deploy command
+
+Workers & Pages → `autiboard` → **Settings → Build** → Deploy command:
+
+```
+npx wrangler d1 migrations apply autiboard --remote && npx wrangler deploy
+```
+
+## 4. Merge, then fill in the privacy notice
+
+- Edit `reading-site/privacy.html`: replace `[NAME]` / `[CONTACT EMAIL]` (and `[NAVN]` / `[KONTAKT-E-POST]`).
+- Merge the pull request. Open the site: you get an email code, then the account page asks for consent and your child's name.
+
+## 5. Move your current family photos into your account
+
+```sh
+python3 reading-corner/tools/import_family.py you@example.com
+```
+
+Then delete `reading-corner/family-import/` from the repo. Photos for Mummy, Papa, Dadi and the others were never in the repo, so add them on the account page (👤 on the home screen).
+
+## Local development
+
+`cp .dev.vars.example .dev.vars`, then `npx wrangler d1 migrations apply autiboard --local` and `npx wrangler dev`. You are signed in as the `DEV_EMAIL` in `.dev.vars`.

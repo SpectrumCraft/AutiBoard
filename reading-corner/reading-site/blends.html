@@ -163,7 +163,7 @@ loadData("blends").then(function (d) { window.BLENDS = d;
      parts  = how each letter sound is stretched when spoken
      say    = the blended word, spoken at the end                    */
   var PAIRS = window.BLENDS;   // data/blends.json
-  var NAME = window.PROFILE.child.name;   // data/family/profile.json
+  var NAME = window.PROFILE.child.name;   // from the account (/api/profile)
 
   var board = document.getElementById("board");
   var cards = [document.getElementById("card0"), document.getElementById("card1")];

@@ -4,24 +4,26 @@
        "title": { "en": "Clothes", "no": "Klær" }
    English ("en") is the main language and the fallback; Norsk ("no")
    is the second; any other code (e.g. "hi") is optional.
-   Family content (child's name, family photos) lives in data/family/.
+   Family content (child's name, family photos) comes from the parent's
+   account: /api/profile and /api/vocab (see worker/index.js).
    sw.js precaches data/*.json, so it works offline.
    ===================================================================== */
 (function () {
   "use strict";
   function getJSON(path) {
-    return fetch("data/" + path).then(function (r) {
-      if (!r.ok) throw new Error("data/" + path + ": " + r.status);
+    var url = path.charAt(0) === "/" ? path : "data/" + path;   // "/api/…" = account data
+    return fetch(url, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error(url + ": " + r.status);
       return r.json();
     });
   }
 
-  /* data/family/profile.json: this family's child and content packs.
-     { "child": { "name": "…" }, "packs": { "vocab": "family/vocab.json" } }
+  /* /api/profile: this family's child and content packs.
+     { "child": { "name": "…" }, "packs": { "vocab": "/api/vocab" } }
      "{child}" in any text is replaced by the child's name. */
   var profileP = null;
   window.loadProfile = function () {
-    if (!profileP) profileP = getJSON("family/profile.json")
+    if (!profileP) profileP = getJSON("/api/profile")
       .catch(function () { return {}; })
       .then(function (p) {
         p.child = p.child || {}; p.child.name = p.child.name || ""; p.packs = p.packs || {};
