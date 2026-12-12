@@ -7,6 +7,22 @@ Rules for every file:
 - Text is an object keyed by language: `{ "en": "Clothes", "no": "Klær" }`. English (`en`) is the main language and the fallback; Norsk (`no`) is the second; other codes such as `hi` are optional.
 - Every item has an `id`. Never change an id once it is published (saved progress will point at it). New items need a new, unique id.
 - JSON is strict: double quotes, commas between items, no comma after the last one.
+- `{child}` in any text is replaced by the child's name from `family/profile.json`.
+- Check your edit with `python3 reading-corner/tools/check_data.py` (GitHub runs it on every pull request): it validates each file against `reading-corner/schema/data.schema.json`, finds duplicate ids, and checks that picture files exist.
+
+## family/ (this family's own content)
+
+- `profile.json`: `{ "child": { "name": "…" }, "packs": { "vocab": "family/vocab.json" } }`.
+- A pack adds items to a shared file: `{ "before": "rooms", "items": [ … ] }` puts the items before the item with id `rooms` (or at the end).
+- Shared files hold content any family can use; family photos and the child's name belong here.
+
+## Other files
+
+- `blends.json`: two-letter blends. `word`, `parts` (the sounds read for each letter), `say`.
+- `colours.json`: the 12 colours. `en` / `no` = the word, `hex` = fill, `edge` = letter outline.
+- `color-count.json`: `numbers` (number words 0–10 per language) and `objects` (name for one / many per picture; the drawings stay in color-count.html).
+- `count-images.json`: the counting pictures in order, `{ "id", "img" }`.
+- `story-<id>.json`: a story book for story.html?s=<id>. `title`, `who`, `dir` (picture folder), `pages` with `img`, `text`, `find`, `feel`, `tip`.
 
 The notes below were written for the old `.js` files. Where they say `word` / `wordNo` (or `title` / `titleNo` etc.), that is now one field: `"word": { "en": ..., "no": ... }`.
 
@@ -102,7 +118,10 @@ To add your own: put the picture in images/count/, then copy a line,
 change the names and the file name. Delete lines you don't want.
 ```
 
-## shape-objects.json
+## shapes.json
+
+`names`: each shape's name, `{ "one": text, "many": text, "article": { "no": "en" | "et" } }`. `objects`: real things per shape, as below.
+
 
 ```
 MATCH THE SHAPES — real things that have each shape.

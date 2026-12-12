@@ -131,21 +131,12 @@
   </footer>
 </div>
 
+<script src="data.js"></script>
 <script>
+loadData("count-images").then(function (d) { window.COUNT_PICS = d;
 (function () {
   "use strict";
-  /* the pictures, in order — add a line to add a picture (put the file in images/count-pics) */
-  var PICS = [
-    "images/count-pics/farm-sheep.jpg",
-    "images/count-pics/farm-ducks-tractors.jpg",
-    "images/count-pics/jungle-pond.jpg",
-    "images/count-pics/jungle-frogs.jpg",
-    "images/count-pics/jungle-bears-crocodiles.jpg",
-    "images/count-pics/jungle-ducks.jpg",
-    "images/count-pics/dinosaurs-boats.jpg",
-    "images/count-pics/dinosaurs-river.jpg",
-    "images/count-pics/jungle-monkeys.jpg"
-  ];
+  var PICS = window.COUNT_PICS.map(function (p) { return p.img; });   // data/count-images.json
   var $ = function (id) { return document.getElementById(id); };
   var i = 0;
 
@@ -179,6 +170,7 @@
   PICS.forEach(function (p) { var im = new Image(); im.src = p; });
   show();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

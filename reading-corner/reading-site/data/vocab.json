@@ -78,33 +78,6 @@
     ]
   },
   {
-    "id": "family",
-    "title": { "en": "Family", "no": "Familie" },
-    "countLabel": { "en": "7 words · 7 photos", "no": "7 ord · 7 bilder" },
-    "cover": "images/vocab/family/erisha.jpg",
-    "words": [
-      {
-        "id": "erisha",
-        "word": { "en": "Erisha", "no": "Erisha" },
-        "img": "images/vocab/family/erisha.jpg",
-        "emoji": "👧"
-      },
-      { "id": "mummy", "word": { "en": "Mummy", "no": "Mamma" }, "img": "images/vocab/family/mummy.jpg", "emoji": "👩" },
-      { "id": "papa", "word": { "en": "Papa", "no": "Pappa" }, "img": "images/vocab/family/papa.jpg", "emoji": "👨" },
-      { "id": "dadi", "word": { "en": "Dadi", "no": "Farmor" }, "img": "images/vocab/family/dadi.jpg", "emoji": "👵" },
-      { "id": "dada", "word": { "en": "Dada", "no": "Farfar" }, "img": "images/vocab/family/dada.jpg", "emoji": "👴" },
-      { "id": "nani", "word": { "en": "Nani", "no": "Mormor" }, "img": "images/vocab/family/nani.jpg", "emoji": "👵" },
-      { "id": "nana", "word": { "en": "Nana", "no": "Morfar" }, "img": "images/vocab/family/nana.jpg", "emoji": "👴" },
-      { "id": "photo-1", "word": "", "photo": true, "img": "images/vocab/family/photo-1.jpg", "emoji": "📷" },
-      { "id": "photo-2", "word": "", "photo": true, "img": "images/vocab/family/photo-2.jpg", "emoji": "📷" },
-      { "id": "photo-3", "word": "", "photo": true, "img": "images/vocab/family/photo-3.jpg", "emoji": "📷" },
-      { "id": "photo-4", "word": "", "photo": true, "img": "images/vocab/family/photo-4.jpg", "emoji": "📷" },
-      { "id": "photo-5", "word": "", "photo": true, "img": "images/vocab/family/photo-5.jpg", "emoji": "📷" },
-      { "id": "photo-6", "word": "", "photo": true, "img": "images/vocab/family/photo-6.jpg", "emoji": "📷" },
-      { "id": "photo-7", "word": "", "photo": true, "img": "images/vocab/family/photo-7.jpg", "emoji": "📷" }
-    ]
-  },
-  {
     "id": "rooms",
     "title": { "en": "Rooms", "no": "Rom" },
     "link": "rooms.html",

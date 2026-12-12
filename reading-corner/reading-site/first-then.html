@@ -151,7 +151,7 @@
     <h1 data-no="Først og så">First &amp; Then</h1>
     <div class="mode" role="group" aria-label="Mode">
       <button type="button" data-mode="edit" data-no="✏️ Lag">✏️ Set up</button>
-      <button type="button" data-mode="show" data-no="👀 Vis Erisha">👀 Show Erisha</button>
+      <button type="button" data-mode="show" data-child data-no="👀 Vis {child}">👀 Show {child}</button>
     </div>
   </header>
 
@@ -289,7 +289,7 @@ loadData("first-then").then(function (d) { window.FT_GROUPS = d;
     save("ft.board", board);
   }
 
-  /* ---------- panels: grown-up picks, Erisha hears ---------- */
+  /* ---------- panels: grown-up picks, the child hears ---------- */
   ["first", "then"].forEach(function (which) {
     $(which === "first" ? "pFirst" : "pThen").addEventListener("click", function () {
       var it = board[which];

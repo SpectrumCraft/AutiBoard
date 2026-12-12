@@ -118,58 +118,55 @@
   </section>
 </div>
 
+<script src="data.js"></script>
 <script>
+loadData("color-count").then(function (d) { window.CC = d;
 (function () {
   "use strict";
   var SLIDES = 10, NEXT_MS = 4000;
   var $ = function (id) { return document.getElementById(id); };
-  var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  var WORDS = window.CC.numbers[window.LANG] || window.CC.numbers.en;   // data/color-count.json
   var RING = ["#2E9E4A", "#E8407F", "#F08A16", "#1E6FE0", "#7E57C2"];      // number-circle colours, like the worksheet
 
   /* ---------- outline pictures (F = main colour, L = leaf colour) ---------- */
   var K = 'stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   var OUT = {
-    apple: { one: "apple", many: "apples", fill: "#E53935", leaf: "#43A047", svg:
+    apple: { fill: "#E53935", leaf: "#43A047", svg:
       '<path ' + K + ' fill="F" d="M50 30 C40 22 16 22 15 46 C14 70 31 91 42 91 C46 91 48 88 50 88 C52 88 54 91 58 91 C69 91 86 70 85 46 C84 22 60 22 50 30 Z"/>' +
       '<path ' + K + ' fill="none" d="M50 30 C50 22 51 16 55 10"/>' +
       '<path ' + K + ' fill="L" d="M54 21 C60 11 72 10 78 14 C72 23 61 26 54 21 Z"/>' },
-    star: { one: "star", many: "stars", fill: "#FFC107", leaf: "#FFC107", svg:
+    star: { fill: "#FFC107", leaf: "#FFC107", svg:
       '<path ' + K + ' fill="F" d="M50 7 L62 36 L93 38 L69 58 L77 90 L50 72 L23 90 L31 58 L7 38 L38 36 Z"/>' +
       '<circle cx="42" cy="51" r="3" fill="#2B2B2B"/><circle cx="58" cy="51" r="3" fill="#2B2B2B"/>' +
       '<path ' + K + ' fill="none" d="M44 59 Q50 65 56 59"/>' },
-    flower: { one: "flower", many: "flowers", fill: "#F06292", leaf: "#43A047", svg:
+    flower: { fill: "#F06292", leaf: "#43A047", svg:
       '<path ' + K + ' fill="none" d="M50 52 L50 95"/>' +
       '<path ' + K + ' fill="L" d="M50 82 C40 70 28 72 24 78 C32 86 44 86 50 82 Z"/><path ' + K + ' fill="L" d="M50 82 C60 70 72 72 76 78 C68 86 56 86 50 82 Z"/>' +
       '<circle ' + K + ' fill="F" cx="50" cy="16" r="12"/><circle ' + K + ' fill="F" cx="67" cy="29" r="12"/><circle ' + K + ' fill="F" cx="60" cy="48" r="12"/>' +
       '<circle ' + K + ' fill="F" cx="40" cy="48" r="12"/><circle ' + K + ' fill="F" cx="33" cy="29" r="12"/>' +
       '<circle ' + K + ' fill="#FFD54F" cx="50" cy="34" r="10"/>' },
-    balloon: { one: "balloon", many: "balloons", fill: "#42A5F5", leaf: "#42A5F5", svg:
+    balloon: { fill: "#42A5F5", leaf: "#42A5F5", svg:
       '<ellipse ' + K + ' fill="F" cx="50" cy="38" rx="27" ry="33"/>' +
       '<path ' + K + ' fill="F" d="M45 71 L55 71 L50 77 Z"/>' +
       '<path ' + K + ' fill="none" d="M50 77 C43 84 57 89 50 97"/>' },
-    carrot: { one: "carrot", many: "carrots", fill: "#FB8C00", leaf: "#43A047", svg:
+    carrot: { fill: "#FB8C00", leaf: "#43A047", svg:
       '<path ' + K + ' fill="L" d="M50 30 C42 22 38 12 42 6 C48 10 50 18 50 30 Z"/><path ' + K + ' fill="L" d="M50 30 C56 18 64 12 70 14 C68 22 60 28 50 30 Z"/><path ' + K + ' fill="L" d="M50 30 C44 22 34 18 28 20 C32 28 42 32 50 30 Z"/>' +
       '<path ' + K + ' fill="F" d="M50 96 C40 72 33 52 36 38 C38 30 62 30 64 38 C67 52 60 72 50 96 Z"/>' +
       '<path ' + K + ' fill="none" d="M40 50 L47 52 M56 62 L61 60 M44 72 L50 74"/>' },
-    heart: { one: "heart", many: "hearts", fill: "#E91E63", leaf: "#E91E63", svg:
+    heart: { fill: "#E91E63", leaf: "#E91E63", svg:
       '<path ' + K + ' fill="F" d="M50 88 C22 68 8 52 8 34 C8 20 18 12 30 12 C40 12 46 18 50 26 C54 18 60 12 70 12 C82 12 92 20 92 34 C92 52 78 68 50 88 Z"/>' },
-    fish: { one: "fish", many: "fish", fill: "#26A69A", leaf: "#26A69A", svg:
+    fish: { fill: "#26A69A", leaf: "#26A69A", svg:
       '<path ' + K + ' fill="F" d="M72 50 L94 32 L89 50 L94 68 Z"/>' +
       '<path ' + K + ' fill="F" d="M10 50 C24 26 58 24 74 50 C58 76 24 74 10 50 Z"/>' +
       '<circle cx="28" cy="46" r="3.5" fill="#2B2B2B"/><path ' + K + ' fill="none" d="M44 38 C50 46 50 54 44 62"/>' },
-    butterfly: { one: "butterfly", many: "butterflies", fill: "#AB47BC", leaf: "#AB47BC", svg:
+    butterfly: { fill: "#AB47BC", leaf: "#AB47BC", svg:
       '<path ' + K + ' fill="F" d="M48 46 C36 20 12 14 10 30 C8 46 30 52 48 50 Z"/><path ' + K + ' fill="F" d="M52 46 C64 20 88 14 90 30 C92 46 70 52 52 50 Z"/>' +
       '<path ' + K + ' fill="F" d="M48 52 C32 54 18 66 26 78 C34 86 44 72 48 58 Z"/><path ' + K + ' fill="F" d="M52 52 C68 54 82 66 74 78 C66 86 56 72 52 58 Z"/>' +
       '<path ' + K + ' fill="#5D4037" d="M50 34 C54 34 54 74 50 76 C46 74 46 34 50 34 Z"/>' +
       '<path ' + K + ' fill="none" d="M49 34 C46 26 42 22 38 20 M51 34 C54 26 58 22 62 20"/>' }
   };
   var NAMES = Object.keys(OUT);
-  if (window.LANG === "no") {            // Norsk names and number words
-    var NOR = { apple: ["eple", "epler"], star: ["stjerne", "stjerner"], flower: ["blomst", "blomster"], balloon: ["ballong", "ballonger"],
-                carrot: ["gulrot", "gulrøtter"], heart: ["hjerte", "hjerter"], fish: ["fisk", "fisker"], butterfly: ["sommerfugl", "sommerfugler"] };
-    NAMES.forEach(function (n) { OUT[n].one = NOR[n][0]; OUT[n].many = NOR[n][1]; });
-    WORDS = ["null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"];
-  }
+  NAMES.forEach(function (n) { var o = window.CC.objects[n] || {}; OUT[n].one = tx(o.one); OUT[n].many = tx(o.many); });   // names in the current language
   function svg(name, coloured) {
     var o = OUT[name];
     return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
@@ -309,6 +306,7 @@
 
   newGame();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

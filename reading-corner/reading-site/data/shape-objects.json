@@ -1,9 +1,0 @@
-{
-  "circle": [
-    { "id": "clock", "name": { "en": "clock", "no": "klokka" }, "img": "images/shape-objects/circle-clock.png" },
-    { "id": "cookie", "name": { "en": "cookie", "no": "kjeksen" }, "img": "images/shape-objects/circle-cookie.png" },
-    { "id": "sun", "name": { "en": "sun", "no": "sola" }, "img": "images/shape-objects/circle-sun.png" },
-    { "id": "ball", "name": { "en": "ball", "no": "ballen" }, "img": "images/shape-objects/circle-ball.png" },
-    { "id": "donut", "name": { "en": "donut", "no": "smultringen" }, "img": "images/shape-objects/circle-donut.png" }
-  ]
-}

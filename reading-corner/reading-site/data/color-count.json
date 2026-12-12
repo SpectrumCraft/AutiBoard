@@ -1,0 +1,16 @@
+{
+  "numbers": {
+    "en": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    "no": ["null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"]
+  },
+  "objects": {
+    "apple": { "one": { "en": "apple", "no": "eple" }, "many": { "en": "apples", "no": "epler" } },
+    "star": { "one": { "en": "star", "no": "stjerne" }, "many": { "en": "stars", "no": "stjerner" } },
+    "flower": { "one": { "en": "flower", "no": "blomst" }, "many": { "en": "flowers", "no": "blomster" } },
+    "balloon": { "one": { "en": "balloon", "no": "ballong" }, "many": { "en": "balloons", "no": "ballonger" } },
+    "carrot": { "one": { "en": "carrot", "no": "gulrot" }, "many": { "en": "carrots", "no": "gulrøtter" } },
+    "heart": { "one": { "en": "heart", "no": "hjerte" }, "many": { "en": "hearts", "no": "hjerter" } },
+    "fish": { "one": { "en": "fish", "no": "fisk" }, "many": { "en": "fish", "no": "fisker" } },
+    "butterfly": { "one": { "en": "butterfly", "no": "sommerfugl" }, "many": { "en": "butterflies", "no": "sommerfugler" } }
+  }
+}

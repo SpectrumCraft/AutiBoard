@@ -1,0 +1,21 @@
+[
+  { "id": "red", "en": "red", "no": "rød", "hex": "#E0242E", "edge": "#8A1218" },
+  { "id": "orange", "en": "orange", "no": "oransje", "hex": "#F07A10", "edge": "#9A4600" },
+  { "id": "yellow", "en": "yellow", "no": "gul", "hex": "#FFD21F", "edge": "#9A6B00" },
+  { "id": "green", "en": "green", "no": "grønn", "hex": "#2E9E4A", "edge": "#17602A" },
+  { "id": "blue", "en": "blue", "no": "blå", "hex": "#1E6FE0", "edge": "#0F3F85" },
+  { "id": "purple", "en": "purple", "no": "lilla", "hex": "#8A3FC7", "edge": "#4E1F78" },
+  { "id": "pink", "en": "pink", "no": "rosa", "hex": "#F06BA0", "edge": "#8E1D49" },
+  { "id": "brown", "en": "brown", "no": "brun", "hex": "#8B5A2B", "edge": "#4F3016" },
+  { "id": "black", "en": "black", "no": "svart", "hex": "#222222", "edge": "#000000" },
+  { "id": "white", "en": "white", "no": "hvit", "hex": "#FFFFFF", "edge": "#7A7A7A" },
+  { "id": "grey", "en": "grey", "no": "grå", "hex": "#9AA0A6", "edge": "#4A4F55" },
+  {
+    "id": "gold",
+    "en": "gold",
+    "no": "gull",
+    "hex": "#D4A62A",
+    "edge": "#7A5A0A",
+    "fill": "radial-gradient(circle at 35% 30%, #FFF3B0 0 12%, #E9C24A 40%, #B8861B 100%)"
+  }
+]
