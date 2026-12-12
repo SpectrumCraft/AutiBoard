@@ -2,10 +2,10 @@ name: Check content files
 
 on:
   pull_request:
-    paths: ["reading-corner/reading-site/data/**", "reading-corner/schema/**", "reading-corner/tools/check_data.py"]
+    paths: ["reading-corner/reading-site/data/**", "reading-corner/schema/**", "reading-corner/tools/check_data.py", "reading-corner/tools/framework_doc.py", "reading-corner/FRAMEWORK.md"]
   push:
     branches: [main]
-    paths: ["reading-corner/reading-site/data/**", "reading-corner/schema/**", "reading-corner/tools/check_data.py"]
+    paths: ["reading-corner/reading-site/data/**", "reading-corner/schema/**", "reading-corner/tools/check_data.py", "reading-corner/tools/framework_doc.py", "reading-corner/FRAMEWORK.md"]
 
 permissions:
   contents: read
@@ -20,3 +20,7 @@ jobs:
           python-version: "3.12"
       - run: pip install jsonschema
       - run: python3 reading-corner/tools/check_data.py
+      - name: FRAMEWORK.md matches framework.json
+        run: |
+          python3 reading-corner/tools/framework_doc.py
+          git diff --exit-code reading-corner/FRAMEWORK.md || { echo "Run python3 reading-corner/tools/framework_doc.py and commit FRAMEWORK.md"; exit 1; }

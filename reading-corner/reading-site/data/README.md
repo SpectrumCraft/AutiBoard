@@ -16,6 +16,16 @@ Rules for every file:
 - `/api/profile` returns `{ "child": { "name": "…" }, "packs": { "vocab": "/api/vocab" } }`; `/api/vocab` is a pack built from the family's photos.
 - A pack adds items to a shared file: `{ "before": "rooms", "items": [ … ] }` puts the items before the item with id `rooms` (or at the end).
 
+## framework.json (skills framework)
+
+AutiBoard's own framework for check-ins: 8 `dimensions`, each with `skills`, each with `questions`. Written from scratch for AutiBoard; do not copy or paraphrase questions from published assessments.
+
+- Ids nest and never change once published, because saved answers point at them: dimension `express`, skill `express.asking`, question `express.asking.1`.
+- Each question has `text` and four `examples`, one per answer (`not-yet`, `starting`, `getting-there`, `got-it`), in `en` and `no`. "Not sure" needs no example.
+- `source` names an entry in `sources` (where the topic came from).
+- `scale` is fixed: the four answers score 0 to 3, `not-sure` is not scored. `checkinWeeks` is the default time between check-ins.
+- After editing, run `python3 reading-corner/tools/framework_doc.py` to refresh `reading-corner/FRAMEWORK.md`, the readable copy. GitHub checks that it is up to date.
+
 ## Other files
 
 - `blends.json`: two-letter blends. `word`, `parts` (the sounds read for each letter), `say`.
