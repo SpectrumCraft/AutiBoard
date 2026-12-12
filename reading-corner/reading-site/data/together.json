@@ -1,0 +1,433 @@
+{
+  "cards": [
+    {
+      "id": "ball-roll",
+      "emoji": "⚽",
+      "minutes": 5,
+      "skills": [
+        "social.turns",
+        "body.ball"
+      ],
+      "title": {
+        "en": "Ball rolling",
+        "no": "Trille ball"
+      },
+      "steps": [
+        {
+          "en": "Sit on the floor facing each other, legs apart.",
+          "no": "Sett dere på gulvet med ansiktet mot hverandre og bena fra hverandre."
+        },
+        {
+          "en": "Say \"My turn\" and roll the ball. Then say \"Your turn\" and wait for it to come back.",
+          "no": "Si «Min tur» og trill ballen. Si så «Din tur» og vent til den kommer tilbake."
+        },
+        {
+          "en": "Cheer every roll. Stop while it is still fun.",
+          "no": "Hei på hver trilling. Stopp mens det fortsatt er gøy."
+        }
+      ],
+      "everyday": {
+        "en": "Roll a ball back and forth while you wait for dinner.",
+        "no": "Trill en ball fram og tilbake mens dere venter på middagen."
+      }
+    },
+    {
+      "id": "obstacle",
+      "emoji": "🛋️",
+      "minutes": 10,
+      "skills": [
+        "body.big-movements",
+        "understand.directions"
+      ],
+      "title": {
+        "en": "Cushion obstacle course",
+        "no": "Puteløype"
+      },
+      "steps": [
+        {
+          "en": "Lay out cushions, a blanket tunnel and a low stool.",
+          "no": "Legg ut puter, en tunnel av et teppe og en lav krakk."
+        },
+        {
+          "en": "Show the route once. Then give one step at a time: \"Over the cushion\", \"Through the tunnel\".",
+          "no": "Vis løypa én gang. Gi så ett steg om gangen: «Over puta», «Gjennom tunnelen»."
+        },
+        {
+          "en": "Let your child lead the route next, and you follow.",
+          "no": "La barnet lede løypa neste gang, og du følger etter."
+        }
+      ],
+      "everyday": {
+        "en": "At the playground, say each step: up the ladder, down the slide.",
+        "no": "På lekeplassen kan du si hvert steg: opp stigen, ned sklia."
+      }
+    },
+    {
+      "id": "playdough",
+      "emoji": "🟠",
+      "minutes": 10,
+      "skills": [
+        "body.hands"
+      ],
+      "title": {
+        "en": "Playdough pinch and roll",
+        "no": "Trolldeig: klyp og rull"
+      },
+      "steps": [
+        {
+          "en": "Roll a ball of playdough together.",
+          "no": "Rull en ball av trolldeig sammen."
+        },
+        {
+          "en": "Pinch off small pieces and press them flat with one finger.",
+          "no": "Klyp av små biter og trykk dem flate med én finger."
+        },
+        {
+          "en": "Hide a big bead inside for your child to find with their fingers.",
+          "no": "Gjem en stor perle inni som barnet kan finne med fingrene."
+        }
+      ],
+      "everyday": {
+        "en": "Let your child help knead bread or bun dough.",
+        "no": "La barnet hjelpe til med å elte brød- eller bolledeig."
+      }
+    },
+    {
+      "id": "pom-pom",
+      "emoji": "🥢",
+      "minutes": 5,
+      "skills": [
+        "body.hands",
+        "thinking.matching-sorting"
+      ],
+      "title": {
+        "en": "Pom-pom sorting",
+        "no": "Sortere pomponger"
+      },
+      "steps": [
+        {
+          "en": "Put pom-poms of two colours in a bowl and two cups beside it.",
+          "no": "Legg pomponger i to farger i en bolle og to kopper ved siden av."
+        },
+        {
+          "en": "Show how to pick one up with finger and thumb, or with child tongs, and put it in the cup of its colour.",
+          "no": "Vis hvordan man plukker opp én med tommel og pekefinger, eller med en barnetang, og legger den i koppen med samme farge."
+        },
+        {
+          "en": "Take turns. Add a third colour when it gets easy.",
+          "no": "Bytt på. Legg til en tredje farge når det blir lett."
+        }
+      ],
+      "everyday": {
+        "en": "Sort the cutlery or socks together after washing.",
+        "no": "Sorter bestikk eller sokker sammen etter vasken."
+      }
+    },
+    {
+      "id": "animal-moves",
+      "emoji": "🐻",
+      "minutes": 5,
+      "skills": [
+        "body.big-movements",
+        "social.copying"
+      ],
+      "title": {
+        "en": "Animal moves",
+        "no": "Dyrebevegelser"
+      },
+      "steps": [
+        {
+          "en": "Show a move and name it: bear walk, frog jump, cat stretch.",
+          "no": "Vis en bevegelse og si navnet: bjørnegange, froskehopp, kattestrekk."
+        },
+        {
+          "en": "Your child copies you. Copy them back.",
+          "no": "Barnet hermer etter deg. Herm tilbake."
+        },
+        {
+          "en": "Take turns choosing the next animal.",
+          "no": "Bytt på å velge neste dyr."
+        }
+      ],
+      "everyday": {
+        "en": "Walk like a penguin to the bathroom at bedtime.",
+        "no": "Gå som en pingvin til badet ved leggetid."
+      }
+    },
+    {
+      "id": "handwash",
+      "emoji": "🧼",
+      "minutes": 3,
+      "skills": [
+        "daily.toilet-washing"
+      ],
+      "title": {
+        "en": "Washing hands",
+        "no": "Vaske hendene"
+      },
+      "steps": [
+        {
+          "en": "Water on, wet both hands.",
+          "no": "Skru på vannet og gjør begge hendene våte."
+        },
+        {
+          "en": "Soap, then rub while you count to ten together.",
+          "no": "Såpe, og gni mens dere teller til ti sammen."
+        },
+        {
+          "en": "Rinse, water off, dry on the towel. Praise each step done.",
+          "no": "Skyll, skru av vannet og tørk på håndkleet. Ros hvert steg."
+        }
+      ],
+      "everyday": {
+        "en": "Use the same three steps before every meal.",
+        "no": "Bruk de samme tre stegene før hvert måltid."
+      }
+    },
+    {
+      "id": "snack-choice",
+      "emoji": "🍎",
+      "minutes": 5,
+      "skills": [
+        "express.asking",
+        "express.saying-no"
+      ],
+      "title": {
+        "en": "Snack-time choices",
+        "no": "Valg ved mellommåltidet"
+      },
+      "steps": [
+        {
+          "en": "Hold up two snacks, one in each hand, and wait.",
+          "no": "Hold opp to ting å spise, én i hver hånd, og vent."
+        },
+        {
+          "en": "Accept any way of choosing: a look, a point, a sound, a word, a sign or a picture.",
+          "no": "Godta alle måter å velge på: et blikk, peking, en lyd, et ord, et tegn eller et bilde."
+        },
+        {
+          "en": "Give a little at a time, so there is a reason to ask for more. A clear \"no\" counts too.",
+          "no": "Gi litt om gangen, så det er en grunn til å be om mer. Et tydelig «nei» teller også."
+        }
+      ],
+      "everyday": {
+        "en": "Offer two choices at breakfast, bath time or when picking a book.",
+        "no": "Gi to valg ved frokosten, i badet eller når dere velger bok."
+      }
+    },
+    {
+      "id": "copy-me",
+      "emoji": "👏",
+      "minutes": 5,
+      "skills": [
+        "social.copying",
+        "connect.joining-in"
+      ],
+      "title": {
+        "en": "Copy me",
+        "no": "Herm etter meg"
+      },
+      "steps": [
+        {
+          "en": "Clap, tap your head or wave, one at a time.",
+          "no": "Klapp, ta deg på hodet eller vink, én ting om gangen."
+        },
+        {
+          "en": "Wait for your child to copy. Help their hands gently if needed.",
+          "no": "Vent til barnet hermer. Hjelp hendene forsiktig om nødvendig."
+        },
+        {
+          "en": "Swap: now you copy what your child does.",
+          "no": "Bytt: nå hermer du etter det barnet gjør."
+        }
+      ],
+      "everyday": {
+        "en": "Copy each other's faces in the mirror while brushing teeth.",
+        "no": "Herm etter hverandres grimaser i speilet under tannpussen."
+      }
+    },
+    {
+      "id": "bubbles",
+      "emoji": "🫧",
+      "minutes": 5,
+      "skills": [
+        "connect.shared-attention",
+        "express.asking"
+      ],
+      "title": {
+        "en": "Bubbles: ready, steady…",
+        "no": "Såpebobler: klar, ferdig…"
+      },
+      "steps": [
+        {
+          "en": "Blow some bubbles, then stop with the wand near your face.",
+          "no": "Blås noen bobler, og stopp med pinnen nær ansiktet ditt."
+        },
+        {
+          "en": "Say \"Ready, steady…\" and wait for a look, a sound or a word.",
+          "no": "Si «Klar, ferdig…» og vent på et blikk, en lyd eller et ord."
+        },
+        {
+          "en": "Then \"Go!\" and blow. Pop them together.",
+          "no": "Så «Gå!» og blås. Knus dem sammen."
+        }
+      ],
+      "everyday": {
+        "en": "Use \"Ready, steady… go!\" on the swing or when pushing a car.",
+        "no": "Bruk «Klar, ferdig… gå!» i husken eller når dere triller en bil."
+      }
+    },
+    {
+      "id": "jacket",
+      "emoji": "🧥",
+      "minutes": 5,
+      "skills": [
+        "daily.dressing"
+      ],
+      "title": {
+        "en": "Putting on a jacket",
+        "no": "Ta på jakka"
+      },
+      "steps": [
+        {
+          "en": "Lay the jacket on the floor, open, with the hood at your child's feet.",
+          "no": "Legg jakka åpen på gulvet med hetta ved føttene til barnet."
+        },
+        {
+          "en": "Arms into the sleeves, then flip it over the head.",
+          "no": "Armene inn i ermene, og så over hodet."
+        },
+        {
+          "en": "You start the zip; your child pulls it up the last bit.",
+          "no": "Du starter glidelåsen; barnet drar den opp det siste stykket."
+        }
+      ],
+      "everyday": {
+        "en": "Do the last step together every time you go out, and let your child do a little more each week.",
+        "no": "Gjør det siste steget sammen hver gang dere går ut, og la barnet gjøre litt mer hver uke."
+      }
+    },
+    {
+      "id": "fetch-it",
+      "emoji": "🧸",
+      "minutes": 5,
+      "skills": [
+        "understand.directions",
+        "understand.words"
+      ],
+      "title": {
+        "en": "Fetch it",
+        "no": "Hent den"
+      },
+      "steps": [
+        {
+          "en": "Put three toys a few steps away.",
+          "no": "Legg tre leker noen skritt unna."
+        },
+        {
+          "en": "Ask without pointing: \"Bring me the teddy.\"",
+          "no": "Spør uten å peke: «Hent bamsen til meg.»"
+        },
+        {
+          "en": "When that is easy, try two steps: \"Get the car and put it on the chair.\"",
+          "no": "Når det er lett, prøv to steg: «Hent bilen og legg den på stolen.»"
+        }
+      ],
+      "everyday": {
+        "en": "Ask for help with real jobs: \"Bring me your shoes.\"",
+        "no": "Be om hjelp med ekte oppgaver: «Hent skoene dine.»"
+      }
+    },
+    {
+      "id": "wait-for-it",
+      "emoji": "⏳",
+      "minutes": 3,
+      "skills": [
+        "feelings.change-waiting"
+      ],
+      "title": {
+        "en": "Wait for it",
+        "no": "Vent på det"
+      },
+      "steps": [
+        {
+          "en": "Before a favourite thing, show the Wait timer set to 10 seconds.",
+          "no": "Før noe barnet liker, vis ventetidtakeren stilt på 10 sekunder."
+        },
+        {
+          "en": "Wait together and praise the waiting: \"You are waiting so well.\"",
+          "no": "Vent sammen og ros ventingen: «Så flink du er til å vente.»"
+        },
+        {
+          "en": "When the circle is gone, give the favourite thing. Make the wait a little longer over the weeks.",
+          "no": "Når sirkelen er borte, får barnet tingen. Gjør ventetiden litt lengre over ukene."
+        }
+      ],
+      "everyday": {
+        "en": "Use the same words when waiting in a queue or for the bus.",
+        "no": "Bruk de samme ordene når dere venter i kø eller på bussen."
+      }
+    },
+    {
+      "id": "tea-party",
+      "emoji": "☕",
+      "minutes": 10,
+      "skills": [
+        "social.pretend",
+        "social.playing-together"
+      ],
+      "title": {
+        "en": "Teddy's tea party",
+        "no": "Bamsens teselskap"
+      },
+      "steps": [
+        {
+          "en": "Set out cups, plates and a teddy.",
+          "no": "Sett fram kopper, tallerkener og en bamse."
+        },
+        {
+          "en": "Pretend to pour, drink and feed teddy. Say what you do.",
+          "no": "Lat som du heller, drikker og mater bamsen. Si hva du gjør."
+        },
+        {
+          "en": "Hand your child a cup and wait. Copy any idea your child has.",
+          "no": "Gi barnet en kopp og vent. Herm etter alle ideer barnet har."
+        }
+      ],
+      "everyday": {
+        "en": "Invite a sibling or cousin to join the tea party.",
+        "no": "Inviter et søsken eller en fetter eller kusine til teselskapet."
+      }
+    },
+    {
+      "id": "feelings-faces",
+      "emoji": "🙂",
+      "minutes": 5,
+      "skills": [
+        "feelings.feelings"
+      ],
+      "title": {
+        "en": "Feelings faces",
+        "no": "Følelsesansikter"
+      },
+      "steps": [
+        {
+          "en": "Make a happy, sad, angry and scared face in a mirror and name each one.",
+          "no": "Lag et glad, lei seg, sint og redd ansikt i speilet og si navnet på hver."
+        },
+        {
+          "en": "Ask your child to make one: \"Show me happy.\"",
+          "no": "Be barnet lage ett: «Vis meg glad.»"
+        },
+        {
+          "en": "In a book, ask \"How does she feel?\" and point to the face.",
+          "no": "I en bok, spør «Hvordan har hun det?» og pek på ansiktet."
+        }
+      ],
+      "everyday": {
+        "en": "Name your own feelings in daily life: \"I feel happy, the sun is out.\"",
+        "no": "Si navnet på dine egne følelser i hverdagen: «Jeg er glad, sola skinner.»"
+      }
+    }
+  ]
+}

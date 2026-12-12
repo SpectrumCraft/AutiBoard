@@ -105,6 +105,14 @@
       <p class="msg" id="hMsg" aria-live="polite"></p>
     </section>
 
+    <section id="legacyBox" hidden>
+      <h2 data-t="legacyTitle"></h2>
+      <p class="muted" id="legacyNote"></p>
+      <p><a class="btn plain" href="api/export" download style="background:#F1ECE3;color:#2E3A44" data-t="download"></a>
+         <button class="btn plain" type="button" id="legacyDel" data-t="legacyDelete" style="background:#F1ECE3;color:#9B2C2C"></button></p>
+      <p class="msg" id="lMsg" aria-live="polite"></p>
+    </section>
+
     <section>
       <h2 data-t="membersTitle"></h2>
       <ul class="members" id="members"></ul>
@@ -149,9 +157,9 @@
                    "AutiBoard lagrer barnets fornavn, familiebildene og barnets fremgang i kontoen din, slik at de er like på alle enheter. Dataene lagres i EU og blir aldri delt eller solgt."],
     readPrivacy: ["Read the privacy notice", "Les personvernerklæringen"],
     consentTerms: ["I have read the privacy notice and agree that AutiBoard stores this data for my family.", "Jeg har lest personvernerklæringen og godtar at AutiBoard lagrer disse dataene for familien min."],
-    consentHealth: ["Skill Mapper (optional): I give my explicit consent for AutiBoard to save my child's skill scores in my account. These scores say something about my child's development, so they count as health data.",
-                    "Skill Mapper (valgfritt): Jeg gir uttrykkelig samtykke til at AutiBoard lagrer barnets ferdighetsscore i kontoen min. Disse sier noe om barnets utvikling, og regnes derfor som helseopplysninger."],
-    consentHealthNote: ["Without this, Skill Mapper still works, but the scores stay only on this device. You can change this at any time.", "Uten dette virker Skill Mapper fortsatt, men scorene blir bare på denne enheten. Du kan endre dette når som helst."],
+    consentHealth: ["Check-ins and progress (optional): I give my explicit consent for AutiBoard to save my child's check-in answers, plan and practice notes in my account. These say something about my child's development, so they count as health data.",
+                    "Innsjekk og fremgang (valgfritt): Jeg gir uttrykkelig samtykke til at AutiBoard lagrer barnets innsjekksvar, plan og øvingsnotater i kontoen min. Disse sier noe om barnets utvikling, og regnes derfor som helseopplysninger."],
+    consentHealthNote: ["Without this, the activities still work, but check-ins, the plan and progress are turned off. You can change this at any time.", "Uten dette virker aktivitetene fortsatt, men innsjekk, plan og fremgang er slått av. Du kan endre dette når som helst."],
     continue: ["Continue", "Fortsett"],
     createTitle: ["Set up your family", "Opprett familien din"],
     createNote: ["If the other parent already uses AutiBoard, ask them to add your email on their account page instead.", "Hvis den andre forelderen allerede bruker AutiBoard, be dem legge til e-posten din på kontosiden sin i stedet."],
@@ -163,8 +171,12 @@
                  "Bildene vises i Ordforråd under Familie. Skriv et ord (som Mummy / Mamma) for å lage et ordkort, eller la ordene stå tomme for bare et bilde. Bare familien din kan se dem."],
     addPhoto: ["Add a photo", "Legg til et bilde"], wordEn: ["Word in English", "Ord på engelsk"], wordNo: ["Word in Norwegian", "Ord på norsk"],
     upload: ["Upload", "Last opp"], uploading: ["Uploading…", "Laster opp…"], remove: ["Remove", "Fjern"], choosePhoto: ["Choose a photo first.", "Velg et bilde først."],
-    healthTitle: ["Skill Mapper scores", "Skill Mapper-score"],
-    healthWithdraw: ["Turning this off deletes the saved scores from your account straight away. Scores on this device stay.", "Slår du dette av, slettes de lagrede scorene fra kontoen din med en gang. Scorene på denne enheten blir værende."],
+    healthTitle: ["Check-ins and progress", "Innsjekk og fremgang"],
+    healthWithdraw: ["If no parent in the family has this on, all check-ins, plans and practice notes are deleted from the server straight away.", "Hvis ingen forelder i familien har dette på, slettes alle innsjekker, planer og øvingsnotater fra serveren med en gang."],
+    legacyTitle: ["Old Skill Mapper scores", "Gamle Skill Mapper-score"],
+    legacyNote: ["Skill Mapper is gone. Your account still holds {n} saved scores from it. Download them with your data, then delete them when you are ready.", "Skill Mapper er borte. Kontoen din har fortsatt {n} lagrede score fra den. Last dem ned med dataene dine, og slett dem når du er klar."],
+    legacyDelete: ["Delete old scores", "Slett gamle score"], legacyDeleted: ["Old scores deleted.", "Gamle score slettet."],
+    legacyConfirm: ["Delete the old Skill Mapper scores for good? This cannot be undone.", "Slette de gamle Skill Mapper-scorene for godt? Dette kan ikke angres."],
     membersTitle: ["People in this family", "Personer i denne familien"],
     owner: ["owner", "eier"], you: ["you", "deg"], leave: ["Leave", "Forlat"],
     role_owner: ["Owner", "Eier"], role_parent: ["Parent", "Forelder"], role_caregiver: ["Caregiver", "Omsorgsperson"],
@@ -229,6 +241,9 @@
     if (needConsent || needFamily) return;
     $("childBox").hidden = $("photoBox").hidden = $("healthBox").hidden = !can.editChild;
     $("adminBox").hidden = !can.admin;
+    var old = (ME.family && ME.family.legacyScores) || 0;
+    $("legacyBox").hidden = !(old > 0 && can.editChild);
+    $("legacyNote").textContent = t("legacyNote").replace("{n}", old);
     if (can.admin) loadInvites();
     $("openApp").href = next;
     if (document.activeElement !== $("childName")) $("childName").value = ME.family.childName;
@@ -324,6 +339,10 @@
   $("nameBtn").addEventListener("click", function () {
     api("family", { method: "PATCH", json: { childName: $("childName").value } })
       .then(function (d) { ME = d; render(); say("nameMsg", t("saved"), true); }).catch(oops("nameMsg"));
+  });
+  $("legacyDel").addEventListener("click", function () {
+    if (!confirm(t("legacyConfirm"))) return;
+    api("legacy-scores", { method: "DELETE" }).then(function () { say("lMsg", t("legacyDeleted"), true); ME.family.legacyScores = 0; $("legacyBox").hidden = true; }).catch(oops("lMsg"));
   });
   $("sHealth").addEventListener("change", function () {
     var on = this.checked;

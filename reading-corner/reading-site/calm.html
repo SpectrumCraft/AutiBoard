@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calm corner · AutiBoard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<main class="kp">
+  <div class="kp-top"><a class="kp-home" href="index.html" aria-label="Home">🏠</a><h1 id="h"></h1><div data-lang-toggle></div></div>
+  <h2 id="h1"></h2>
+  <div class="kp-grid" id="faces"></div>
+  <p class="kp-say" id="said" aria-live="polite"></p>
+  <h2 id="h2"></h2>
+  <div class="kp-card"><div class="kp-breath" id="ball" aria-hidden="true"></div><p class="kp-step" id="breath" aria-live="polite"></p><button class="kp-btn main" type="button" id="bgo"></button></div>
+  <h2 id="h3"></h2>
+  <div class="kp-grid" id="helps"></div>
+</main>
+<script>
+function say(t) {
+  if (!window.speechSynthesis || !t) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t); setVoice(u);
+  u.rate = parseFloat(localStorage.getItem("rc.rate") || "0.9");
+  speechSynthesis.speak(u);
+}
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+document.getElementById("h").textContent = L("Calm corner", "Rolig hjørne");
+document.getElementById("h1").textContent = L("How do you feel?", "Hvordan har du det?");
+document.getElementById("h2").textContent = L("Breathe with me", "Pust med meg");
+document.getElementById("h3").textContent = L("What helps?", "Hva hjelper?");
+var said = document.getElementById("said");
+var FACES = [["😊", "happy", "glad"], ["😢", "sad", "lei meg"], ["😠", "angry", "sint"], ["😨", "scared", "redd"], ["😴", "tired", "trøtt"], ["😌", "calm", "rolig"]];
+var HELPS = [["🤗", "a hug", "en klem"], ["🤫", "quiet", "stille"], ["🎵", "music", "musikk"], ["🧸", "to squeeze something", "å klemme noe"], ["💧", "water", "vann"], ["🚪", "a break", "en pause"]];
+function grid(id, list, pre, preNo) {
+  var g = document.getElementById(id), on = null;
+  list.forEach(function (f) {
+    var b = el("button", "kp-tile"); b.type = "button";
+    b.appendChild(el("span", "e", f[0])); b.appendChild(el("span", "", L(f[1], f[2])));
+    b.addEventListener("click", function () {
+      if (on) on.classList.remove("on"); on = b; b.classList.add("on");
+      said.textContent = L(pre + f[1] + ".", preNo + f[2] + "."); say(said.textContent);
+      if (id === "helps") said.scrollIntoView({ block: "center" });
+    });
+    g.appendChild(b);
+  });
+}
+grid("faces", FACES, "I feel ", "Jeg er ");
+grid("helps", HELPS, "I need ", "Jeg trenger ");
+var ball = document.getElementById("ball"), br = document.getElementById("breath"), bgo = document.getElementById("bgo"), t = null;
+bgo.textContent = L("Start", "Start");
+function stopBreath() { clearTimeout(t); t = null; ball.classList.remove("in"); br.textContent = ""; bgo.textContent = L("Start", "Start"); }
+bgo.addEventListener("click", function () {
+  if (t) return stopBreath();
+  var k = 0; bgo.textContent = L("Stop", "Stopp");
+  (function step() {
+    if (k >= 10) { stopBreath(); br.textContent = L("Well done ✓", "Bra jobbet ✓"); return; }
+    var inn = k % 2 === 0; ball.classList.toggle("in", inn);
+    br.textContent = inn ? L("Breathe in… 1, 2, 3, 4", "Pust inn… 1, 2, 3, 4") : L("Breathe out… 1, 2, 3, 4", "Pust ut… 1, 2, 3, 4");
+    say(inn ? L("Breathe in", "Pust inn") : L("Breathe out", "Pust ut"));
+    k++; t = setTimeout(step, 4000);
+  })();
+});
+</script>
+</body>
+</html>

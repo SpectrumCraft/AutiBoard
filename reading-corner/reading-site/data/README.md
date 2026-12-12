@@ -32,6 +32,8 @@ AutiBoard's own framework for check-ins: 8 `dimensions`, each with `skills`, eac
 - `colours.json`: the 12 colours. `en` / `no` = the word, `hex` = fill, `edge` = letter outline.
 - `color-count.json`: `numbers` (number words 0–10 per language) and `objects` (name for one / many per picture; the drawings stay in color-count.html).
 - `count-images.json`: the counting pictures in order, `{ "id", "img" }`.
+- `together.json`: do-together cards for together.html (off-screen activities). `cards`, each with `id`, `emoji`, `minutes`, `skills`, `title`, `steps` (read one at a time) and `everyday` (a tip for daily life). The plan suggests them by skill; their activity id is `together:<id>`.
+- `choices.json`: the word board in choice.html. `id`, `emoji`, `word`.
 - `story-<id>.json`: a story book for story.html?s=<id>. `title`, `who`, `dir` (picture folder), `pages` with `img`, `text`, `find`, `feel`, `tip`.
 
 The notes below were written for the old `.js` files. Where they say `word` / `wordNo` (or `title` / `titleNo` etc.), that is now one field: `"word": { "en": ..., "no": ... }`.

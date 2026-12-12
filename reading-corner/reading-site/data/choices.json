@@ -1,0 +1,130 @@
+[
+  {
+    "id": "more",
+    "emoji": "➕",
+    "word": {
+      "en": "More",
+      "no": "Mer"
+    }
+  },
+  {
+    "id": "stop",
+    "emoji": "✋",
+    "word": {
+      "en": "Stop",
+      "no": "Stopp"
+    }
+  },
+  {
+    "id": "help",
+    "emoji": "🙋",
+    "word": {
+      "en": "Help",
+      "no": "Hjelp"
+    }
+  },
+  {
+    "id": "all-done",
+    "emoji": "✅",
+    "word": {
+      "en": "All done",
+      "no": "Ferdig"
+    }
+  },
+  {
+    "id": "yes",
+    "emoji": "👍",
+    "word": {
+      "en": "Yes",
+      "no": "Ja"
+    }
+  },
+  {
+    "id": "no",
+    "emoji": "👎",
+    "word": {
+      "en": "No",
+      "no": "Nei"
+    }
+  },
+  {
+    "id": "drink",
+    "emoji": "🥤",
+    "word": {
+      "en": "Drink",
+      "no": "Drikke"
+    }
+  },
+  {
+    "id": "snack",
+    "emoji": "🍎",
+    "word": {
+      "en": "Snack",
+      "no": "Mat"
+    }
+  },
+  {
+    "id": "toilet",
+    "emoji": "🚽",
+    "word": {
+      "en": "Toilet",
+      "no": "Do"
+    }
+  },
+  {
+    "id": "play",
+    "emoji": "🧸",
+    "word": {
+      "en": "Play",
+      "no": "Leke"
+    }
+  },
+  {
+    "id": "hug",
+    "emoji": "🤗",
+    "word": {
+      "en": "Hug",
+      "no": "Klem"
+    }
+  },
+  {
+    "id": "break",
+    "emoji": "🛋️",
+    "word": {
+      "en": "Break",
+      "no": "Pause"
+    }
+  },
+  {
+    "id": "outside",
+    "emoji": "🌳",
+    "word": {
+      "en": "Outside",
+      "no": "Ute"
+    }
+  },
+  {
+    "id": "music",
+    "emoji": "🎵",
+    "word": {
+      "en": "Music",
+      "no": "Musikk"
+    }
+  },
+  {
+    "id": "hurt",
+    "emoji": "🤕",
+    "word": {
+      "en": "It hurts",
+      "no": "Det gjør vondt"
+    }
+  },
+  {
+    "id": "tired",
+    "emoji": "😴",
+    "word": {
+      "en": "Tired",
+      "no": "Trøtt"
+    }
+  }
+]

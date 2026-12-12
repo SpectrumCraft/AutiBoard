@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Together · AutiBoard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F1E9">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<main class="kp">
+  <div class="kp-top"><a class="kp-home" href="index.html" aria-label="Home">🏠</a><h1 id="h"></h1><div data-lang-toggle></div></div>
+  <div id="out"></div>
+</main>
+<script src="data.js"></script>
+<script>
+function say(t) {
+  if (!window.speechSynthesis || !t) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t); setVoice(u);
+  u.rate = parseFloat(localStorage.getItem("rc.rate") || "0.9");
+  speechSynthesis.speak(u);
+}
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+var out = document.getElementById("out"), h = document.getElementById("h");
+var id = new URLSearchParams(location.search).get("c");
+h.textContent = L("Together", "Sammen");
+loadData("together").then(function (d) {
+  var cards = (d && d.cards) || [];
+  var c = cards.filter(function (x) { return x.id === id; })[0];
+  if (c) showCard(c); else showList(cards);
+}).catch(function () { out.textContent = L("Could not load the cards.", "Kunne ikke laste kortene."); });
+
+function showList(cards) {
+  var p = el("p", "kp-muted", L("Short things to do together, away from the screen.", "Korte ting å gjøre sammen, borte fra skjermen."));
+  var g = el("div", "kp-grid");
+  cards.forEach(function (c) {
+    var a = el("a", "kp-tile"); a.href = "together.html?c=" + encodeURIComponent(c.id);
+    a.appendChild(el("span", "e", c.emoji)); a.appendChild(el("span", "", tx(c.title)));
+    if (c.minutes) a.appendChild(el("small", "", c.minutes + " min"));
+    g.appendChild(a);
+  });
+  out.replaceChildren(p, g);
+}
+
+function showCard(c) {
+  var i = 0, n = c.steps.length;
+  h.textContent = tx(c.title);
+  var card = el("div", "kp-card"), big = el("div", "kp-big", c.emoji), num = el("p", "kp-muted"), step = el("p", "kp-step");
+  var row = el("div", "kp-row");
+  var back = el("button", "kp-btn", L("◀ Back", "◀ Tilbake")), read = el("button", "kp-btn", L("🔊 Read", "🔊 Les")), next = el("button", "kp-btn main");
+  back.type = read.type = next.type = "button";
+  row.append(back, read, next);
+  card.append(big, num, step, row);
+  var tip = c.everyday ? el("p", "kp-muted", L("Every day: ", "Hver dag: ") + tx(c.everyday)) : null;
+  var tools = el("div", "kp-row");
+  var tm = el("a", "kp-btn", L("⏳ Timer", "⏳ Tidtaker")); tm.href = "timer.html"; tools.appendChild(tm);
+  var list = el("a", "kp-btn", L("All cards", "Alle kort")); list.href = "together.html"; tools.appendChild(list);
+  out.replaceChildren(card); if (tip) out.appendChild(tip); out.appendChild(tools);
+  function show() {
+    num.textContent = (i + 1) + " / " + n;
+    step.textContent = tx(c.steps[i]);
+    back.disabled = i === 0;
+    next.textContent = i === n - 1 ? L("All done ✓", "Ferdig ✓") : L("Next ▶", "Neste ▶");
+  }
+  back.addEventListener("click", function () { if (i > 0) { i--; show(); } });
+  next.addEventListener("click", function () { if (i < n - 1) { i++; show(); say(tx(c.steps[i])); } else location.href = "index.html"; });
+  read.addEventListener("click", function () { say(tx(c.steps[i])); });
+  show();
+}
+</script>
+</body>
+</html>

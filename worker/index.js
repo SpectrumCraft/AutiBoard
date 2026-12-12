@@ -5,6 +5,8 @@
    Roles: owner (one per family), parent, caregiver. Caregivers run
    practice; parents also manage the child's data; the owner manages people.
    With ADMIN_EMAILS set, a new family needs an invite from an admin.
+   Care loop (check-ins, plans, practice notes) is health data: it is
+   stored only while a parent in the family has given health consent.
    Data: D1 (binding DB) and R2 (binding PHOTOS), both EU jurisdiction.
    ===================================================================== */
 
@@ -14,8 +16,10 @@ const MAX_VALUE = 256 * 1024;                // one progress key
 const MAX_PHOTOS = 200;                      // per family
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 // localStorage keys that are saved to the account (rc.voice.* stays per device: voices differ by device)
-const SYNC_KEY = /^(rc\.(?!voice\.|unlocked)[\w.-]+|ft\.[\w.-]+|nv\.[\w.-]+|sing\.[\w.-]+|rooms\.[\w.-]+|shapes\.[\w.-]+|isee\.[\w.-]+|count\.[\w.-]+|story\.[\w.-]+|ld_[\w]+)$/;
-const HEALTH_KEY = /^ld_/;                   // Skill Mapper scores: health data, needs explicit consent
+const SYNC_KEY = /^(rc\.(?!voice\.|unlocked)[\w.-]+|ft\.[\w.-]+|nv\.[\w.-]+|sing\.[\w.-]+|rooms\.[\w.-]+|shapes\.[\w.-]+|isee\.[\w.-]+|count\.[\w.-]+|story\.[\w.-]+)$/;
+const HEALTH_KEY = /^ld_/;                   // old Skill Mapper scores: no longer synced, kept until a parent deletes them
+const QID = /^[a-z][a-z-]*\.[a-z][a-z-]*\.\d+$/, SKILL = /^[a-z][a-z-]*\.[a-z][a-z-]*$/, DIM = /^[a-z][a-z-]*$/;
+const RESULTS = ["alone", "help", "not-today"], MOODS = ["calm", "ok", "upset"];
 const ROLES = ["parent", "caregiver"];       // roles the owner can give
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -71,7 +75,12 @@ async function api(req, env, url) {
   if (p === "/api/family" && m === "PATCH") {
     parent(ctx);
     const b = await body(req);
-    await env.DB.prepare("UPDATE families SET child_name = ? WHERE id = ?").bind(name(b.childName), fam).run();
+    if (b.checkinWeeks !== undefined) {
+      const w = Number(b.checkinWeeks);
+      if (!Number.isInteger(w) || w < 2 || w > 26) fail(400, "check-in weeks: 2 to 26");
+      await env.DB.prepare("UPDATE families SET checkin_weeks = ? WHERE id = ?").bind(w, fam).run();
+    }
+    if (b.childName !== undefined) await env.DB.prepare("UPDATE families SET child_name = ? WHERE id = ?").bind(name(b.childName), fam).run();
     return json(await meFull(env, await load(env, email)));
   }
   if (p === "/api/family" && m === "DELETE") { owner(ctx); await deleteFamily(env, fam); return json({ ok: true }); }
@@ -92,6 +101,34 @@ async function api(req, env, url) {
     return json({ child: { name: ctx.family.child_name }, packs: n ? { vocab: "/api/vocab" } : {} });
   }
   if (p === "/api/vocab" && m === "GET") return json(await vocabPack(env, fam));
+  // care loop: check-ins, plans, practice notes
+  if (p === "/api/care" && m === "GET") return json(await getCare(env, ctx));
+  if (p === "/api/checkins" && m === "POST") { careParent(ctx); return json(await startCheckin(env, ctx, await body(req))); }
+  const ci = p.match(/^\/api\/checkins\/([\w-]{8,64})(\/complete)?$/);
+  if (ci) {
+    careParent(ctx);
+    const row = await env.DB.prepare("SELECT id, dims, completed_at FROM checkins WHERE id = ? AND family_id = ?").bind(ci[1], fam).first();
+    if (!row) fail(404, "no such check-in");
+    if (ci[2] && m === "POST") {
+      await env.DB.prepare("UPDATE checkins SET completed_at = ? WHERE id = ? AND completed_at IS NULL").bind(now(), ci[1]).run();
+      return json(await getCare(env, ctx));
+    }
+    if (!ci[2] && m === "PUT") return json(await saveAnswers(env, ctx, row, await body(req)));
+    if (!ci[2] && m === "DELETE") {
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM checkin_answers WHERE checkin_id = ?").bind(ci[1]),
+        env.DB.prepare("DELETE FROM checkins WHERE id = ?").bind(ci[1]),
+      ]);
+      return json({ ok: true });
+    }
+  }
+  if (p === "/api/plans" && m === "POST") { careParent(ctx); return json(await savePlan(env, ctx, await body(req))); }
+  if (p === "/api/practice" && m === "POST") { careAny(ctx); return json(await addPractice(env, ctx, await body(req))); }
+  if (p === "/api/legacy-scores" && m === "DELETE") {
+    parent(ctx);
+    await env.DB.prepare("DELETE FROM progress WHERE family_id = ? AND key LIKE 'ld\\_%' ESCAPE '\\'").bind(fam).run();
+    return json(await meFull(env, ctx));
+  }
   if (p === "/api/progress" && m === "GET") return json(await getProgress(env, ctx));
   if (p === "/api/progress" && m === "PUT") return json(await putProgress(env, ctx, await body(req)));
   if (p === "/api/photos" && m === "GET") return json(await listPhotos(env, fam));
@@ -118,6 +155,8 @@ function name(v) {
 }
 function owner(ctx) { if (ctx.role !== "owner") fail(403, "only the family owner can do this"); }
 function parent(ctx) { if (ctx.role !== "owner" && ctx.role !== "parent") fail(403, "only parents can do this"); }
+function careAny(ctx) { if (!ctx.familyHealth) fail(403, "a parent must give consent for check-ins and progress first"); }
+function careParent(ctx) { parent(ctx); careAny(ctx); }
 const admins = (env) => String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
 function email(v) {
   const e = String(v || "").trim().toLowerCase();
@@ -170,7 +209,7 @@ async function verifyJwt(token, env) {
 /* ---------------- account state ---------------- */
 async function load(env, email) {
   const [mem, cons] = await env.DB.batch([
-    env.DB.prepare("SELECT m.role, m.can_see_progress, f.id, f.child_name FROM members m JOIN families f ON f.id = m.family_id WHERE m.email = ?").bind(email),
+    env.DB.prepare("SELECT m.role, m.can_see_progress, f.id, f.child_name, f.checkin_weeks FROM members m JOIN families f ON f.id = m.family_id WHERE m.email = ?").bind(email),
     env.DB.prepare("SELECT kind, version, granted FROM consents WHERE email = ? ORDER BY at DESC, id DESC").bind(email),
   ]);
   const latest = {};
@@ -178,16 +217,17 @@ async function load(env, email) {
   const row = mem.results[0];
   const isParent = !!row && row.role !== "caregiver";
   const health = isParent && !!(latest.health && latest.health.granted);
-  // a caregiver sees health data only if the owner allows it and a parent has given health consent
-  let seeHealth = health;
-  if (row && !isParent && row.can_see_progress) seeHealth = await parentHealthConsent(env, row.id);
+  // the child's health data exists only while a parent in the family has consented;
+  // a caregiver sees check-in results only if the owner also allows it
+  const familyHealth = row ? (health || await parentHealthConsent(env, row.id)) : false;
   return {
     email,
     role: row ? row.role : null,
-    family: row ? { id: row.id, child_name: row.child_name } : null,
+    family: row ? { id: row.id, child_name: row.child_name, checkin_weeks: row.checkin_weeks } : null,
     terms: !!(latest.terms && latest.terms.granted && latest.terms.version === CONSENT_VERSION),
-    health,          // may save health data (a parent who gave health consent)
-    seeHealth,       // may read it
+    health,          // this parent has given health consent
+    familyHealth,    // some parent in the family has
+    seeHealth: familyHealth && (isParent || !!row.can_see_progress),   // may read check-in results
   };
 }
 async function parentHealthConsent(env, fam) {
@@ -204,10 +244,12 @@ async function consent(env, ctx, b) {
   const granted = b.granted ? 1 : 0;
   const stmts = [env.DB.prepare("INSERT INTO consents (email, kind, version, granted, at) VALUES (?, ?, ?, ?, ?)")
     .bind(ctx.email, kind, CONSENT_VERSION, granted, now())];
-  // withdrawing health consent deletes the saved Skill Mapper scores from the server
+  // withdrawing health consent deletes the old Skill Mapper scores (as promised when they were saved)
   if (kind === "health" && !granted && ctx.family)
     stmts.push(env.DB.prepare("DELETE FROM progress WHERE family_id = ? AND key LIKE 'ld\\_%' ESCAPE '\\'").bind(ctx.family.id));
   await env.DB.batch(stmts);
+  // ...and once no parent consents any more, all check-ins, plans and practice notes go too
+  if (kind === "health" && !granted && ctx.family && !(await parentHealthConsent(env, ctx.family.id))) await deleteCare(env, ctx.family.id);
   return meFull(env, await load(env, ctx.email));
 }
 
@@ -261,12 +303,23 @@ async function adminInvites(env, ctx, m, b) {
   return (await env.DB.prepare("SELECT email, invited_at, used_at FROM signup_invites ORDER BY invited_at DESC").all()).results;
 }
 
+function careDeletes(env, fam) {
+  return [
+    env.DB.prepare("DELETE FROM checkin_answers WHERE checkin_id IN (SELECT id FROM checkins WHERE family_id = ?)").bind(fam),
+    env.DB.prepare("DELETE FROM checkins WHERE family_id = ?").bind(fam),
+    env.DB.prepare("DELETE FROM plans WHERE family_id = ?").bind(fam),
+    env.DB.prepare("DELETE FROM practice_log WHERE family_id = ?").bind(fam),
+  ];
+}
+async function deleteCare(env, fam) { await env.DB.batch(careDeletes(env, fam)); }
+
 async function deleteFamily(env, fam) {
   const ph = await env.DB.prepare("SELECT id FROM photos WHERE family_id = ?").bind(fam).all();
   const ids = ph.results.map((r) => "photos/" + r.id);
   for (let i = 0; i < ids.length; i += 1000) await env.PHOTOS.delete(ids.slice(i, i + 1000));
   const emails = (await env.DB.prepare("SELECT email FROM members WHERE family_id = ?").bind(fam).all()).results.map((r) => r.email);
   await env.DB.batch([
+    ...careDeletes(env, fam),
     env.DB.prepare("DELETE FROM photos WHERE family_id = ?").bind(fam),
     env.DB.prepare("DELETE FROM progress WHERE family_id = ?").bind(fam),
     env.DB.prepare("DELETE FROM members WHERE family_id = ?").bind(fam),
@@ -281,7 +334,7 @@ async function getProgress(env, ctx) {
   const r = await env.DB.prepare("SELECT key, value, updated_at FROM progress WHERE family_id = ?").bind(ctx.family.id).all();
   const out = {};
   for (const row of r.results) {
-    if (HEALTH_KEY.test(row.key) && !ctx.seeHealth) continue;
+    if (HEALTH_KEY.test(row.key)) continue;                // old Skill Mapper scores: only in the export
     out[row.key] = { value: JSON.parse(row.value), at: row.updated_at };
   }
   return out;
@@ -293,7 +346,7 @@ async function putProgress(env, ctx, b) {
   if (keys.length > 100) fail(400, "too many keys");
   const t = now(), stmts = [], skipped = [];
   for (const k of keys) {
-    if (!SYNC_KEY.test(k) || k.length > 100 || (HEALTH_KEY.test(k) && !ctx.health)) { skipped.push(k); continue; }
+    if (!SYNC_KEY.test(k) || k.length > 100) { skipped.push(k); continue; }
     if (b[k] === null) { stmts.push(env.DB.prepare("DELETE FROM progress WHERE family_id = ? AND key = ?").bind(ctx.family.id, k)); continue; }
     const v = JSON.stringify(b[k]);
     if (v.length > MAX_VALUE) { skipped.push(k); continue; }
@@ -304,6 +357,96 @@ async function putProgress(env, ctx, b) {
   }
   if (stmts.length) await env.DB.batch(stmts);
   return { ok: true, at: t, skipped };
+}
+
+/* ---------------- care loop ---------------- */
+const parseJ = (t, d) => { try { return JSON.parse(t); } catch { return d; } };
+async function getCare(env, ctx) {
+  const fam = ctx.family.id;
+  const out = { consent: !!ctx.familyHealth, weeks: ctx.family.checkin_weeks || 8, checkins: [], plan: null, practice: [] };
+  if (!ctx.familyHealth) return out;
+  const since = now() - 400 * 864e5;
+  const q = [
+    env.DB.prepare("SELECT focus, checkin_id, created_at, review_at FROM plans WHERE family_id = ? AND active = 1 ORDER BY created_at DESC LIMIT 1").bind(fam),
+    env.DB.prepare("SELECT id, activity_id, skill_id, result, mood, note, low_energy, by_email, at FROM practice_log WHERE family_id = ? AND at > ? ORDER BY at").bind(fam, since),
+  ];
+  if (ctx.seeHealth) q.push(
+    env.DB.prepare("SELECT id, framework_version, dims, started_at, completed_at FROM checkins WHERE family_id = ? ORDER BY started_at").bind(fam),
+    env.DB.prepare("SELECT a.checkin_id, a.question_id, a.level FROM checkin_answers a JOIN checkins c ON c.id = a.checkin_id WHERE c.family_id = ?").bind(fam));
+  const [pl, pr, ch, an] = await env.DB.batch(q);
+  const p = pl.results[0];
+  if (p) out.plan = { focus: parseJ(p.focus, []), checkinId: p.checkin_id, createdAt: p.created_at, reviewAt: p.review_at };
+  out.practice = pr.results.map((x) => ({ id: x.id, activity: x.activity_id, skill: x.skill_id, result: x.result, mood: x.mood, note: x.note, lowEnergy: !!x.low_energy, by: x.by_email, at: x.at }));
+  if (ch) {
+    const byId = {};
+    out.checkins = ch.results.map((c) => (byId[c.id] = { id: c.id, version: c.framework_version, dims: parseJ(c.dims, []), startedAt: c.started_at, completedAt: c.completed_at, answers: {} }));
+    for (const a of an.results) if (byId[a.checkin_id]) byId[a.checkin_id].answers[a.question_id] = a.level;
+  }
+  return out;
+}
+async function startCheckin(env, ctx, b) {
+  const dims = Array.isArray(b.dims) ? b.dims.filter((d) => typeof d === "string" && DIM.test(d)).slice(0, 12) : [];
+  if (!dims.length) fail(400, "choose at least one area");
+  const open = await env.DB.prepare("SELECT id FROM checkins WHERE family_id = ? AND completed_at IS NULL").bind(ctx.family.id).first("id");
+  if (open) await env.DB.batch([   // one unfinished check-in at a time: starting again replaces it
+    env.DB.prepare("DELETE FROM checkin_answers WHERE checkin_id = ?").bind(open),
+    env.DB.prepare("DELETE FROM checkins WHERE id = ?").bind(open),
+  ]);
+  const cid = id();
+  await env.DB.prepare("INSERT INTO checkins (id, family_id, framework_version, dims, started_by, started_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(cid, ctx.family.id, String(b.version || "").slice(0, 20), JSON.stringify(dims), ctx.email, now()).run();
+  return { id: cid };
+}
+// body: { answers: { "<question id>": 0..3 or null (not sure) } }
+async function saveAnswers(env, ctx, row, b) {
+  const cid = row.id, dims = JSON.parse(row.dims || "[]");
+  const a = b && b.answers;
+  if (!a || typeof a !== "object" || Array.isArray(a)) fail(400, "expected answers");
+  const keys = Object.keys(a);
+  if (keys.length > 100) fail(400, "too many answers");
+  const t = now(), stmts = [];
+  for (const q of keys) {
+    const v = a[q];
+    if (!QID.test(q) || !dims.includes(q.split(".")[0]) || !(v === null || (Number.isInteger(v) && v >= 0 && v <= 3))) fail(400, "bad answer " + q);
+    stmts.push(env.DB.prepare(
+      "INSERT INTO checkin_answers (checkin_id, question_id, level, answered_by, answered_at) VALUES (?, ?, ?, ?, ?) " +
+      "ON CONFLICT (checkin_id, question_id) DO UPDATE SET level = excluded.level, answered_by = excluded.answered_by, answered_at = excluded.answered_at"
+    ).bind(cid, q, v, ctx.email, t));
+  }
+  if (stmts.length) await env.DB.batch(stmts);
+  return { ok: true };
+}
+const text = (o) => {
+  const out = {};
+  for (const k of ["en", "no"]) if (o && typeof o[k] === "string") out[k] = o[k].slice(0, 200);
+  return out;
+};
+async function savePlan(env, ctx, b) {
+  if (!Array.isArray(b.focus) || b.focus.length > 3) fail(400, "a plan has up to 3 focus skills");
+  const focus = b.focus.map((f) => {
+    if (!f || !SKILL.test(f.skill)) fail(400, "bad skill");
+    const acts = Array.isArray(f.activities) ? f.activities.filter((x) => typeof x === "string" && x.length <= 80).slice(0, 6) : [];
+    return { skill: f.skill, reason: text(f.reason), activities: acts };
+  });
+  const t = now(), weeks = ctx.family.checkin_weeks || 8;
+  const review = Number.isFinite(b.reviewAt) && b.reviewAt > t ? Math.min(b.reviewAt, t + 30 * 7 * 864e5) : t + weeks * 7 * 864e5;
+  await env.DB.batch([
+    env.DB.prepare("UPDATE plans SET active = 0 WHERE family_id = ?").bind(ctx.family.id),
+    env.DB.prepare("INSERT INTO plans (id, family_id, checkin_id, focus, created_by, created_at, review_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(id(), ctx.family.id, typeof b.checkinId === "string" ? b.checkinId.slice(0, 64) : null, JSON.stringify(focus), ctx.email, t, review),
+  ]);
+  return getCare(env, ctx);
+}
+async function addPractice(env, ctx, b) {
+  const act = String(b.activity || "").slice(0, 80);
+  if (!act) fail(400, "which activity?");
+  if (!RESULTS.includes(b.result)) fail(400, "result must be alone, help or not-today");
+  if (b.mood != null && !MOODS.includes(b.mood)) fail(400, "mood must be calm, ok or upset");
+  const skill = typeof b.skill === "string" && SKILL.test(b.skill) ? b.skill : "";
+  const pid = id(), t = now();
+  await env.DB.prepare("INSERT INTO practice_log (id, family_id, activity_id, skill_id, result, mood, note, low_energy, by_email, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(pid, ctx.family.id, act, skill, b.result, b.mood || null, String(b.note || "").slice(0, 500), b.lowEnergy ? 1 : 0, ctx.email, t).run();
+  return { id: pid, at: t };
 }
 
 /* ---------------- photos ---------------- */
@@ -361,19 +504,22 @@ async function vocabPack(env, fam) {
 
 /* ---------------- me / export ---------------- */
 async function meFull(env, ctx) {
-  let members = [];
+  let members = [], legacyScores = 0;
+  if (ctx.family) legacyScores = await env.DB.prepare("SELECT COUNT(*) AS n FROM progress WHERE family_id = ? AND key LIKE 'ld\\_%' ESCAPE '\\'").bind(ctx.family.id).first("n");
   if (ctx.family) members = (await env.DB.prepare("SELECT email, role, can_see_progress FROM members WHERE family_id = ? ORDER BY added_at").bind(ctx.family.id).all())
     .results.map((x) => ({ email: x.email, role: x.role, canSeeProgress: x.role === "caregiver" ? !!x.can_see_progress : true }));
   const isParent = ctx.role === "owner" || ctx.role === "parent";
   return {
     email: ctx.email,
     role: ctx.role,
-    family: ctx.family ? { id: ctx.family.id, childName: ctx.family.child_name, members } : null,
+    family: ctx.family ? { id: ctx.family.id, childName: ctx.family.child_name, checkinWeeks: ctx.family.checkin_weeks || 8, members, legacyScores } : null,
     consent: { version: CONSENT_VERSION, terms: ctx.terms, health: ctx.health },
     // what this person may do; the app shows or hides grown-up features from this
     can: {
       createFamily: !ctx.family && ctx.terms ? await mayCreateFamily(env, ctx) : false,
       seeProgress: !!ctx.seeHealth,
+      checkIn: isParent && !!ctx.familyHealth,
+      practice: !!ctx.familyHealth,
       editChild: isParent,
       managePeople: ctx.role === "owner",
       admin: admins(env).includes(ctx.email),
@@ -388,6 +534,9 @@ async function exportAll(env, ctx) {
   if (ctx.family) {
     out.progress = await getProgress(env, ctx);
     out.photos = await listPhotos(env, ctx.family.id);
+    out.care = await getCare(env, ctx);
+    if (ctx.seeHealth) out.oldSkillMapperScores = (await env.DB.prepare("SELECT key, value, updated_at FROM progress WHERE family_id = ? AND key LIKE 'ld\\_%' ESCAPE '\\'").bind(ctx.family.id).all())
+      .results.map((r) => ({ key: r.key, value: parseJ(r.value, r.value), at: r.updated_at }));
   }
   return new Response(JSON.stringify(out, null, 2), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store",

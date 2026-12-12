@@ -37,7 +37,7 @@ npx wrangler d1 migrations apply autiboard --remote && npx wrangler deploy
 
 ## 4. Merge, then fill in the privacy notice
 
-- Edit `reading-site/privacy.html`: replace `[NAME]` / `[CONTACT EMAIL]` (and `[NAVN]` / `[KONTAKT-E-POST]`).
+- `reading-site/privacy.html` names the data controller (Sanjeev, sanjeev@eriniklabs.no). Change it there if that changes.
 - Merge the pull request. Open the site: you get an email code, then the account page asks for consent and your child's name.
 
 ## 5. Move your current family photos into your account
