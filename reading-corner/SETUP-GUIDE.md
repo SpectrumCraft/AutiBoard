@@ -15,21 +15,20 @@
 
 ## 1. Put the site online (free, deploys from GitHub)
 
-Every push to `main` deploys the site, and every other branch gets its own preview URL to test on the tablet first.
+Every push to `main` deploys the site; other branches get a preview version you can test on the tablet first.
 
-1. Go to **dash.cloudflare.com** → **Compute (Workers) → Workers & Pages** → **Create** → **Pages** tab → **Import an existing Git repository**.
+1. Go to **dash.cloudflare.com** → **Workers & Pages** → **Create application** → **Import a repository**.
 2. Connect GitHub and pick the `AutiBoard` repository.
-3. Build settings:
-   - Production branch: `main`
-   - Framework preset: `None`
+3. Settings:
+   - Project name: `autiboard` (must match `name` in `wrangler.jsonc`)
    - Build command: `python3 reading-corner/tools/build_sw.py`
-   - Build output directory: `reading-corner/reading-site`
+   - Deploy command: `npx wrangler deploy` (the default)
    - Root directory: leave empty
-4. Click **Save and Deploy**. The site appears at `https://<project-name>.pages.dev`.
+4. Click **Create and deploy**. The site appears at `https://autiboard.<your-subdomain>.workers.dev`. `wrangler.jsonc` tells Cloudflare to serve the `reading-corner/reading-site` folder.
 
 The build command stamps `sw.js` with the commit id and the list of app files, so each release gets a fresh offline cache and the app shows "Update available. Tap to reload".
 
-> A project made with drag-and-drop (Direct Upload) cannot be switched to Git. Make a new Git project as above, check it works, then move your custom domain to it (**Custom domains** tab) and delete the old project.
+> Your old drag-and-drop Pages project stays as it is. Once the new one works, remove the custom domain from the old project, add it to the new one (**Settings → Domains & Routes**), and delete the old project.
 
 To test locally: `cd reading-corner/reading-site && python3 -m http.server 8000`, then open `http://localhost:8000`. After changing files, run `python3 reading-corner/tools/build_sw.py` if you want to test offline mode.
 
