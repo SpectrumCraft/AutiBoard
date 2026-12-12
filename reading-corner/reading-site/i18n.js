@@ -29,13 +29,6 @@
     l = l || lang;
     return o[l] != null && o[l] !== "" ? o[l] : (o.en || "");
   };
-  /* built-in content lives in data/<name>.json (precached for offline by sw.js) */
-  window.loadData = function (name) {
-    return fetch("data/" + name + ".json").then(function (r) {
-      if (!r.ok) throw new Error("data/" + name + ".json: " + r.status);
-      return r.json();
-    });
-  };
 
   /* ---------- speech: pick the most natural voice on this device ----------
      A grown-up can choose a voice and speed on voice.html (saved as

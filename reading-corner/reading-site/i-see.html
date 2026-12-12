@@ -132,8 +132,9 @@
   </footer>
 </div>
 
-<script src="i-see-data.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("i-see").then(function (d) { d = localize(d); window.I_SEE_COLOURS = d.colours; window.I_SEE = d.slides;
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -170,7 +171,7 @@
     if (NO) {
       out = [{ t: "Jeg" }, { t: "ser" }, { t: s.et ? "et" : "en" }];
       if (hard) out.push({ t: s.et ? c.noT : c.no, col: c });
-      out.push({ t: s.nameNo + "." });
+      out.push({ t: s.name + "." });
     } else {
       var next = hard ? c.en : s.name;
       out = [{ t: "I" }, { t: "see" }, { t: /^[aeiou]/i.test(next) ? "an" : "a" }];
@@ -250,6 +251,7 @@
   setMode(mode);
   show();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "red",
+    "colour": "red",
+    "hex": "#E0242E",
+    "no": "rød",
+    "noT": "rødt",
+    "noPl": "røde",
+    "items": [
+      { "id": "apple", "name": { "en": "apple", "no": "eple" }, "et": true, "emoji": "🍎" },
+      { "id": "strawberry", "name": { "en": "strawberry", "no": "jordbær" }, "et": true, "emoji": "🍓" },
+      { "id": "tomato", "name": { "en": "tomato", "no": "tomat" }, "emoji": "🍅" },
+      { "id": "crab", "name": { "en": "crab", "no": "krabbe" }, "emoji": "🦀" },
+      { "id": "car", "name": { "en": "car", "no": "bil" }, "emoji": "🚗" },
+      { "id": "rose", "name": { "en": "rose", "no": "rose" }, "emoji": "🌹" }
+    ]
+  },
+  {
+    "id": "blue",
+    "colour": "blue",
+    "hex": "#1E6FE0",
+    "no": "blå",
+    "noT": "blått",
+    "noPl": "blå",
+    "items": [
+      { "id": "bucket", "name": { "en": "bucket", "no": "bøtte" }, "img": "images/count/bucket.png", "emoji": "🪣" },
+      { "id": "slipper", "name": { "en": "slipper", "no": "tøffel" }, "img": "images/count/slipper.png", "emoji": "🩴" },
+      { "id": "whale", "name": { "en": "whale", "no": "hval" }, "emoji": "🐳" },
+      { "id": "butterfly", "name": { "en": "butterfly", "no": "sommerfugl" }, "emoji": "🦋" }
+    ]
+  },
+  {
+    "id": "yellow",
+    "colour": "yellow",
+    "hex": "#E6A800",
+    "no": "gul",
+    "noT": "gult",
+    "noPl": "gule",
+    "items": [
+      { "id": "banana", "name": { "en": "banana", "no": "banan" }, "img": "images/count/banana.png", "emoji": "🍌" },
+      { "id": "bell", "name": { "en": "bell", "no": "bjelle" }, "img": "images/count/bell.png", "emoji": "🔔" },
+      { "id": "lemon", "name": { "en": "lemon", "no": "sitron" }, "emoji": "🍋" },
+      { "id": "chick", "name": { "en": "chick", "no": "kylling" }, "emoji": "🐥" },
+      { "id": "sunflower", "name": { "en": "sunflower", "no": "solsikke" }, "emoji": "🌻" }
+    ]
+  },
+  {
+    "id": "green",
+    "colour": "green",
+    "hex": "#2E9E4A",
+    "no": "grønn",
+    "noT": "grønt",
+    "noPl": "grønne",
+    "items": [
+      {
+        "id": "broccoli",
+        "name": { "en": "broccoli", "no": "brokkoli" },
+        "img": "images/count/broccoli.png",
+        "emoji": "🥦"
+      },
+      {
+        "id": "t-shirt",
+        "name": { "en": "T-shirt", "no": "T-skjorte" },
+        "img": "images/count/t-shirt.png",
+        "emoji": "👕"
+      },
+      { "id": "frog", "name": { "en": "frog", "no": "frosk" }, "emoji": "🐸" },
+      { "id": "turtle", "name": { "en": "turtle", "no": "skilpadde" }, "emoji": "🐢" },
+      { "id": "cactus", "name": { "en": "cactus", "no": "kaktus" }, "emoji": "🌵" }
+    ]
+  },
+  {
+    "id": "orange",
+    "colour": "orange",
+    "hex": "#F07A10",
+    "no": "oransje",
+    "noT": "oransje",
+    "noPl": "oransje",
+    "items": [
+      { "id": "carrot", "name": { "en": "carrot", "no": "gulrot" }, "img": "images/count/carrot.png", "emoji": "🥕" },
+      { "id": "orange", "name": { "en": "orange", "no": "appelsin" }, "img": "images/count/orange.png", "emoji": "🍊" },
+      {
+        "id": "pumpkin",
+        "name": { "en": "pumpkin", "no": "gresskar" },
+        "et": true,
+        "img": "images/count/pumpkin.png",
+        "emoji": "🎃"
+      },
+      {
+        "id": "helicopter",
+        "name": { "en": "helicopter", "no": "helikopter" },
+        "et": true,
+        "img": "images/count/helicopter.png",
+        "emoji": "🚁"
+      },
+      { "id": "basketball", "name": { "en": "basketball", "no": "basketball" }, "emoji": "🏀" }
+    ]
+  },
+  {
+    "id": "pink",
+    "colour": "pink",
+    "hex": "#E8407F",
+    "no": "rosa",
+    "noT": "rosa",
+    "noPl": "rosa",
+    "items": [
+      {
+        "id": "cupcake",
+        "name": { "en": "cupcake", "no": "cupcake" },
+        "img": "images/count/cupcake.png",
+        "emoji": "🧁"
+      },
+      {
+        "id": "lipstick",
+        "name": { "en": "lipstick", "no": "leppestift" },
+        "img": "images/count/lipstick.png",
+        "emoji": "💄"
+      },
+      { "id": "flamingo", "name": { "en": "flamingo", "no": "flamingo" }, "emoji": "🦩" },
+      { "id": "pig", "name": { "en": "pig", "no": "gris" }, "emoji": "🐷" },
+      { "id": "flower", "name": { "en": "flower", "no": "blomst" }, "emoji": "🌸" }
+    ]
+  }
+]

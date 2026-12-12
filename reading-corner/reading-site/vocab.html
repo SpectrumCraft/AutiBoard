@@ -99,15 +99,12 @@
     </footer>
   </section>
 
-<script src="vocab-data.js"></script>
+<script src="data.js"></script>
 <script>
+loadData("vocab").then(function (d) { window.VOCAB = localize(d);
 (function () {
   "use strict";
-  var GROUPS = window.VOCAB || [];
-  if (window.LANG === "no") GROUPS.forEach(function (g) {      // Norsk words from vocab-data.js
-    if (g.titleNo) g.title = g.titleNo;
-    g.words.forEach(function (w) { if (w.wordNo) w.word = w.wordNo; });
-  });
+  var GROUPS = window.VOCAB || [];   // data/vocab.json, already in the current language
   var $ = function (id) { return document.getElementById(id); };
   var group = null, i = 0;
 
@@ -152,7 +149,7 @@
       }
       b.appendChild(cov);
       var t = document.createElement("span"); t.className = "t"; t.textContent = g.title; b.appendChild(t);
-      var n = document.createElement("span"); n.className = "n"; n.textContent = g.countLabel ? L(g.countLabel, g.countLabelNo) : g.words.length + L(" words", " ord"); b.appendChild(n);
+      var n = document.createElement("span"); n.className = "n"; n.textContent = g.countLabel ? g.countLabel : g.words.length + L(" words", " ord"); b.appendChild(n);
       b.addEventListener("click", function () { if (g.link) location.href = g.link; else location.hash = g.id; });
       li.appendChild(b); grid.appendChild(li);
     });
@@ -233,6 +230,7 @@
   window.addEventListener("hashchange", route);
   route();
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>
