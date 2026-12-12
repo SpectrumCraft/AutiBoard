@@ -10,7 +10,7 @@ import os, re, subprocess, pathlib
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "reading-site"
 SHELL_EXT = {".html", ".js", ".css", ".json", ".png", ".svg", ".mp3", ".woff2"}
-SKIP_DIRS = {"images", "images-for-see-say-folder"}  # images are cached as they are viewed
+SKIP_DIRS = {"images"}  # images are cached as they are viewed
 SKIP_FILES = {"sw.js"}
 
 def version():
