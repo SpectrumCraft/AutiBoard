@@ -33,7 +33,10 @@
   .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
   .photos button { min-height: 36px; padding: 4px 12px; margin: 4px 0 8px; font-size: .9rem; }
   ul.members { padding: 0; list-style: none; margin: 8px 0; }
-  ul.members li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #E3DACB; }
+  ul.members li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #E3DACB; flex-wrap: wrap; }
+  ul.members .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  select { font: inherit; padding: 8px 10px; min-height: 44px; border: 2px solid #E3DACB; border-radius: 12px; background: #fff; }
+  label.check.small { font-size: .95rem; }
   .msg { min-height: 1.4em; font-weight: 700; margin: 8px 0 0; }
   .msg.err { color: #B23A3A; }
   .msg.ok { color: #3E6B57; }
@@ -55,8 +58,8 @@
     <p data-t="consentIntro"></p>
     <p><a href="privacy" data-t="readPrivacy"></a></p>
     <label class="check"><input type="checkbox" id="cTerms"> <span data-t="consentTerms"></span></label>
-    <label class="check"><input type="checkbox" id="cHealth"> <span data-t="consentHealth"></span></label>
-    <p class="muted" data-t="consentHealthNote"></p>
+    <div id="cHealthBox"><label class="check"><input type="checkbox" id="cHealth"> <span data-t="consentHealth"></span></label>
+    <p class="muted" data-t="consentHealthNote"></p></div>
     <button type="button" id="cSave" disabled data-t="continue"></button>
     <p class="msg" id="cMsg" aria-live="polite"></p>
   </section>
@@ -65,8 +68,11 @@
   <section id="create" hidden>
     <h2 data-t="createTitle"></h2>
     <p class="muted" data-t="createNote"></p>
+    <p class="muted" id="needInvite" data-t="needInvite" hidden></p>
+    <div id="createForm">
     <label for="newName" data-t="childName"></label>
     <div class="row"><input type="text" id="newName" maxlength="40" autocomplete="off"><button type="button" id="createBtn" data-t="create"></button></div>
+    </div>
     <p class="msg" id="createMsg" aria-live="polite"></p>
   </section>
 
@@ -74,14 +80,14 @@
   <div id="settings" hidden>
     <p><a class="btn" id="openApp" href="./" data-t="open"></a></p>
 
-    <section>
+    <section id="childBox">
       <h2 data-t="childTitle"></h2>
       <label for="childName" data-t="childName"></label>
       <div class="row"><input type="text" id="childName" maxlength="40" autocomplete="off"><button type="button" id="nameBtn" class="plain" data-t="save"></button></div>
       <p class="msg" id="nameMsg" aria-live="polite"></p>
     </section>
 
-    <section>
+    <section id="photoBox">
       <h2 data-t="photosTitle"></h2>
       <p class="muted" data-t="photosNote"></p>
       <div class="photos" id="photos"></div>
@@ -92,7 +98,7 @@
       <p class="msg" id="pMsg" aria-live="polite"></p>
     </section>
 
-    <section>
+    <section id="healthBox">
       <h2 data-t="healthTitle"></h2>
       <label class="check"><input type="checkbox" id="sHealth"> <span data-t="consentHealth"></span></label>
       <p class="muted" data-t="healthWithdraw"></p>
@@ -104,10 +110,22 @@
       <ul class="members" id="members"></ul>
       <div id="addMember" hidden>
         <label for="mEmail" data-t="addParent"></label>
-        <div class="row"><input type="email" id="mEmail" autocomplete="off"><button type="button" id="mAdd" class="plain" data-t="add"></button></div>
+        <div class="row"><input type="email" id="mEmail" autocomplete="off">
+          <select id="mRole" aria-label="Role"><option value="parent" data-t="role_parent"></option><option value="caregiver" data-t="role_caregiver"></option></select>
+          <button type="button" id="mAdd" class="plain" data-t="add"></button></div>
+        <p class="muted" data-t="rolesNote"></p>
         <p class="muted" data-t="addParentNote"></p>
       </div>
       <p class="msg" id="mMsg" aria-live="polite"></p>
+    </section>
+
+    <section id="adminBox" hidden>
+      <h2 data-t="adminTitle"></h2>
+      <p class="muted" data-t="adminNote"></p>
+      <ul class="members" id="invites"></ul>
+      <label for="iEmail" data-t="inviteEmail"></label>
+      <div class="row"><input type="email" id="iEmail" autocomplete="off"><button type="button" id="iAdd" class="plain" data-t="add"></button></div>
+      <p class="msg" id="iMsg" aria-live="polite"></p>
     </section>
 
     <section>
@@ -147,10 +165,19 @@
     upload: ["Upload", "Last opp"], uploading: ["Uploading…", "Laster opp…"], remove: ["Remove", "Fjern"], choosePhoto: ["Choose a photo first.", "Velg et bilde først."],
     healthTitle: ["Skill Mapper scores", "Skill Mapper-score"],
     healthWithdraw: ["Turning this off deletes the saved scores from your account straight away. Scores on this device stay.", "Slår du dette av, slettes de lagrede scorene fra kontoen din med en gang. Scorene på denne enheten blir værende."],
-    membersTitle: ["Parents in this family", "Foreldre i denne familien"],
+    membersTitle: ["People in this family", "Personer i denne familien"],
     owner: ["owner", "eier"], you: ["you", "deg"], leave: ["Leave", "Forlat"],
-    addParent: ["Add the other parent's email", "Legg til den andre forelderens e-post"], add: ["Add", "Legg til"],
-    addParentNote: ["They sign in with this email. They also need to be on the AutiBoard sign-in list; ask the site owner if they cannot sign in.", "De logger inn med denne e-posten. De må også stå på innloggingslisten til AutiBoard; spør eieren av nettstedet hvis de ikke kommer inn."],
+    role_owner: ["Owner", "Eier"], role_parent: ["Parent", "Forelder"], role_caregiver: ["Caregiver", "Omsorgsperson"],
+    seeProgress: ["Can see progress", "Kan se fremgang"],
+    addParent: ["Invite someone by email", "Inviter noen med e-post"], add: ["Add", "Legg til"],
+    rolesNote: ["Parents can also change the child's name, photos and check-ins. Caregivers (grandparents, babysitters) run activities and write practice notes; they see progress only if you tick \"Can see progress\".",
+                "Foreldre kan også endre barnets navn, bilder og kartlegginger. Omsorgspersoner (besteforeldre, barnevakt) kjører aktiviteter og skriver øvingsnotater; de ser fremgang bare hvis du krysser av for «Kan se fremgang»."],
+    needInvite: ["Starting a new family needs an invitation. Ask the person who told you about AutiBoard. If someone in your family already uses it, ask them to add your email on their account page.",
+                 "Du trenger en invitasjon for å opprette en ny familie. Spør personen som fortalte deg om AutiBoard. Hvis noen i familien din allerede bruker det, be dem legge til e-posten din på kontosiden."],
+    adminTitle: ["Invite new families", "Inviter nye familier"],
+    adminNote: ["Only you see this. An invited email can start its own family once.", "Bare du ser dette. En invitert e-post kan opprette sin egen familie én gang."],
+    inviteEmail: ["Email of the parent to invite", "E-post til forelderen som skal inviteres"], used: ["started a family", "har opprettet familie"],
+    addParentNote: ["They sign in with this email and a code sent to it. If they cannot sign in, ask the site owner to check the sign-in settings.", "De logger inn med denne e-posten og en kode som sendes dit. Kommer de ikke inn, be eieren av nettstedet sjekke innloggingsinnstillingene."],
     dataTitle: ["Your data", "Dataene dine"], download: ["Download my data", "Last ned dataene mine"],
     deleteNote: ["Delete the family: removes the child's name, all photos, all saved progress and consent records, for every parent in the family. This cannot be undone. Type the child's name to confirm.",
                  "Slett familien: fjerner barnets navn, alle bilder, all lagret fremgang og samtykker, for alle foreldre i familien. Dette kan ikke angres. Skriv barnets navn for å bekrefte."],
@@ -195,7 +222,14 @@
     $("consent").hidden = !needConsent;
     $("create").hidden = !needFamily;
     $("settings").hidden = needConsent || needFamily;
+    $("cHealthBox").hidden = ME.role === "caregiver";     // health consent is a parent's decision
+    var can = ME.can || {};
+    $("needInvite").hidden = !needFamily || can.createFamily;
+    $("createForm").hidden = needFamily && !can.createFamily;
     if (needConsent || needFamily) return;
+    $("childBox").hidden = $("photoBox").hidden = $("healthBox").hidden = !can.editChild;
+    $("adminBox").hidden = !can.admin;
+    if (can.admin) loadInvites();
     $("openApp").href = next;
     if (document.activeElement !== $("childName")) $("childName").value = ME.family.childName;
     $("sHealth").checked = ME.consent.health;
@@ -204,9 +238,28 @@
     $("delBox").hidden = !isOwner;
     var ul = $("members"); ul.textContent = "";
     ME.family.members.forEach(function (m) {
-      var li = document.createElement("li"), s = document.createElement("span");
-      s.textContent = m.email + (m.role === "owner" ? " (" + t("owner") + ")" : "") + (m.email === ME.email ? " · " + t("you") : "");
-      li.appendChild(s);
+      var li = document.createElement("li"), s = document.createElement("span"), acts = document.createElement("span");
+      acts.className = "acts";
+      s.textContent = m.email + (m.email === ME.email ? " · " + t("you") : "");
+      li.appendChild(s); li.appendChild(acts);
+      if (isOwner && m.role !== "owner") {
+        var sel = document.createElement("select"); sel.setAttribute("aria-label", m.email);
+        ["parent", "caregiver"].forEach(function (r) { var o = document.createElement("option"); o.value = r; o.textContent = t("role_" + r); sel.appendChild(o); });
+        sel.value = m.role;
+        sel.addEventListener("change", function () { editMember(m.email, { role: sel.value }); });
+        acts.appendChild(sel);
+        if (m.role === "caregiver") {
+          var lab = document.createElement("label"), cb = document.createElement("input");
+          lab.className = "check small"; cb.type = "checkbox"; cb.checked = !!m.canSeeProgress;
+          cb.addEventListener("change", function () { editMember(m.email, { canSeeProgress: cb.checked }); });
+          lab.appendChild(cb); lab.appendChild(document.createTextNode(" " + t("seeProgress")));
+          acts.appendChild(lab);
+        }
+      } else {
+        var rl = document.createElement("span"); rl.className = "muted"; rl.textContent = t("role_" + m.role);
+        acts.appendChild(rl);
+      }
+      var holder = acts;
       var canRemove = m.role !== "owner" && (isOwner || m.email === ME.email);
       if (canRemove) {
         var b = document.createElement("button"); b.className = "plain"; b.type = "button";
@@ -214,11 +267,30 @@
         b.addEventListener("click", function () {
           api("family/members/" + encodeURIComponent(m.email), { method: "DELETE" }).then(refresh).catch(oops("mMsg"));
         });
+        holder.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+  }
+  function editMember(who, change) {
+    api("family/members/" + encodeURIComponent(who), { method: "PATCH", json: change })
+      .then(function (d) { ME = d; render(); say("mMsg", t("saved"), true); }).catch(function (e) { oops("mMsg")(e); refresh(); });
+  }
+  function showInvites(list) {
+    var ul = $("invites"); ul.textContent = "";
+    list.forEach(function (x) {
+      var li = document.createElement("li"), s = document.createElement("span");
+      s.textContent = x.email + (x.used_at ? " · " + t("used") : "");
+      li.appendChild(s);
+      if (!x.used_at) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "plain"; b.textContent = t("remove");
+        b.addEventListener("click", function () { api("admin/invites", { method: "DELETE", json: { email: x.email } }).then(showInvites).catch(oops("iMsg")); });
         li.appendChild(b);
       }
       ul.appendChild(li);
     });
   }
+  function loadInvites() { api("admin/invites").then(showInvites).catch(oops("iMsg")); }
   function refresh() {
     return api("me").then(function (d) {
       ME = d; render();
@@ -231,7 +303,7 @@
   $("cSave").addEventListener("click", function () {
     $("cSave").disabled = true;
     api("consent", { method: "POST", json: { kind: "terms", granted: true } })
-      .then(function () { return $("cHealth").checked ? api("consent", { method: "POST", json: { kind: "health", granted: true } }) : null; })
+      .then(function () { return $("cHealth").checked && ME && ME.role !== "caregiver" ? api("consent", { method: "POST", json: { kind: "health", granted: true } }) : null; })
       .then(afterSetup).catch(function (e) { $("cSave").disabled = false; oops("cMsg")(e); });
   });
   // 2. family
@@ -260,8 +332,12 @@
       .catch(function (e) { $("sHealth").checked = !on; oops("hMsg")(e); });
   });
   $("mAdd").addEventListener("click", function () {
-    api("family/members", { method: "POST", json: { email: $("mEmail").value } })
+    api("family/members", { method: "POST", json: { email: $("mEmail").value, role: $("mRole").value } })
       .then(function (d) { ME = d; $("mEmail").value = ""; render(); say("mMsg", t("saved"), true); }).catch(oops("mMsg"));
+  });
+  $("iAdd").addEventListener("click", function () {
+    api("admin/invites", { method: "POST", json: { email: $("iEmail").value } })
+      .then(function (l) { $("iEmail").value = ""; showInvites(l); say("iMsg", t("saved"), true); }).catch(oops("iMsg"));
   });
   $("delConfirm").addEventListener("input", function () {
     $("delBtn").disabled = this.value.trim().toLowerCase() !== ME.family.childName.trim().toLowerCase();

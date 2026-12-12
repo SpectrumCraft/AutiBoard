@@ -48,6 +48,14 @@ python3 reading-corner/tools/import_family.py you@example.com
 
 Then delete `reading-corner/family-import/` from the repo. Photos for Mummy, Papa, Dadi and the others were never in the repo, so add them on the account page (👤 on the home screen).
 
+## Caregivers and invite-only new families (redesign chunk 2)
+
+The deploy command already applies `migrations/0002_caregivers.sql` (new caregiver role, `signup_invites` table). Then:
+
+1. **Turn on invites for new families.** In `wrangler.jsonc` → `vars`, add `"ADMIN_EMAILS": "you@example.com"` (your own email; several are comma-separated) and merge. The account page then shows you an **Invite new families** box. Without `ADMIN_EMAILS`, anyone who gets past Access can start a family, as before.
+2. **Optional: stop adding people in Cloudflare by hand.** In Zero Trust → Access → Applications → AutiBoard → Policies, change the `Parents` policy's include rule from **Emails** to **Everyone** (login method still One-time PIN). Anyone with an email can then get a code, but the Worker only lets in people who are in a family or invited to start one; everyone else sees "Starting a new family needs an invitation". Do this only after step 1, and after the live-site sign-in issue (pages opening without asking for a code) is fixed.
+3. Owners invite the other parent or a caregiver on the account page, and choose whether each caregiver can see progress.
+
 ## Local development
 
 `cp .dev.vars.example .dev.vars`, then `npx wrangler d1 migrations apply autiboard --local` and `npx wrangler dev`. You are signed in as the `DEV_EMAIL` in `.dev.vars`.

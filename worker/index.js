@@ -1,7 +1,10 @@
 /* =====================================================================
    AutiBoard Worker — static assets plus a small API under /api/*.
    Sign-in is Cloudflare Access (email code). Every /api request must
-   carry a valid Access JWT; the email in it is the parent's identity.
+   carry a valid Access JWT; the email in it is the person's identity.
+   Roles: owner (one per family), parent, caregiver. Caregivers run
+   practice; parents also manage the child's data; the owner manages people.
+   With ADMIN_EMAILS set, a new family needs an invite from an admin.
    Data: D1 (binding DB) and R2 (binding PHOTOS), both EU jurisdiction.
    ===================================================================== */
 
@@ -13,6 +16,8 @@ const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 // localStorage keys that are saved to the account (rc.voice.* stays per device: voices differ by device)
 const SYNC_KEY = /^(rc\.(?!voice\.|unlocked)[\w.-]+|ft\.[\w.-]+|nv\.[\w.-]+|sing\.[\w.-]+|rooms\.[\w.-]+|shapes\.[\w.-]+|isee\.[\w.-]+|count\.[\w.-]+|story\.[\w.-]+|ld_[\w]+)$/;
 const HEALTH_KEY = /^ld_/;                   // Skill Mapper scores: health data, needs explicit consent
+const ROLES = ["parent", "caregiver"];       // roles the owner can give
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export default {
   async fetch(req, env) {
@@ -58,17 +63,23 @@ async function api(req, env, url) {
   // everything below needs the privacy notice accepted
   if (!ctx.terms) fail(403, "consent required");
   if (p === "/api/family" && m === "POST") return json(await createFamily(env, ctx, await body(req)));
+  if (p === "/api/admin/invites") return json(await adminInvites(env, ctx, m, m === "GET" ? null : await body(req)));
 
   // everything below needs a family
   if (!ctx.family) fail(404, "no family");
   const fam = ctx.family.id;
   if (p === "/api/family" && m === "PATCH") {
+    parent(ctx);
     const b = await body(req);
     await env.DB.prepare("UPDATE families SET child_name = ? WHERE id = ?").bind(name(b.childName), fam).run();
     return json(await meFull(env, await load(env, email)));
   }
   if (p === "/api/family" && m === "DELETE") { owner(ctx); await deleteFamily(env, fam); return json({ ok: true }); }
   if (p === "/api/family/members" && m === "POST") return json(await addMember(env, ctx, await body(req)));
+  if (p.startsWith("/api/family/members/") && m === "PATCH") {
+    owner(ctx);
+    return json(await editMember(env, ctx, decodeURIComponent(p.slice(20)).toLowerCase(), await body(req)));
+  }
   if (p.startsWith("/api/family/members/") && m === "DELETE") {
     const who = decodeURIComponent(p.slice(20)).toLowerCase();
     if (who !== email) owner(ctx);
@@ -84,11 +95,12 @@ async function api(req, env, url) {
   if (p === "/api/progress" && m === "GET") return json(await getProgress(env, ctx));
   if (p === "/api/progress" && m === "PUT") return json(await putProgress(env, ctx, await body(req)));
   if (p === "/api/photos" && m === "GET") return json(await listPhotos(env, fam));
-  if (p === "/api/photos" && m === "POST") return json(await addPhoto(env, fam, req));
+  if (p === "/api/photos" && m === "POST") { parent(ctx); return json(await addPhoto(env, fam, req)); }
   const ph = p.match(/^\/api\/photos\/([\w-]{8,64})$/);
   if (ph && m === "GET") return getPhoto(env, fam, ph[1]);
-  if (ph && m === "PATCH") return json(await editPhoto(env, fam, ph[1], await body(req)));
+  if (ph && m === "PATCH") { parent(ctx); return json(await editPhoto(env, fam, ph[1], await body(req))); }
   if (ph && m === "DELETE") {
+    parent(ctx);
     const r = await env.DB.prepare("DELETE FROM photos WHERE id = ? AND family_id = ?").bind(ph[1], fam).run();
     if (r.meta.changes) await env.PHOTOS.delete("photos/" + ph[1]);
     return json({ ok: true });
@@ -105,6 +117,13 @@ function name(v) {
   return s;
 }
 function owner(ctx) { if (ctx.role !== "owner") fail(403, "only the family owner can do this"); }
+function parent(ctx) { if (ctx.role !== "owner" && ctx.role !== "parent") fail(403, "only parents can do this"); }
+const admins = (env) => String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+function email(v) {
+  const e = String(v || "").trim().toLowerCase();
+  if (!EMAIL.test(e) || e.length > 200) fail(400, "not an email address");
+  return e;
+}
 
 /* ---------------- who is asking ---------------- */
 async function identify(req, env) {
@@ -151,24 +170,37 @@ async function verifyJwt(token, env) {
 /* ---------------- account state ---------------- */
 async function load(env, email) {
   const [mem, cons] = await env.DB.batch([
-    env.DB.prepare("SELECT m.role, f.id, f.child_name FROM members m JOIN families f ON f.id = m.family_id WHERE m.email = ?").bind(email),
+    env.DB.prepare("SELECT m.role, m.can_see_progress, f.id, f.child_name FROM members m JOIN families f ON f.id = m.family_id WHERE m.email = ?").bind(email),
     env.DB.prepare("SELECT kind, version, granted FROM consents WHERE email = ? ORDER BY at DESC, id DESC").bind(email),
   ]);
   const latest = {};
   for (const c of cons.results) if (!(c.kind in latest)) latest[c.kind] = c;
   const row = mem.results[0];
+  const isParent = !!row && row.role !== "caregiver";
+  const health = isParent && !!(latest.health && latest.health.granted);
+  // a caregiver sees health data only if the owner allows it and a parent has given health consent
+  let seeHealth = health;
+  if (row && !isParent && row.can_see_progress) seeHealth = await parentHealthConsent(env, row.id);
   return {
     email,
     role: row ? row.role : null,
     family: row ? { id: row.id, child_name: row.child_name } : null,
     terms: !!(latest.terms && latest.terms.granted && latest.terms.version === CONSENT_VERSION),
-    health: !!(latest.health && latest.health.granted),
+    health,          // may save health data (a parent who gave health consent)
+    seeHealth,       // may read it
   };
+}
+async function parentHealthConsent(env, fam) {
+  const r = await env.DB.prepare(
+    "SELECT (SELECT granted FROM consents c WHERE c.email = m.email AND c.kind = 'health' ORDER BY at DESC, id DESC LIMIT 1) AS g " +
+    "FROM members m WHERE m.family_id = ? AND m.role IN ('owner', 'parent')").bind(fam).all();
+  return r.results.some((x) => x.g === 1);
 }
 
 async function consent(env, ctx, b) {
   const kind = b.kind;
   if (kind !== "terms" && kind !== "health") fail(400, "kind must be terms or health");
+  if (kind === "health" && ctx.role === "caregiver") fail(403, "health consent is given by a parent");
   const granted = b.granted ? 1 : 0;
   const stmts = [env.DB.prepare("INSERT INTO consents (email, kind, version, granted, at) VALUES (?, ?, ?, ?, ?)")
     .bind(ctx.email, kind, CONSENT_VERSION, granted, now())];
@@ -179,24 +211,54 @@ async function consent(env, ctx, b) {
   return meFull(env, await load(env, ctx.email));
 }
 
+async function mayCreateFamily(env, ctx) {
+  const a = admins(env);
+  if (!a.length || a.includes(ctx.email)) return true;     // no admin set: anyone who gets past Access may start a family
+  return !!(await env.DB.prepare("SELECT 1 AS ok FROM signup_invites WHERE email = ? AND used_at IS NULL").bind(ctx.email).first("ok"));
+}
 async function createFamily(env, ctx, b) {
   if (ctx.family) fail(409, "you already have a family");
+  if (!(await mayCreateFamily(env, ctx))) fail(403, "a new family needs an invitation");
   const fam = id(), t = now();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO families (id, child_name, created_at) VALUES (?, ?, ?)").bind(fam, name(b.childName), t),
     env.DB.prepare("INSERT INTO members (email, family_id, role, added_at) VALUES (?, ?, 'owner', ?)").bind(ctx.email, fam, t),
+    env.DB.prepare("UPDATE signup_invites SET used_at = ? WHERE email = ?").bind(t, ctx.email),
   ]);
   return meFull(env, await load(env, ctx.email));
 }
 
 async function addMember(env, ctx, b) {
   owner(ctx);
-  const e = String(b.email || "").trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || e.length > 200) fail(400, "not an email address");
+  const e = email(b.email);
+  const role = b.role === undefined ? "parent" : b.role;
+  if (!ROLES.includes(role)) fail(400, "role must be parent or caregiver");
   const taken = await env.DB.prepare("SELECT family_id FROM members WHERE email = ?").bind(e).first("family_id");
   if (taken) fail(409, taken === ctx.family.id ? "already in your family" : "this email is in another family");
-  await env.DB.prepare("INSERT INTO members (email, family_id, role, added_at) VALUES (?, ?, 'parent', ?)").bind(e, ctx.family.id, now()).run();
+  await env.DB.prepare("INSERT INTO members (email, family_id, role, can_see_progress, added_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(e, ctx.family.id, role, role === "caregiver" && b.canSeeProgress ? 1 : 0, now()).run();
   return meFull(env, ctx);
+}
+// owner changes someone's role, or whether a caregiver may see progress
+async function editMember(env, ctx, who, b) {
+  const cur = await env.DB.prepare("SELECT role, can_see_progress FROM members WHERE email = ? AND family_id = ?").bind(who, ctx.family.id).first();
+  if (!cur) fail(404, "not in your family");
+  if (cur.role === "owner") fail(400, "the owner's role cannot change");
+  const role = b.role === undefined ? cur.role : b.role;
+  if (!ROLES.includes(role)) fail(400, "role must be parent or caregiver");
+  const see = role === "caregiver" ? (b.canSeeProgress === undefined ? cur.can_see_progress : b.canSeeProgress ? 1 : 0) : 0;
+  await env.DB.prepare("UPDATE members SET role = ?, can_see_progress = ? WHERE email = ? AND family_id = ?").bind(role, see, who, ctx.family.id).run();
+  return meFull(env, ctx);
+}
+// site admins (ADMIN_EMAILS) invite people to start a new family
+async function adminInvites(env, ctx, m, b) {
+  if (!admins(env).includes(ctx.email)) fail(403, "admins only");
+  if (m === "POST") {
+    await env.DB.prepare("INSERT INTO signup_invites (email, invited_at) VALUES (?, ?) ON CONFLICT (email) DO NOTHING").bind(email(b.email), now()).run();
+  } else if (m === "DELETE") {
+    await env.DB.prepare("DELETE FROM signup_invites WHERE email = ? AND used_at IS NULL").bind(email(b.email)).run();
+  } else if (m !== "GET") fail(405, "method not allowed");
+  return (await env.DB.prepare("SELECT email, invited_at, used_at FROM signup_invites ORDER BY invited_at DESC").all()).results;
 }
 
 async function deleteFamily(env, fam) {
@@ -219,7 +281,7 @@ async function getProgress(env, ctx) {
   const r = await env.DB.prepare("SELECT key, value, updated_at FROM progress WHERE family_id = ?").bind(ctx.family.id).all();
   const out = {};
   for (const row of r.results) {
-    if (HEALTH_KEY.test(row.key) && !ctx.health) continue;
+    if (HEALTH_KEY.test(row.key) && !ctx.seeHealth) continue;
     out[row.key] = { value: JSON.parse(row.value), at: row.updated_at };
   }
   return out;
@@ -236,9 +298,9 @@ async function putProgress(env, ctx, b) {
     const v = JSON.stringify(b[k]);
     if (v.length > MAX_VALUE) { skipped.push(k); continue; }
     stmts.push(env.DB.prepare(
-      "INSERT INTO progress (family_id, key, value, updated_at) VALUES (?, ?, ?, ?) " +
-      "ON CONFLICT (family_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at"
-    ).bind(ctx.family.id, k, v, t));
+      "INSERT INTO progress (family_id, key, value, updated_at, updated_by) VALUES (?, ?, ?, ?, ?) " +
+      "ON CONFLICT (family_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = excluded.updated_by"
+    ).bind(ctx.family.id, k, v, t, ctx.email));
   }
   if (stmts.length) await env.DB.batch(stmts);
   return { ok: true, at: t, skipped };
@@ -300,12 +362,22 @@ async function vocabPack(env, fam) {
 /* ---------------- me / export ---------------- */
 async function meFull(env, ctx) {
   let members = [];
-  if (ctx.family) members = (await env.DB.prepare("SELECT email, role FROM members WHERE family_id = ? ORDER BY added_at").bind(ctx.family.id).all()).results;
+  if (ctx.family) members = (await env.DB.prepare("SELECT email, role, can_see_progress FROM members WHERE family_id = ? ORDER BY added_at").bind(ctx.family.id).all())
+    .results.map((x) => ({ email: x.email, role: x.role, canSeeProgress: x.role === "caregiver" ? !!x.can_see_progress : true }));
+  const isParent = ctx.role === "owner" || ctx.role === "parent";
   return {
     email: ctx.email,
     role: ctx.role,
     family: ctx.family ? { id: ctx.family.id, childName: ctx.family.child_name, members } : null,
     consent: { version: CONSENT_VERSION, terms: ctx.terms, health: ctx.health },
+    // what this person may do; the app shows or hides grown-up features from this
+    can: {
+      createFamily: !ctx.family && ctx.terms ? await mayCreateFamily(env, ctx) : false,
+      seeProgress: !!ctx.seeHealth,
+      editChild: isParent,
+      managePeople: ctx.role === "owner",
+      admin: admins(env).includes(ctx.email),
+    },
   };
 }
 
