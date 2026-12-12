@@ -47,6 +47,23 @@
     </div>
   </div>
 
+  <!-- two-tap practice note for the grown-up, between plan activities -->
+  <div id="note" class="g-gate" role="dialog" aria-modal="true" aria-labelledby="noteQ" hidden>
+    <div class="g-gate-box">
+      <p class="g-gate-t" id="noteT"></p>
+      <p class="g-note-q" id="noteQ"></p>
+      <p class="g-gate-t" id="noteMoodT"></p>
+      <div class="g-row center" id="noteMood"></div>
+      <div class="g-note-opts" id="noteRes"></div>
+      <button type="button" class="g-btn plain" id="noteSkip"></button>
+    </div>
+  </div>
+  <!-- end of today's plan, for the child -->
+  <div id="allDone" class="g-gate" role="dialog" aria-modal="true" aria-labelledby="allDoneT" hidden>
+    <div class="g-gate-box"><p class="all-done-star" aria-hidden="true">⭐</p><p class="g-gate-q" id="allDoneT"></p>
+      <button type="button" class="g-btn big" id="allDoneBtn"></button></div>
+  </div>
+
   <!-- ============ LIBRARY (child mode) ============ -->
   <main id="library" class="screen" aria-label="Story library">
     <header class="lib-head">
@@ -55,6 +72,7 @@
     </header>
 
 
+    <nav id="runStrip" class="run-strip" aria-label="Today's activities" hidden></nav>
     <ul id="grid" class="grid"></ul>
   </main>
 
@@ -88,6 +106,7 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="care.js"></script>
   <script src="modes.js"></script>
 </body>
 </html>

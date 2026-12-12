@@ -47,17 +47,16 @@
   if (page === "account" || page === "privacy") return;    // these pages manage the account themselves
 
   /* ---------- which keys are saved to the account (same rule as worker/index.js) ---------- */
-  var SYNC = /^(rc\.(?!voice\.|unlocked)[\w.-]+|ft\.[\w.-]+|nv\.[\w.-]+|sing\.[\w.-]+|rooms\.[\w.-]+|shapes\.[\w.-]+|isee\.[\w.-]+|count\.[\w.-]+|story\.[\w.-]+|ld_\w+)$/;
-  var HEALTH = /^ld_/;
+  var SYNC = /^(rc\.(?!voice\.|unlocked)[\w.-]+|ft\.[\w.-]+|nv\.[\w.-]+|sing\.[\w.-]+|rooms\.[\w.-]+|shapes\.[\w.-]+|isee\.[\w.-]+|count\.[\w.-]+|story\.[\w.-]+)$/;
   var PEND = "ab.pending";                                   // keys changed here but not yet saved to the account
   var ls; try { ls = window.localStorage; } catch (e) { return; }
   if (!ls) return;
   var rawSet = Storage.prototype.setItem, rawDel = Storage.prototype.removeItem, rawGet = Storage.prototype.getItem;
-  var health = false, ready = false, timer = null;
+  var ready = false, timer = null;
   function pending() { try { return JSON.parse(rawGet.call(ls, PEND)) || {}; } catch (e) { return {}; } }
-  function syncable(k) { return SYNC.test(k) && (!HEALTH.test(k) || health); }
+  function syncable(k) { return SYNC.test(k); }
   function mark(k) {
-    if (!SYNC.test(k)) return;                               // health keys are marked too; sent only with consent
+    if (!SYNC.test(k)) return;
     var p = pending(); p[k] = 1; rawSet.call(ls, PEND, JSON.stringify(p));
     if (ready) { clearTimeout(timer); timer = setTimeout(push, 1500); }
   }
@@ -111,7 +110,6 @@
       location.replace(ROOT + "account?next=" + encodeURIComponent(location.pathname + location.search + location.hash));
       return;
     }
-    health = !!me.consent.health;
     return api("progress").then(function (r) { return r.ok ? r.json() : null; }).then(function (srv) {
       if (!srv) return;
       var p = pending(), changed = false;
