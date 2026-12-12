@@ -146,7 +146,7 @@
 
 <script src="data.js"></script>
 <script>
-loadData("shape-objects").then(function (d) { window.SHAPE_OBJECTS = localize(d);
+loadData("shapes").then(function (d) { d = localize(d); window.SHAPE_OBJECTS = d.objects; window.SHAPE_NAMES = d.names;
 (function () {
   "use strict";
   var ROUNDS = 10, FIELD = 8;            // rounds per game, shapes on screen
@@ -155,16 +155,16 @@ loadData("shape-objects").then(function (d) { window.SHAPE_OBJECTS = localize(d)
   /* ---------- shapes (drawn in a 100 x 100 box) ---------- */
   /* card = flashcard picture shown in the box; colour = matches the card; fam = colour family */
   var SHAPES = {
-    circle:    { one: "circle",    many: "circles",    colour: "#6F7BD6", fam: "purple", svg: '<circle cx="50" cy="50" r="44"/>' },
-    oval:      { one: "oval",      many: "ovals",      colour: "#29B6F6", fam: "blue",   svg: '<ellipse cx="50" cy="50" rx="46" ry="30"/>' },
-    triangle:  { one: "triangle",  many: "triangles",  colour: "#8BC34A", fam: "green",  svg: '<path d="M50 6 L95 90 L5 90 Z" stroke-linejoin="round"/>' },
-    diamond:   { one: "diamond",   many: "diamonds",   colour: "#F5C518", fam: "yellow", svg: '<path d="M50 3 L88 50 L50 97 L12 50 Z" stroke-linejoin="round"/>' },
-    square:    { one: "square",    many: "squares",    colour: "#3FA99E", fam: "green",  svg: '<rect x="8" y="8" width="84" height="84" rx="6"/>' },
-    rectangle: { one: "rectangle", many: "rectangles", colour: "#8BC34A", fam: "green",  svg: '<rect x="3" y="24" width="94" height="52" rx="6"/>' },
-    star:      { one: "star",      many: "stars",      colour: "#F5C518", fam: "yellow", svg: '<path d="M50 4 L62 37 L97 38 L69 59 L79 94 L50 73 L21 94 L31 59 L3 38 L38 37 Z" stroke-linejoin="round"/>' },
-    heart:     { one: "heart",     many: "hearts",     colour: "#F28BA8", fam: "pink",   svg: '<path d="M50 90 C20 70 4 52 4 32 C4 16 16 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C84 6 96 16 96 32 C96 52 80 70 50 90 Z"/>' },
-    hexagon:   { one: "hexagon",   many: "hexagons",   colour: "#3FA99E", fam: "green",  svg: '<path d="M27 8 L73 8 L96 50 L73 92 L27 92 L4 50 Z" stroke-linejoin="round"/>' },
-    pentagon:  { one: "pentagon",  many: "pentagons",  colour: "#FFA726", fam: "orange", svg: '<path d="M50 5 L95 38 L78 93 L22 93 L5 38 Z" stroke-linejoin="round"/>' }
+    circle:    { colour: "#6F7BD6", fam: "purple", svg: '<circle cx="50" cy="50" r="44"/>' },
+    oval:      { colour: "#29B6F6", fam: "blue",   svg: '<ellipse cx="50" cy="50" rx="46" ry="30"/>' },
+    triangle:  { colour: "#8BC34A", fam: "green",  svg: '<path d="M50 6 L95 90 L5 90 Z" stroke-linejoin="round"/>' },
+    diamond:   { colour: "#F5C518", fam: "yellow", svg: '<path d="M50 3 L88 50 L50 97 L12 50 Z" stroke-linejoin="round"/>' },
+    square:    { colour: "#3FA99E", fam: "green",  svg: '<rect x="8" y="8" width="84" height="84" rx="6"/>' },
+    rectangle: { colour: "#8BC34A", fam: "green",  svg: '<rect x="3" y="24" width="94" height="52" rx="6"/>' },
+    star:      { colour: "#F5C518", fam: "yellow", svg: '<path d="M50 4 L62 37 L97 38 L69 59 L79 94 L50 73 L21 94 L31 59 L3 38 L38 37 Z" stroke-linejoin="round"/>' },
+    heart:     { colour: "#F28BA8", fam: "pink",   svg: '<path d="M50 90 C20 70 4 52 4 32 C4 16 16 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C84 6 96 16 96 32 C96 52 80 70 50 90 Z"/>' },
+    hexagon:   { colour: "#3FA99E", fam: "green",  svg: '<path d="M27 8 L73 8 L96 50 L73 92 L27 92 L4 50 Z" stroke-linejoin="round"/>' },
+    pentagon:  { colour: "#FFA726", fam: "orange", svg: '<path d="M50 5 L95 38 L78 93 L22 93 L5 38 Z" stroke-linejoin="round"/>' }
   };
   var NAMES = Object.keys(SHAPES);
   var LOOKALIKE = { circle: ["oval"], oval: ["circle"], square: ["rectangle", "diamond"], rectangle: ["square"], diamond: ["square"],
@@ -176,14 +176,10 @@ loadData("shape-objects").then(function (d) { window.SHAPE_OBJECTS = localize(d)
 
   var OBJ = window.SHAPE_OBJECTS || {};
   var NOART = {};                                   // Norsk "en"/"et"
-  if (window.LANG === "no") {
-    var NOS = { circle: ["sirkel", "sirklene", "en"], oval: ["oval", "ovalene", "en"], triangle: ["trekant", "trekantene", "en"],
-                diamond: ["rombe", "rombene", "en"], square: ["kvadrat", "kvadratene", "et"], rectangle: ["rektangel", "rektanglene", "et"],
-                star: ["stjerne", "stjernene", "en"], heart: ["hjerte", "hjertene", "et"], hexagon: ["sekskant", "sekskantene", "en"],
-                pentagon: ["femkant", "femkantene", "en"] };
-    Object.keys(NOS).forEach(function (k) { if (SHAPES[k]) { SHAPES[k].one = NOS[k][0]; SHAPES[k].many = NOS[k][1]; NOART[NOS[k][0]] = NOS[k][2]; } });
-    /* names are already in the current language (localize) */
-  }
+  Object.keys(window.SHAPE_NAMES).forEach(function (k) {   // names in the current language (data/shapes.json)
+    var n = window.SHAPE_NAMES[k]; if (!SHAPES[k]) return;
+    SHAPES[k].one = n.one; SHAPES[k].many = n.many; if (n.article) NOART[n.one] = n.article;
+  });
   function pieceHTML(it) {
     if (it.img) return '<img src="' + it.img + '" alt="" draggable="false">';
     return svgOf(it.name, it.colour);

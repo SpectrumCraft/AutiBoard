@@ -89,8 +89,8 @@
         "en": "to go to bed",
         "e": "🌙",
         "g": "legger seg – la seg – har lagt seg",
-        "ex": "Erisha legger seg klokka åtte.",
-        "exEn": "Erisha goes to bed at eight."
+        "ex": "{child} legger seg klokka åtte.",
+        "exEn": "{child} goes to bed at eight."
       },
       {
         "id": "a-habit",
@@ -375,8 +375,8 @@
         "en": "a daughter",
         "e": "👧",
         "g": "datteren – døtre – døtrene",
-        "ex": "Datteren min heter Erisha.",
-        "exEn": "My daughter is called Erisha."
+        "ex": "Datteren min heter {child}.",
+        "exEn": "My daughter is called {child}."
       },
       {
         "id": "a-son",
@@ -755,8 +755,8 @@
         "en": "to drive",
         "e": "🚗",
         "g": "kjører – kjørte – har kjørt",
-        "ex": "Jeg kjører Erisha til skolen.",
-        "exEn": "I drive Erisha to school."
+        "ex": "Jeg kjører {child} til skolen.",
+        "exEn": "I drive {child} to school."
       },
       {
         "id": "a-bicycle",
@@ -1011,8 +1011,8 @@
         "no": "en skole",
         "en": "a school",
         "e": "🏫",
-        "ex": "Erisha går på skolen ved siden av.",
-        "exEn": "Erisha goes to the school next door."
+        "ex": "{child} går på skolen ved siden av.",
+        "exEn": "{child} goes to the school next door."
       },
       {
         "id": "a-kindergarten",

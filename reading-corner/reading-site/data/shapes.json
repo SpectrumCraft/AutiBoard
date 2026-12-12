@@ -1,0 +1,59 @@
+{
+  "names": {
+    "circle": {
+      "one": { "en": "circle", "no": "sirkel" },
+      "many": { "en": "circles", "no": "sirklene" },
+      "article": { "no": "en" }
+    },
+    "oval": { "one": { "en": "oval", "no": "oval" }, "many": { "en": "ovals", "no": "ovalene" }, "article": { "no": "en" } },
+    "triangle": {
+      "one": { "en": "triangle", "no": "trekant" },
+      "many": { "en": "triangles", "no": "trekantene" },
+      "article": { "no": "en" }
+    },
+    "diamond": {
+      "one": { "en": "diamond", "no": "rombe" },
+      "many": { "en": "diamonds", "no": "rombene" },
+      "article": { "no": "en" }
+    },
+    "square": {
+      "one": { "en": "square", "no": "kvadrat" },
+      "many": { "en": "squares", "no": "kvadratene" },
+      "article": { "no": "et" }
+    },
+    "rectangle": {
+      "one": { "en": "rectangle", "no": "rektangel" },
+      "many": { "en": "rectangles", "no": "rektanglene" },
+      "article": { "no": "et" }
+    },
+    "star": {
+      "one": { "en": "star", "no": "stjerne" },
+      "many": { "en": "stars", "no": "stjernene" },
+      "article": { "no": "en" }
+    },
+    "heart": {
+      "one": { "en": "heart", "no": "hjerte" },
+      "many": { "en": "hearts", "no": "hjertene" },
+      "article": { "no": "et" }
+    },
+    "hexagon": {
+      "one": { "en": "hexagon", "no": "sekskant" },
+      "many": { "en": "hexagons", "no": "sekskantene" },
+      "article": { "no": "en" }
+    },
+    "pentagon": {
+      "one": { "en": "pentagon", "no": "femkant" },
+      "many": { "en": "pentagons", "no": "femkantene" },
+      "article": { "no": "en" }
+    }
+  },
+  "objects": {
+    "circle": [
+      { "id": "clock", "name": { "en": "clock", "no": "klokka" }, "img": "images/shape-objects/circle-clock.png" },
+      { "id": "cookie", "name": { "en": "cookie", "no": "kjeksen" }, "img": "images/shape-objects/circle-cookie.png" },
+      { "id": "sun", "name": { "en": "sun", "no": "sola" }, "img": "images/shape-objects/circle-sun.png" },
+      { "id": "ball", "name": { "en": "ball", "no": "ballen" }, "img": "images/shape-objects/circle-ball.png" },
+      { "id": "donut", "name": { "en": "donut", "no": "smultringen" }, "img": "images/shape-objects/circle-donut.png" }
+    ]
+  }
+}

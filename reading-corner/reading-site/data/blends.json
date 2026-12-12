@@ -1,0 +1,12 @@
+[
+  { "id": "am", "word": "am", "parts": ["aah", "mmmm"], "say": "am" },
+  { "id": "an", "word": "an", "parts": ["aah", "nnnn"], "say": "an" },
+  { "id": "at", "word": "at", "parts": ["aah", "t"], "say": "at" },
+  { "id": "in", "word": "in", "parts": ["ih", "nnnn"], "say": "in" },
+  { "id": "is", "word": "is", "parts": ["ih", "ssss"], "say": "is" },
+  { "id": "it", "word": "it", "parts": ["ih", "t"], "say": "it" },
+  { "id": "on", "word": "on", "parts": ["aw", "nnnn"], "say": "on" },
+  { "id": "ma", "word": "ma", "parts": ["mmmm", "aah"], "say": "ma" },
+  { "id": "sa", "word": "sa", "parts": ["ssss", "aah"], "say": "sa" },
+  { "id": "no", "word": "no", "parts": ["nnnn", "oh"], "say": "no" }
+]

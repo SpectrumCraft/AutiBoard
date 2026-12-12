@@ -1,0 +1,11 @@
+[
+  { "id": "farm-sheep", "img": "images/count-pics/farm-sheep.jpg" },
+  { "id": "farm-ducks-tractors", "img": "images/count-pics/farm-ducks-tractors.jpg" },
+  { "id": "jungle-pond", "img": "images/count-pics/jungle-pond.jpg" },
+  { "id": "jungle-frogs", "img": "images/count-pics/jungle-frogs.jpg" },
+  { "id": "jungle-bears-crocodiles", "img": "images/count-pics/jungle-bears-crocodiles.jpg" },
+  { "id": "jungle-ducks", "img": "images/count-pics/jungle-ducks.jpg" },
+  { "id": "dinosaurs-boats", "img": "images/count-pics/dinosaurs-boats.jpg" },
+  { "id": "dinosaurs-river", "img": "images/count-pics/dinosaurs-river.jpg" },
+  { "id": "jungle-monkeys", "img": "images/count-pics/jungle-monkeys.jpg" }
+]

@@ -15,9 +15,9 @@
     --panel: #FFFFFF;
     --ink: #1F2A44;
     --ink-soft: #5B6684;
-    --blue: #1E6FE0;        /* Erisha's bright blue */
-    --pink: #E8407F;        /* Erisha's pink */
-    --yellow: #FFD23F;      /* Erisha's yellow */
+    --blue: #1E6FE0;        /* bright blue */
+    --pink: #E8407F;        /* pink */
+    --yellow: #FFD23F;      /* yellow */
     --line: #DCE3F5;
     --radius: 28px;
   }
@@ -152,7 +152,9 @@
 </div>
 <canvas id="confetti"></canvas>
 
+<script src="data.js"></script>
 <script>
+loadData("blends").then(function (d) { window.BLENDS = d;
 (function () {
   "use strict";
 
@@ -160,19 +162,8 @@
      word   = what is shown
      parts  = how each letter sound is stretched when spoken
      say    = the blended word, spoken at the end                    */
-  var PAIRS = [
-    { word: "am", parts: ["aah", "mmmm"], say: "am" },   // a-mmm
-    { word: "an", parts: ["aah", "nnnn"], say: "an" },   // a-nnn
-    { word: "at", parts: ["aah", "t"],    say: "at" },   // a-t (t is a stop sound)
-    { word: "in", parts: ["ih",  "nnnn"], say: "in" },   // i-nnn
-    { word: "is", parts: ["ih",  "ssss"], say: "is" },   // i-sss
-    { word: "it", parts: ["ih",  "t"],    say: "it" },   // i-t
-    { word: "on", parts: ["aw",  "nnnn"], say: "on" },   // o-nnn
-    { word: "ma", parts: ["mmmm", "aah"], say: "ma" },   // mmm-aaa
-    { word: "sa", parts: ["ssss", "aah"], say: "sa" },   // sss-aaa
-    { word: "no", parts: ["nnnn", "oh"],  say: "no" }    // nnn-ooo
-  ];
-  var NAME = "Erisha";
+  var PAIRS = window.BLENDS;   // data/blends.json
+  var NAME = window.PROFILE.child.name;   // data/family/profile.json
 
   var board = document.getElementById("board");
   var cards = [document.getElementById("card0"), document.getElementById("card1")];
@@ -375,6 +366,7 @@
   if (synth) synth.onvoiceschanged = function () {};
   load(0);
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

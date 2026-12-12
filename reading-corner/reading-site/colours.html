@@ -133,25 +133,12 @@
   </footer>
 </div>
 
+<script src="data.js"></script>
 <script>
+loadData("colours").then(function (d) { window.COLOUR_LIST = d;
 (function () {
   "use strict";
-  /* the 12 colours: en / no = word, hex = fill, edge = outline for the letters */
-  var COLOURS = [
-    { en: "red",    no: "rød",     hex: "#E0242E", edge: "#8A1218" },
-    { en: "orange", no: "oransje", hex: "#F07A10", edge: "#9A4600" },
-    { en: "yellow", no: "gul",     hex: "#FFD21F", edge: "#9A6B00" },
-    { en: "green",  no: "grønn",   hex: "#2E9E4A", edge: "#17602A" },
-    { en: "blue",   no: "blå",     hex: "#1E6FE0", edge: "#0F3F85" },
-    { en: "purple", no: "lilla",   hex: "#8A3FC7", edge: "#4E1F78" },
-    { en: "pink",   no: "rosa",    hex: "#F06BA0", edge: "#8E1D49" },
-    { en: "brown",  no: "brun",    hex: "#8B5A2B", edge: "#4F3016" },
-    { en: "black",  no: "svart",   hex: "#222222", edge: "#000000" },
-    { en: "white",  no: "hvit",    hex: "#FFFFFF", edge: "#7A7A7A" },
-    { en: "grey",   no: "grå",     hex: "#9AA0A6", edge: "#4A4F55" },
-    { en: "gold",   no: "gull",    hex: "#D4A62A", edge: "#7A5A0A",
-      fill: "radial-gradient(circle at 35% 30%, #FFF3B0 0 12%, #E9C24A 40%, #B8861B 100%)" }
-  ];
+  var COLOURS = window.COLOUR_LIST;   // data/colours.json
   var $ = function (id) { return document.getElementById(id); };
   var NO = window.LANG === "no";
   var cur = -1;
@@ -225,6 +212,7 @@
   });
   if (NO) $("speak").setAttribute("aria-label", "Les høyt");
 })();
+}).catch(dataError);
 </script>
 </body>
 </html>

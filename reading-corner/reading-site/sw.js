@@ -4,7 +4,7 @@
    - Everything else (images, data) is network-first, cached as it is viewed.
    - Old caches are deleted on activate.
    VERSION and SHELL are filled in by reading-corner/tools/build_sw.py. */
-const VERSION = "88edba4b";
+const VERSION = "ef85b8f5";
 const SHELL_CACHE = "autiboard-shell-" + VERSION;
 const RUNTIME_CACHE = "autiboard-runtime-v2";
 const SHELL = [
@@ -17,15 +17,22 @@ const SHELL = [
   "count-images.html",
   "count.html",
   "counting.html",
+  "data/blends.json",
+  "data/color-count.json",
+  "data/colours.json",
+  "data/count-images.json",
   "data/count-objects.json",
+  "data/family/profile.json",
+  "data/family/vocab.json",
   "data/first-then.json",
   "data/i-see.json",
   "data/norsk-vocab.json",
   "data/rooms.json",
   "data/see-say.json",
-  "data/shape-objects.json",
+  "data/shapes.json",
   "data/sing.json",
   "data/stories.json",
+  "data/story-bear-bee.json",
   "data/vocab.json",
   "data.js",
   "first-then.html",
@@ -65,7 +72,6 @@ const SHELL = [
   "skill-mapper-assessment.json",
   "sounds/correct.mp3",
   "sounds/wrong.mp3",
-  "story-bear-bee.js",
   "story.html",
   "storybook.html",
   "styles.css",

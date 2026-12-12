@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "autiboard/data.schema.json",
+  "title": "AutiBoard content files (reading-site/data/*.json)",
+  "description": "One $defs entry per data file; tools/check_data.py picks the entry by file name.",
+  "$defs": {
+    "text": {
+      "description": "Text in one or more languages. English (en) is the main language and the fallback.",
+      "type": "object",
+      "propertyNames": { "pattern": "^(en|no|nb|nn|hi|sv|da|de|fr|es|pl|uk|ar|ur|so)$" },
+      "additionalProperties": { "type": "string" },
+      "minProperties": 1
+    },
+    "textOrString": { "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/text" }] },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "img": { "type": "string", "pattern": "^(images/|data:)" },
+    "item": {
+      "description": "Any list entry: needs a stable id that never changes once published.",
+      "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/id" } }
+    },
+    "list": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+
+    "stories": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/item" }],
+        "required": ["id", "category", "title", "slides"],
+        "properties": {
+          "title": { "$ref": "#/$defs/text" },
+          "countLabel": { "$ref": "#/$defs/text" },
+          "coverImg": { "$ref": "#/$defs/img" },
+          "link": { "type": "string" },
+          "slides": {
+            "type": "array",
+            "items": {
+              "allOf": [{ "$ref": "#/$defs/item" }],
+              "properties": {
+                "img": { "$ref": "#/$defs/img" },
+                "text": { "$ref": "#/$defs/text" },
+                "q": { "type": "array", "items": { "type": "object", "required": ["text"],
+                  "properties": { "text": { "$ref": "#/$defs/text" }, "a": { "$ref": "#/$defs/text" } } } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "vocab": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/item" }],
+        "required": ["id", "title", "words"],
+        "properties": {
+          "title": { "$ref": "#/$defs/text" },
+          "countLabel": { "$ref": "#/$defs/text" },
+          "words": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }],
+            "properties": { "word": { "$ref": "#/$defs/text" }, "img": { "$ref": "#/$defs/img" } } } }
+        }
+      }
+    },
+    "pack": {
+      "description": "A family pack: items added to a shared list, optionally before the item with this id.",
+      "type": "object", "required": ["items"],
+      "properties": { "before": { "$ref": "#/$defs/id" }, "items": { "$ref": "#/$defs/list" } }
+    },
+    "profile": {
+      "type": "object", "required": ["child"],
+      "properties": {
+        "child": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" } } },
+        "packs": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^family/.+\\.json$" } }
+      }
+    },
+    "first-then": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "title", "items"],
+        "properties": { "title": { "$ref": "#/$defs/text" },
+          "items": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "label"],
+            "properties": { "label": { "$ref": "#/$defs/textOrString" }, "say": { "$ref": "#/$defs/textOrString" } } } } } }
+    },
+    "see-say": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "colour", "items"],
+        "properties": { "items": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }],
+          "properties": { "name": { "$ref": "#/$defs/textOrString" } } } } } }
+    },
+    "sing": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "lead", "answer", "rest", "others"] }
+    },
+    "i-see": {
+      "type": "object", "required": ["colours", "slides"],
+      "properties": {
+        "colours": { "type": "object", "additionalProperties": { "type": "object", "required": ["en", "no", "hex"] } },
+        "slides": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "name", "colour"],
+          "properties": { "name": { "$ref": "#/$defs/text" } } } }
+      }
+    },
+    "count-objects": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "one", "many"],
+        "properties": { "one": { "$ref": "#/$defs/text" }, "many": { "$ref": "#/$defs/text" } } }
+    },
+    "shapes": {
+      "type": "object", "required": ["names", "objects"],
+      "properties": {
+        "names": { "type": "object", "additionalProperties": { "type": "object", "required": ["one", "many"],
+          "properties": { "one": { "$ref": "#/$defs/text" }, "many": { "$ref": "#/$defs/text" }, "article": { "$ref": "#/$defs/text" } } } },
+        "objects": { "type": "object", "additionalProperties": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }],
+          "required": ["id", "name", "img"], "properties": { "name": { "$ref": "#/$defs/text" } } } } }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "title", "items"],
+        "properties": { "title": { "$ref": "#/$defs/text" },
+          "items": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "en", "no"] } } } }
+    },
+    "norsk-vocab": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "title", "words"],
+        "properties": { "words": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "no", "en"] } } } }
+    },
+    "blends": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "word", "parts"],
+        "properties": { "parts": { "type": "array", "items": { "type": "string" }, "minItems": 2 } } }
+    },
+    "colours": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "en", "no", "hex"] }
+    },
+    "count-images": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/item" }], "required": ["id", "img"], "properties": { "img": { "$ref": "#/$defs/img" } } }
+    },
+    "color-count": {
+      "type": "object", "required": ["numbers", "objects"],
+      "properties": {
+        "numbers": { "type": "object", "required": ["en"], "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 11 } },
+        "objects": { "type": "object", "additionalProperties": { "type": "object", "required": ["one", "many"],
+          "properties": { "one": { "$ref": "#/$defs/text" }, "many": { "$ref": "#/$defs/text" } } } }
+      }
+    },
+    "story": {
+      "type": "object", "required": ["id", "title", "dir", "pages"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "dir": { "type": "string", "pattern": "^images/.+/$" },
+        "pages": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/item" }],
+          "properties": { "text": { "$ref": "#/$defs/text" }, "tip": { "$ref": "#/$defs/text" } } } }
+      }
+    }
+  }
+}
