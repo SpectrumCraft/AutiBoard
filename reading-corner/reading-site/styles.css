@@ -310,3 +310,4 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
   display: grid; place-items: center; text-decoration: none; font-size: 20px; background: var(--card); border: 2px solid var(--line); opacity: .7; }
 .voice-link:hover { opacity: 1; }
 .grown-links { display: flex; gap: 8px; }
+.grid li.loading { grid-column: 1 / -1; text-align: center; color: var(--ink-soft); padding: 2rem 1rem; font-size: 1.1rem; }
