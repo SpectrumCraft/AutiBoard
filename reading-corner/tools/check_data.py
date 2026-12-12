@@ -8,6 +8,8 @@ Errors (exit code 1):
   - a file is not valid JSON, or does not match its entry in schema/data.schema.json
   - two items in the same list share an id
   - a picture path does not exist and there is no emoji to show instead
+  - framework.json: ids don't nest (dimension > skill > question), a source is unknown,
+    or a text lacks English or Norwegian
 Warnings: a picture is missing but an emoji / pic is shown until it is added.
 """
 import json, pathlib, sys
@@ -63,6 +65,43 @@ def walk(path, v, where, base=""):
                     (warnings if FALLBACK_KEYS & v.keys() else errors).append(msg)
             walk(path, x, f"{where}/{k}", base)
 
+def check_framework(path, fw):
+    """Rules the schema can't express: ids nest, sources exist, both languages agree."""
+    where = path.relative_to(SITE)
+    if not isinstance(fw, dict) or not isinstance(fw.get("dimensions"), list):
+        return
+    want = [("not-yet", 0), ("starting", 1), ("getting-there", 2), ("got-it", 3), ("not-sure", None)]
+    if [(x.get("id"), x.get("value")) for x in fw.get("scale", [])] != want:
+        errors.append(f"{where}: scale must be {want} in that order")
+    sources = {x.get("id") for x in fw.get("sources", [])}
+    seen = set()
+    def text(t, at):
+        if isinstance(t, dict):
+            if not t.get("en") or not t.get("no"):
+                errors.append(f"{where}: {at}: needs both en and no text")
+            elif ("{child}" in t["en"]) != ("{child}" in t["no"]):
+                errors.append(f"{where}: {at}: {{child}} is in one language but not the other")
+    for d in fw["dimensions"]:
+        for k in ("title", "short", "description"):
+            text(d.get(k), f"{d.get('id')}/{k}")
+        for sk in d.get("skills", []):
+            if not str(sk.get("id", "")).startswith(f"{d.get('id')}."):
+                errors.append(f"{where}: skill {sk.get('id')} must start with its dimension id {d.get('id')}.")
+            for k in ("title", "description"):
+                text(sk.get(k), f"{sk.get('id')}/{k}")
+            for q in sk.get("questions", []):
+                qid = q.get("id")
+                if not str(qid).startswith(f"{sk.get('id')}."):
+                    errors.append(f"{where}: question {qid} must start with its skill id {sk.get('id')}.")
+                if qid in seen:
+                    errors.append(f"{where}: duplicate question id {qid}")
+                seen.add(qid)
+                if q.get("source") not in sources:
+                    errors.append(f"{where}: question {qid}: unknown source {q.get('source')!r}")
+                text(q.get("text"), f"{qid}/text")
+                for lv, ex in (q.get("examples") or {}).items():
+                    text(ex, f"{qid}/examples/{lv}")
+
 files = sorted(DATA.rglob("*.json"))
 for path in files:
     try:
@@ -72,6 +111,8 @@ for path in files:
         continue
     validate(path, data)
     walk(path, data, "")
+    if path.name == "framework.json":
+        check_framework(path, data)
 
 for w in sorted(set(warnings)):
     print("warning:", w)
