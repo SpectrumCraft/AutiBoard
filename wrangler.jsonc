@@ -8,7 +8,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,          // only the Access-protected custom domain serves the app
   "preview_urls": false,
-  "routes": [{ "pattern": "auti-board.eriniklabs.com", "custom_domain": true }],
+  "routes": [{ "pattern": "auti-board.eriniklabs.com", "zone_name": "eriniklabs.com", "custom_domain": true }],
   "assets": {
     "directory": "./reading-corner/reading-site",
     "binding": "ASSETS",
