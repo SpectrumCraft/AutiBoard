@@ -17,7 +17,7 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "autiboard",
-    "database_id": "PASTE-D1-DATABASE-ID",     // from `npx wrangler d1 create autiboard --jurisdiction eu`
+    "database_id": "ab155851-c6dc-455d-b765-78a302ef854d",     // D1 "autiboard", EU jurisdiction
     "migrations_dir": "migrations"
   }],
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "autiboard-photos", "jurisdiction": "eu" }],
