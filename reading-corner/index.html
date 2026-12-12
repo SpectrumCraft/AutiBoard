@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<script src="gate.js"></script>
+<script src="i18n.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Reading Corner</title>
+  <meta name="description" content="Calm, picture-first reading slides in English and Hindi.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6F1E9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Reading">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ LIBRARY ============ -->
+  <main id="library" class="screen" aria-label="Story library">
+    <header class="lib-head">
+      <h1><span aria-hidden="true">📚</span> <span data-en="My Reading Corner" data-hi="Min lesekrok">My Reading Corner</span></h1>
+      <div class="grown-links">
+        <a class="voice-link" href="skill-mapper.html" aria-label="Skill Evaluator (grown-ups)" title="Skill Evaluator">📊</a>
+        <a class="voice-link" href="voice.html" aria-label="Voice settings (grown-ups)" title="Voice">🎙️</a>
+      </div>
+    </header>
+
+
+    <ul id="grid" class="grid"></ul>
+  </main>
+
+  <!-- ============ STORY PLAYER ============ -->
+  <section id="player" class="screen" hidden aria-label="Story">
+    <header class="p-head">
+      <button type="button" class="icon-btn" id="btnHome" aria-label="Back to all stories">
+        <span aria-hidden="true">🏠</span>
+      </button>
+      <h2 id="pTitle"></h2>
+      <button type="button" class="icon-btn" id="btnSpeak" aria-label="Read aloud">
+        <span aria-hidden="true">🔊</span>
+      </button>
+    </header>
+
+    <div id="stage" class="stage" aria-live="polite">
+      <!-- slide is rendered here -->
+    </div>
+
+    <footer class="p-foot">
+      <button type="button" class="nav-btn" id="btnPrev" aria-label="Previous page">
+        <span aria-hidden="true">◀</span>
+      </button>
+      <ol id="dots" class="dots" aria-hidden="true"></ol>
+      <button type="button" class="nav-btn next" id="btnNext" aria-label="Next page">
+        <span aria-hidden="true">▶</span>
+      </button>
+    </footer>
+    <nav class="qbar" id="qbar" hidden aria-label="Questions"></nav>
+  </section>
+
+  <script src="stories.js"></script>
+  <script src="no-text.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
