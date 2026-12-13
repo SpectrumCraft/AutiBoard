@@ -4,25 +4,32 @@
    - Everything else (images, data) is network-first, cached as it is viewed.
    - Old caches are deleted on activate.
    VERSION and SHELL are filled in by reading-corner/tools/build_sw.py. */
-const VERSION = "ef85b8f5";
+const VERSION = "7f866971";
 const SHELL_CACHE = "autiboard-shell-" + VERSION;
 const RUNTIME_CACHE = "autiboard-runtime-v2";
 const SHELL = [
   // SHELL-START
   "./",
+  "account.html",
   "app.js",
   "blends.html",
+  "calm.html",
+  "care.js",
+  "checkin.html",
+  "choice.html",
   "color-count.html",
   "colours.html",
   "count-images.html",
   "count.html",
   "counting.html",
   "data/blends.json",
+  "data/choices.json",
   "data/color-count.json",
   "data/colours.json",
   "data/count-images.json",
   "data/count-objects.json",
   "data/first-then.json",
+  "data/framework.json",
   "data/i-see.json",
   "data/norsk-vocab.json",
   "data/rooms.json",
@@ -31,6 +38,7 @@ const SHELL = [
   "data/sing.json",
   "data/stories.json",
   "data/story-bear-bee.json",
+  "data/together.json",
   "data/vocab.json",
   "data.js",
   "first-then.html",
@@ -53,8 +61,11 @@ const SHELL = [
   "icons/icon-maskable-512.png",
   "icons/icon.svg",
   "index.html",
+  "lock.js",
   "manifest.json",
+  "modes.js",
   "norsk-vocab.html",
+  "privacy.html",
   "reading.html",
   "rooms-scenes.js",
   "rooms-svg.js",
@@ -63,16 +74,14 @@ const SHELL = [
   "see-say.html",
   "shapes.html",
   "sing.html",
-  "skill-mapper/assets/index-Cvtfj3Pm.css",
-  "skill-mapper/assets/index-D2kSw-Hp.js",
-  "skill-mapper/index.html",
-  "skill-mapper/",
-  "skill-mapper-assessment.json",
   "sounds/correct.mp3",
   "sounds/wrong.mp3",
   "story.html",
   "storybook.html",
   "styles.css",
+  "summary.html",
+  "timer.html",
+  "together.html",
   "vocab.html",
   "voice.html",
   // SHELL-END
