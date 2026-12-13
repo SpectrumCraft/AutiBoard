@@ -2,8 +2,10 @@
    TWO MODES on the home page (index.html).
    - Grown-up home: tabs Today, Progress, Activities, Family.
    - Child mode: the picture grid only, plus today's plan as a strip.
-     Leaving it takes a 3-second hold on the lock and a grown-up
-     question. The mode is remembered on this device (ab.mode).
+     Leaving it takes the lock in the corner and the parent PIN
+     (lock.js; a sum question until a PIN is set). The mode is
+     remembered on this device (ab.mode). After 30 minutes with no
+     activity the grown-up home goes back to child mode.
    - A plan run (ab.run): the child does today's activities in order;
      between them the grown-up gets a two-tap practice note.
    app.js still runs the grid and the story player; this file only shows
@@ -11,7 +13,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  var KEY = "ab.mode", TAB = "ab.tab", RUN = "ab.run", HOLD_MS = 3000;
+  var KEY = "ab.mode", TAB = "ab.tab", RUN = "ab.run";
   var $ = function (id) { return document.getElementById(id); };
   var L = window.L || function (en) { return en; };
   var tx = window.tx || function (o) { return o && o.en || ""; };
@@ -37,54 +39,160 @@
     window.dispatchEvent(new PopStateEvent("popstate", { state: { id: storyId } }));
   }
   function openActivity(a) {
-    setMode("child");
-    if (a.link) location.href = a.link; else openStory(a.id);
+    goChild(function () { if (a.link) location.href = a.link; else openStory(a.id); });
   }
 
-  /* ---------- leaving child mode: hold, then a grown-up question ---------- */
-  var holdTimer = null, answer = 0;
+  /* ---------- leaving child mode: the lock opens the PIN pad ---------- */
+  var Lock = window.AbLock;
   var hold = $("exitHold");
-  hold.setAttribute("aria-label", L("Grown-ups: hold for 3 seconds to leave child mode", "Voksne: hold inne i 3 sekunder for å gå ut av barnemodus"));
-  hold.title = L("Grown-ups: hold 3 s", "Voksne: hold 3 s");
-  function cancelHold() { clearTimeout(holdTimer); holdTimer = null; hold.classList.remove("holding"); }
-  hold.addEventListener("pointerdown", function (e) {
-    e.preventDefault();
-    hold.classList.add("holding");
-    holdTimer = setTimeout(function () { cancelHold(); askGrownUp(); }, HOLD_MS);
-  });
-  ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { hold.addEventListener(t, cancelHold); });
+  hold.setAttribute("aria-label", L("Grown-ups: enter your PIN", "Voksne: skriv inn PIN-koden"));
+  hold.title = L("Grown-ups", "Voksne");
+  hold.addEventListener("click", askGrownUp);
   hold.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  hold.addEventListener("click", function (e) { if (e.detail === 0) askGrownUp(); });   // keyboard: go straight to the question
+  var onCancel = null;            // what the dialog's bottom button does
+  function closeGate() { $("gate").hidden = true; $("gate").onkeydown = null; }
+  $("gateCancel").addEventListener("click", function () { var fn = onCancel; closeGate(); if (fn) fn(); });
+  function backToLock() { hold.focus(); }
+  function toGrown() { closeGate(); if (Lock) Lock.touch(); setMode("grown"); showTab("today"); }
   function askGrownUp() {
-    var a = 3 + Math.floor(Math.random() * 7), b = 2 + Math.floor(Math.random() * 8);
-    answer = a + b;
+    if (Lock && Lock.hasPin()) pinPad({ title: L("For grown-ups: enter your PIN", "For voksne: skriv inn PIN-koden"), len: Lock.pinLength(), check: true,
+      cancel: L("Back to activities", "Tilbake til aktivitetene"), onCancel: backToLock, forgot: true, done: toGrown });
+    else askSum();
+  }
+  // no PIN set yet: the old grown-up sum question, so nobody is locked out
+  function askSum() {
+    var a = 3 + Math.floor(Math.random() * 7), b = 2 + Math.floor(Math.random() * 8), answer = a + b;
     var opts = [answer], d = [-3, -2, -1, 1, 2, 3];
     while (opts.length < 4) { var o = answer + d[Math.floor(Math.random() * d.length)]; if (opts.indexOf(o) < 0) opts.push(o); }
     opts.sort(function () { return Math.random() - 0.5; });
-    $("gateT").textContent = L("For grown-ups", "For voksne");
+    $("gateT").textContent = L("For grown-ups. Set a PIN in Family to make this safer.", "For voksne. Lag en PIN-kode under Familie for å gjøre dette tryggere.");
     $("gateQ").textContent = a + " + " + b + " = ?";
-    var box = $("gateOpts"); box.textContent = "";
+    var box = $("gateOpts"); box.textContent = ""; box.className = "g-gate-opts";
     opts.forEach(function (n) {
       var btn = el("button", "g-btn plain", String(n)); btn.type = "button";
-      btn.addEventListener("click", function () {
-        if (n === answer) { $("gate").hidden = true; setMode("grown"); showTab("today"); }
-        else askGrownUp();
-      });
+      btn.addEventListener("click", function () { if (n === answer) toGrown(); else askSum(); });
       box.appendChild(btn);
     });
     $("gateCancel").textContent = L("Back to activities", "Tilbake til aktivitetene");
+    onCancel = backToLock;
     $("gate").hidden = false;
     box.firstChild.focus();
   }
-  $("gateCancel").addEventListener("click", function () { $("gate").hidden = true; hold.focus(); });
+
+  /* A number pad in the gate dialog.
+     o = { title, len, check (compare with the saved PIN), cancel, onCancel, forgot, done(pin) } */
+  function pinPad(o) {
+    var typed = "", busy = false, waitTimer = null;
+    $("gateT").textContent = o.title;
+    var q = $("gateQ"); q.textContent = "";
+    var dots = el("span", "pin-dots"); dots.setAttribute("aria-live", "polite");
+    var msg = el("p", "pin-msg"); msg.setAttribute("role", "status");
+    q.appendChild(dots);
+    var box = $("gateOpts"); box.textContent = ""; box.className = "pin-pad";
+    function draw() {
+      dots.textContent = "";
+      for (var i = 0; i < o.len; i++) dots.appendChild(el("span", "pin-dot" + (i < typed.length ? " on" : "")));
+      dots.setAttribute("aria-label", typed.length + " / " + o.len);
+    }
+    function waiting() {
+      var w = o.check && Lock.waitLeft();
+      clearTimeout(waitTimer);
+      if (!w) return false;
+      msg.textContent = L("Too many tries. Wait " + Math.ceil(w / 1000) + " seconds.", "For mange forsøk. Vent " + Math.ceil(w / 1000) + " sekunder.");
+      waitTimer = setTimeout(function () { if (!waiting()) msg.textContent = ""; }, 1000);
+      return true;
+    }
+    function press(k) {
+      if (busy || waiting()) return;
+      if (k === "del") typed = typed.slice(0, -1);
+      else if (typed.length < o.len) typed += k;
+      msg.textContent = ""; draw();
+      if (typed.length < o.len) return;
+      if (!o.check) { var t = typed; typed = ""; o.done(t); return; }
+      busy = true;
+      Lock.check(typed).then(function (ok) {
+        busy = false;
+        if (ok) { typed = ""; o.done(); return; }
+        typed = ""; draw();
+        if (!waiting()) msg.textContent = L("Wrong PIN. Try again.", "Feil PIN-kode. Prøv igjen.");
+        dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake");
+      });
+    }
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].forEach(function (k) {
+      if (!k) { box.appendChild(el("span")); return; }
+      var b = el("button", "g-btn plain", k === "del" ? "⌫" : k); b.type = "button";
+      if (k === "del") b.setAttribute("aria-label", L("Delete", "Slett"));
+      b.addEventListener("click", function () { press(k); });
+      box.appendChild(b);
+    });
+    box.appendChild(msg);
+    if (o.forgot) {
+      var f = el("button", "pin-forgot", L("Forgot the PIN?", "Glemt PIN-koden?")); f.type = "button";
+      f.addEventListener("click", function () {
+        msg.textContent = L("The PIN is kept only on this device. To reset it, remove the website data for AutiBoard in the browser settings and sign in again. Saved progress comes back from your account.",
+          "PIN-koden lagres bare på denne enheten. For å nullstille den, slett nettstedsdata for AutiBoard i nettleserinnstillingene og logg inn igjen. Lagret fremgang hentes fra kontoen din.");
+      });
+      box.appendChild(f);
+    }
+    $("gate").onkeydown = function (e) {
+      if (/^\d$/.test(e.key)) { press(e.key); e.preventDefault(); }
+      else if (e.key === "Backspace") { press("del"); e.preventDefault(); }
+      else if (e.key === "Escape") $("gateCancel").click();
+    };
+    $("gateCancel").textContent = o.cancel || L("Cancel", "Avbryt");
+    onCancel = o.onCancel || null;
+    draw(); waiting();
+    $("gate").hidden = false;
+    box.querySelector("button").focus();
+  }
+
+  // choose a new PIN: type it, then type it again
+  function setupPin(len, then) {
+    pinPad({ title: L("Choose a " + len + "-digit PIN", "Velg en PIN-kode med " + len + " sifre"), len: len, done: function (first) {
+      pinPad({ title: L("Type the same PIN again", "Skriv den samme PIN-koden igjen"), len: len, done: function (second) {
+        if (first !== second) { setupPin(len, then); $("gateT").textContent = L("The PINs did not match. Choose a " + len + "-digit PIN", "PIN-kodene var ikke like. Velg en PIN-kode med " + len + " sifre"); return; }
+        Lock.setPin(first).then(function () { closeGate(); if (then) then(true); })
+          .catch(function () { closeGate(); alertMsg(L("This browser cannot save a PIN.", "Denne nettleseren kan ikke lagre en PIN-kode.")); });
+      } });
+    } });
+  }
+  // the saved PIN first, then fn
+  function withPin(title, fn) {
+    pinPad({ title: title, len: Lock.pinLength(), check: true, forgot: true, done: function () { closeGate(); fn(); } });
+  }
+  function alertMsg(text) { var m = $("pinStatus"); if (m) m.textContent = text; }
+
+  // going from the grown-up home to the child: offer a PIN once per visit if none is set
+  function goChild(then) {
+    then = then || function () {};
+    var asked = false; try { asked = !!sessionStorage.getItem("ab.pinAsked"); } catch (e) {}
+    if (!Lock || !Lock.canHash || Lock.hasPin() || asked || !document.body.classList.contains("mode-grown")) { setMode("child"); then(); return; }
+    try { sessionStorage.setItem("ab.pinAsked", "1"); } catch (e) {}
+    var go = function () { setMode("child"); then(); };
+    chooseLen(L("Before you start", "Før dere starter"), L("Set a grown-up PIN?", "Lage en PIN-kode for voksne?"),
+      L("The PIN is needed to leave the activities and come back to these grown-up pages.", "PIN-koden trengs for å gå fra aktivitetene og tilbake til voksensidene."),
+      L("Not now", "Ikke nå"), go, go);
+  }
+  // pick 4 or 6 digits, then set the PIN; then(true) when saved
+  function chooseLen(title, question, text, cancelText, cancelFn, then) {
+    $("gateT").textContent = title;
+    $("gateQ").textContent = question;
+    var box = $("gateOpts"); box.textContent = ""; box.className = "g-note-opts";
+    if (text) box.appendChild(el("p", "g-muted", text));
+    button(box, L("4-digit PIN", "PIN-kode med 4 sifre"), "", function () { setupPin(4, then); });
+    button(box, L("6-digit PIN", "PIN-kode med 6 sifre"), "plain", function () { setupPin(6, then); });
+    $("gateCancel").textContent = cancelText;
+    onCancel = cancelFn;
+    $("gate").hidden = false;
+    box.querySelector("button").focus();
+  }
 
   /* ---------- plan run: strip, notes, all done ---------- */
   function run() { try { var r = JSON.parse(localStorage.getItem(RUN)); return r && r.day === today() ? r : null; } catch (e) { return null; } }
   function saveRun(r) { put(RUN, r ? JSON.stringify(r) : null); }
   function startRun(items, low) {
-    if (!items.length) { setMode("child"); return; }
-    saveRun({ day: today(), items: items, i: 0, started: false, low: !!low });
-    setMode("child");
+    if (items.length) saveRun({ day: today(), items: items, i: 0, started: false, low: !!low });
+    goChild();
   }
   function renderStrip() {
     var r = run(), nav = $("runStrip"); nav.textContent = "";
@@ -212,9 +320,9 @@
       if (r && r.i > 0 && r.i < r.items.length) c.appendChild(el("p", "g-muted", L("Started today: " + r.i + " of " + r.items.length + " done. Start continues where you left off.", "Startet i dag: " + r.i + " av " + r.items.length + " ferdig. Start fortsetter der dere slapp.")));
     } else {
       var c2 = card(p, L("Ready when you are", "Klar når dere er"),
-        L("Child mode shows only the picture activities. To come back here, hold the lock in the corner for 3 seconds.",
-          "Barnemodus viser bare bildeaktivitetene. For å komme tilbake hit, hold inne låsen i hjørnet i 3 sekunder."));
-      button(c2, L("Start activities with " + name, "Start aktiviteter med " + name), "big", function () { setMode("child"); });
+        L("Child mode shows only the picture activities. To come back here, tap the lock in the corner and enter your PIN.",
+          "Barnemodus viser bare bildeaktivitetene. For å komme tilbake hit, trykk på låsen i hjørnet og skriv inn PIN-koden."));
+      button(c2, L("Start activities with " + name, "Start aktiviteter med " + name), "big", function () { goChild(); });
     }
     // check-in status
     if (!D || !D.care) return;
@@ -251,7 +359,7 @@
     var items = Care.todayItems(D);
     var one = calm ? { id: calm.id, skill: "feelings.calming", title: calm.title, goal: calm.goal, link: calm.link, cover: calm.cover } : items[0];
     Care.addPractice({ activity: "low-energy-day", result: "not-today", lowEnergy: true }).catch(function () {});
-    if (one) startRun([one], true); else setMode("child");
+    if (one) startRun([one], true); else goChild();
   }
 
   function renderProgress() {
@@ -345,8 +453,38 @@
     });
   }
 
+  function renderPinCard(p) {
+    if (!Lock) return;
+    var has = Lock.hasPin();
+    var c = card(p, L("Grown-up PIN", "PIN-kode for voksne"), has
+      ? L("A " + Lock.pinLength() + "-digit PIN is set on this device. It is needed to leave the activities. After 30 minutes without use, these pages go back to the activities.",
+          "En PIN-kode med " + Lock.pinLength() + " sifre er lagret på denne enheten. Den trengs for å gå ut av aktivitetene. Etter 30 minutter uten bruk går disse sidene tilbake til aktivitetene.")
+      : L("Set a 4 or 6 digit PIN so only grown-ups can leave the activities. It is kept on this device only.",
+          "Lag en PIN-kode med 4 eller 6 sifre, så bare voksne kan gå ut av aktivitetene. Den lagres bare på denne enheten."));
+    c.id = "pinCard";
+    var row = el("div", "g-row");
+    var redraw = function () { renderFamily(); var n = $("pinStatus"); if (n) n.textContent = L("Saved", "Lagret"); };
+    if (!Lock.canHash) c.appendChild(el("p", "g-muted", L("This browser cannot save a PIN.", "Denne nettleseren kan ikke lagre en PIN-kode.")));
+    else if (!has) {
+      button(row, L("Set a 4-digit PIN", "Lag en PIN-kode med 4 sifre"), "small", function () { setupPin(4, redraw); });
+      button(row, L("Set a 6-digit PIN", "Lag en PIN-kode med 6 sifre"), "plain small", function () { setupPin(6, redraw); });
+    } else {
+      button(row, L("Change PIN", "Endre PIN-kode"), "plain small", function () {
+        withPin(L("Enter the current PIN", "Skriv inn PIN-koden du har nå"), function () {
+          chooseLen(L("Change PIN", "Endre PIN-kode"), L("How many digits?", "Hvor mange sifre?"), "", L("Cancel", "Avbryt"), null, redraw);
+        });
+      });
+      button(row, L("Remove PIN", "Fjern PIN-kode"), "plain small", function () {
+        withPin(L("Enter the PIN to remove it", "Skriv inn PIN-koden for å fjerne den"), function () { Lock.clearPin(); renderFamily(); });
+      });
+    }
+    c.appendChild(row);
+    var st = el("p", "g-muted"); st.id = "pinStatus"; st.setAttribute("role", "status"); c.appendChild(st);
+  }
+
   function renderFamily() {
     var p = $("tab-family"); p.textContent = "";
+    renderPinCard(p);
     var c = card(p, L("Account and people", "Konto og personer"),
       can("managePeople") ? L("Invite the other parent or a caregiver, and choose what they can see.", "Inviter den andre forelderen eller en omsorgsperson, og velg hva de kan se.")
         : L("Your account, consent and data.", "Kontoen din, samtykke og data."));
@@ -388,7 +526,17 @@
   function renderAll() { renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
 
   /* ---------- start ---------- */
-  setMode(get(KEY, "grown"));
+  // left on the grown-up home for 30 minutes (or reopened later): back to the activities
+  var startMode = get(KEY, "grown");
+  if (startMode !== "child" && Lock && Lock.idleTooLong()) startMode = "child";
+  setMode(startMode);
+  if (Lock) {
+    Lock.touch();
+    Lock.watchIdle(function () {
+      if (!document.body.classList.contains("mode-grown")) { Lock.touch(); return; }
+      closeGate(); setMode("child");
+    });
+  }
   var startTab = "today"; try { startTab = sessionStorage.getItem(TAB) || "today"; } catch (e) {}
   showTab(startTab);
   renderAll();
