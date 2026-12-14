@@ -259,24 +259,31 @@
   if (window.MutationObserver) new MutationObserver(function () { if (!$("library").hidden) maybeNote(); })
     .observe($("library"), { attributes: true, attributeFilter: ["hidden"] });
 
-  /* ---------- tabs ---------- */
+  /* ---------- pages: home (today + two cards), progress, activities, settings (family) ----------
+     The white top bar has AutiBoard (back to home) and a settings button; there is no bottom nav. */
   var TABS = [
-    ["today", "☀️", L("Today", "I dag")],
-    ["progress", "📈", L("Progress", "Fremgang")],
-    ["activities", "🧩", L("Activities", "Aktiviteter")],
-    ["family", "👪", L("Family", "Familie")],
+    ["today", L("Home", "Hjem")],
+    ["progress", L("Progress", "Fremgang"), L("Check-ins and how things are going", "Kartlegging og hvordan det går")],
+    ["activities", L("Activities", "Aktiviteter"), L("Everything your child can do here", "Alt barnet kan gjøre her")],
+    ["family", L("Settings", "Innstillinger")],
   ];
-  TABS.forEach(function (t) {
-    var b = $("tb-" + t[0]); b.textContent = "";
-    var i = el("span", "g-ic", t[1]); i.setAttribute("aria-hidden", "true");
-    b.appendChild(i); b.appendChild(el("span", "", t[2]));
+  $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
+  $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
+  $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
+  $("gSettings").addEventListener("click", function () { showTab("family"); });
+  [].forEach.call(document.querySelectorAll("#homeCards .g-tile"), function (b) {
+    var t = TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
+    b.querySelector("b").textContent = t[1]; b.querySelector(".g-muted").textContent = t[2];
     b.addEventListener("click", function () { showTab(t[0]); });
   });
+  var CUR = "today";
   function showTab(name) {
-    TABS.forEach(function (t) {
-      $("tab-" + t[0]).hidden = t[0] !== name;
-      $("tb-" + t[0]).setAttribute("aria-current", t[0] === name ? "page" : "false");
-    });
+    if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
+    CUR = name;
+    TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
+    $("homeCards").hidden = name !== "today";
+    $("gSettings").setAttribute("aria-pressed", String(name === "family"));
+    renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
     if (name === "progress") renderProgress();          // the chart measures its width when visible
@@ -369,8 +376,8 @@
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
     var rows = Care.dimScores(D.fw, D.care.checkins), last = Care.lastCheckin(D);
     if (!last) {
-      var c0 = card(p, L("Progress over time", "Fremgang over tid"), L("After the first check-in, a chart of your child across eight areas shows here, and how it changes from one check-in to the next.",
-        "Etter den første kartleggingen vises et diagram over barnet innen åtte områder her, og hvordan det endrer seg fra gang til gang."));
+      var c0 = card(p, L("Progress over time", "Fremgang over tid"), L("After the first check-in, a chart of your child across ten areas shows here, and how it changes from one check-in to the next.",
+        "Etter den første kartleggingen vises et diagram over barnet innen ti områder her, og hvordan det endrer seg fra gang til gang."));
       if (can("checkIn")) linkBtn(c0, "checkin", L("Start the check-in", "Start kartleggingen"));
       return;
     }
@@ -519,6 +526,10 @@
   }
 
   function renderHello() {
+    var t = TABS.filter(function (x) { return x[0] === CUR; })[0];
+    $("gPage").hidden = CUR === "today";
+    $("gPage").textContent = CUR === "today" ? "" : t[1];
+    $("gHello").hidden = CUR !== "today";
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));

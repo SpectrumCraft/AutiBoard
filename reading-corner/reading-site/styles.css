@@ -315,8 +315,24 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 /* ============ two modes (modes.js) ============ */
 body.mode-grown #library, body.mode-grown #player { display: none !important; }
 body.mode-child #grown { display: none !important; }
-.grown { max-width: 760px; margin: 0 auto; padding: 0 0 96px; }
-.g-head { margin: 4px 0 18px; }
+.grown { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
+/* white top bar, full width: AutiBoard (home) on the left, settings on the right */
+.g-topbar { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line);
+  width: 100vw; margin: 0 0 18px calc(50% - 50vw); padding-top: env(safe-area-inset-top); }
+.g-topbar-in { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.g-brand { font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+.g-icon-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.g-icon-btn:hover, .g-icon-btn[aria-pressed=true] { background: var(--accent-bg); }
+.g-brand:focus-visible, .g-icon-btn:focus-visible, .g-tile:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+.g-page { font-size: 1.5rem; margin: 0; }
+.g-home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; }
+.g-home-cards[hidden] { display: none; }
+.g-tile { font: inherit; color: var(--ink); text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; min-height: 120px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.g-tile:hover { border-color: var(--accent); }
+.g-tile b { font-size: 1.2rem; }
+.g-tile-ic { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+.g-head { margin: 0 0 18px; }
 .g-head h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0; }
 .g-sub { margin: 4px 0 0; color: var(--ink-soft); }
 .g-lead { color: var(--ink-soft); margin: 0 0 8px; }
@@ -330,7 +346,7 @@ body.mode-child #grown { display: none !important; }
 .g-btn.big { width: 100%; min-height: 64px; font-size: 1.2rem; border-radius: 20px; }
 .g-btn.small { min-height: 44px; padding: 8px 16px; }
 .g-btn[aria-pressed=true] { background: var(--ink); color: #fff; }
-.g-btn:focus-visible, .g-tabs button:focus-visible, .exit-hold:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.g-btn:focus-visible, .exit-hold:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
 .g-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .g-group { font-size: 1.1rem; margin: 22px 0 8px; }
 .g-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -340,12 +356,6 @@ body.mode-child #grown { display: none !important; }
 .g-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .g-muted { color: var(--ink-soft); font-size: .95rem; }
 .g-tags { color: var(--accent); font-size: .9rem; font-weight: 700; }
-.g-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr);
-  background: var(--card); border-top: 2px solid var(--line); padding: 6px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
-.g-tabs button { font: inherit; font-size: .9rem; background: none; border: 0; border-radius: 14px; min-height: 56px; color: var(--ink-soft);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
-.g-tabs .g-ic { font-size: 22px; line-height: 1; }
-.g-tabs button[aria-current=page] { color: var(--ink); background: var(--accent-bg); font-weight: 700; }
 /* child mode: the lock a grown-up taps to get the PIN pad (modes.js) */
 .exit-hold { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); background: var(--card);
   font-size: 20px; opacity: .7; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
