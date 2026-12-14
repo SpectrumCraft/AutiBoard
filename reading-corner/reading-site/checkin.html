@@ -221,8 +221,8 @@
     nav.appendChild(next);
     right.appendChild(nav);
     right.appendChild(el("p", "g-muted small", L("Answers are saved as you go.", "Svarene lagres underveis.")));
+    right.insertBefore(head, right.firstChild);
     grid.appendChild(left); grid.appendChild(right);
-    view.appendChild(head);
     view.appendChild(grid);
   }
 
