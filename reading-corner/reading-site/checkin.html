@@ -100,7 +100,13 @@
     var c = el("div", "g-card");
     c.appendChild(el("p", "", L("You have an unfinished check-in: " + done + " of " + QS.length + " questions answered.", "Du har en uferdig kartlegging: " + done + " av " + QS.length + " spørsmål besvart.")));
     var row = el("div", "g-row");
-    row.appendChild(btn(L("Continue", "Fortsett"), "", function () { at = Math.min(done, QS.length - 1); var k = QS.findIndex(function (q) { return !(q.id in CI.answers); }); at = k < 0 ? QS.length - 1 : k; question(); }));
+    row.appendChild(btn(L("Continue", "Fortsett"), "", function () {
+      // pick up where the parent left off: the last screen they were on, else just after their last answer
+      var last = -1; QS.forEach(function (q, i) { if (q.id in CI.answers) last = i; });
+      var seen = parseInt(localStorage.getItem("ab.ci." + CI.id), 10);
+      at = Math.min(QS.length - 1, isNaN(seen) ? last + 1 : Math.max(seen, 0));
+      question();
+    }));
     row.appendChild(btn(L("Start again", "Start på nytt"), "plain", function () {
       if (!confirm(L("Start again? This clears the answers you have saved so far.", "Starte på nytt? Dette sletter svarene du har lagret så langt."))) return;
       Care.api("checkins/" + CI.id, { method: "DELETE" }).then(chooseView).catch(oops);
@@ -142,6 +148,7 @@
   }
   function question() {
     var it = QS[at], item = !!it.q.scale;
+    try { localStorage.setItem("ab.ci." + CI.id, String(at)); } catch (e) {}
     clear(""); document.body.classList.add("q-mode");
     // top bar
     var top = el("div", "q-top");
