@@ -529,7 +529,8 @@
     var t = TABS.filter(function (x) { return x[0] === CUR; })[0];
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
-    $("gHello").hidden = CUR !== "today";
+    $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
+    document.querySelector("#grown .g-head").hidden = CUR === "today";
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
