@@ -219,7 +219,7 @@
     next = btn("", "q-next", function () { if (last) finish(); else { at++; question(); } });
     next.appendChild(el("span", "", last ? L("Finish", "Fullfør") : L("Next question", "Neste spørsmål")));
     var arrow = el("span"); arrow.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'; next.appendChild(arrow);
-    next.disabled = cur === undefined;
+    next.disabled = false; // parents may skip ahead; skipped questions stay unanswered
     nav.appendChild(next);
     right.appendChild(nav);
     right.appendChild(el("p", "g-muted small", L("Answers are saved as you go.", "Svarene lagres underveis.")));
