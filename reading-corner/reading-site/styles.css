@@ -563,7 +563,7 @@ body.q-mode .g-top { display: none; }
   .q-area { flex: 1; }
   .q-prog { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
   .q-grid { grid-template-columns: 1fr; row-gap: 24px; }
-  .q-panel { aspect-ratio: 16 / 9; }
+  .q-panel:not(.q-panel-text) { aspect-ratio: 16 / 9; }
   .q-exit span { display: none; }
   .q-opt { padding: 14px 16px; min-height: 72px; }
 }
