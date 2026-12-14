@@ -270,7 +270,7 @@
   $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
   $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
   $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
-  $("gSettings").addEventListener("click", function () { showTab("family"); });
+  $("gSettings").addEventListener("click", function () { SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {} renderFamily(); showTab("family"); });
   [].forEach.call(document.querySelectorAll("#homeCards .g-tile"), function (b) {
     var t = TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
     b.querySelector("b").textContent = t[1]; b.querySelector(".g-muted").textContent = t[2];
@@ -489,29 +489,95 @@
     var st = el("p", "g-muted"); st.id = "pinStatus"; st.setAttribute("role", "status"); c.appendChild(st);
   }
 
+  /* ---------- settings: a side menu of sections (a row of chips on phones) and one section at a time ---------- */
+  var SKEY = "ab.set";
+  var SET = "home"; try { SET = sessionStorage.getItem(SKEY) || "home"; } catch (e) {}
+  function setSections() {
+    var out = [["home", "🏠", "#E4EEE8", L("Overview", "Oversikt")],
+      ["pin", "🔒", "#E3ECF7", L("Grown-up PIN", "PIN-kode")],
+      ["people", "👪", "#F3E6F1", L("Account and people", "Konto og personer")]];
+    if (ME && ME.family && can("editChild")) out.push(["checkins", "📅", "#FBEFD9", L("Check-in rhythm", "Kartleggingsrytme")]);
+    out.push(["voice", "🔊", "#E6F1EE", L("Voice", "Stemme")],
+      ["language", "🌐", "#E8E6F5", L("Language", "Språk")],
+      ["ipad", "📱", "#F5E7E1", L("Locking the iPad", "Låse iPaden")]);
+    return out;
+  }
+  function openSet(id) { SET = id; try { sessionStorage.setItem(SKEY, id); } catch (e) {} renderFamily(); window.scrollTo(0, 0); }
   function renderFamily() {
     var p = $("tab-family"); p.textContent = "";
-    renderPinCard(p);
-    var c = card(p, L("Account and people", "Konto og personer"),
+    var secs = setSections();
+    var cur = secs.some(function (x) { return x[0] === SET; }) ? SET : "home";   // e.g. check-ins before the account has loaded
+    var wrap = el("div", "s-wrap"), nav = el("nav", "s-nav"), main = el("div", "s-main");
+    nav.setAttribute("aria-label", L("Settings sections", "Innstillinger"));
+    secs.forEach(function (x) {
+      var b = el("button", "s-item"); b.type = "button";
+      if (x[0] === cur) b.setAttribute("aria-current", "page");
+      var ic = el("span", "s-ic", x[1]); ic.style.background = x[2]; ic.setAttribute("aria-hidden", "true");
+      b.appendChild(ic); b.appendChild(el("span", "", x[3]));
+      b.addEventListener("click", function () { openSet(x[0]); });
+      nav.appendChild(b);
+    });
+    wrap.appendChild(nav); wrap.appendChild(main); p.appendChild(wrap);
+    requestAnimationFrame(function () {                 // phones: keep the chosen chip in view in the scrolling row
+      var on = nav.querySelector("[aria-current=page]");
+      if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+    });
+    ({ home: setHome, pin: renderPinCard, people: setPeople, checkins: setCheckins, voice: setVoice, language: setLanguage, ipad: setIpad })[cur](main, secs);
+  }
+  function setHome(m, secs) {
+    var who = el("div", "s-who");
+    var name = child || L("Your family", "Familien din");
+    who.appendChild(el("div", "s-avatar", (child || "A").charAt(0).toUpperCase()));
+    who.appendChild(el("h2", "", name));
+    if (ME && ME.email) who.appendChild(el("p", "g-muted", ME.email));
+    m.appendChild(who);
+    var chips = el("div", "s-chips");
+    secs.slice(1).forEach(function (x) {
+      var b = el("button", "s-chip", x[3]); b.type = "button";
+      b.addEventListener("click", function () { openSet(x[0]); });
+      chips.appendChild(b);
+    });
+    m.appendChild(chips);
+    if (Lock && Lock.canHash && !Lock.hasPin()) {      // the one thing worth nudging about
+      var c = card(m, L("No grown-up PIN yet", "Ingen PIN-kode ennå"),
+        L("With a PIN, only grown-ups can leave the activities and open these pages.", "Med en PIN-kode kan bare voksne gå ut av aktivitetene og åpne disse sidene."));
+      c.classList.add("s-nudge");
+      var r = el("div", "g-row end");
+      button(r, L("Set a PIN", "Lag en PIN-kode"), "", function () { openSet("pin"); });
+      c.appendChild(r);
+    } else {
+      card(m, L("All set", "Alt klart"), L("A grown-up PIN is set on this device.", "En PIN-kode er lagret på denne enheten."));
+    }
+    var f = el("p", "s-foot");
+    f.appendChild(document.createTextNode(L("Only your family can see these settings. Some are kept on this device only (PIN, voice, language). ", "Bare familien din ser disse innstillingene. Noen lagres bare på denne enheten (PIN, stemme, språk). ")));
+    var a = el("a", "", L("Privacy notice", "Personvernerklæring")); a.href = "privacy"; f.appendChild(a);
+    m.appendChild(f);
+  }
+  function setPeople(m) {
+    var c = card(m, L("Account and people", "Konto og personer"),
       can("managePeople") ? L("Invite the other parent or a caregiver, and choose what they can see.", "Inviter den andre forelderen eller en omsorgsperson, og velg hva de kan se.")
         : L("Your account, consent and data.", "Kontoen din, samtykke og data."));
     linkBtn(c, "account", L("Open account", "Åpne konto"), true);
-    if (ME && ME.family && can("editChild")) {
-      c = card(p, L("Check-in rhythm", "Hvor ofte kartlegging"), L("How often AutiBoard suggests a check-in.", "Hvor ofte AutiBoard foreslår en kartlegging."));
-      var sel = el("select", "g-select"); sel.id = "weeks"; sel.setAttribute("aria-label", L("Weeks between check-ins", "Uker mellom kartlegginger"));
-      [4, 6, 8, 12].forEach(function (w) { var o = el("option", "", L("Every " + w + " weeks", "Hver " + w + ". uke")); o.value = w; sel.appendChild(o); });
-      sel.value = String(ME.family.checkinWeeks || 8);
-      var msg = el("p", "g-muted");
-      sel.addEventListener("change", function () {
-        Care.api("family", { method: "PATCH", json: { checkinWeeks: Number(sel.value) } }).then(function (d) {
-          ME = d; msg.textContent = L("Saved", "Lagret"); if (D && D.care) { D.care.weeks = d.family.checkinWeeks; renderToday(); }
-        }).catch(function () { msg.textContent = L("Could not save. Check the connection.", "Kunne ikke lagre. Sjekk nettet."); });
-      });
-      c.appendChild(sel); c.appendChild(msg);
-    }
-    c = card(p, L("Voice", "Stemme"), L("Choose the reading voice and speed on this device.", "Velg opplesningsstemme og hastighet på denne enheten."));
+  }
+  function setCheckins(m) {
+    var c = card(m, L("Check-in rhythm", "Hvor ofte kartlegging"), L("How often AutiBoard suggests a check-in.", "Hvor ofte AutiBoard foreslår en kartlegging."));
+    var sel = el("select", "g-select"); sel.id = "weeks"; sel.setAttribute("aria-label", L("Weeks between check-ins", "Uker mellom kartlegginger"));
+    [4, 6, 8, 12].forEach(function (w) { var o = el("option", "", L("Every " + w + " weeks", "Hver " + w + ". uke")); o.value = w; sel.appendChild(o); });
+    sel.value = String(ME.family.checkinWeeks || 8);
+    var msg = el("p", "g-muted");
+    sel.addEventListener("change", function () {
+      Care.api("family", { method: "PATCH", json: { checkinWeeks: Number(sel.value) } }).then(function (d) {
+        ME = d; msg.textContent = L("Saved", "Lagret"); if (D && D.care) { D.care.weeks = d.family.checkinWeeks; renderToday(); }
+      }).catch(function () { msg.textContent = L("Could not save. Check the connection.", "Kunne ikke lagre. Sjekk nettet."); });
+    });
+    c.appendChild(sel); c.appendChild(msg);
+  }
+  function setVoice(m) {
+    var c = card(m, L("Voice", "Stemme"), L("Choose the reading voice and speed on this device.", "Velg opplesningsstemme og hastighet på denne enheten."));
     linkBtn(c, "voice.html", L("Voice settings", "Stemmeinnstillinger"), true);
-    c = card(p, L("Language", "Språk"), null);
+  }
+  function setLanguage(m) {
+    var c = card(m, L("Language", "Språk"), null);
     var row = el("div", "g-row");
     [["en", "English"], ["no", "Norsk"]].forEach(function (l) {
       var b = el("button", "g-btn plain", l[1]); b.type = "button";
@@ -520,7 +586,9 @@
       row.appendChild(b);
     });
     c.appendChild(row);
-    card(p, L("Locking the iPad to AutiBoard", "Låse iPaden til AutiBoard"),
+  }
+  function setIpad(m) {
+    card(m, L("Locking the iPad to AutiBoard", "Låse iPaden til AutiBoard"),
       L("For extra safety, turn on Guided Access (Settings, Accessibility, Guided Access) and triple-click the side button while AutiBoard is open.",
         "For ekstra trygghet kan du slå på Veiledet tilgang (Innstillinger, Tilgjengelighet, Veiledet tilgang) og trykke tre ganger på sideknappen mens AutiBoard er åpen."));
   }
@@ -530,7 +598,8 @@
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
-    document.querySelector("#grown .g-head").hidden = CUR === "today";
+    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family";
+    $("grown").classList.toggle("g-wide", CUR === "family");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
