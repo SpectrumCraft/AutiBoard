@@ -170,12 +170,6 @@
     qrow.appendChild(say);
     left.appendChild(qrow);
     left.appendChild(el("p", "q-sub", item && it.q.about ? tx(it.q.about) : L("Think of typical moments at home over the past few weeks.", "Tenk på vanlige øyeblikk hjemme de siste ukene.")));
-    if (item) {
-      var guide = el("dl", "q-guide");
-      guide.appendChild(el("dt", "", L("What to look for", "Hva du ser etter"))); guide.appendChild(el("dd", "", tx(it.q.text)));
-      guide.appendChild(el("dt", "", L("Try this", "Prøv dette"))); guide.appendChild(el("dd", "", tx(it.q.check)));
-      left.appendChild(guide);
-    }
     // gentle evidence: last time's answer and practice since then
     var prev = Care.completed(D.care.checkins).filter(function (c) { return it.id in c.answers; }).pop();
     var hints = [];
