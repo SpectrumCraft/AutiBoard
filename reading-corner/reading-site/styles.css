@@ -1,6 +1,6 @@
 /* Calm, low-stimulation palette. No animations, no flashing, no auto-sound. */
 :root {
-  --bg:        #F6F1E9;   /* warm paper */
+  --bg:        #FFFFFF;   /* white on every page */
   --card:      #FFFDF9;
   --ink:       #2E3A44;   /* soft charcoal, not pure black */
   --ink-soft:  #5E6B75;
