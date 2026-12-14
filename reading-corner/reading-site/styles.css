@@ -533,6 +533,10 @@ body.q-mode .g-top { display: none; }
 .q-qrow { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; }
 .q-text { font-family: "Poppins", "Avenir Next", "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.22; letter-spacing: -.5px; color: #1B1C1A; margin: 0; }
 .q-sub { color: #56423D; font-size: 17px; line-height: 26px; margin: 8px 0 0; }
+.q-left .q-sub { margin-top: -16px; }
+.q-guide { margin: 0; padding-top: 16px; border-top: 1px solid #EDE4E1; display: grid; gap: 4px; }
+.q-guide dt { font-weight: 700; font-size: 15px; line-height: 22px; letter-spacing: .1px; color: #1B1C1A; }
+.q-guide dd { margin: 0 0 8px; font-size: 15px; line-height: 22px; color: #56423D; }
 .q-opts { display: flex; flex-direction: column; gap: 8px; margin: 0 0 24px; }
 .q-opt { font: inherit; color: #1B1C1A; text-align: left; background: #FFFFFF; border: 1px solid #DCC0BA; border-radius: 16px; padding: 16px 24px;
   display: grid; grid-template-columns: 24px 1fr 24px; align-items: center; gap: 16px; cursor: pointer; min-height: 78px; }

@@ -160,13 +160,7 @@
 
     var grid = el("div", "q-grid"), left = el("div", "q-left"), right = el("div", "q-right");
     // left: picture panel, question, listen, subtext
-    var panel = el("div", "q-panel");
-    if (item) {
-      panel.classList.add("q-panel-text");
-      panel.appendChild(el("p", "q-eyebrow", tx(it.skill.title)));
-      panel.appendChild(el("b", "", L("What to look for", "Hva du ser etter"))); panel.appendChild(el("p", "", tx(it.q.text)));
-      panel.appendChild(el("b", "", L("Try this", "Prøv dette"))); panel.appendChild(el("p", "", tx(it.q.check)));
-    } else panel.setAttribute("aria-hidden", "true");
+    var panel = el("div", "q-panel"); panel.setAttribute("aria-hidden", "true");
     left.appendChild(panel);
     var qrow = el("div", "q-qrow"), qtext = item ? tx(it.q.title) : tx(it.q.text);
     qrow.appendChild(el("h2", "q-text", qtext));
@@ -176,6 +170,12 @@
     qrow.appendChild(say);
     left.appendChild(qrow);
     left.appendChild(el("p", "q-sub", item && it.q.about ? tx(it.q.about) : L("Think of typical moments at home over the past few weeks.", "Tenk på vanlige øyeblikk hjemme de siste ukene.")));
+    if (item) {
+      var guide = el("dl", "q-guide");
+      guide.appendChild(el("dt", "", L("What to look for", "Hva du ser etter"))); guide.appendChild(el("dd", "", tx(it.q.text)));
+      guide.appendChild(el("dt", "", L("Try this", "Prøv dette"))); guide.appendChild(el("dd", "", tx(it.q.check)));
+      left.appendChild(guide);
+    }
     // gentle evidence: last time's answer and practice since then
     var prev = Care.completed(D.care.checkins).filter(function (c) { return it.id in c.answers; }).pop();
     var hints = [];
