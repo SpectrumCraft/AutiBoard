@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.6.0-skillmapper",
+  "version": "2.6.1-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -810,7 +810,8 @@
               "unsure": {
                 "en": "Hard to tell, or it depends on how busy they are.",
                 "no": "Hard to tell, or it depends on how busy they are."
-              }
+              },
+              "img": "images/checkin/aud-3.1.1.svg"
             },
             {
               "id": "auditory-comprehension.listener-orientation-cues.2",
@@ -841,7 +842,8 @@
               "unsure": {
                 "en": "Hard to tell if they understand the words or are copying others.",
                 "no": "Hard to tell if they understand the words or are copying others."
-              }
+              },
+              "img": "images/checkin/aud-3.1.2.svg"
             },
             {
               "id": "auditory-comprehension.listener-orientation-cues.3",
@@ -872,7 +874,8 @@
               "unsure": {
                 "en": "I haven't tried giving instructions like this without pointing.",
                 "no": "I haven't tried giving instructions like this without pointing."
-              }
+              },
+              "img": "images/checkin/aud-3.1.3.svg"
             }
           ]
         },
@@ -916,7 +919,8 @@
               "unsure": {
                 "en": "We haven't tried choosing from several objects like this.",
                 "no": "We haven't tried choosing from several objects like this."
-              }
+              },
+              "img": "images/checkin/aud-3.2.1.svg"
             },
             {
               "id": "auditory-comprehension.lexical-selection.2",
@@ -947,7 +951,8 @@
               "unsure": {
                 "en": "Hard to tell if they are pointing to the picture I asked for.",
                 "no": "Hard to tell if they are pointing to the picture I asked for."
-              }
+              },
+              "img": "images/checkin/aud-3.2.2.svg"
             },
             {
               "id": "auditory-comprehension.lexical-selection.3",
@@ -978,7 +983,8 @@
               "unsure": {
                 "en": "I haven't tried asking about action pictures yet.",
                 "no": "I haven't tried asking about action pictures yet."
-              }
+              },
+              "img": "images/checkin/aud-3.2.3.svg"
             },
             {
               "id": "auditory-comprehension.lexical-selection.4",
@@ -1009,7 +1015,8 @@
               "unsure": {
                 "en": "Hard to tell if they know the name or just look toward voices.",
                 "no": "Hard to tell if they know the name or just look toward voices."
-              }
+              },
+              "img": "images/checkin/aud-3.2.4.svg"
             }
           ]
         },
@@ -1053,7 +1060,8 @@
               "unsure": {
                 "en": "I usually just say the item's name, so we haven't tried this.",
                 "no": "I usually just say the item's name, so we haven't tried this."
-              }
+              },
+              "img": "images/checkin/aud-3.3.1.svg"
             },
             {
               "id": "auditory-comprehension.logical-feature-function.2",
@@ -1084,7 +1092,8 @@
               "unsure": {
                 "en": "Hard to tell if they understand describing words yet.",
                 "no": "Hard to tell if they understand describing words yet."
-              }
+              },
+              "img": "images/checkin/aud-3.3.2.svg"
             },
             {
               "id": "auditory-comprehension.logical-feature-function.3",
@@ -1115,7 +1124,8 @@
               "unsure": {
                 "en": "We haven't tried asking for whole groups of items yet.",
                 "no": "We haven't tried asking for whole groups of items yet."
-              }
+              },
+              "img": "images/checkin/aud-3.3.3.svg"
             }
           ]
         },
@@ -1159,7 +1169,8 @@
               "unsure": {
                 "en": "I usually break directions into single steps for them.",
                 "no": "I usually break directions into single steps for them."
-              }
+              },
+              "img": "images/checkin/aud-3.4.1.svg"
             },
             {
               "id": "auditory-comprehension.complex-syntactic-following.2",
@@ -1190,7 +1201,8 @@
               "unsure": {
                 "en": "Hard to tell if they follow the position word or my hand gestures.",
                 "no": "Hard to tell if they follow the position word or my hand gestures."
-              }
+              },
+              "img": "images/checkin/aud-3.4.2.svg"
             },
             {
               "id": "auditory-comprehension.complex-syntactic-following.3",
@@ -1221,7 +1233,8 @@
               "unsure": {
                 "en": "We haven't used \"If/Then\" or \"except\" directions with them yet.",
                 "no": "We haven't used \"If/Then\" or \"except\" directions with them yet."
-              }
+              },
+              "img": "images/checkin/aud-3.4.3.svg"
             }
           ]
         }

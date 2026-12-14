@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.6.0-skillmapper)
+# AutiBoard skills framework (v2.6.1-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
