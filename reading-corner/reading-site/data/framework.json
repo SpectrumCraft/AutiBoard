@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.4.0-skillmapper",
+  "version": "2.5.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -439,26 +439,99 @@
           "questions": [
             {
               "id": "visual-spatial.identity-feature-matching.1",
+              "code": "VIS-1.1",
+              "title": {
+                "en": "Identical Object Correspondence",
+                "no": "Identical Object Correspondence"
+              },
               "text": {
-                "en": "Can your child match things that look the same (e.g., two identical spoons, two red balls)?",
-                "no": "Can your child match things that look the same (e.g., two identical spoons, two red balls)?"
+                "en": "If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?",
+                "no": "If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet match — treats all objects as unrelated.",
-                  "no": "Doesn't yet match — treats all objects as unrelated."
+                  "en": "Picks up a random item, plays with the object instead, or doesn't seem to notice they match.",
+                  "no": "Picks up a random item, plays with the object instead, or doesn't seem to notice they match."
                 },
                 "learner": {
-                  "en": "Matches identical objects when shown 2–3 choices.",
-                  "no": "Matches identical objects when shown 2–3 choices."
+                  "en": "Finds the matching item when you point near it or give a small hint.",
+                  "no": "Finds the matching item when you point near it or give a small hint."
                 },
                 "expert": {
-                  "en": "Matches by colour, shape or category, even with non-identical items (e.g., different shoes go together).",
-                  "no": "Matches by colour, shape or category, even with non-identical items (e.g., different shoes go together)."
+                  "en": "Finds and matches the exact same item right away on their own.",
+                  "no": "Finds and matches the exact same item right away on their own."
                 }
               },
+              "unsure": {
+                "en": "I haven't tried this activity with them yet.",
+                "no": "I haven't tried this activity with them yet."
+              },
               "img": "images/checkin/vis-1.1.svg"
+            },
+            {
+              "id": "visual-spatial.identity-feature-matching.2",
+              "code": "VIS-1.2",
+              "title": {
+                "en": "Object-to-Picture Association",
+                "no": "Object-to-Picture Association"
+              },
+              "text": {
+                "en": "When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?",
+                "no": "When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't yet connect real objects with flat pictures of them.",
+                  "no": "Doesn't yet connect real objects with flat pictures of them."
+                },
+                "learner": {
+                  "en": "Matches obvious items with a little help or verbal prompt (\"Where is the apple picture?\").",
+                  "no": "Matches obvious items with a little help or verbal prompt (\"Where is the apple picture?\")."
+                },
+                "expert": {
+                  "en": "Easily matches real objects to their photos on their own.",
+                  "no": "Easily matches real objects to their photos on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried matching objects to pictures yet.",
+                "no": "I haven't tried matching objects to pictures yet."
+              },
+              "img": "images/checkin/vis-1.2.svg"
+            },
+            {
+              "id": "visual-spatial.identity-feature-matching.3",
+              "code": "VIS-1.3",
+              "title": {
+                "en": "Non-Identical Matching",
+                "no": "Non-Identical Matching"
+              },
+              "text": {
+                "en": "Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?",
+                "no": "Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only matches items that look 100% identical, or doesn't match yet.",
+                  "no": "Only matches items that look 100% identical, or doesn't match yet."
+                },
+                "learner": {
+                  "en": "Matches them if they look fairly similar, but gets confused if they look very different.",
+                  "no": "Matches them if they look fairly similar, but gets confused if they look very different."
+                },
+                "expert": {
+                  "en": "Easily groups or matches items of the same kind, even when their color, size, or style is different.",
+                  "no": "Easily groups or matches items of the same kind, even when their color, size, or style is different."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or we haven't practiced this.",
+                "no": "Hard to tell, or we haven't practiced this."
+              },
+              "img": "images/checkin/vis-1.3.svg"
             }
           ]
         },
@@ -475,25 +548,99 @@
           "questions": [
             {
               "id": "visual-spatial.categorical-organization.1",
+              "code": "VIS-2.1",
+              "title": {
+                "en": "Binary Sorting",
+                "no": "Binary Sorting"
+              },
               "text": {
-                "en": "Can your child sort items into groups (fruits vs. animals, big vs. small)?",
-                "no": "Can your child sort items into groups (fruits vs. animals, big vs. small)?"
+                "en": "If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as \"Big vs. Small\" or \"Animals vs. Food\"), how do they do?",
+                "no": "If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as \"Big vs. Small\" or \"Animals vs. Food\"), how do they do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Mixes everything together — no sorting yet.",
-                  "no": "Mixes everything together — no sorting yet."
+                  "en": "Mixes everything together, lines items up randomly, or doesn't group them by type.",
+                  "no": "Mixes everything together, lines items up randomly, or doesn't group them by type."
                 },
                 "learner": {
-                  "en": "Sorts by one obvious feature (colour or size) with a model.",
-                  "no": "Sorts by one obvious feature (colour or size) with a model."
+                  "en": "Sorts a few items accurately, though they need reminders or make mistakes halfway through.",
+                  "no": "Sorts a few items accurately, though they need reminders or make mistakes halfway through."
                 },
                 "expert": {
-                  "en": "Sorts independently by category, even with new items they haven't seen before.",
-                  "no": "Sorts independently by category, even with new items they haven't seen before."
+                  "en": "Sorts the whole pile into the two right groups on their own once shown where each group goes.",
+                  "no": "Sorts the whole pile into the two right groups on their own once shown where each group goes."
                 }
-              }
+              },
+              "unsure": {
+                "en": "I haven't tried sorting games with them yet.",
+                "no": "I haven't tried sorting games with them yet."
+              },
+              "img": "images/checkin/vis-2.1.svg"
+            },
+            {
+              "id": "visual-spatial.categorical-organization.2",
+              "code": "VIS-2.2",
+              "title": {
+                "en": "Attribute-Based Selection",
+                "no": "Attribute-Based Selection"
+              },
+              "text": {
+                "en": "When several toys or items are spread out in front of your child and you ask for one by its look (like \"Give me the blue one\" or \"Find the big ball\"), what happens?",
+                "no": "When several toys or items are spread out in front of your child and you ask for one by its look (like \"Give me the blue one\" or \"Find the big ball\"), what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Grabs the closest item without looking for the color, shape, or size you asked for.",
+                  "no": "Grabs the closest item without looking for the color, shape, or size you asked for."
+                },
+                "learner": {
+                  "en": "Finds the item if there are only 2 or 3 choices, or if you point in the general area.",
+                  "no": "Finds the item if there are only 2 or 3 choices, or if you point in the general area."
+                },
+                "expert": {
+                  "en": "Scans the clutter and picks the right item quickly on their own.",
+                  "no": "Scans the clutter and picks the right item quickly on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are guessing or looking for the feature.",
+                "no": "Hard to tell if they are guessing or looking for the feature."
+              },
+              "img": "images/checkin/vis-2.2.svg"
+            },
+            {
+              "id": "visual-spatial.categorical-organization.3",
+              "code": "VIS-2.3",
+              "title": {
+                "en": "Complex Categorization",
+                "no": "Complex Categorization"
+              },
+              "text": {
+                "en": "Can your child sort items or pictures by how we use them—such as \"things we wear\" vs. \"things we eat\" or \"things that go\"?",
+                "no": "Can your child sort items or pictures by how we use them—such as \"things we wear\" vs. \"things we eat\" or \"things that go\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't group items by how they are used yet.",
+                  "no": "Doesn't group items by how they are used yet."
+                },
+                "learner": {
+                  "en": "Sorts familiar categories (like food vs. clothes) with a little help or an example first.",
+                  "no": "Sorts familiar categories (like food vs. clothes) with a little help or an example first."
+                },
+                "expert": {
+                  "en": "Easily sorts items by what they are used for across several everyday categories.",
+                  "no": "Easily sorts items by what they are used for across several everyday categories."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried sorting by use yet.",
+                "no": "We haven't tried sorting by use yet."
+              },
+              "img": "images/checkin/vis-2.3.svg"
             }
           ]
         },
@@ -510,25 +657,99 @@
           "questions": [
             {
               "id": "visual-spatial.structural-reproduction-logic.1",
+              "code": "VIS-3.1",
+              "title": {
+                "en": "2D Pattern Replication",
+                "no": "2D Pattern Replication"
+              },
               "text": {
-                "en": "How well does your child complete puzzles or copy block designs?",
-                "no": "How well does your child complete puzzles or copy block designs?"
+                "en": "If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?",
+                "no": "If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Plays with the pieces but doesn't fit them together.",
-                  "no": "Plays with the pieces but doesn't fit them together."
+                  "en": "Places blocks or beads in any order without copying the pattern.",
+                  "no": "Places blocks or beads in any order without copying the pattern."
                 },
                 "learner": {
-                  "en": "Completes simple 4–8 piece puzzles or copies a 3-block tower.",
-                  "no": "Completes simple 4–8 piece puzzles or copies a 3-block tower."
+                  "en": "Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example.",
+                  "no": "Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example."
                 },
                 "expert": {
-                  "en": "Builds 12+ piece puzzles or copies complex 3D block patterns from a picture.",
-                  "no": "Builds 12+ piece puzzles or copies complex 3D block patterns from a picture."
+                  "en": "Copies simple 3- or 4-step color or shape patterns accurately on their own.",
+                  "no": "Copies simple 3- or 4-step color or shape patterns accurately on their own."
                 }
-              }
+              },
+              "unsure": {
+                "en": "I haven't tried pattern activities with them yet.",
+                "no": "I haven't tried pattern activities with them yet."
+              },
+              "img": "images/checkin/vis-3.1.svg"
+            },
+            {
+              "id": "visual-spatial.structural-reproduction-logic.2",
+              "code": "VIS-3.2",
+              "title": {
+                "en": "3D Spatial Construction",
+                "no": "3D Spatial Construction"
+              },
+              "text": {
+                "en": "If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?",
+                "no": "If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Stacks blocks their own way or knocks them down rather than copying your build.",
+                  "no": "Stacks blocks their own way or knocks them down rather than copying your build."
+                },
+                "learner": {
+                  "en": "Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough.",
+                  "no": "Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough."
+                },
+                "expert": {
+                  "en": "Looks at your model and builds a matching block structure on their own.",
+                  "no": "Looks at your model and builds a matching block structure on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't seen them try to copy a block build yet.",
+                "no": "I haven't seen them try to copy a block build yet."
+              },
+              "img": "images/checkin/vis-3.2.svg"
+            },
+            {
+              "id": "visual-spatial.structural-reproduction-logic.3",
+              "code": "VIS-3.3",
+              "title": {
+                "en": "Part-to-Whole Integration",
+                "no": "Part-to-Whole Integration"
+              },
+              "text": {
+                "en": "How does your child do with shape sorters or interlocking jigsaw puzzles?",
+                "no": "How does your child do with shape sorters or interlocking jigsaw puzzles?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes.",
+                  "no": "Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes."
+                },
+                "learner": {
+                  "en": "Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them.",
+                  "no": "Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them."
+                },
+                "expert": {
+                  "en": "Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own.",
+                  "no": "Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own."
+                }
+              },
+              "unsure": {
+                "en": "We don't use puzzles or shape sorters much at home.",
+                "no": "We don't use puzzles or shape sorters much at home."
+              },
+              "img": "images/checkin/vis-3.3.svg"
             }
           ]
         }

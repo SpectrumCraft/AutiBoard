@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.4.0-skillmapper)
+# AutiBoard skills framework (v2.5.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 44 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 50 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -203,19 +203,51 @@ Interpreting the world through sight, including matching, sorting, and patterns.
 
 Matching objects and images based on identity and features
 
-**Can your child match things that look the same (e.g., two identical spoons, two red balls)?**
+**If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?**
 
-- *Beginner:* Doesn't yet match — treats all objects as unrelated.
-- *Learner:* Matches identical objects when shown 2–3 choices.
-- *Expert:* Matches by colour, shape or category, even with non-identical items (e.g., different shoes go together).
+- *Beginner:* Picks up a random item, plays with the object instead, or doesn't seem to notice they match.
+- *Learner:* Finds the matching item when you point near it or give a small hint.
+- *Expert:* Finds and matches the exact same item right away on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.identity-feature-matching.1</code></summary>
 
-Can your child match things that look the same (e.g., two identical spoons, two red balls)?
+If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?
 
-- *Nybegynner:* Doesn't yet match — treats all objects as unrelated.
-- *Lærer:* Matches identical objects when shown 2–3 choices.
-- *Ekspert:* Matches by colour, shape or category, even with non-identical items (e.g., different shoes go together).
+- *Nybegynner:* Picks up a random item, plays with the object instead, or doesn't seem to notice they match.
+- *Lærer:* Finds the matching item when you point near it or give a small hint.
+- *Ekspert:* Finds and matches the exact same item right away on their own.
+
+</details>
+
+**When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?**
+
+- *Beginner:* Doesn't yet connect real objects with flat pictures of them.
+- *Learner:* Matches obvious items with a little help or verbal prompt ("Where is the apple picture?").
+- *Expert:* Easily matches real objects to their photos on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.identity-feature-matching.2</code></summary>
+
+When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?
+
+- *Nybegynner:* Doesn't yet connect real objects with flat pictures of them.
+- *Lærer:* Matches obvious items with a little help or verbal prompt ("Where is the apple picture?").
+- *Ekspert:* Easily matches real objects to their photos on their own.
+
+</details>
+
+**Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?**
+
+- *Beginner:* Only matches items that look 100% identical, or doesn't match yet.
+- *Learner:* Matches them if they look fairly similar, but gets confused if they look very different.
+- *Expert:* Easily groups or matches items of the same kind, even when their color, size, or style is different.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.identity-feature-matching.3</code></summary>
+
+Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?
+
+- *Nybegynner:* Only matches items that look 100% identical, or doesn't match yet.
+- *Lærer:* Matches them if they look fairly similar, but gets confused if they look very different.
+- *Ekspert:* Easily groups or matches items of the same kind, even when their color, size, or style is different.
 
 </details>
 
@@ -223,19 +255,51 @@ Can your child match things that look the same (e.g., two identical spoons, two 
 
 Sorting and grouping items by attributes and categories
 
-**Can your child sort items into groups (fruits vs. animals, big vs. small)?**
+**If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as "Big vs. Small" or "Animals vs. Food"), how do they do?**
 
-- *Beginner:* Mixes everything together — no sorting yet.
-- *Learner:* Sorts by one obvious feature (colour or size) with a model.
-- *Expert:* Sorts independently by category, even with new items they haven't seen before.
+- *Beginner:* Mixes everything together, lines items up randomly, or doesn't group them by type.
+- *Learner:* Sorts a few items accurately, though they need reminders or make mistakes halfway through.
+- *Expert:* Sorts the whole pile into the two right groups on their own once shown where each group goes.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.categorical-organization.1</code></summary>
 
-Can your child sort items into groups (fruits vs. animals, big vs. small)?
+If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as "Big vs. Small" or "Animals vs. Food"), how do they do?
 
-- *Nybegynner:* Mixes everything together — no sorting yet.
-- *Lærer:* Sorts by one obvious feature (colour or size) with a model.
-- *Ekspert:* Sorts independently by category, even with new items they haven't seen before.
+- *Nybegynner:* Mixes everything together, lines items up randomly, or doesn't group them by type.
+- *Lærer:* Sorts a few items accurately, though they need reminders or make mistakes halfway through.
+- *Ekspert:* Sorts the whole pile into the two right groups on their own once shown where each group goes.
+
+</details>
+
+**When several toys or items are spread out in front of your child and you ask for one by its look (like "Give me the blue one" or "Find the big ball"), what happens?**
+
+- *Beginner:* Grabs the closest item without looking for the color, shape, or size you asked for.
+- *Learner:* Finds the item if there are only 2 or 3 choices, or if you point in the general area.
+- *Expert:* Scans the clutter and picks the right item quickly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.categorical-organization.2</code></summary>
+
+When several toys or items are spread out in front of your child and you ask for one by its look (like "Give me the blue one" or "Find the big ball"), what happens?
+
+- *Nybegynner:* Grabs the closest item without looking for the color, shape, or size you asked for.
+- *Lærer:* Finds the item if there are only 2 or 3 choices, or if you point in the general area.
+- *Ekspert:* Scans the clutter and picks the right item quickly on their own.
+
+</details>
+
+**Can your child sort items or pictures by how we use them—such as "things we wear" vs. "things we eat" or "things that go"?**
+
+- *Beginner:* Doesn't group items by how they are used yet.
+- *Learner:* Sorts familiar categories (like food vs. clothes) with a little help or an example first.
+- *Expert:* Easily sorts items by what they are used for across several everyday categories.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.categorical-organization.3</code></summary>
+
+Can your child sort items or pictures by how we use them—such as "things we wear" vs. "things we eat" or "things that go"?
+
+- *Nybegynner:* Doesn't group items by how they are used yet.
+- *Lærer:* Sorts familiar categories (like food vs. clothes) with a little help or an example first.
+- *Ekspert:* Easily sorts items by what they are used for across several everyday categories.
 
 </details>
 
@@ -243,19 +307,51 @@ Can your child sort items into groups (fruits vs. animals, big vs. small)?
 
 Replicating patterns, structures, and solving spatial puzzles
 
-**How well does your child complete puzzles or copy block designs?**
+**If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?**
 
-- *Beginner:* Plays with the pieces but doesn't fit them together.
-- *Learner:* Completes simple 4–8 piece puzzles or copies a 3-block tower.
-- *Expert:* Builds 12+ piece puzzles or copies complex 3D block patterns from a picture.
+- *Beginner:* Places blocks or beads in any order without copying the pattern.
+- *Learner:* Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example.
+- *Expert:* Copies simple 3- or 4-step color or shape patterns accurately on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.structural-reproduction-logic.1</code></summary>
 
-How well does your child complete puzzles or copy block designs?
+If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?
 
-- *Nybegynner:* Plays with the pieces but doesn't fit them together.
-- *Lærer:* Completes simple 4–8 piece puzzles or copies a 3-block tower.
-- *Ekspert:* Builds 12+ piece puzzles or copies complex 3D block patterns from a picture.
+- *Nybegynner:* Places blocks or beads in any order without copying the pattern.
+- *Lærer:* Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example.
+- *Ekspert:* Copies simple 3- or 4-step color or shape patterns accurately on their own.
+
+</details>
+
+**If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?**
+
+- *Beginner:* Stacks blocks their own way or knocks them down rather than copying your build.
+- *Learner:* Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough.
+- *Expert:* Looks at your model and builds a matching block structure on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.structural-reproduction-logic.2</code></summary>
+
+If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?
+
+- *Nybegynner:* Stacks blocks their own way or knocks them down rather than copying your build.
+- *Lærer:* Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough.
+- *Ekspert:* Looks at your model and builds a matching block structure on their own.
+
+</details>
+
+**How does your child do with shape sorters or interlocking jigsaw puzzles?**
+
+- *Beginner:* Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes.
+- *Learner:* Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them.
+- *Expert:* Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.structural-reproduction-logic.3</code></summary>
+
+How does your child do with shape sorters or interlocking jigsaw puzzles?
+
+- *Nybegynner:* Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes.
+- *Lærer:* Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them.
+- *Ekspert:* Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own.
 
 </details>
 
