@@ -270,7 +270,14 @@
   $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
   $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
   $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
-  $("gSettings").addEventListener("click", function () { SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {} renderFamily(); showTab("family"); });
+  // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
+  var GEAR = $("gSettings").innerHTML, PREV = "today";
+  var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  $("gSettings").addEventListener("click", function () {
+    if (CUR === "family") { showTab(PREV); return; }
+    PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
+    renderFamily(); showTab("family");
+  });
   [].forEach.call(document.querySelectorAll("#homeCards .g-tile"), function (b) {
     var t = TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
     b.querySelector("b").textContent = t[1]; b.querySelector(".g-muted").textContent = t[2];
@@ -282,7 +289,8 @@
     CUR = name;
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = name !== "today";
-    $("gSettings").setAttribute("aria-pressed", String(name === "family"));
+    $("gSettings").innerHTML = name === "family" ? CLOSE : GEAR;
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
