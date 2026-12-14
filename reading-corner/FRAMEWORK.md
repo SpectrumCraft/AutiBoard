@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.2.0-skillmapper)
+# AutiBoard skills framework (v2.3.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -41,51 +41,51 @@ The learner's ability to remain regulated, respond to a teacher, and value socia
 
 Building trust and comfort with the instructor
 
-**Can your child stay close to an adult during a favourite activity without trying to leave?**
+**When your child is playing with a favorite toy, how do they react if you sit right next to them?**
 
-- *Beginner:* Stays in area only with continuous reinforcement; leaves when attention drops.
-- *Learner:* Remains within 3 feet when a preferred activity is present but does not acknowledge the adult.
-- *Expert:* Stays near the adult willingly; occasionally glances or makes brief eye contact.
+- *Beginner:* Moves away right away or gets upset when you sit close.
+- *Learner:* Stays nearby for a bit if you are quiet, but sometimes moves away.
+- *Expert:* Stays relaxed and keeps playing happily with you nearby.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.2</code></summary>
 
-Can your child stay close to an adult during a favourite activity without trying to leave?
+When your child is playing with a favorite toy, how do they react if you sit right next to them?
 
-- *Nybegynner:* Stays in area only with continuous reinforcement; leaves when attention drops.
-- *Lærer:* Remains within 3 feet when a preferred activity is present but does not acknowledge the adult.
-- *Ekspert:* Stays near the adult willingly; occasionally glances or makes brief eye contact.
+- *Nybegynner:* Moves away right away or gets upset when you sit close.
+- *Lærer:* Stays nearby for a bit if you are quiet, but sometimes moves away.
+- *Ekspert:* Stays relaxed and keeps playing happily with you nearby.
 
 </details>
 
-**Does your child notice and respond when a familiar adult comes into the room or shows them something?**
+**When you walk into the room or hold out a favorite toy, what does your child do?**
 
-- *Beginner:* Briefly pauses activity but does not orient toward the person.
-- *Learner:* Looks toward the adult only when name is called or item is held up.
-- *Expert:* Spontaneously looks up and orients body toward the adult upon entry.
+- *Beginner:* Keeps doing what they are doing and rarely notices you entered.
+- *Learner:* Looks up or comes closer if you say their name or wave the toy.
+- *Expert:* Looks at you right away, moves closer, or reaches for the toy.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.3</code></summary>
 
-Does your child notice and respond when a familiar adult comes into the room or shows them something?
+When you walk into the room or hold out a favorite toy, what does your child do?
 
-- *Nybegynner:* Briefly pauses activity but does not orient toward the person.
-- *Lærer:* Looks toward the adult only when name is called or item is held up.
-- *Ekspert:* Spontaneously looks up and orients body toward the adult upon entry.
+- *Nybegynner:* Keeps doing what they are doing and rarely notices you entered.
+- *Lærer:* Looks up or comes closer if you say their name or wave the toy.
+- *Ekspert:* Looks at you right away, moves closer, or reaches for the toy.
 
 </details>
 
-**Can your child share their play space and let someone else join in?**
+**If you gently join their play (like adding a block to their tower), how do they react?**
 
-- *Beginner:* Allows the adult's piece but moves away or shows subtle displeasure (frowning).
-- *Learner:* Accepts the adult's addition passively; does not react positively or negatively.
-- *Expert:* Looks at the adult's contribution with interest; may smile or continue building.
+- *Beginner:* Stops playing, pulls the toys away, or gets upset.
+- *Learner:* Lets you join for a moment, as long as you don't change their game too much.
+- *Expert:* Lets you join in and keeps playing happily with you.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.4</code></summary>
 
-Can your child share their play space and let someone else join in?
+If you gently join their play (like adding a block to their tower), how do they react?
 
-- *Nybegynner:* Allows the adult's piece but moves away or shows subtle displeasure (frowning).
-- *Lærer:* Accepts the adult's addition passively; does not react positively or negatively.
-- *Ekspert:* Looks at the adult's contribution with interest; may smile or continue building.
+- *Nybegynner:* Stops playing, pulls the toys away, or gets upset.
+- *Lærer:* Lets you join for a moment, as long as you don't change their game too much.
+- *Ekspert:* Lets you join in and keeps playing happily with you.
 
 </details>
 
@@ -93,51 +93,51 @@ Can your child share their play space and let someone else join in?
 
 Responding to instructional cues and maintaining motivation
 
-**Does your child respond when you ask them to come and start an activity?**
+**When it is time to start an activity and you say "Come here" or "Sit down," what does your child do?**
 
-- *Beginner:* Complies only after 2–3 repeated prompts with a gestural cue.
-- *Learner:* Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing).
-- *Expert:* Responds promptly to first verbal cue; transitions within 3 seconds.
+- *Beginner:* Ignores the request, runs away, or gets upset when asked to sit or start.
+- *Learner:* Needs a gentle reminder, hand gesture, or extra time before coming over.
+- *Expert:* Comes over or sits down right away on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.2</code></summary>
 
-Does your child respond when you ask them to come and start an activity?
+When it is time to start an activity and you say "Come here" or "Sit down," what does your child do?
 
-- *Nybegynner:* Complies only after 2–3 repeated prompts with a gestural cue.
-- *Lærer:* Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing).
-- *Ekspert:* Responds promptly to first verbal cue; transitions within 3 seconds.
+- *Nybegynner:* Ignores the request, runs away, or gets upset when asked to sit or start.
+- *Lærer:* Needs a gentle reminder, hand gesture, or extra time before coming over.
+- *Ekspert:* Comes over or sits down right away on their own.
 
 </details>
 
-**Will your child finish a task they don't love to earn a reward or praise?**
+**If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?**
 
-- *Beginner:* Reaches for the reward but does not attempt the task; needs hand-over-hand.
-- *Learner:* Completes the task with heavy prompting to earn a highly preferred item only.
-- *Expert:* Independently completes short tasks for a variety of rewards.
+- *Beginner:* Doesn't connect doing the activity with getting the reward, or refuses to try.
+- *Learner:* Tries the activity, though they may need reminders about the reward along the way.
+- *Expert:* Happily finishes the short activity to get their reward.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.3</code></summary>
 
-Will your child finish a task they don't love to earn a reward or praise?
+If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?
 
-- *Nybegynner:* Reaches for the reward but does not attempt the task; needs hand-over-hand.
-- *Lærer:* Completes the task with heavy prompting to earn a highly preferred item only.
-- *Ekspert:* Independently completes short tasks for a variety of rewards.
+- *Nybegynner:* Doesn't connect doing the activity with getting the reward, or refuses to try.
+- *Lærer:* Tries the activity, though they may need reminders about the reward along the way.
+- *Ekspert:* Happily finishes the short activity to get their reward.
 
 </details>
 
-**Is praise alone (a high-five, "well done") enough to motivate your child?**
+**How does your child react to simple praise—like "Good job!", clapping, or a high-five—instead of toys or snacks?**
 
-- *Beginner:* Responds to tangible rewards only; ignores verbal praise or social gestures.
-- *Learner:* Accepts social praise as a 'bridge' but still requires tangible reward at the end.
-- *Expert:* Responds positively to varied praise types; works for high-fives or verbal encouragement.
+- *Beginner:* Rarely reacts to praise or high-fives; only responds to favorite toys or treats.
+- *Learner:* Notices and likes praise sometimes, though toys or snacks still work much better.
+- *Expert:* Smiles, feels proud, and stays motivated just from your praise or high-fives.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.4</code></summary>
 
-Is praise alone (a high-five, "well done") enough to motivate your child?
+How does your child react to simple praise—like "Good job!", clapping, or a high-five—instead of toys or snacks?
 
-- *Nybegynner:* Responds to tangible rewards only; ignores verbal praise or social gestures.
-- *Lærer:* Accepts social praise as a 'bridge' but still requires tangible reward at the end.
-- *Ekspert:* Responds positively to varied praise types; works for high-fives or verbal encouragement.
+- *Nybegynner:* Rarely reacts to praise or high-fives; only responds to favorite toys or treats.
+- *Lærer:* Notices and likes praise sometimes, though toys or snacks still work much better.
+- *Ekspert:* Smiles, feels proud, and stays motivated just from your praise or high-fives.
 
 </details>
 
@@ -145,51 +145,51 @@ Is praise alone (a high-five, "well done") enough to motivate your child?
 
 Maintaining engagement and managing frustration during tasks
 
-**Can your child stick with an activity they don't enjoy without leaving, crying or shutting down?**
+**When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?**
 
-- *Beginner:* Engages for under 30 seconds before seeking escape or showing distress.
-- *Learner:* Stays on task for 1–2 minutes with verbal encouragement throughout.
-- *Expert:* Works independently for 2–5 minutes on non-preferred tasks with minimal prompts.
+- *Beginner:* Walks away, loses focus, or gets upset within seconds of starting.
+- *Learner:* Sticks with it for a minute or two, though they need encouragement to keep going.
+- *Expert:* Stays focused for 2–5 minutes or more on their own until it is done.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.2</code></summary>
 
-Can your child stick with an activity they don't enjoy without leaving, crying or shutting down?
+When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?
 
-- *Nybegynner:* Engages for under 30 seconds before seeking escape or showing distress.
-- *Lærer:* Stays on task for 1–2 minutes with verbal encouragement throughout.
-- *Ekspert:* Works independently for 2–5 minutes on non-preferred tasks with minimal prompts.
+- *Nybegynner:* Walks away, loses focus, or gets upset within seconds of starting.
+- *Lærer:* Sticks with it for a minute or two, though they need encouragement to keep going.
+- *Ekspert:* Stays focused for 2–5 minutes or more on their own until it is done.
 
 </details>
 
-**Can your child wait a little before getting something they want?**
+**When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?**
 
-- *Beginner:* Waits 1–3 seconds with heavy physical prompting (hand held back).
-- *Learner:* Waits 5–10 seconds with a visual timer or verbal countdown.
-- *Expert:* Waits 15–30 seconds calmly with only a verbal 'Wait' cue.
+- *Beginner:* Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds.
+- *Learner:* Can wait briefly with a reminder ("Wait a moment"), though they get fidgety or impatient.
+- *Expert:* Keeps a calm body and waits patiently until you say it is ready.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.3</code></summary>
 
-Can your child wait a little before getting something they want?
+When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?
 
-- *Nybegynner:* Waits 1–3 seconds with heavy physical prompting (hand held back).
-- *Lærer:* Waits 5–10 seconds with a visual timer or verbal countdown.
-- *Ekspert:* Waits 15–30 seconds calmly with only a verbal 'Wait' cue.
+- *Nybegynner:* Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds.
+- *Lærer:* Can wait briefly with a reminder ("Wait a moment"), though they get fidgety or impatient.
+- *Ekspert:* Keeps a calm body and waits patiently until you say it is ready.
 
 </details>
 
-**How does your child react when you correct them or ask them to try again?**
+**When your child makes a mistake and you gently say "Try again" or show them the right way, how do they react?**
 
-- *Beginner:* Shows frustration (whining, body tension) but can be redirected with heavy support.
-- *Learner:* Accepts correction with brief displeasure; tries again with a verbal prompt.
-- *Expert:* Accepts 'Try again' calmly and self-corrects without additional prompts.
+- *Beginner:* Gets frustrated, cries, gives up right away, or refuses to try again.
+- *Learner:* Sometimes tries again, though they may hesitate, sigh, or need extra encouragement.
+- *Expert:* Stays calm and happily tries the activity again.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.4</code></summary>
 
-How does your child react when you correct them or ask them to try again?
+When your child makes a mistake and you gently say "Try again" or show them the right way, how do they react?
 
-- *Nybegynner:* Shows frustration (whining, body tension) but can be redirected with heavy support.
-- *Lærer:* Accepts correction with brief displeasure; tries again with a verbal prompt.
-- *Ekspert:* Accepts 'Try again' calmly and self-corrects without additional prompts.
+- *Nybegynner:* Gets frustrated, cries, gives up right away, or refuses to try again.
+- *Lærer:* Sometimes tries again, though they may hesitate, sigh, or need extra encouragement.
+- *Ekspert:* Stays calm and happily tries the activity again.
 
 </details>
 

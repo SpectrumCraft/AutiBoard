@@ -169,6 +169,7 @@
     say.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" ' + SVG + ' aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
     say.addEventListener("click", function () { speak(qtext); });
     qrow.appendChild(say);
+    if (!item && it.q.title) head.appendChild(el("p", "q-eyebrow", tx(it.q.title)));
     head.appendChild(qrow);
     head.appendChild(el("p", "q-sub", item && it.q.about ? tx(it.q.about) : L("Think of typical moments at home over the past few weeks.", "Tenk på vanlige øyeblikk hjemme de siste ukene.")));
     // gentle evidence: last time's answer and practice since then
@@ -192,7 +193,7 @@
       b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(cur === lv));
       b.appendChild(icon(iconFor(lv, maxv)));
       var t = el("span", "q-opt-t"); t.appendChild(el("b", "", tx(s.label)));
-      t.appendChild(el("span", "", lv === null ? L("Revisit later", "Se på det senere") : item ? tx(s.help) : tx(it.q.examples[s.id])));
+      t.appendChild(el("span", "", lv === null ? (it.q.unsure ? tx(it.q.unsure) : L("Revisit later", "Se på det senere")) : item ? tx(s.help) : tx(it.q.examples[s.id])));
       b.appendChild(t);
       b.appendChild(el("span", "q-radio"));
       b.addEventListener("click", function () {

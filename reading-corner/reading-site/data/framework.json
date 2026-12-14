@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.2.0-skillmapper",
+  "version": "2.3.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -95,71 +95,95 @@
           "questions": [
             {
               "id": "collaborative-engagement.instructor-rapport-pairing.2",
-              "code": "ENG-1.1",
+              "code": "ENG-1.1.1",
+              "title": {
+                "en": "Social Proximity & Tolerance",
+                "no": "Social Proximity & Tolerance"
+              },
               "text": {
-                "en": "Can your child stay close to an adult during a favourite activity without trying to leave?",
-                "no": "Can your child stay close to an adult during a favourite activity without trying to leave?"
+                "en": "When your child is playing with a favorite toy, how do they react if you sit right next to them?",
+                "no": "When your child is playing with a favorite toy, how do they react if you sit right next to them?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Stays in area only with continuous reinforcement; leaves when attention drops.",
-                  "no": "Stays in area only with continuous reinforcement; leaves when attention drops."
+                  "en": "Moves away right away or gets upset when you sit close.",
+                  "no": "Moves away right away or gets upset when you sit close."
                 },
                 "learner": {
-                  "en": "Remains within 3 feet when a preferred activity is present but does not acknowledge the adult.",
-                  "no": "Remains within 3 feet when a preferred activity is present but does not acknowledge the adult."
+                  "en": "Stays nearby for a bit if you are quiet, but sometimes moves away.",
+                  "no": "Stays nearby for a bit if you are quiet, but sometimes moves away."
                 },
                 "expert": {
-                  "en": "Stays near the adult willingly; occasionally glances or makes brief eye contact.",
-                  "no": "Stays near the adult willingly; occasionally glances or makes brief eye contact."
+                  "en": "Stays relaxed and keeps playing happily with you nearby.",
+                  "no": "Stays relaxed and keeps playing happily with you nearby."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on the day.",
+                "no": "Hard to tell, or it depends on the day."
               }
             },
             {
               "id": "collaborative-engagement.instructor-rapport-pairing.3",
-              "code": "ENG-1.2",
+              "code": "ENG-1.1.2",
+              "title": {
+                "en": "Acknowledgment of Presence",
+                "no": "Acknowledgment of Presence"
+              },
               "text": {
-                "en": "Does your child notice and respond when a familiar adult comes into the room or shows them something?",
-                "no": "Does your child notice and respond when a familiar adult comes into the room or shows them something?"
+                "en": "When you walk into the room or hold out a favorite toy, what does your child do?",
+                "no": "When you walk into the room or hold out a favorite toy, what does your child do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Briefly pauses activity but does not orient toward the person.",
-                  "no": "Briefly pauses activity but does not orient toward the person."
+                  "en": "Keeps doing what they are doing and rarely notices you entered.",
+                  "no": "Keeps doing what they are doing and rarely notices you entered."
                 },
                 "learner": {
-                  "en": "Looks toward the adult only when name is called or item is held up.",
-                  "no": "Looks toward the adult only when name is called or item is held up."
+                  "en": "Looks up or comes closer if you say their name or wave the toy.",
+                  "no": "Looks up or comes closer if you say their name or wave the toy."
                 },
                 "expert": {
-                  "en": "Spontaneously looks up and orients body toward the adult upon entry.",
-                  "no": "Spontaneously looks up and orients body toward the adult upon entry."
+                  "en": "Looks at you right away, moves closer, or reaches for the toy.",
+                  "no": "Looks at you right away, moves closer, or reaches for the toy."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they noticed.",
+                "no": "Hard to tell if they noticed."
               }
             },
             {
               "id": "collaborative-engagement.instructor-rapport-pairing.4",
-              "code": "ENG-1.3",
+              "code": "ENG-1.1.3",
+              "title": {
+                "en": "Collaborative Play Interaction",
+                "no": "Collaborative Play Interaction"
+              },
               "text": {
-                "en": "Can your child share their play space and let someone else join in?",
-                "no": "Can your child share their play space and let someone else join in?"
+                "en": "If you gently join their play (like adding a block to their tower), how do they react?",
+                "no": "If you gently join their play (like adding a block to their tower), how do they react?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Allows the adult's piece but moves away or shows subtle displeasure (frowning).",
-                  "no": "Allows the adult's piece but moves away or shows subtle displeasure (frowning)."
+                  "en": "Stops playing, pulls the toys away, or gets upset.",
+                  "no": "Stops playing, pulls the toys away, or gets upset."
                 },
                 "learner": {
-                  "en": "Accepts the adult's addition passively; does not react positively or negatively.",
-                  "no": "Accepts the adult's addition passively; does not react positively or negatively."
+                  "en": "Lets you join for a moment, as long as you don't change their game too much.",
+                  "no": "Lets you join for a moment, as long as you don't change their game too much."
                 },
                 "expert": {
-                  "en": "Looks at the adult's contribution with interest; may smile or continue building.",
-                  "no": "Looks at the adult's contribution with interest; may smile or continue building."
+                  "en": "Lets you join in and keeps playing happily with you.",
+                  "no": "Lets you join in and keeps playing happily with you."
                 }
+              },
+              "unsure": {
+                "en": "I haven't tried this recently.",
+                "no": "I haven't tried this recently."
               }
             }
           ]
@@ -177,71 +201,95 @@
           "questions": [
             {
               "id": "collaborative-engagement.instructional-response-motivation.2",
-              "code": "ENG-2.1",
+              "code": "ENG-1.2.1",
+              "title": {
+                "en": "Simple Task Initiation",
+                "no": "Simple Task Initiation"
+              },
               "text": {
-                "en": "Does your child respond when you ask them to come and start an activity?",
-                "no": "Does your child respond when you ask them to come and start an activity?"
+                "en": "When it is time to start an activity and you say \"Come here\" or \"Sit down,\" what does your child do?",
+                "no": "When it is time to start an activity and you say \"Come here\" or \"Sit down,\" what does your child do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Complies only after 2–3 repeated prompts with a gestural cue.",
-                  "no": "Complies only after 2–3 repeated prompts with a gestural cue."
+                  "en": "Ignores the request, runs away, or gets upset when asked to sit or start.",
+                  "no": "Ignores the request, runs away, or gets upset when asked to sit or start."
                 },
                 "learner": {
-                  "en": "Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing).",
-                  "no": "Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing)."
+                  "en": "Needs a gentle reminder, hand gesture, or extra time before coming over.",
+                  "no": "Needs a gentle reminder, hand gesture, or extra time before coming over."
                 },
                 "expert": {
-                  "en": "Responds promptly to first verbal cue; transitions within 3 seconds.",
-                  "no": "Responds promptly to first verbal cue; transitions within 3 seconds."
+                  "en": "Comes over or sits down right away on their own.",
+                  "no": "Comes over or sits down right away on their own."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on the activity.",
+                "no": "Hard to tell, or it depends on the activity."
               }
             },
             {
               "id": "collaborative-engagement.instructional-response-motivation.3",
-              "code": "ENG-2.2",
+              "code": "ENG-1.2.2",
+              "title": {
+                "en": "Incentive Responsiveness",
+                "no": "Incentive Responsiveness"
+              },
               "text": {
-                "en": "Will your child finish a task they don't love to earn a reward or praise?",
-                "no": "Will your child finish a task they don't love to earn a reward or praise?"
+                "en": "If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?",
+                "no": "If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Reaches for the reward but does not attempt the task; needs hand-over-hand.",
-                  "no": "Reaches for the reward but does not attempt the task; needs hand-over-hand."
+                  "en": "Doesn't connect doing the activity with getting the reward, or refuses to try.",
+                  "no": "Doesn't connect doing the activity with getting the reward, or refuses to try."
                 },
                 "learner": {
-                  "en": "Completes the task with heavy prompting to earn a highly preferred item only.",
-                  "no": "Completes the task with heavy prompting to earn a highly preferred item only."
+                  "en": "Tries the activity, though they may need reminders about the reward along the way.",
+                  "no": "Tries the activity, though they may need reminders about the reward along the way."
                 },
                 "expert": {
-                  "en": "Independently completes short tasks for a variety of rewards.",
-                  "no": "Independently completes short tasks for a variety of rewards."
+                  "en": "Happily finishes the short activity to get their reward.",
+                  "no": "Happily finishes the short activity to get their reward."
                 }
+              },
+              "unsure": {
+                "en": "I haven't tried using rewards this way.",
+                "no": "I haven't tried using rewards this way."
               }
             },
             {
               "id": "collaborative-engagement.instructional-response-motivation.4",
-              "code": "ENG-2.3",
+              "code": "ENG-1.2.3",
+              "title": {
+                "en": "Varied Reward Adaptation",
+                "no": "Varied Reward Adaptation"
+              },
               "text": {
-                "en": "Is praise alone (a high-five, \"well done\") enough to motivate your child?",
-                "no": "Is praise alone (a high-five, \"well done\") enough to motivate your child?"
+                "en": "How does your child react to simple praise—like \"Good job!\", clapping, or a high-five—instead of toys or snacks?",
+                "no": "How does your child react to simple praise—like \"Good job!\", clapping, or a high-five—instead of toys or snacks?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Responds to tangible rewards only; ignores verbal praise or social gestures.",
-                  "no": "Responds to tangible rewards only; ignores verbal praise or social gestures."
+                  "en": "Rarely reacts to praise or high-fives; only responds to favorite toys or treats.",
+                  "no": "Rarely reacts to praise or high-fives; only responds to favorite toys or treats."
                 },
                 "learner": {
-                  "en": "Accepts social praise as a 'bridge' but still requires tangible reward at the end.",
-                  "no": "Accepts social praise as a 'bridge' but still requires tangible reward at the end."
+                  "en": "Notices and likes praise sometimes, though toys or snacks still work much better.",
+                  "no": "Notices and likes praise sometimes, though toys or snacks still work much better."
                 },
                 "expert": {
-                  "en": "Responds positively to varied praise types; works for high-fives or verbal encouragement.",
-                  "no": "Responds positively to varied praise types; works for high-fives or verbal encouragement."
+                  "en": "Smiles, feels proud, and stays motivated just from your praise or high-fives.",
+                  "no": "Smiles, feels proud, and stays motivated just from your praise or high-fives."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if praise motivates them.",
+                "no": "Hard to tell if praise motivates them."
               }
             }
           ]
@@ -259,71 +307,95 @@
           "questions": [
             {
               "id": "collaborative-engagement.self-regulation-persistence.2",
-              "code": "ENG-3.1",
+              "code": "ENG-1.3.1",
+              "title": {
+                "en": "Sustained Task Duration",
+                "no": "Sustained Task Duration"
+              },
               "text": {
-                "en": "Can your child stick with an activity they don't enjoy without leaving, crying or shutting down?",
-                "no": "Can your child stick with an activity they don't enjoy without leaving, crying or shutting down?"
+                "en": "When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?",
+                "no": "When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Engages for under 30 seconds before seeking escape or showing distress.",
-                  "no": "Engages for under 30 seconds before seeking escape or showing distress."
+                  "en": "Walks away, loses focus, or gets upset within seconds of starting.",
+                  "no": "Walks away, loses focus, or gets upset within seconds of starting."
                 },
                 "learner": {
-                  "en": "Stays on task for 1–2 minutes with verbal encouragement throughout.",
-                  "no": "Stays on task for 1–2 minutes with verbal encouragement throughout."
+                  "en": "Sticks with it for a minute or two, though they need encouragement to keep going.",
+                  "no": "Sticks with it for a minute or two, though they need encouragement to keep going."
                 },
                 "expert": {
-                  "en": "Works independently for 2–5 minutes on non-preferred tasks with minimal prompts.",
-                  "no": "Works independently for 2–5 minutes on non-preferred tasks with minimal prompts."
+                  "en": "Stays focused for 2–5 minutes or more on their own until it is done.",
+                  "no": "Stays focused for 2–5 minutes or more on their own until it is done."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on the task.",
+                "no": "Hard to tell, or it depends on the task."
               }
             },
             {
               "id": "collaborative-engagement.self-regulation-persistence.3",
-              "code": "ENG-3.2",
+              "code": "ENG-1.3.2",
+              "title": {
+                "en": "Waiting & Impulse Control",
+                "no": "Waiting & Impulse Control"
+              },
               "text": {
-                "en": "Can your child wait a little before getting something they want?",
-                "no": "Can your child wait a little before getting something they want?"
+                "en": "When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?",
+                "no": "When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Waits 1–3 seconds with heavy physical prompting (hand held back).",
-                  "no": "Waits 1–3 seconds with heavy physical prompting (hand held back)."
+                  "en": "Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds.",
+                  "no": "Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds."
                 },
                 "learner": {
-                  "en": "Waits 5–10 seconds with a visual timer or verbal countdown.",
-                  "no": "Waits 5–10 seconds with a visual timer or verbal countdown."
+                  "en": "Can wait briefly with a reminder (\"Wait a moment\"), though they get fidgety or impatient.",
+                  "no": "Can wait briefly with a reminder (\"Wait a moment\"), though they get fidgety or impatient."
                 },
                 "expert": {
-                  "en": "Waits 15–30 seconds calmly with only a verbal 'Wait' cue.",
-                  "no": "Waits 15–30 seconds calmly with only a verbal 'Wait' cue."
+                  "en": "Keeps a calm body and waits patiently until you say it is ready.",
+                  "no": "Keeps a calm body and waits patiently until you say it is ready."
                 }
+              },
+              "unsure": {
+                "en": "I haven't noticed, or it depends on how much they want the item.",
+                "no": "I haven't noticed, or it depends on how much they want the item."
               }
             },
             {
               "id": "collaborative-engagement.self-regulation-persistence.4",
-              "code": "ENG-3.3",
+              "code": "ENG-1.3.3",
+              "title": {
+                "en": "Error Tolerance",
+                "no": "Error Tolerance"
+              },
               "text": {
-                "en": "How does your child react when you correct them or ask them to try again?",
-                "no": "How does your child react when you correct them or ask them to try again?"
+                "en": "When your child makes a mistake and you gently say \"Try again\" or show them the right way, how do they react?",
+                "no": "When your child makes a mistake and you gently say \"Try again\" or show them the right way, how do they react?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Shows frustration (whining, body tension) but can be redirected with heavy support.",
-                  "no": "Shows frustration (whining, body tension) but can be redirected with heavy support."
+                  "en": "Gets frustrated, cries, gives up right away, or refuses to try again.",
+                  "no": "Gets frustrated, cries, gives up right away, or refuses to try again."
                 },
                 "learner": {
-                  "en": "Accepts correction with brief displeasure; tries again with a verbal prompt.",
-                  "no": "Accepts correction with brief displeasure; tries again with a verbal prompt."
+                  "en": "Sometimes tries again, though they may hesitate, sigh, or need extra encouragement.",
+                  "no": "Sometimes tries again, though they may hesitate, sigh, or need extra encouragement."
                 },
                 "expert": {
-                  "en": "Accepts 'Try again' calmly and self-corrects without additional prompts.",
-                  "no": "Accepts 'Try again' calmly and self-corrects without additional prompts."
+                  "en": "Stays calm and happily tries the activity again.",
+                  "no": "Stays calm and happily tries the activity again."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or I usually avoid correcting them.",
+                "no": "Hard to tell, or I usually avoid correcting them."
               }
             }
           ]

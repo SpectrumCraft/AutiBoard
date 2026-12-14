@@ -529,7 +529,7 @@ body.q-mode .g-top { display: none; }
 .q-panel-text { aspect-ratio: auto; min-height: 0; padding: 24px; color: #56423D; font-size: 15px; }
 .q-panel-text b { display: block; font-size: 16px; color: #1B1C1A; margin-top: 12px; }
 .q-panel-text p { margin: 2px 0 4px; line-height: 22px; }
-.q-eyebrow { font-size: 14px; font-weight: 700; color: #56423D; letter-spacing: .1px; margin: 0 0 4px !important; }
+.q-eyebrow { font-size: 14px; font-weight: 700; color: #56423D; letter-spacing: .1px; margin: 0 0 8px !important; }
 .q-qrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
 .q-text { font-family: "Poppins", "Avenir Next", "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.22; letter-spacing: -.5px; color: #1B1C1A; margin: 0; }
 .q-sub { color: #56423D; font-size: 17px; line-height: 26px; margin: 8px 0 0; }
