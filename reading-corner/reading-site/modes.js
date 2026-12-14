@@ -281,8 +281,18 @@
   [].forEach.call(document.querySelectorAll("#homeCards .g-tile"), function (b) {
     var t = TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
     b.querySelector("b").textContent = t[1]; b.querySelector(".g-muted").textContent = t[2];
-    b.addEventListener("click", function () { showTab(t[0]); });
+    b.addEventListener("click", function () { if (b.dataset.go) location.href = b.dataset.go; else showTab(t[0]); });
   });
+  // Progress card: "Start your first check-in" until one is started, "Continue check-in" while one is open,
+  // then the usual Progress page once a check-in is done
+  function renderTiles() {
+    var b = document.querySelector('#homeCards [data-tab="progress"]'), sub = b.querySelector(".g-muted");
+    delete b.dataset.go; sub.textContent = TABS[1][2]; sub.classList.remove("g-cta");
+    if (!D || !D.care || !D.care.consent || !can("checkIn") || Care.lastCheckin(D)) return;
+    var open = (D.care.checkins || []).some(function (x) { return !x.completedAt; });
+    sub.textContent = open ? L("Continue check-in", "Fortsett kartleggingen") : L("Start your first check-in", "Start den første kartleggingen");
+    b.dataset.go = "checkin"; sub.classList.add("g-cta");
+  }
   var CUR = "today";
   function showTab(name) {
     if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
@@ -356,10 +366,7 @@
       return;
     }
     if (!last) {
-      var c3 = card(p, L("Your first check-in", "Den første kartleggingen"),
-        L("A few everyday questions, about 5 minutes per area. AutiBoard then suggests up to three skills to practise, with activities for each day.",
-          "Noen hverdagsspørsmål, omtrent 5 minutter per område. AutiBoard foreslår så opptil tre ferdigheter å øve på, med aktiviteter for hver dag."));
-      linkBtn(c3, "checkin", open ? L("Continue the check-in", "Fortsett kartleggingen") : L("Start the check-in", "Start kartleggingen"));
+      // no "Your first check-in" card: the Progress card on home says Start / Continue (renderTiles)
     } else {
       var isDue = Date.now() >= due;
       var c4 = card(p, isDue ? L("Time for a check-in", "Tid for kartlegging") : L("Next check-in", "Neste kartlegging"),
@@ -613,7 +620,7 @@
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
   }
-  function renderAll() { renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
+  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
 
   /* ---------- start ---------- */
   // left on the grown-up home for 30 minutes (or reopened later): back to the activities

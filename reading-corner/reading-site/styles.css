@@ -330,6 +330,7 @@ body.mode-child #grown { display: none !important; }
   padding: 18px 20px; min-height: 120px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
 .g-tile:hover { border-color: var(--accent); }
 .g-tile b { font-size: 1.2rem; }
+.g-tile .g-cta { color: var(--accent); font-weight: 700; }
 .g-tile-ic { font-size: 28px; line-height: 1; margin-bottom: 6px; }
 .g-head { margin: 0 0 18px; }
 /* settings: side menu + one section (modes.js renderFamily) */
