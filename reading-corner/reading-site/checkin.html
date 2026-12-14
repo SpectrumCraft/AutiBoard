@@ -162,6 +162,7 @@
     var grid = el("div", "q-grid"), left = el("div", "q-left"), right = el("div", "q-right");
     // left: picture panel, question, listen, subtext
     var panel = el("div", "q-panel"); panel.setAttribute("aria-hidden", "true");
+    if (it.q.img) { var pic = el("img"); pic.src = it.q.img; pic.alt = ""; panel.appendChild(pic); panel.classList.add("q-has-img"); }
     left.appendChild(panel);
     var qrow = el("div", "q-qrow"), qtext = item ? tx(it.q.title) : tx(it.q.text);
     qrow.appendChild(el("h2", "q-text", qtext));

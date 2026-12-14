@@ -209,6 +209,7 @@
         "text": { "$ref": "#/$defs/text" },
         "check": { "$ref": "#/$defs/text" },
         "unsure": { "$ref": "#/$defs/text" },
+        "img": { "$ref": "#/$defs/img" },
         "source": { "$ref": "#/$defs/id" },
         "scale": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "object", "required": ["value", "label", "help"], "additionalProperties": false,
           "properties": { "value": { "type": "integer", "minimum": 0, "maximum": 4 }, "label": { "$ref": "#/$defs/text" }, "help": { "$ref": "#/$defs/text" } } } },

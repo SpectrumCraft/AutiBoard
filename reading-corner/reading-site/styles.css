@@ -526,6 +526,8 @@ body.q-mode .g-top { display: none; }
 .q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 496px)); justify-content: space-between; column-gap: 32px; align-items: start; }
 .q-left { display: flex; flex-direction: column; gap: 24px; }
 .q-panel { aspect-ratio: 4 / 3; border-radius: 24px; background: #F5F3F0; border: 1px solid #DCC0BA; margin: 0; }
+.q-panel { overflow: hidden; }
+.q-panel img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .q-panel-text { aspect-ratio: auto; min-height: 0; padding: 24px; color: #56423D; font-size: 15px; }
 .q-panel-text b { display: block; font-size: 16px; color: #1B1C1A; margin-top: 12px; }
 .q-panel-text p { margin: 2px 0 4px; line-height: 22px; }
