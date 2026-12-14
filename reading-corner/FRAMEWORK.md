@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.5.0-skillmapper)
+# AutiBoard skills framework (v2.6.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 50 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 59 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -365,19 +365,51 @@ Listening and understanding spoken language.
 
 Acknowledging spoken language and responding to basic motor commands
 
-**Does your child respond when you call their name or give a one-step instruction (e.g., 'Come here')?**
+**When you call your child's name or say "Look" in a normal speaking voice, how do they respond?**
 
-- *Beginner:* Rarely turns or responds, even in a quiet room.
-- *Learner:* Responds when you also point or gesture along with the words.
-- *Expert:* Responds quickly to just your voice, even in a noisy room.
+- *Beginner:* Rarely turns or looks up when their name is called, even when close by.
+- *Learner:* Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first.
+- *Expert:* Turns their head or looks toward you right away most of the time.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.listener-orientation-cues.1</code></summary>
 
-Does your child respond when you call their name or give a one-step instruction (e.g., 'Come here')?
+When you call your child's name or say "Look" in a normal speaking voice, how do they respond?
 
-- *Nybegynner:* Rarely turns or responds, even in a quiet room.
-- *Lærer:* Responds when you also point or gesture along with the words.
-- *Ekspert:* Responds quickly to just your voice, even in a noisy room.
+- *Nybegynner:* Rarely turns or looks up when their name is called, even when close by.
+- *Lærer:* Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first.
+- *Ekspert:* Turns their head or looks toward you right away most of the time.
+
+</details>
+
+**When you give a simple body direction without showing them first—like "Stand up," "Sit down," or "Clap hands"—what does your child do?**
+
+- *Beginner:* Doesn't respond to spoken body directions unless you physically guide them or show them.
+- *Learner:* Follows a few familiar directions, though they often need a hand gesture or reminder.
+- *Expert:* Does the movement right away just from hearing your words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.listener-orientation-cues.2</code></summary>
+
+When you give a simple body direction without showing them first—like "Stand up," "Sit down," or "Clap hands"—what does your child do?
+
+- *Nybegynner:* Doesn't respond to spoken body directions unless you physically guide them or show them.
+- *Lærer:* Follows a few familiar directions, though they often need a hand gesture or reminder.
+- *Ekspert:* Does the movement right away just from hearing your words.
+
+</details>
+
+**When your child is near an everyday object and you give a simple instruction—like "Roll the ball," "Push the car," or "Close the door"—what happens?**
+
+- *Beginner:* Plays with the object their own way or ignores the spoken request.
+- *Learner:* Does it for very familiar routines, or needs you to point to the object while asking.
+- *Expert:* Carries out the right action with the object on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.listener-orientation-cues.3</code></summary>
+
+When your child is near an everyday object and you give a simple instruction—like "Roll the ball," "Push the car," or "Close the door"—what happens?
+
+- *Nybegynner:* Plays with the object their own way or ignores the spoken request.
+- *Lærer:* Does it for very familiar routines, or needs you to point to the object while asking.
+- *Ekspert:* Carries out the right action with the object on their own.
 
 </details>
 
@@ -385,19 +417,67 @@ Does your child respond when you call their name or give a one-step instruction 
 
 Identifying objects, people, and actions from a field of choices
 
-**Can your child point to or fetch a named item (e.g., 'Show me the cup', 'Bring the ball')?**
+**If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say "Give me the cup," what does your child do?**
 
-- *Beginner:* Doesn't yet point or fetch named items.
-- *Learner:* Identifies 5–20 common objects from a small set.
-- *Expert:* Identifies many objects and actions, even from a picture book or busy shelf.
+- *Beginner:* Grabs any item at random or doesn't respond to the object's name yet.
+- *Learner:* Picks the right item when there are only 2 choices or when it's a favorite toy.
+- *Expert:* Picks out and hands you the exact item you named on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.1</code></summary>
 
-Can your child point to or fetch a named item (e.g., 'Show me the cup', 'Bring the ball')?
+If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say "Give me the cup," what does your child do?
 
-- *Nybegynner:* Doesn't yet point or fetch named items.
-- *Lærer:* Identifies 5–20 common objects from a small set.
-- *Ekspert:* Identifies many objects and actions, even from a picture book or busy shelf.
+- *Nybegynner:* Grabs any item at random or doesn't respond to the object's name yet.
+- *Lærer:* Picks the right item when there are only 2 choices or when it's a favorite toy.
+- *Ekspert:* Picks out and hands you the exact item you named on their own.
+
+</details>
+
+**When looking at a picture book or flashcards and you ask "Where is the dog?" or "Touch the apple," how does your child respond?**
+
+- *Beginner:* Flips pages or pats the book without pointing to the specific picture you named.
+- *Learner:* Finds a few favorite pictures in a familiar book, though new pictures are harder.
+- *Expert:* Points to or touches the right picture across many different books and cards.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.2</code></summary>
+
+When looking at a picture book or flashcards and you ask "Where is the dog?" or "Touch the apple," how does your child respond?
+
+- *Nybegynner:* Flips pages or pats the book without pointing to the specific picture you named.
+- *Lærer:* Finds a few favorite pictures in a familiar book, though new pictures are harder.
+- *Ekspert:* Points to or touches the right picture across many different books and cards.
+
+</details>
+
+**If you show pictures of people doing things and ask "Who is running?" or "Show me who is sleeping," can your child find it?**
+
+- *Beginner:* Points to a person or object at random rather than matching the action word.
+- *Learner:* Recognizes 1 or 2 very common actions, or needs a small hint to find them.
+- *Expert:* Easily points to the right action picture for everyday verbs (eating, jumping, sleeping).
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.3</code></summary>
+
+If you show pictures of people doing things and ask "Who is running?" or "Show me who is sleeping," can your child find it?
+
+- *Nybegynner:* Points to a person or object at random rather than matching the action word.
+- *Lærer:* Recognizes 1 or 2 very common actions, or needs a small hint to find them.
+- *Ekspert:* Easily points to the right action picture for everyday verbs (eating, jumping, sleeping).
+
+</details>
+
+**When you ask "Where is Daddy?" or say a sibling's, grandparent's, or teacher's name, how does your child react?**
+
+- *Beginner:* Doesn't seem to connect spoken names with specific people yet.
+- *Learner:* Recognizes 1 or 2 closest family members when they are right in front of them.
+- *Expert:* Looks toward, walks over to, or points to the right person (or their photo) right away.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.4</code></summary>
+
+When you ask "Where is Daddy?" or say a sibling's, grandparent's, or teacher's name, how does your child react?
+
+- *Nybegynner:* Doesn't seem to connect spoken names with specific people yet.
+- *Lærer:* Recognizes 1 or 2 closest family members when they are right in front of them.
+- *Ekspert:* Looks toward, walks over to, or points to the right person (or their photo) right away.
 
 </details>
 
@@ -405,19 +485,51 @@ Can your child point to or fetch a named item (e.g., 'Show me the cup', 'Bring t
 
 Understanding 'what things do' or 'what they look like' rather than just their names
 
-**Does your child understand questions like 'What do you eat with?' or 'Which one is round?'**
+**If you ask for something by what it does instead of its name—like "Find the one we eat with" or "Which one do we wear on our feet?"—what happens?**
 
-- *Beginner:* Doesn't yet answer feature/function questions.
-- *Learner:* Answers with a picture choice or after a hint.
-- *Expert:* Answers confidently in conversation, with no picture needed.
+- *Beginner:* Only knows items by their direct names, or doesn't respond to "what we do with it" clues.
+- *Learner:* Gets it right for one or two daily items, especially if you act out a small clue.
+- *Expert:* Picks the right item (like a spoon or shoe) just from hearing what it is used for.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.logical-feature-function.1</code></summary>
 
-Does your child understand questions like 'What do you eat with?' or 'Which one is round?'
+If you ask for something by what it does instead of its name—like "Find the one we eat with" or "Which one do we wear on our feet?"—what happens?
 
-- *Nybegynner:* Doesn't yet answer feature/function questions.
-- *Lærer:* Answers with a picture choice or after a hint.
-- *Ekspert:* Answers confidently in conversation, with no picture needed.
+- *Nybegynner:* Only knows items by their direct names, or doesn't respond to "what we do with it" clues.
+- *Lærer:* Gets it right for one or two daily items, especially if you act out a small clue.
+- *Ekspert:* Picks the right item (like a spoon or shoe) just from hearing what it is used for.
+
+</details>
+
+**When looking at similar items, can your child pick one based on a describing word—like "Give me the red one," "Find the big ball," or "Touch the one with stripes"?**
+
+- *Beginner:* Picks any item without matching the color, size, or look you described.
+- *Learner:* Understands basic color or size words sometimes, but gets mixed up when there are many choices.
+- *Expert:* Easily picks the right item using color, size, or pattern words on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.logical-feature-function.2</code></summary>
+
+When looking at similar items, can your child pick one based on a describing word—like "Give me the red one," "Find the big ball," or "Touch the one with stripes"?
+
+- *Nybegynner:* Picks any item without matching the color, size, or look you described.
+- *Lærer:* Understands basic color or size words sometimes, but gets mixed up when there are many choices.
+- *Ekspert:* Easily picks the right item using color, size, or pattern words on their own.
+
+</details>
+
+**If several toys or pictures are spread out and you say "Find all the animals" or "Give me the clothes," how does your child do?**
+
+- *Beginner:* Doesn't group items by category words like "animals," "food," or "toys" yet.
+- *Learner:* Finds one or two items in the group, then stops or needs reminders to keep looking.
+- *Expert:* Gathers or points to all the items in that group on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.logical-feature-function.3</code></summary>
+
+If several toys or pictures are spread out and you say "Find all the animals" or "Give me the clothes," how does your child do?
+
+- *Nybegynner:* Doesn't group items by category words like "animals," "food," or "toys" yet.
+- *Lærer:* Finds one or two items in the group, then stops or needs reminders to keep looking.
+- *Ekspert:* Gathers or points to all the items in that group on their own.
 
 </details>
 
@@ -425,19 +537,51 @@ Does your child understand questions like 'What do you eat with?' or 'Which one 
 
 Processing longer strings of information and relational concepts
 
-**Can your child follow multi-step directions (e.g., 'Put the book on the table and bring your shoes')?**
+**When you give 2 or 3 steps in a row—like "Pick up your cup, put it in the sink, and come sit down"—how does your child handle it?**
 
-- *Beginner:* Follows only one step at a time, and only with prompts.
-- *Learner:* Follows 2-step directions reliably at home.
-- *Expert:* Follows 3+ step directions with spatial words (under, behind, between).
+- *Beginner:* Gets overwhelmed, walks away, or needs help completing even one step.
+- *Learner:* Does the first step well, then forgets the rest unless you repeat each step one at a time.
+- *Expert:* Completes all 2 or 3 steps in order without needing reminders in between.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.complex-syntactic-following.1</code></summary>
 
-Can your child follow multi-step directions (e.g., 'Put the book on the table and bring your shoes')?
+When you give 2 or 3 steps in a row—like "Pick up your cup, put it in the sink, and come sit down"—how does your child handle it?
 
-- *Nybegynner:* Follows only one step at a time, and only with prompts.
-- *Lærer:* Follows 2-step directions reliably at home.
-- *Ekspert:* Follows 3+ step directions with spatial words (under, behind, between).
+- *Nybegynner:* Gets overwhelmed, walks away, or needs help completing even one step.
+- *Lærer:* Does the first step well, then forgets the rest unless you repeat each step one at a time.
+- *Ekspert:* Completes all 2 or 3 steps in order without needing reminders in between.
+
+</details>
+
+**Does your child understand location words like in, on, under, next to, or behind (for example, "Put the block under the chair" or "Look behind the pillow")?**
+
+- *Beginner:* Places items anywhere or looks only where they can directly see without following the position word.
+- *Learner:* Understands basic ones like "in" or "on," though "under" or "behind" still needs pointing.
+- *Expert:* Follows directions using position words accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.complex-syntactic-following.2</code></summary>
+
+Does your child understand location words like in, on, under, next to, or behind (for example, "Put the block under the chair" or "Look behind the pillow")?
+
+- *Nybegynner:* Places items anywhere or looks only where they can directly see without following the position word.
+- *Lærer:* Understands basic ones like "in" or "on," though "under" or "behind" still needs pointing.
+- *Ekspert:* Follows directions using position words accurately on their own.
+
+</details>
+
+**Can your child follow "If/Then" or rule-based directions—like "If you have your shoes on, go to the door" or "Give me everything except the red block"?**
+
+- *Beginner:* Reacts only to the last few words they hear and misses the condition or rule.
+- *Learner:* Gets simple "If/Then" rules when the situation is familiar, though "except" or tricky rules confuse them.
+- *Expert:* Understands the rule and responds accurately without extra explanation.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.complex-syntactic-following.3</code></summary>
+
+Can your child follow "If/Then" or rule-based directions—like "If you have your shoes on, go to the door" or "Give me everything except the red block"?
+
+- *Nybegynner:* Reacts only to the last few words they hear and misses the condition or rule.
+- *Lærer:* Gets simple "If/Then" rules when the situation is familiar, though "except" or tricky rules confuse them.
+- *Ekspert:* Understands the rule and responds accurately without extra explanation.
 
 </details>
 

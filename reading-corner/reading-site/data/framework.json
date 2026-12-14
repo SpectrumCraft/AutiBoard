@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.5.0-skillmapper",
+  "version": "2.6.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -783,24 +783,95 @@
           "questions": [
             {
               "id": "auditory-comprehension.listener-orientation-cues.1",
+              "code": "AUD-3.1.1",
+              "title": {
+                "en": "Name Response & Orientation",
+                "no": "Name Response & Orientation"
+              },
               "text": {
-                "en": "Does your child respond when you call their name or give a one-step instruction (e.g., 'Come here')?",
-                "no": "Does your child respond when you call their name or give a one-step instruction (e.g., 'Come here')?"
+                "en": "When you call your child's name or say \"Look\" in a normal speaking voice, how do they respond?",
+                "no": "When you call your child's name or say \"Look\" in a normal speaking voice, how do they respond?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Rarely turns or responds, even in a quiet room.",
-                  "no": "Rarely turns or responds, even in a quiet room."
+                  "en": "Rarely turns or looks up when their name is called, even when close by.",
+                  "no": "Rarely turns or looks up when their name is called, even when close by."
                 },
                 "learner": {
-                  "en": "Responds when you also point or gesture along with the words.",
-                  "no": "Responds when you also point or gesture along with the words."
+                  "en": "Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first.",
+                  "no": "Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first."
                 },
                 "expert": {
-                  "en": "Responds quickly to just your voice, even in a noisy room.",
-                  "no": "Responds quickly to just your voice, even in a noisy room."
+                  "en": "Turns their head or looks toward you right away most of the time.",
+                  "no": "Turns their head or looks toward you right away most of the time."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on how busy they are.",
+                "no": "Hard to tell, or it depends on how busy they are."
+              }
+            },
+            {
+              "id": "auditory-comprehension.listener-orientation-cues.2",
+              "code": "AUD-3.1.2",
+              "title": {
+                "en": "Gross Motor Execution",
+                "no": "Gross Motor Execution"
+              },
+              "text": {
+                "en": "When you give a simple body direction without showing them first—like \"Stand up,\" \"Sit down,\" or \"Clap hands\"—what does your child do?",
+                "no": "When you give a simple body direction without showing them first—like \"Stand up,\" \"Sit down,\" or \"Clap hands\"—what does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't respond to spoken body directions unless you physically guide them or show them.",
+                  "no": "Doesn't respond to spoken body directions unless you physically guide them or show them."
+                },
+                "learner": {
+                  "en": "Follows a few familiar directions, though they often need a hand gesture or reminder.",
+                  "no": "Follows a few familiar directions, though they often need a hand gesture or reminder."
+                },
+                "expert": {
+                  "en": "Does the movement right away just from hearing your words.",
+                  "no": "Does the movement right away just from hearing your words."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they understand the words or are copying others.",
+                "no": "Hard to tell if they understand the words or are copying others."
+              }
+            },
+            {
+              "id": "auditory-comprehension.listener-orientation-cues.3",
+              "code": "AUD-3.1.3",
+              "title": {
+                "en": "Object-Specific Actions",
+                "no": "Object-Specific Actions"
+              },
+              "text": {
+                "en": "When your child is near an everyday object and you give a simple instruction—like \"Roll the ball,\" \"Push the car,\" or \"Close the door\"—what happens?",
+                "no": "When your child is near an everyday object and you give a simple instruction—like \"Roll the ball,\" \"Push the car,\" or \"Close the door\"—what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Plays with the object their own way or ignores the spoken request.",
+                  "no": "Plays with the object their own way or ignores the spoken request."
+                },
+                "learner": {
+                  "en": "Does it for very familiar routines, or needs you to point to the object while asking.",
+                  "no": "Does it for very familiar routines, or needs you to point to the object while asking."
+                },
+                "expert": {
+                  "en": "Carries out the right action with the object on their own.",
+                  "no": "Carries out the right action with the object on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried giving instructions like this without pointing.",
+                "no": "I haven't tried giving instructions like this without pointing."
               }
             }
           ]
@@ -818,24 +889,126 @@
           "questions": [
             {
               "id": "auditory-comprehension.lexical-selection.1",
+              "code": "AUD-3.2.1",
+              "title": {
+                "en": "Primary Object Selection",
+                "no": "Primary Object Selection"
+              },
               "text": {
-                "en": "Can your child point to or fetch a named item (e.g., 'Show me the cup', 'Bring the ball')?",
-                "no": "Can your child point to or fetch a named item (e.g., 'Show me the cup', 'Bring the ball')?"
+                "en": "If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say \"Give me the cup,\" what does your child do?",
+                "no": "If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say \"Give me the cup,\" what does your child do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet point or fetch named items.",
-                  "no": "Doesn't yet point or fetch named items."
+                  "en": "Grabs any item at random or doesn't respond to the object's name yet.",
+                  "no": "Grabs any item at random or doesn't respond to the object's name yet."
                 },
                 "learner": {
-                  "en": "Identifies 5–20 common objects from a small set.",
-                  "no": "Identifies 5–20 common objects from a small set."
+                  "en": "Picks the right item when there are only 2 choices or when it's a favorite toy.",
+                  "no": "Picks the right item when there are only 2 choices or when it's a favorite toy."
                 },
                 "expert": {
-                  "en": "Identifies many objects and actions, even from a picture book or busy shelf.",
-                  "no": "Identifies many objects and actions, even from a picture book or busy shelf."
+                  "en": "Picks out and hands you the exact item you named on their own.",
+                  "no": "Picks out and hands you the exact item you named on their own."
                 }
+              },
+              "unsure": {
+                "en": "We haven't tried choosing from several objects like this.",
+                "no": "We haven't tried choosing from several objects like this."
+              }
+            },
+            {
+              "id": "auditory-comprehension.lexical-selection.2",
+              "code": "AUD-3.2.2",
+              "title": {
+                "en": "Pictorial Representation",
+                "no": "Pictorial Representation"
+              },
+              "text": {
+                "en": "When looking at a picture book or flashcards and you ask \"Where is the dog?\" or \"Touch the apple,\" how does your child respond?",
+                "no": "When looking at a picture book or flashcards and you ask \"Where is the dog?\" or \"Touch the apple,\" how does your child respond?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Flips pages or pats the book without pointing to the specific picture you named.",
+                  "no": "Flips pages or pats the book without pointing to the specific picture you named."
+                },
+                "learner": {
+                  "en": "Finds a few favorite pictures in a familiar book, though new pictures are harder.",
+                  "no": "Finds a few favorite pictures in a familiar book, though new pictures are harder."
+                },
+                "expert": {
+                  "en": "Points to or touches the right picture across many different books and cards.",
+                  "no": "Points to or touches the right picture across many different books and cards."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are pointing to the picture I asked for.",
+                "no": "Hard to tell if they are pointing to the picture I asked for."
+              }
+            },
+            {
+              "id": "auditory-comprehension.lexical-selection.3",
+              "code": "AUD-3.2.3",
+              "title": {
+                "en": "Action-Based Identification",
+                "no": "Action-Based Identification"
+              },
+              "text": {
+                "en": "If you show pictures of people doing things and ask \"Who is running?\" or \"Show me who is sleeping,\" can your child find it?",
+                "no": "If you show pictures of people doing things and ask \"Who is running?\" or \"Show me who is sleeping,\" can your child find it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Points to a person or object at random rather than matching the action word.",
+                  "no": "Points to a person or object at random rather than matching the action word."
+                },
+                "learner": {
+                  "en": "Recognizes 1 or 2 very common actions, or needs a small hint to find them.",
+                  "no": "Recognizes 1 or 2 very common actions, or needs a small hint to find them."
+                },
+                "expert": {
+                  "en": "Easily points to the right action picture for everyday verbs (eating, jumping, sleeping).",
+                  "no": "Easily points to the right action picture for everyday verbs (eating, jumping, sleeping)."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried asking about action pictures yet.",
+                "no": "I haven't tried asking about action pictures yet."
+              }
+            },
+            {
+              "id": "auditory-comprehension.lexical-selection.4",
+              "code": "AUD-3.2.4",
+              "title": {
+                "en": "Significant Person Recognition",
+                "no": "Significant Person Recognition"
+              },
+              "text": {
+                "en": "When you ask \"Where is Daddy?\" or say a sibling's, grandparent's, or teacher's name, how does your child react?",
+                "no": "When you ask \"Where is Daddy?\" or say a sibling's, grandparent's, or teacher's name, how does your child react?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't seem to connect spoken names with specific people yet.",
+                  "no": "Doesn't seem to connect spoken names with specific people yet."
+                },
+                "learner": {
+                  "en": "Recognizes 1 or 2 closest family members when they are right in front of them.",
+                  "no": "Recognizes 1 or 2 closest family members when they are right in front of them."
+                },
+                "expert": {
+                  "en": "Looks toward, walks over to, or points to the right person (or their photo) right away.",
+                  "no": "Looks toward, walks over to, or points to the right person (or their photo) right away."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they know the name or just look toward voices.",
+                "no": "Hard to tell if they know the name or just look toward voices."
               }
             }
           ]
@@ -853,24 +1026,95 @@
           "questions": [
             {
               "id": "auditory-comprehension.logical-feature-function.1",
+              "code": "AUD-3.3.1",
+              "title": {
+                "en": "Functional Selection",
+                "no": "Functional Selection"
+              },
               "text": {
-                "en": "Does your child understand questions like 'What do you eat with?' or 'Which one is round?'",
-                "no": "Does your child understand questions like 'What do you eat with?' or 'Which one is round?'"
+                "en": "If you ask for something by what it does instead of its name—like \"Find the one we eat with\" or \"Which one do we wear on our feet?\"—what happens?",
+                "no": "If you ask for something by what it does instead of its name—like \"Find the one we eat with\" or \"Which one do we wear on our feet?\"—what happens?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet answer feature/function questions.",
-                  "no": "Doesn't yet answer feature/function questions."
+                  "en": "Only knows items by their direct names, or doesn't respond to \"what we do with it\" clues.",
+                  "no": "Only knows items by their direct names, or doesn't respond to \"what we do with it\" clues."
                 },
                 "learner": {
-                  "en": "Answers with a picture choice or after a hint.",
-                  "no": "Answers with a picture choice or after a hint."
+                  "en": "Gets it right for one or two daily items, especially if you act out a small clue.",
+                  "no": "Gets it right for one or two daily items, especially if you act out a small clue."
                 },
                 "expert": {
-                  "en": "Answers confidently in conversation, with no picture needed.",
-                  "no": "Answers confidently in conversation, with no picture needed."
+                  "en": "Picks the right item (like a spoon or shoe) just from hearing what it is used for.",
+                  "no": "Picks the right item (like a spoon or shoe) just from hearing what it is used for."
                 }
+              },
+              "unsure": {
+                "en": "I usually just say the item's name, so we haven't tried this.",
+                "no": "I usually just say the item's name, so we haven't tried this."
+              }
+            },
+            {
+              "id": "auditory-comprehension.logical-feature-function.2",
+              "code": "AUD-3.3.2",
+              "title": {
+                "en": "Descriptive (Feature) Selection",
+                "no": "Descriptive (Feature) Selection"
+              },
+              "text": {
+                "en": "When looking at similar items, can your child pick one based on a describing word—like \"Give me the red one,\" \"Find the big ball,\" or \"Touch the one with stripes\"?",
+                "no": "When looking at similar items, can your child pick one based on a describing word—like \"Give me the red one,\" \"Find the big ball,\" or \"Touch the one with stripes\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Picks any item without matching the color, size, or look you described.",
+                  "no": "Picks any item without matching the color, size, or look you described."
+                },
+                "learner": {
+                  "en": "Understands basic color or size words sometimes, but gets mixed up when there are many choices.",
+                  "no": "Understands basic color or size words sometimes, but gets mixed up when there are many choices."
+                },
+                "expert": {
+                  "en": "Easily picks the right item using color, size, or pattern words on their own.",
+                  "no": "Easily picks the right item using color, size, or pattern words on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they understand describing words yet.",
+                "no": "Hard to tell if they understand describing words yet."
+              }
+            },
+            {
+              "id": "auditory-comprehension.logical-feature-function.3",
+              "code": "AUD-3.3.3",
+              "title": {
+                "en": "Class & Category Selection",
+                "no": "Class & Category Selection"
+              },
+              "text": {
+                "en": "If several toys or pictures are spread out and you say \"Find all the animals\" or \"Give me the clothes,\" how does your child do?",
+                "no": "If several toys or pictures are spread out and you say \"Find all the animals\" or \"Give me the clothes,\" how does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't group items by category words like \"animals,\" \"food,\" or \"toys\" yet.",
+                  "no": "Doesn't group items by category words like \"animals,\" \"food,\" or \"toys\" yet."
+                },
+                "learner": {
+                  "en": "Finds one or two items in the group, then stops or needs reminders to keep looking.",
+                  "no": "Finds one or two items in the group, then stops or needs reminders to keep looking."
+                },
+                "expert": {
+                  "en": "Gathers or points to all the items in that group on their own.",
+                  "no": "Gathers or points to all the items in that group on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried asking for whole groups of items yet.",
+                "no": "We haven't tried asking for whole groups of items yet."
               }
             }
           ]
@@ -888,24 +1132,95 @@
           "questions": [
             {
               "id": "auditory-comprehension.complex-syntactic-following.1",
+              "code": "AUD-3.4.1",
+              "title": {
+                "en": "Sequential Command Processing",
+                "no": "Sequential Command Processing"
+              },
               "text": {
-                "en": "Can your child follow multi-step directions (e.g., 'Put the book on the table and bring your shoes')?",
-                "no": "Can your child follow multi-step directions (e.g., 'Put the book on the table and bring your shoes')?"
+                "en": "When you give 2 or 3 steps in a row—like \"Pick up your cup, put it in the sink, and come sit down\"—how does your child handle it?",
+                "no": "When you give 2 or 3 steps in a row—like \"Pick up your cup, put it in the sink, and come sit down\"—how does your child handle it?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Follows only one step at a time, and only with prompts.",
-                  "no": "Follows only one step at a time, and only with prompts."
+                  "en": "Gets overwhelmed, walks away, or needs help completing even one step.",
+                  "no": "Gets overwhelmed, walks away, or needs help completing even one step."
                 },
                 "learner": {
-                  "en": "Follows 2-step directions reliably at home.",
-                  "no": "Follows 2-step directions reliably at home."
+                  "en": "Does the first step well, then forgets the rest unless you repeat each step one at a time.",
+                  "no": "Does the first step well, then forgets the rest unless you repeat each step one at a time."
                 },
                 "expert": {
-                  "en": "Follows 3+ step directions with spatial words (under, behind, between).",
-                  "no": "Follows 3+ step directions with spatial words (under, behind, between)."
+                  "en": "Completes all 2 or 3 steps in order without needing reminders in between.",
+                  "no": "Completes all 2 or 3 steps in order without needing reminders in between."
                 }
+              },
+              "unsure": {
+                "en": "I usually break directions into single steps for them.",
+                "no": "I usually break directions into single steps for them."
+              }
+            },
+            {
+              "id": "auditory-comprehension.complex-syntactic-following.2",
+              "code": "AUD-3.4.2",
+              "title": {
+                "en": "Spatial/Positional Navigation",
+                "no": "Spatial/Positional Navigation"
+              },
+              "text": {
+                "en": "Does your child understand location words like in, on, under, next to, or behind (for example, \"Put the block under the chair\" or \"Look behind the pillow\")?",
+                "no": "Does your child understand location words like in, on, under, next to, or behind (for example, \"Put the block under the chair\" or \"Look behind the pillow\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Places items anywhere or looks only where they can directly see without following the position word.",
+                  "no": "Places items anywhere or looks only where they can directly see without following the position word."
+                },
+                "learner": {
+                  "en": "Understands basic ones like \"in\" or \"on,\" though \"under\" or \"behind\" still needs pointing.",
+                  "no": "Understands basic ones like \"in\" or \"on,\" though \"under\" or \"behind\" still needs pointing."
+                },
+                "expert": {
+                  "en": "Follows directions using position words accurately on their own.",
+                  "no": "Follows directions using position words accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they follow the position word or my hand gestures.",
+                "no": "Hard to tell if they follow the position word or my hand gestures."
+              }
+            },
+            {
+              "id": "auditory-comprehension.complex-syntactic-following.3",
+              "code": "AUD-3.4.3",
+              "title": {
+                "en": "Conditional Logic",
+                "no": "Conditional Logic"
+              },
+              "text": {
+                "en": "Can your child follow \"If/Then\" or rule-based directions—like \"If you have your shoes on, go to the door\" or \"Give me everything except the red block\"?",
+                "no": "Can your child follow \"If/Then\" or rule-based directions—like \"If you have your shoes on, go to the door\" or \"Give me everything except the red block\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Reacts only to the last few words they hear and misses the condition or rule.",
+                  "no": "Reacts only to the last few words they hear and misses the condition or rule."
+                },
+                "learner": {
+                  "en": "Gets simple \"If/Then\" rules when the situation is familiar, though \"except\" or tricky rules confuse them.",
+                  "no": "Gets simple \"If/Then\" rules when the situation is familiar, though \"except\" or tricky rules confuse them."
+                },
+                "expert": {
+                  "en": "Understands the rule and responds accurately without extra explanation.",
+                  "no": "Understands the rule and responds accurately without extra explanation."
+                }
+              },
+              "unsure": {
+                "en": "We haven't used \"If/Then\" or \"except\" directions with them yet.",
+                "no": "We haven't used \"If/Then\" or \"except\" directions with them yet."
               }
             }
           ]
