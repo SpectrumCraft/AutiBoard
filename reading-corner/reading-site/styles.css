@@ -324,14 +324,23 @@ body.mode-child #grown { display: none !important; }
 .g-icon-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .g-brand:focus-visible, .g-icon-btn:focus-visible, .g-tile:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
 .g-page { font-size: 1.5rem; margin: 0; }
-.g-home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; }
+.g-home-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 18px; }
 .g-home-cards[hidden] { display: none; }
-.g-tile { font: inherit; color: var(--ink); text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
-  padding: 18px 20px; min-height: 120px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
-.g-tile:hover { border-color: var(--accent); }
-.g-tile b { font-size: 1.2rem; }
+.g-tile { font: inherit; color: var(--ink); text-align: left; background: #fff; border: 2px solid #D9D9D9; border-radius: 14px;
+  padding: 22px 22px 26px; min-height: 230px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.g-tile:hover { border-color: var(--ink-soft); }
+.g-tile b { font-size: 1.25rem; }
 .g-tile .g-cta { color: var(--accent); font-weight: 700; }
-.g-tile-ic { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+.g-illo { margin-top: auto; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; align-self: flex-start; }
+@media (max-width: 640px) {
+  .g-home-cards { grid-template-columns: 1fr; gap: 12px; }
+  .g-tile { min-height: 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; padding: 16px; }
+  .g-illo { grid-row: 1 / 3; margin: 0; width: 72px; height: 72px; }
+  .g-illo svg { width: 44px; height: 44px; }
+  .g-tile b { align-self: end; }
+  .g-tile .g-muted { align-self: start; }
+}
+
 .g-head { margin: 0 0 18px; }
 /* settings: side menu + one section (modes.js renderFamily) */
 .grown.g-wide { max-width: 1100px; }

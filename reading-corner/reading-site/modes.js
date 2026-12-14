@@ -279,13 +279,18 @@
     renderFamily(); showTab("family");
   });
   [].forEach.call(document.querySelectorAll("#homeCards .g-tile"), function (b) {
-    var t = TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
+    var t = b.dataset.tab === "kid" ? ["kid", L("Kid zone", "Barnesonen"), L("Picture activities for your child", "Bildeaktiviteter for barnet")]
+      : TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
     b.querySelector("b").textContent = t[1]; b.querySelector(".g-muted").textContent = t[2];
-    b.addEventListener("click", function () { if (b.dataset.go) location.href = b.dataset.go; else showTab(t[0]); });
+    b.addEventListener("click", function () {
+      if (t[0] === "kid") goChild(); else if (b.dataset.go) location.href = b.dataset.go; else showTab(t[0]);
+    });
   });
   // Progress card: "Start your first check-in" until one is started, "Continue check-in" while one is open,
   // then the usual Progress page once a check-in is done
   function renderTiles() {
+    document.querySelector('#homeCards [data-tab="kid"] .g-muted').textContent = child
+      ? L("Picture activities for " + child, "Bildeaktiviteter for " + child) : L("Picture activities for your child", "Bildeaktiviteter for barnet");
     var b = document.querySelector('#homeCards [data-tab="progress"]'), sub = b.querySelector(".g-muted");
     delete b.dataset.go; sub.textContent = TABS[1][2]; sub.classList.remove("g-cta");
     if (!D || !D.care || !D.care.consent || !can("checkIn") || Care.lastCheckin(D)) return;
@@ -343,12 +348,7 @@
       c.appendChild(row);
       var r = run();
       if (r && r.i > 0 && r.i < r.items.length) c.appendChild(el("p", "g-muted", L("Started today: " + r.i + " of " + r.items.length + " done. Start continues where you left off.", "Startet i dag: " + r.i + " av " + r.items.length + " ferdig. Start fortsetter der dere slapp.")));
-    } else {
-      var c2 = card(p, L("Ready when you are", "Klar når dere er"),
-        L("Child mode shows only the picture activities. To come back here, tap the lock in the corner and enter your PIN.",
-          "Barnemodus viser bare bildeaktivitetene. For å komme tilbake hit, trykk på låsen i hjørnet og skriv inn PIN-koden."));
-      button(c2, L("Start activities with " + name, "Start aktiviteter med " + name), "big", function () { goChild(); });
-    }
+    }   // no plan: the Kid zone card below starts the activities
     // check-in status
     if (!D || !D.care) return;
     if (!D.care.consent) {
