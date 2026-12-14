@@ -389,6 +389,15 @@ body.mode-child #grown { display: none !important; }
 .g-opt b { font-size: 1.05rem; }
 .g-opt span { color: var(--ink-soft); }
 .g-opt.on, .g-opt[aria-pressed=true] { border-color: var(--accent); background: var(--accent-bg); }
+.g-eyebrow { font-size: .9rem; font-weight: 700; color: var(--ink-soft); margin: 0 0 6px; }
+.g-try { background: var(--accent-bg); border-radius: 16px; padding: 14px 16px; margin: 12px 0 18px; }
+.g-try b { display: block; font-size: .9rem; color: var(--ink); }
+.g-try p { margin: 2px 0 10px; }
+.g-try p:last-child { margin-bottom: 0; }
+.g-opt b { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.g-dots { display: inline-flex; gap: 4px; }
+.g-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.g-dots i.on { background: var(--accent); }
 .g-opt:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
 .g-opt:disabled { opacity: .7; }
 .g-moves, .g-skills { list-style: none; padding: 0; margin: 8px 0; }

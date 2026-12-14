@@ -99,7 +99,12 @@ def check_framework(path, fw):
                 seen.add(qid)
                 if q.get("source") not in sources:
                     errors.append(f"{where}: question {qid}: unknown source {q.get('source')!r}")
-                text(q.get("text"), f"{qid}/text")
+                for k in ("text", "title", "about", "check"):
+                    if k in q: text(q.get(k), f"{qid}/{k}")
+                for i, lv in enumerate(q.get("scale") or []):
+                    if lv.get("value") != i:
+                        errors.append(f"{where}: question {qid}: scale values must count up from 0")
+                    text(lv.get("label"), f"{qid}/scale/{i}/label"); text(lv.get("help"), f"{qid}/scale/{i}/help")
                 for lv, ex in (q.get("examples") or {}).items():
                     text(ex, f"{qid}/examples/{lv}")
 

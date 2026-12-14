@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.0.0-skillmapper)
+# AutiBoard skills framework (v2.1.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 38 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 44 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -17,7 +17,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 | Expert | Ekspert | Does it on their own. | 3 |
 | Not sure | Vet ikke | Haven't had a chance to see it. Never counted as a low score. | not scored |
 
-A dimension's point on the spider chart is the average score of its answered questions. "Not sure" answers are left out.
+A dimension's point on the spider chart is the average score of its answered questions, each put on the 0 to 3 line (skill items scored 0 to 4 count as score / 4 x 3). "Not sure" answers are left out.
 
 ## Dimensions
 
@@ -41,61 +41,148 @@ The learner's ability to remain regulated, respond to a teacher, and value socia
 
 Building trust and comfort with the instructor
 
-**How comfortable is your child when a new adult (teacher/therapist) sits down to play or work with them?**
+**ENG-1.1 Social Proximity & Tolerance**
 
-- *Beginner:* Moves away, cries, or hides when a new adult comes close.
-- *Learner:* Stays nearby and accepts the adult after a few minutes of favorite toys/snacks.
-- *Expert:* Walks up to the adult, makes eye contact, and starts an activity together.
+Willingly remaining within 3 feet of an instructor during preferred activities without seeking to leave.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.1</code></summary>
+- Goal: Can the child remain near an instructor during a preferred activity without seeking to escape?
+- What to check: Set up a preferred activity within 3 feet of the instructor. Observe if the child stays, moves away, or shows distress over a 2-minute period.
 
-How comfortable is your child when a new adult (teacher/therapist) sits down to play or work with them?
+- *0 Resistant:* Moves away immediately or shows distress when instructor sits nearby.
+- *1 Tolerant:* Stays in area only with continuous reinforcement; leaves when attention drops.
+- *2 Compliant:* Remains within 3 feet when a preferred activity is present but does not acknowledge instructor.
+- *3 Engaged:* Stays near instructor willingly; occasionally glances or makes brief eye contact.
+- *4 Collaborative:* Seeks instructor's proximity; moves closer and initiates shared attention during activities.
 
-- *Nybegynner:* Moves away, cries, or hides when a new adult comes close.
-- *Lærer:* Stays nearby and accepts the adult after a few minutes of favorite toys/snacks.
-- *Ekspert:* Walks up to the adult, makes eye contact, and starts an activity together.
+id <code>collaborative-engagement.instructor-rapport-pairing.2</code> · source: skill-mapper
 
-</details>
+**ENG-1.2 Acknowledgment of Presence**
+
+Looking at or moving toward an instructor when they enter the room or offer an item.
+
+- Goal: Does the child notice and respond when a familiar adult enters the space or presents something?
+- What to check: Enter the room or approach with an item. Note if the child orients (head turn, eye contact, or movement toward you) within 5 seconds.
+
+- *0 Resistant:* No observable response; continues self-stimulation or avoidance.
+- *1 Tolerant:* Briefly pauses activity but does not orient toward the person.
+- *2 Compliant:* Looks toward instructor only when name is called or item is held up.
+- *3 Engaged:* Spontaneously looks up and orients body toward instructor upon entry.
+- *4 Collaborative:* Greets or approaches instructor with clear social intent (smile, wave, vocalization).
+
+id <code>collaborative-engagement.instructor-rapport-pairing.3</code> · source: skill-mapper
+
+**ENG-1.3 Collaborative Play Interaction**
+
+Allowing an instructor to join a play activity (e.g., adding a block to the student's tower) without distress.
+
+- Goal: Can the child tolerate shared play space and accept another person contributing to their activity?
+- What to check: While the child plays, gently add a piece (e.g., a block). Observe for acceptance, distress, or indifference.
+
+- *0 Resistant:* Pushes items away, cries, or abandons the activity when instructor joins.
+- *1 Tolerant:* Allows instructor's piece but moves away or shows subtle displeasure (frowning).
+- *2 Compliant:* Accepts instructor's addition passively; does not react positively or negatively.
+- *3 Engaged:* Looks at instructor's contribution with interest; may smile or continue building.
+- *4 Collaborative:* Actively invites instructor to play; hands pieces, takes turns, or builds jointly.
+
+id <code>collaborative-engagement.instructor-rapport-pairing.4</code> · source: skill-mapper
 
 ### Instructional Response & Motivation · `collaborative-engagement.instructional-response-motivation`
 
 Responding to instructional cues and maintaining motivation
 
-**How does your child respond when you ask them to start a small task (e.g., 'Put the block in the box')?**
+**ENG-2.1 Simple Task Initiation**
 
-- *Beginner:* Ignores the request or needs hand-over-hand help every time.
-- *Learner:* Tries the task with a reminder or after being shown a reward.
-- *Expert:* Starts on their own with just a simple ask — praise is enough.
+Following a 'Sit down' or 'Come here' cue to begin a structured learning session.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.1</code></summary>
+- Goal: Does the child respond to basic transition commands to start a learning activity?
+- What to check: Give a clear verbal cue ('Sit down' or 'Come here') and wait 5 seconds. Note if the child complies, delays, or ignores.
 
-How does your child respond when you ask them to start a small task (e.g., 'Put the block in the box')?
+- *0 Resistant:* Ignores or actively moves away from the instruction; requires physical guidance.
+- *1 Tolerant:* Complies only after 2–3 repeated prompts with a gestural cue.
+- *2 Compliant:* Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing).
+- *3 Engaged:* Responds promptly to first verbal cue; transitions within 3 seconds.
+- *4 Collaborative:* Anticipates the routine and initiates sitting or coming before the full cue is given.
 
-- *Nybegynner:* Ignores the request or needs hand-over-hand help every time.
-- *Lærer:* Tries the task with a reminder or after being shown a reward.
-- *Ekspert:* Starts on their own with just a simple ask — praise is enough.
+id <code>collaborative-engagement.instructional-response-motivation.2</code> · source: skill-mapper
 
-</details>
+**ENG-2.2 Incentive Responsiveness**
+
+Working through a short task to earn a specific Reinforcer or Reward.
+
+- Goal: Is the child motivated by a tangible or social reward to complete a non-preferred task?
+- What to check: Present a 'First/Then' board (First: task, Then: reward). Observe if the child completes the task to access the reward.
+
+- *0 Resistant:* Shows no interest in the reward; does not attempt the task.
+- *1 Tolerant:* Reaches for the reward but does not attempt the task; needs hand-over-hand.
+- *2 Compliant:* Completes the task with heavy prompting to earn a highly preferred item only.
+- *3 Engaged:* Independently completes short tasks for a variety of rewards.
+- *4 Collaborative:* Works through multi-step tasks; accepts delayed gratification for bigger rewards.
+
+id <code>collaborative-engagement.instructional-response-motivation.3</code> · source: skill-mapper
+
+**ENG-2.3 Varied Reward Adaptation**
+
+Showing motivation for different types of praise (e.g., high-fives, 'Good job') rather than just food or toys.
+
+- Goal: Can the child be motivated by social praise alone, not just tangible reinforcers?
+- What to check: Complete a task and provide only social praise (high-five, verbal 'Great job!'). Observe if the child shows satisfaction or seeks more tangible reward.
+
+- *0 Resistant:* No response to any form of praise; only motivated by primary reinforcers (food).
+- *1 Tolerant:* Responds to tangible rewards only; ignores verbal praise or social gestures.
+- *2 Compliant:* Accepts social praise as a 'bridge' but still requires tangible reward at the end.
+- *3 Engaged:* Responds positively to varied praise types; works for high-fives or verbal encouragement.
+- *4 Collaborative:* Intrinsically motivated; shows pride in work and seeks praise from multiple adults.
+
+id <code>collaborative-engagement.instructional-response-motivation.4</code> · source: skill-mapper
 
 ### Self-Regulation & Persistence · `collaborative-engagement.self-regulation-persistence`
 
 Maintaining engagement and managing frustration during tasks
 
-**When something is hard or doesn't go their way, how does your child cope?**
+**ENG-3.1 Sustained Task Duration**
 
-- *Beginner:* Has a big meltdown or shuts down and cannot continue.
-- *Learner:* Gets upset briefly, but can calm with help (deep breath, a hug, a break).
-- *Expert:* Stays calm, asks for help, or tries a different way on their own.
+Remaining engaged in a single non-preferred task for at least 2–5 minutes.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.1</code></summary>
+- Goal: Can the child persist through a non-preferred activity without leaving, crying, or shutting down?
+- What to check: Present a mildly non-preferred task (e.g., tracing, sorting). Time how long the child stays engaged before seeking escape.
 
-When something is hard or doesn't go their way, how does your child cope?
+- *0 Resistant:* Refuses to start; pushes materials away or leaves the table immediately.
+- *1 Tolerant:* Engages for under 30 seconds before seeking escape or showing distress.
+- *2 Compliant:* Stays on task for 1–2 minutes with verbal encouragement throughout.
+- *3 Engaged:* Works independently for 2–5 minutes on non-preferred tasks with minimal prompts.
+- *4 Collaborative:* Sustains focus for 10+ minutes; self-monitors and returns to task after brief distractions.
 
-- *Nybegynner:* Has a big meltdown or shuts down and cannot continue.
-- *Lærer:* Gets upset briefly, but can calm with help (deep breath, a hug, a break).
-- *Ekspert:* Stays calm, asks for help, or tries a different way on their own.
+id <code>collaborative-engagement.self-regulation-persistence.2</code> · source: skill-mapper
 
-</details>
+**ENG-3.2 Waiting & Impulse Control**
+
+Maintaining a calm body for 10–30 seconds when a preferred item is visible but not yet available.
+
+- Goal: Can the child tolerate a brief delay before receiving something they want?
+- What to check: Show a preferred item and say 'Wait.' Time the delay before the child grabs or shows frustration.
+
+- *0 Resistant:* Grabs immediately; shows aggression or meltdown when denied instant access.
+- *1 Tolerant:* Waits 1–3 seconds with heavy physical prompting (hand held back).
+- *2 Compliant:* Waits 5–10 seconds with a visual timer or verbal countdown.
+- *3 Engaged:* Waits 15–30 seconds calmly with only a verbal 'Wait' cue.
+- *4 Collaborative:* Waits independently for 1+ minute; uses self-calming strategies while waiting.
+
+id <code>collaborative-engagement.self-regulation-persistence.3</code> · source: skill-mapper
+
+**ENG-3.3 Error Tolerance**
+
+Remaining calm and attempting a task again after being told 'Try again' or receiving a correction.
+
+- Goal: Can the child accept correction without a behavioral escalation?
+- What to check: During a task, say 'Not quite, try again' or gently correct an error. Observe the child's emotional and behavioral response.
+
+- *0 Resistant:* Throws materials, cries, or shuts down completely after any correction.
+- *1 Tolerant:* Shows frustration (whining, body tension) but can be redirected with heavy support.
+- *2 Compliant:* Accepts correction with brief displeasure; tries again with a verbal prompt.
+- *3 Engaged:* Accepts 'Try again' calmly and self-corrects without additional prompts.
+- *4 Collaborative:* Seeks feedback proactively; treats errors as learning opportunities without distress.
+
+id <code>collaborative-engagement.self-regulation-persistence.4</code> · source: skill-mapper
 
 
 <a id="visual-spatial"></a>
@@ -853,4 +940,4 @@ How aware is your child of safety (roads, strangers, hot things)?
 
 ## Sources
 
-- `skill-mapper`: Skill Mapper parent questionnaire (38 questions, scored 1 = Beginner, 2 = Learner, 3 = Expert).
+- `skill-mapper`: Skill Mapper: parent questionnaire (1 Beginner, 2 Learner, 3 Expert) and, for Collaborative Engagement, the skill items (0 to 4).

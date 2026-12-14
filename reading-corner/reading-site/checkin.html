@@ -119,7 +119,16 @@
     var it = QS[at];
     clear(tx(it.dim.short) + " · " + (at + 1) + " / " + QS.length);
     var bar = el("div", "g-bar"), fill = el("i"); fill.style.width = Math.round(at / QS.length * 100) + "%"; bar.appendChild(fill); view.appendChild(bar);
-    view.appendChild(el("h2", "g-q", tx(it.q.text)));
+    if (it.q.scale) {                         // a skill item: what it is, what to look for, how to try it
+      view.appendChild(el("p", "g-eyebrow", tx(it.skill.title)));
+      view.appendChild(el("h2", "g-q", tx(it.q.title)));
+      if (it.q.about) view.appendChild(el("p", "g-muted", tx(it.q.about)));
+      var tip = el("div", "g-try");
+      tip.appendChild(el("b", "", L("What to look for", "Hva du ser etter"))); tip.appendChild(el("p", "", tx(it.q.text)));
+      tip.appendChild(el("b", "", L("Try this", "Prøv dette"))); tip.appendChild(el("p", "", tx(it.q.check)));
+      view.appendChild(tip);
+      view.appendChild(el("p", "g-eyebrow", L("What did you see?", "Hva så du?")));
+    } else view.appendChild(el("h2", "g-q", tx(it.q.text)));
     var cur = it.id in CI.answers ? CI.answers[it.id] : undefined;
     var opts = el("div", "g-opts");
     function pick(v) {
@@ -130,12 +139,20 @@
         if (at < QS.length - 1) { at++; question(); } else finish();
       }).catch(function (e) { opts.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); oops(e); });
     }
-    D.fw.scale.forEach(function (s) {
+    var scale = it.q.scale ? it.q.scale.concat(D.fw.scale.filter(function (s) { return s.value === null; })) : D.fw.scale;
+    var top = Care.qMax(it.q);
+    scale.forEach(function (s) {
       var lv = s.value;
       var b = el("button", "g-opt" + (cur === lv ? " on" : "")); b.type = "button";
       b.setAttribute("aria-pressed", String(cur === lv));
-      b.appendChild(el("b", "", tx(s.label)));
-      b.appendChild(el("span", "", lv === null ? tx(s.help) : tx(it.q.examples[s.id])));
+      var head = el("b", "", tx(s.label));
+      if (it.q.scale && lv !== null) {         // quiet level meter: filled dots up to this level
+        var dots = el("i", "g-dots"); dots.setAttribute("aria-hidden", "true");
+        for (var k = 0; k <= top; k++) dots.appendChild(el("i", k <= lv ? "on" : ""));
+        head.appendChild(dots);
+      }
+      b.appendChild(head);
+      b.appendChild(el("span", "", lv === null || it.q.scale ? tx(s.help) : tx(it.q.examples[s.id])));
       b.addEventListener("click", function () { pick(lv); });
       opts.appendChild(b);
     });
@@ -143,7 +160,7 @@
     // gentle evidence: last time's answer and practice since then
     var prev = Care.completed(D.care.checkins).filter(function (c) { return it.id in c.answers; }).pop();
     var hints = [];
-    if (prev) hints.push(L("Last time: ", "Forrige gang: ") + (prev.answers[it.id] === null ? L("Not sure", "Vet ikke") : Care.word(prev.answers[it.id])));
+    if (prev) hints.push(L("Last time: ", "Forrige gang: ") + (prev.answers[it.id] === null ? L("Not sure", "Vet ikke") : it.q.scale ? (function (v) { var o = it.q.scale.filter(function (x) { return x.value === v; })[0]; return o ? tx(o.label) : String(v); })(prev.answers[it.id]) : Care.word(prev.answers[it.id])));
     var pc = Care.practiceCounts(D, it.skill.id, prev ? prev.completedAt : 0), tot = pc.alone + pc.help;
     if (tot) hints.push(L("Practice: did it alone " + pc.alone + " of " + tot + " times", "Øving: gjorde det selv " + pc.alone + " av " + tot + " ganger"));
     if (hints.length) view.appendChild(el("p", "g-muted", hints.join(" · ")));

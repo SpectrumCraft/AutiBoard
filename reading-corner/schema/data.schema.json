@@ -198,11 +198,19 @@
       }
     },
     "question": {
-      "type": "object", "required": ["id", "text", "source", "examples"], "additionalProperties": false,
+      "description": "A parent question (text + examples for the 1..3 scale) or a skill item (title, about, text = goal, check = what to try, and its own 0..4 scale).",
+      "type": "object", "required": ["id", "text", "source"], "additionalProperties": false,
+      "oneOf": [{ "required": ["examples"], "not": { "required": ["scale"] } }, { "required": ["scale", "title", "check"], "not": { "required": ["examples"] } }],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z][a-z-]*\\.[a-z][a-z-]*\\.\\d+$" },
+        "code": { "type": "string" },
+        "title": { "$ref": "#/$defs/text" },
+        "about": { "$ref": "#/$defs/text" },
         "text": { "$ref": "#/$defs/text" },
+        "check": { "$ref": "#/$defs/text" },
         "source": { "$ref": "#/$defs/id" },
+        "scale": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "object", "required": ["value", "label", "help"], "additionalProperties": false,
+          "properties": { "value": { "type": "integer", "minimum": 0, "maximum": 4 }, "label": { "$ref": "#/$defs/text" }, "help": { "$ref": "#/$defs/text" } } } },
         "examples": { "type": "object", "required": ["beginner", "learner", "expert"], "additionalProperties": false, "properties": { "beginner": { "$ref": "#/$defs/text" }, "learner": { "$ref": "#/$defs/text" }, "expert": { "$ref": "#/$defs/text" } } }
       }
     }

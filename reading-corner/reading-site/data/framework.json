@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.0.0-skillmapper",
+  "version": "2.1.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -63,7 +63,7 @@
   "sources": [
     {
       "id": "skill-mapper",
-      "title": "Skill Mapper parent questionnaire (38 questions, scored 1 = Beginner, 2 = Learner, 3 = Expert)."
+      "title": "Skill Mapper: parent questionnaire (1 Beginner, 2 Learner, 3 Expert) and, for Collaborative Engagement, the skill items (0 to 4)."
     }
   ],
   "dimensions": [
@@ -94,26 +94,238 @@
           },
           "questions": [
             {
-              "id": "collaborative-engagement.instructor-rapport-pairing.1",
+              "id": "collaborative-engagement.instructor-rapport-pairing.2",
+              "code": "ENG-1.1",
+              "title": {
+                "en": "Social Proximity & Tolerance",
+                "no": "Social Proximity & Tolerance"
+              },
+              "about": {
+                "en": "Willingly remaining within 3 feet of an instructor during preferred activities without seeking to leave.",
+                "no": "Willingly remaining within 3 feet of an instructor during preferred activities without seeking to leave."
+              },
               "text": {
-                "en": "How comfortable is your child when a new adult (teacher/therapist) sits down to play or work with them?",
-                "no": "How comfortable is your child when a new adult (teacher/therapist) sits down to play or work with them?"
+                "en": "Can the child remain near an instructor during a preferred activity without seeking to escape?",
+                "no": "Can the child remain near an instructor during a preferred activity without seeking to escape?"
+              },
+              "check": {
+                "en": "Set up a preferred activity within 3 feet of the instructor. Observe if the child stays, moves away, or shows distress over a 2-minute period.",
+                "no": "Set up a preferred activity within 3 feet of the instructor. Observe if the child stays, moves away, or shows distress over a 2-minute period."
               },
               "source": "skill-mapper",
-              "examples": {
-                "beginner": {
-                  "en": "Moves away, cries, or hides when a new adult comes close.",
-                  "no": "Moves away, cries, or hides when a new adult comes close."
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Moves away immediately or shows distress when instructor sits nearby.",
+                    "no": "Moves away immediately or shows distress when instructor sits nearby."
+                  }
                 },
-                "learner": {
-                  "en": "Stays nearby and accepts the adult after a few minutes of favorite toys/snacks.",
-                  "no": "Stays nearby and accepts the adult after a few minutes of favorite toys/snacks."
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Stays in area only with continuous reinforcement; leaves when attention drops.",
+                    "no": "Stays in area only with continuous reinforcement; leaves when attention drops."
+                  }
                 },
-                "expert": {
-                  "en": "Walks up to the adult, makes eye contact, and starts an activity together.",
-                  "no": "Walks up to the adult, makes eye contact, and starts an activity together."
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Remains within 3 feet when a preferred activity is present but does not acknowledge instructor.",
+                    "no": "Remains within 3 feet when a preferred activity is present but does not acknowledge instructor."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Stays near instructor willingly; occasionally glances or makes brief eye contact.",
+                    "no": "Stays near instructor willingly; occasionally glances or makes brief eye contact."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Seeks instructor's proximity; moves closer and initiates shared attention during activities.",
+                    "no": "Seeks instructor's proximity; moves closer and initiates shared attention during activities."
+                  }
                 }
-              }
+              ]
+            },
+            {
+              "id": "collaborative-engagement.instructor-rapport-pairing.3",
+              "code": "ENG-1.2",
+              "title": {
+                "en": "Acknowledgment of Presence",
+                "no": "Acknowledgment of Presence"
+              },
+              "about": {
+                "en": "Looking at or moving toward an instructor when they enter the room or offer an item.",
+                "no": "Looking at or moving toward an instructor when they enter the room or offer an item."
+              },
+              "text": {
+                "en": "Does the child notice and respond when a familiar adult enters the space or presents something?",
+                "no": "Does the child notice and respond when a familiar adult enters the space or presents something?"
+              },
+              "check": {
+                "en": "Enter the room or approach with an item. Note if the child orients (head turn, eye contact, or movement toward you) within 5 seconds.",
+                "no": "Enter the room or approach with an item. Note if the child orients (head turn, eye contact, or movement toward you) within 5 seconds."
+              },
+              "source": "skill-mapper",
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "No observable response; continues self-stimulation or avoidance.",
+                    "no": "No observable response; continues self-stimulation or avoidance."
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Briefly pauses activity but does not orient toward the person.",
+                    "no": "Briefly pauses activity but does not orient toward the person."
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Looks toward instructor only when name is called or item is held up.",
+                    "no": "Looks toward instructor only when name is called or item is held up."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Spontaneously looks up and orients body toward instructor upon entry.",
+                    "no": "Spontaneously looks up and orients body toward instructor upon entry."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Greets or approaches instructor with clear social intent (smile, wave, vocalization).",
+                    "no": "Greets or approaches instructor with clear social intent (smile, wave, vocalization)."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "collaborative-engagement.instructor-rapport-pairing.4",
+              "code": "ENG-1.3",
+              "title": {
+                "en": "Collaborative Play Interaction",
+                "no": "Collaborative Play Interaction"
+              },
+              "about": {
+                "en": "Allowing an instructor to join a play activity (e.g., adding a block to the student's tower) without distress.",
+                "no": "Allowing an instructor to join a play activity (e.g., adding a block to the student's tower) without distress."
+              },
+              "text": {
+                "en": "Can the child tolerate shared play space and accept another person contributing to their activity?",
+                "no": "Can the child tolerate shared play space and accept another person contributing to their activity?"
+              },
+              "check": {
+                "en": "While the child plays, gently add a piece (e.g., a block). Observe for acceptance, distress, or indifference.",
+                "no": "While the child plays, gently add a piece (e.g., a block). Observe for acceptance, distress, or indifference."
+              },
+              "source": "skill-mapper",
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Pushes items away, cries, or abandons the activity when instructor joins.",
+                    "no": "Pushes items away, cries, or abandons the activity when instructor joins."
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Allows instructor's piece but moves away or shows subtle displeasure (frowning).",
+                    "no": "Allows instructor's piece but moves away or shows subtle displeasure (frowning)."
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Accepts instructor's addition passively; does not react positively or negatively.",
+                    "no": "Accepts instructor's addition passively; does not react positively or negatively."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Looks at instructor's contribution with interest; may smile or continue building.",
+                    "no": "Looks at instructor's contribution with interest; may smile or continue building."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Actively invites instructor to play; hands pieces, takes turns, or builds jointly.",
+                    "no": "Actively invites instructor to play; hands pieces, takes turns, or builds jointly."
+                  }
+                }
+              ]
             }
           ]
         },
@@ -129,26 +341,238 @@
           },
           "questions": [
             {
-              "id": "collaborative-engagement.instructional-response-motivation.1",
+              "id": "collaborative-engagement.instructional-response-motivation.2",
+              "code": "ENG-2.1",
+              "title": {
+                "en": "Simple Task Initiation",
+                "no": "Simple Task Initiation"
+              },
+              "about": {
+                "en": "Following a 'Sit down' or 'Come here' cue to begin a structured learning session.",
+                "no": "Following a 'Sit down' or 'Come here' cue to begin a structured learning session."
+              },
               "text": {
-                "en": "How does your child respond when you ask them to start a small task (e.g., 'Put the block in the box')?",
-                "no": "How does your child respond when you ask them to start a small task (e.g., 'Put the block in the box')?"
+                "en": "Does the child respond to basic transition commands to start a learning activity?",
+                "no": "Does the child respond to basic transition commands to start a learning activity?"
+              },
+              "check": {
+                "en": "Give a clear verbal cue ('Sit down' or 'Come here') and wait 5 seconds. Note if the child complies, delays, or ignores.",
+                "no": "Give a clear verbal cue ('Sit down' or 'Come here') and wait 5 seconds. Note if the child complies, delays, or ignores."
               },
               "source": "skill-mapper",
-              "examples": {
-                "beginner": {
-                  "en": "Ignores the request or needs hand-over-hand help every time.",
-                  "no": "Ignores the request or needs hand-over-hand help every time."
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Ignores or actively moves away from the instruction; requires physical guidance.",
+                    "no": "Ignores or actively moves away from the instruction; requires physical guidance."
+                  }
                 },
-                "learner": {
-                  "en": "Tries the task with a reminder or after being shown a reward.",
-                  "no": "Tries the task with a reminder or after being shown a reward."
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Complies only after 2–3 repeated prompts with a gestural cue.",
+                    "no": "Complies only after 2–3 repeated prompts with a gestural cue."
+                  }
                 },
-                "expert": {
-                  "en": "Starts on their own with just a simple ask — praise is enough.",
-                  "no": "Starts on their own with just a simple ask — praise is enough."
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing).",
+                    "no": "Follows the cue after one verbal prompt but shows reluctance (slow movement, sighing)."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Responds promptly to first verbal cue; transitions within 3 seconds.",
+                    "no": "Responds promptly to first verbal cue; transitions within 3 seconds."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Anticipates the routine and initiates sitting or coming before the full cue is given.",
+                    "no": "Anticipates the routine and initiates sitting or coming before the full cue is given."
+                  }
                 }
-              }
+              ]
+            },
+            {
+              "id": "collaborative-engagement.instructional-response-motivation.3",
+              "code": "ENG-2.2",
+              "title": {
+                "en": "Incentive Responsiveness",
+                "no": "Incentive Responsiveness"
+              },
+              "about": {
+                "en": "Working through a short task to earn a specific Reinforcer or Reward.",
+                "no": "Working through a short task to earn a specific Reinforcer or Reward."
+              },
+              "text": {
+                "en": "Is the child motivated by a tangible or social reward to complete a non-preferred task?",
+                "no": "Is the child motivated by a tangible or social reward to complete a non-preferred task?"
+              },
+              "check": {
+                "en": "Present a 'First/Then' board (First: task, Then: reward). Observe if the child completes the task to access the reward.",
+                "no": "Present a 'First/Then' board (First: task, Then: reward). Observe if the child completes the task to access the reward."
+              },
+              "source": "skill-mapper",
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Shows no interest in the reward; does not attempt the task.",
+                    "no": "Shows no interest in the reward; does not attempt the task."
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Reaches for the reward but does not attempt the task; needs hand-over-hand.",
+                    "no": "Reaches for the reward but does not attempt the task; needs hand-over-hand."
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Completes the task with heavy prompting to earn a highly preferred item only.",
+                    "no": "Completes the task with heavy prompting to earn a highly preferred item only."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Independently completes short tasks for a variety of rewards.",
+                    "no": "Independently completes short tasks for a variety of rewards."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Works through multi-step tasks; accepts delayed gratification for bigger rewards.",
+                    "no": "Works through multi-step tasks; accepts delayed gratification for bigger rewards."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "collaborative-engagement.instructional-response-motivation.4",
+              "code": "ENG-2.3",
+              "title": {
+                "en": "Varied Reward Adaptation",
+                "no": "Varied Reward Adaptation"
+              },
+              "about": {
+                "en": "Showing motivation for different types of praise (e.g., high-fives, 'Good job') rather than just food or toys.",
+                "no": "Showing motivation for different types of praise (e.g., high-fives, 'Good job') rather than just food or toys."
+              },
+              "text": {
+                "en": "Can the child be motivated by social praise alone, not just tangible reinforcers?",
+                "no": "Can the child be motivated by social praise alone, not just tangible reinforcers?"
+              },
+              "check": {
+                "en": "Complete a task and provide only social praise (high-five, verbal 'Great job!'). Observe if the child shows satisfaction or seeks more tangible reward.",
+                "no": "Complete a task and provide only social praise (high-five, verbal 'Great job!'). Observe if the child shows satisfaction or seeks more tangible reward."
+              },
+              "source": "skill-mapper",
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "No response to any form of praise; only motivated by primary reinforcers (food).",
+                    "no": "No response to any form of praise; only motivated by primary reinforcers (food)."
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Responds to tangible rewards only; ignores verbal praise or social gestures.",
+                    "no": "Responds to tangible rewards only; ignores verbal praise or social gestures."
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Accepts social praise as a 'bridge' but still requires tangible reward at the end.",
+                    "no": "Accepts social praise as a 'bridge' but still requires tangible reward at the end."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Responds positively to varied praise types; works for high-fives or verbal encouragement.",
+                    "no": "Responds positively to varied praise types; works for high-fives or verbal encouragement."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Intrinsically motivated; shows pride in work and seeks praise from multiple adults.",
+                    "no": "Intrinsically motivated; shows pride in work and seeks praise from multiple adults."
+                  }
+                }
+              ]
             }
           ]
         },
@@ -164,26 +588,238 @@
           },
           "questions": [
             {
-              "id": "collaborative-engagement.self-regulation-persistence.1",
+              "id": "collaborative-engagement.self-regulation-persistence.2",
+              "code": "ENG-3.1",
+              "title": {
+                "en": "Sustained Task Duration",
+                "no": "Sustained Task Duration"
+              },
+              "about": {
+                "en": "Remaining engaged in a single non-preferred task for at least 2–5 minutes.",
+                "no": "Remaining engaged in a single non-preferred task for at least 2–5 minutes."
+              },
               "text": {
-                "en": "When something is hard or doesn't go their way, how does your child cope?",
-                "no": "When something is hard or doesn't go their way, how does your child cope?"
+                "en": "Can the child persist through a non-preferred activity without leaving, crying, or shutting down?",
+                "no": "Can the child persist through a non-preferred activity without leaving, crying, or shutting down?"
+              },
+              "check": {
+                "en": "Present a mildly non-preferred task (e.g., tracing, sorting). Time how long the child stays engaged before seeking escape.",
+                "no": "Present a mildly non-preferred task (e.g., tracing, sorting). Time how long the child stays engaged before seeking escape."
               },
               "source": "skill-mapper",
-              "examples": {
-                "beginner": {
-                  "en": "Has a big meltdown or shuts down and cannot continue.",
-                  "no": "Has a big meltdown or shuts down and cannot continue."
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Refuses to start; pushes materials away or leaves the table immediately.",
+                    "no": "Refuses to start; pushes materials away or leaves the table immediately."
+                  }
                 },
-                "learner": {
-                  "en": "Gets upset briefly, but can calm with help (deep breath, a hug, a break).",
-                  "no": "Gets upset briefly, but can calm with help (deep breath, a hug, a break)."
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Engages for under 30 seconds before seeking escape or showing distress.",
+                    "no": "Engages for under 30 seconds before seeking escape or showing distress."
+                  }
                 },
-                "expert": {
-                  "en": "Stays calm, asks for help, or tries a different way on their own.",
-                  "no": "Stays calm, asks for help, or tries a different way on their own."
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Stays on task for 1–2 minutes with verbal encouragement throughout.",
+                    "no": "Stays on task for 1–2 minutes with verbal encouragement throughout."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Works independently for 2–5 minutes on non-preferred tasks with minimal prompts.",
+                    "no": "Works independently for 2–5 minutes on non-preferred tasks with minimal prompts."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Sustains focus for 10+ minutes; self-monitors and returns to task after brief distractions.",
+                    "no": "Sustains focus for 10+ minutes; self-monitors and returns to task after brief distractions."
+                  }
                 }
-              }
+              ]
+            },
+            {
+              "id": "collaborative-engagement.self-regulation-persistence.3",
+              "code": "ENG-3.2",
+              "title": {
+                "en": "Waiting & Impulse Control",
+                "no": "Waiting & Impulse Control"
+              },
+              "about": {
+                "en": "Maintaining a calm body for 10–30 seconds when a preferred item is visible but not yet available.",
+                "no": "Maintaining a calm body for 10–30 seconds when a preferred item is visible but not yet available."
+              },
+              "text": {
+                "en": "Can the child tolerate a brief delay before receiving something they want?",
+                "no": "Can the child tolerate a brief delay before receiving something they want?"
+              },
+              "check": {
+                "en": "Show a preferred item and say 'Wait.' Time the delay before the child grabs or shows frustration.",
+                "no": "Show a preferred item and say 'Wait.' Time the delay before the child grabs or shows frustration."
+              },
+              "source": "skill-mapper",
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Grabs immediately; shows aggression or meltdown when denied instant access.",
+                    "no": "Grabs immediately; shows aggression or meltdown when denied instant access."
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Waits 1–3 seconds with heavy physical prompting (hand held back).",
+                    "no": "Waits 1–3 seconds with heavy physical prompting (hand held back)."
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Waits 5–10 seconds with a visual timer or verbal countdown.",
+                    "no": "Waits 5–10 seconds with a visual timer or verbal countdown."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Waits 15–30 seconds calmly with only a verbal 'Wait' cue.",
+                    "no": "Waits 15–30 seconds calmly with only a verbal 'Wait' cue."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Waits independently for 1+ minute; uses self-calming strategies while waiting.",
+                    "no": "Waits independently for 1+ minute; uses self-calming strategies while waiting."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "collaborative-engagement.self-regulation-persistence.4",
+              "code": "ENG-3.3",
+              "title": {
+                "en": "Error Tolerance",
+                "no": "Error Tolerance"
+              },
+              "about": {
+                "en": "Remaining calm and attempting a task again after being told 'Try again' or receiving a correction.",
+                "no": "Remaining calm and attempting a task again after being told 'Try again' or receiving a correction."
+              },
+              "text": {
+                "en": "Can the child accept correction without a behavioral escalation?",
+                "no": "Can the child accept correction without a behavioral escalation?"
+              },
+              "check": {
+                "en": "During a task, say 'Not quite, try again' or gently correct an error. Observe the child's emotional and behavioral response.",
+                "no": "During a task, say 'Not quite, try again' or gently correct an error. Observe the child's emotional and behavioral response."
+              },
+              "source": "skill-mapper",
+              "scale": [
+                {
+                  "value": 0,
+                  "label": {
+                    "en": "Resistant",
+                    "no": "Resistant"
+                  },
+                  "help": {
+                    "en": "Throws materials, cries, or shuts down completely after any correction.",
+                    "no": "Throws materials, cries, or shuts down completely after any correction."
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "en": "Tolerant",
+                    "no": "Tolerant"
+                  },
+                  "help": {
+                    "en": "Shows frustration (whining, body tension) but can be redirected with heavy support.",
+                    "no": "Shows frustration (whining, body tension) but can be redirected with heavy support."
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "en": "Compliant",
+                    "no": "Compliant"
+                  },
+                  "help": {
+                    "en": "Accepts correction with brief displeasure; tries again with a verbal prompt.",
+                    "no": "Accepts correction with brief displeasure; tries again with a verbal prompt."
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "en": "Engaged",
+                    "no": "Engaged"
+                  },
+                  "help": {
+                    "en": "Accepts 'Try again' calmly and self-corrects without additional prompts.",
+                    "no": "Accepts 'Try again' calmly and self-corrects without additional prompts."
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Collaborative",
+                    "no": "Collaborative"
+                  },
+                  "help": {
+                    "en": "Seeks feedback proactively; treats errors as learning opportunities without distress.",
+                    "no": "Seeks feedback proactively; treats errors as learning opportunities without distress."
+                  }
+                }
+              ]
             }
           ]
         }
