@@ -71,7 +71,7 @@ def check_framework(path, fw):
     where = path.relative_to(SITE)
     if not isinstance(fw, dict) or not isinstance(fw.get("dimensions"), list):
         return
-    want = [("not-yet", 0), ("starting", 1), ("getting-there", 2), ("got-it", 3), ("not-sure", None)]
+    want = [("beginner", 1), ("learner", 2), ("expert", 3), ("not-sure", None)]
     if [(x.get("id"), x.get("value")) for x in fw.get("scale", [])] != want:
         errors.append(f"{where}: scale must be {want} in that order")
     sources = {x.get("id") for x in fw.get("sources", [])}

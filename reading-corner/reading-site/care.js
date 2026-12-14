@@ -85,7 +85,8 @@
       .filter(function (h) { return h.score !== null; });
   }
   function latestSkill(checkins, skill) { var h = skillHistory(checkins, skill); return h.length ? h[h.length - 1].score : null; }
-  var WORDS = [["Not yet", "Ikke ennå"], ["Starting", "På vei"], ["Getting there", "Nesten"], ["Got it", "Kan det"]];
+  // Skill Mapper scale: 1 = Beginner (33%), 2 = Learner (67%), 3 = Expert (100%); index 0 is unused
+  var WORDS = [["Not checked yet", "Ikke kartlagt ennå"], ["Beginner", "Nybegynner"], ["Learner", "Lærer"], ["Expert", "Ekspert"]];
   function step(score) { return score === null ? -1 : score < 0.5 ? 0 : score < 1.5 ? 1 : score < 2.5 ? 2 : 3; }
   function word(score, lang) {
     var s = step(score); if (s < 0) return L("Not checked yet", "Ikke kartlagt ennå");
@@ -93,7 +94,7 @@
   }
 
   /* ---------- plan suggestion: simple rules a parent can follow ----------
-     1. skills rated Starting or Getting there come first (practice pays off most there)
+     1. skills rated Beginner or Learner come first (Expert is never suggested) (practice pays off most there)
      2. areas chosen in the latest check-in come first
      3. at most one skill per area while there are other areas to pick from, three in all
      4. each skill gets up to two app activities and one do-together card            */
@@ -113,7 +114,7 @@
       if (score === null) return;
       var s = step(score);
       var pri = chosen.indexOf(sk.dim.id) >= 0;
-      var band = s === 1 || s === 2 ? 0 : s === 0 ? 1 : 2;           // Starting/Getting there, then Not yet, never Got it
+      var band = s === 1 || s === 2 ? 0 : s === 0 ? 1 : 2;           // Beginner/Learner, never Expert
       if (band === 2) return;
       list.push({ skill: sid, score: score, band: band, pri: pri, dim: sk.dim.id });
     });

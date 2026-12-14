@@ -9,7 +9,7 @@ import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 fw = json.loads((ROOT / "reading-site" / "data" / "framework.json").read_text(encoding="utf-8"))
-LV = ["not-yet", "starting", "getting-there", "got-it"]
+LV = ["beginner", "learner", "expert"]
 scale = {s["id"]: s for s in fw["scale"]}
 src = {s["id"]: s for s in fw["sources"]}
 child = lambda t: t.replace("{child}", "your child")

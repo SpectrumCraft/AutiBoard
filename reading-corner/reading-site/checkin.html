@@ -44,6 +44,8 @@
       if (!can.checkIn) return blocked(can);
       if (new URLSearchParams(location.search).get("view") === "plan") return planView(Care.lastCheckin(D));
       var open = (d.care.checkins || []).filter(function (c) { return !c.completedAt; })[0];
+      // an unfinished check-in whose areas are no longer in the framework (questions were replaced) is dropped
+      if (open && !open.dims.some(function (id) { return D.dims[id]; })) return Care.api("checkins/" + open.id, { method: "DELETE" }).then(chooseView).catch(oops);
       if (open) return resumeView(open);
       chooseView();
     }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
@@ -193,7 +195,7 @@
     });
     function render() {
       view.querySelectorAll(".g-focus, .g-planbar, .g-empty").forEach(function (n) { n.remove(); });
-      if (!pick.length) view.appendChild(el("p", "g-card g-empty", L("Nothing to suggest yet: every answered skill is either Got it or not checked. Check more areas, or add a skill yourself.", "Ingenting å foreslå ennå: alle besvarte ferdigheter er enten «Kan det» eller ikke kartlagt. Kartlegg flere områder.")));
+      if (!pick.length) view.appendChild(el("p", "g-card g-empty", L("Nothing to suggest yet: every answered skill is either Expert or not checked. Check more areas, or add a skill yourself.", "Ingenting å foreslå ennå: alle besvarte ferdigheter er enten «Ekspert» eller ikke kartlagt. Kartlegg flere områder.")));
       pick.forEach(function (f, i) {
         var sk = D.skills[f.skill]; if (!sk) return;
         var c = el("div", "g-card g-focus");
