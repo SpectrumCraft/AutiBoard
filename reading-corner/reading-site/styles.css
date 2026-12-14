@@ -335,10 +335,10 @@ body.mode-child #grown { display: none !important; }
 @media (max-width: 640px) {
   .g-home-cards { grid-template-columns: 1fr; gap: 12px; }
   .g-tile { min-height: 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; padding: 16px; }
-  .g-illo { grid-row: 1 / 3; margin: 0; width: 72px; height: 72px; }
+  .g-illo { grid-column: 1; grid-row: 1 / 3; margin: 0; width: 72px; height: 72px; }
   .g-illo svg { width: 44px; height: 44px; }
-  .g-tile b { align-self: end; }
-  .g-tile .g-muted { align-self: start; }
+  .g-tile b { grid-column: 2; grid-row: 1; align-self: end; }
+  .g-tile .g-muted { grid-column: 2; grid-row: 2; align-self: start; }
 }
 
 .g-head { margin: 0 0 18px; }
