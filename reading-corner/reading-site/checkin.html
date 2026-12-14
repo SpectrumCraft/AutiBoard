@@ -101,7 +101,10 @@
     c.appendChild(el("p", "", L("You have an unfinished check-in: " + done + " of " + QS.length + " questions answered.", "Du har en uferdig kartlegging: " + done + " av " + QS.length + " spørsmål besvart.")));
     var row = el("div", "g-row");
     row.appendChild(btn(L("Continue", "Fortsett"), "", function () { at = Math.min(done, QS.length - 1); var k = QS.findIndex(function (q) { return !(q.id in CI.answers); }); at = k < 0 ? QS.length - 1 : k; question(); }));
-    row.appendChild(btn(L("Start again", "Start på nytt"), "plain", function () { Care.api("checkins/" + CI.id, { method: "DELETE" }).then(chooseView).catch(oops); }));
+    row.appendChild(btn(L("Start again", "Start på nytt"), "plain", function () {
+      if (!confirm(L("Start again? This clears the answers you have saved so far.", "Starte på nytt? Dette sletter svarene du har lagret så langt."))) return;
+      Care.api("checkins/" + CI.id, { method: "DELETE" }).then(chooseView).catch(oops);
+    }));
     c.appendChild(row);
     view.appendChild(c);
   }
@@ -203,10 +206,17 @@
         opts.querySelectorAll(".q-opt").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on)); });
         next.disabled = false;
         var a = {}; a[it.id] = lv;
-        Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).catch(function (e) {
-          if (had) CI.answers[it.id] = old; else delete CI.answers[it.id];
-          oops(e);
-        });
+        // save now; retry a few times so a brief hiccup doesn't lose the answer
+        (function put(tries) {
+          Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).catch(function (e) {
+            if (tries > 0 && (!e.status || e.status >= 500)) { setTimeout(function () { put(tries - 1); }, 800); return; }
+            if (CI.answers[it.id] !== lv) return; // a newer choice replaced this one
+            if (had) CI.answers[it.id] = old; else delete CI.answers[it.id];
+            cur = had ? old : undefined;
+            opts.querySelectorAll(".q-opt").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+            oops(e);
+          });
+        })(3);
       });
       opts.appendChild(b);
     });
