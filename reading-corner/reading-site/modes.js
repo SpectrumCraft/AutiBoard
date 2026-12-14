@@ -615,7 +615,7 @@
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family";
-    $("grown").classList.toggle("g-wide", CUR === "family");
+    $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
