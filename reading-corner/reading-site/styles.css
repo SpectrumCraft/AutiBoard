@@ -506,3 +506,51 @@ svg.spider { width: 100%; display: block; overflow: visible; margin: 8px 0; }
 .kp-breath.in { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .kp-breath { transition: none; } }
 a.kp-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* ============ check-in question screen (checkin.html question()) ============ */
+body.q-mode .grown.page { max-width: 1200px; }
+body.q-mode .g-top { display: none; }
+.q-top { display: grid; grid-template-columns: auto 1fr minmax(160px, 1.4fr) auto; align-items: center; gap: 16px; margin: 0 0 40px; }
+.q-round { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #F2F1EE; color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.q-area { font-weight: 700; color: var(--ink); }
+.q-prog { display: flex; align-items: center; gap: 14px; }
+.q-bar { flex: 1; height: 6px; border-radius: 6px; background: #E6E4DF; overflow: hidden; }
+.q-bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.q-count { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.q-exit { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; }
+.q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.q-panel { aspect-ratio: 4 / 3; border-radius: 22px; background: #F4F3F0; border: 1.5px solid #EAE3DC; margin: 0 0 24px; }
+.q-panel-text { aspect-ratio: auto; min-height: 220px; padding: 22px 24px; }
+.q-panel-text b { display: block; font-size: .95rem; margin-top: 10px; }
+.q-panel-text p { margin: 2px 0 6px; line-height: 1.45; }
+.q-eyebrow { font-size: .85rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 4px !important; }
+.q-qrow { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; }
+.q-text { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; margin: 0; }
+.q-sub { color: var(--ink-soft); margin: 12px 0 8px; line-height: 1.45; }
+.q-opts { display: grid; gap: 12px; margin: 0 0 24px; }
+.q-opt { font: inherit; color: var(--ink); text-align: left; background: #fff; border: 1.5px solid #E5DED8; border-radius: 16px; padding: 16px 18px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; cursor: pointer; min-height: 72px; }
+.q-opt:hover { border-color: var(--ink-soft); }
+.q-opt-t { display: flex; flex-direction: column; gap: 2px; }
+.q-opt-t b { font-size: 1.05rem; }
+.q-opt-t span { color: var(--ink-soft); line-height: 1.35; }
+.q-ic { color: var(--ink-soft); display: grid; place-items: center; }
+.q-radio { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #8A8A8A; flex: none; display: grid; place-items: center; }
+.q-opt.q-unsure { background: #F4F3F0; }
+.q-opt.on { background: var(--accent-bg); border-color: var(--accent); }
+.q-opt.on .q-ic { color: var(--accent); }
+.q-opt.on .q-radio { background: var(--accent); border-color: var(--accent); }
+.q-opt.on .q-radio::after { content: ""; width: 9px; height: 5px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.q-opt:focus-visible, .q-round:focus-visible, .q-exit:focus-visible, .q-prev:focus-visible, .q-next:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.q-nav { display: flex; justify-content: space-between; gap: 12px; }
+.q-prev { background: #F2F1EE; color: var(--ink); border: 1.5px solid #E5DED8; }
+.q-next { gap: 10px; padding: 12px 26px; min-height: 56px; }
+.q-prev[disabled], .q-next[disabled] { opacity: .45; cursor: default; }
+@media (max-width: 860px) {
+  .q-top { grid-template-columns: auto 1fr auto; gap: 10px 12px; margin-bottom: 20px; }
+  .q-prog { grid-column: 1 / -1; grid-row: 2; }
+  .q-grid { grid-template-columns: 1fr; gap: 20px; }
+  .q-panel { aspect-ratio: 16 / 9; margin-bottom: 16px; }
+  .q-panel-text { aspect-ratio: auto; min-height: 0; }
+  .q-exit span { display: none; }
+}
