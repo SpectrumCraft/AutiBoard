@@ -158,6 +158,7 @@
     top.appendChild(exit);
     view.appendChild(top);
 
+    var head = el("div", "q-head");
     var grid = el("div", "q-grid"), left = el("div", "q-left"), right = el("div", "q-right");
     // left: picture panel, question, listen, subtext
     var panel = el("div", "q-panel"); panel.setAttribute("aria-hidden", "true");
@@ -168,15 +169,15 @@
     say.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" ' + SVG + ' aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
     say.addEventListener("click", function () { speak(qtext); });
     qrow.appendChild(say);
-    left.appendChild(qrow);
-    left.appendChild(el("p", "q-sub", item && it.q.about ? tx(it.q.about) : L("Think of typical moments at home over the past few weeks.", "Tenk på vanlige øyeblikk hjemme de siste ukene.")));
+    head.appendChild(qrow);
+    head.appendChild(el("p", "q-sub", item && it.q.about ? tx(it.q.about) : L("Think of typical moments at home over the past few weeks.", "Tenk på vanlige øyeblikk hjemme de siste ukene.")));
     // gentle evidence: last time's answer and practice since then
     var prev = Care.completed(D.care.checkins).filter(function (c) { return it.id in c.answers; }).pop();
     var hints = [];
     if (prev) hints.push(L("Last time: ", "Forrige gang: ") + (prev.answers[it.id] === null ? L("Not sure", "Vet ikke") : item ? (function (v) { var o = it.q.scale.filter(function (x) { return x.value === v; })[0]; return o ? tx(o.label) : String(v); })(prev.answers[it.id]) : Care.word(prev.answers[it.id])));
     var pc = Care.practiceCounts(D, it.skill.id, prev ? prev.completedAt : 0), tot = pc.alone + pc.help;
     if (tot) hints.push(L("Practice: did it alone " + pc.alone + " of " + tot + " times", "Øving: gjorde det selv " + pc.alone + " av " + tot + " ganger"));
-    if (hints.length) left.appendChild(el("p", "g-muted", hints.join(" · ")));
+    if (hints.length) head.appendChild(el("p", "g-muted", hints.join(" · ")));
 
     // right: answers, best first; Not sure last
     var cur = it.id in CI.answers ? CI.answers[it.id] : undefined;
@@ -221,6 +222,7 @@
     right.appendChild(nav);
     right.appendChild(el("p", "g-muted small", L("Answers are saved as you go.", "Svarene lagres underveis.")));
     grid.appendChild(left); grid.appendChild(right);
+    view.appendChild(head);
     view.appendChild(grid);
   }
 
