@@ -501,13 +501,13 @@
   var SKEY = "ab.set";
   var SET = "home"; try { SET = sessionStorage.getItem(SKEY) || "home"; } catch (e) {}
   function setSections() {
-    var out = [["home", "🏠", "#E4EEE8", L("Overview", "Oversikt")],
-      ["pin", "🔒", "#E3ECF7", L("Grown-up PIN", "PIN-kode")],
-      ["people", "👪", "#F3E6F1", L("Account and people", "Konto og personer")]];
-    if (ME && ME.family && can("editChild")) out.push(["checkins", "📅", "#FBEFD9", L("Check-in rhythm", "Kartleggingsrytme")]);
-    out.push(["voice", "🔊", "#E6F1EE", L("Voice", "Stemme")],
-      ["language", "🌐", "#E8E6F5", L("Language", "Språk")],
-      ["ipad", "📱", "#F5E7E1", L("Locking the iPad", "Låse iPaden")]);
+    var out = [["home", "overview", "#E4EEE8", L("Overview", "Oversikt")],
+      ["pin", "pin", "#E3ECF7", L("Grown-up PIN", "PIN-kode")],
+      ["people", "people", "#F3E6F1", L("Account and people", "Konto og personer")]];
+    if (ME && ME.family && can("editChild")) out.push(["checkins", "checkins", "#FBEFD9", L("Check-in rhythm", "Kartleggingsrytme")]);
+    out.push(["voice", "voice", "#E6F1EE", L("Voice", "Stemme")],
+      ["language", "language", "#E8E6F5", L("Language", "Språk")],
+      ["ipad", "ipad", "#F5E7E1", L("Locking the iPad", "Låse iPaden")]);
     return out;
   }
   function openSet(id) { SET = id; try { sessionStorage.setItem(SKEY, id); } catch (e) {} renderFamily(); window.scrollTo(0, 0); }
@@ -520,7 +520,8 @@
     secs.forEach(function (x) {
       var b = el("button", "s-item"); b.type = "button";
       if (x[0] === cur) b.setAttribute("aria-current", "page");
-      var ic = el("span", "s-ic", x[1]); ic.style.background = x[2]; ic.setAttribute("aria-hidden", "true");
+      var ic = el("span", "s-ic"); ic.style.background = x[2]; ic.setAttribute("aria-hidden", "true");
+      var im = el("img"); im.src = "icons/settings/" + x[1] + ".svg"; im.alt = ""; ic.appendChild(im);
       b.appendChild(ic); b.appendChild(el("span", "", x[3]));
       b.addEventListener("click", function () { openSet(x[0]); });
       nav.appendChild(b);
