@@ -530,10 +530,10 @@ body.q-mode .g-top { display: none; }
 .q-panel-text b { display: block; font-size: 16px; color: #1B1C1A; margin-top: 12px; }
 .q-panel-text p { margin: 2px 0 4px; line-height: 22px; }
 .q-eyebrow { font-size: 14px; font-weight: 700; color: #56423D; letter-spacing: .1px; margin: 0 0 4px !important; }
-.q-qrow { display: flex; align-items: flex-start; gap: 32px; }
+.q-qrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
 .q-text { font-family: "Poppins", "Avenir Next", "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.22; letter-spacing: -.5px; color: #1B1C1A; margin: 0; }
 .q-sub { color: #56423D; font-size: 17px; line-height: 26px; margin: 8px 0 0; }
-.q-head { margin: 0 0 24px; }
+.q-head { margin: 0 0 32px; }
 .q-head .g-muted { margin: 8px 0 0; }
 .q-guide { margin: 0; padding-top: 16px; border-top: 1px solid #EDE4E1; display: grid; gap: 4px; }
 .q-guide dt { font-weight: 700; font-size: 15px; line-height: 22px; letter-spacing: .1px; color: #1B1C1A; }
@@ -567,10 +567,8 @@ body.q-mode .g-top { display: none; }
   .q-top { flex-wrap: wrap; gap: 12px 16px; margin: 12px 0 24px; }
   .q-area { flex: 1; }
   .q-prog { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
-  .q-grid { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
-  .q-right { display: contents; }
-  .q-head { order: -1; margin: 0; }
-  .q-opts { margin: 0; }
+  .q-grid { grid-template-columns: 1fr; row-gap: 24px; }
+  .q-head { margin-bottom: 24px; }
   .q-panel:not(.q-panel-text) { aspect-ratio: 16 / 9; }
   .q-exit span { display: none; }
   .q-opt { padding: 14px 16px; min-height: 72px; }
