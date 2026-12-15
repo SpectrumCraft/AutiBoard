@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.10.0-skillmapper",
+  "version": "2.11.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -3341,8 +3341,8 @@
         {
           "id": "foundational-academics.literacy",
           "title": {
-            "en": "Literacy",
-            "no": "Literacy"
+            "en": "Early Literacy & Reading",
+            "no": "Early Literacy & Reading"
           },
           "description": {
             "en": "Communication and reading fundamentals",
@@ -3351,24 +3351,374 @@
           "questions": [
             {
               "id": "foundational-academics.literacy.1",
+              "code": "LIT-1.1",
+              "title": {
+                "en": "Character Discrimination",
+                "no": "Character Discrimination"
+              },
               "text": {
-                "en": "Where is your child with letters and reading?",
-                "no": "Where is your child with letters and reading?"
+                "en": "When your child looks at a page with letters mixed with numbers, shapes, or scribbles, can they point out which ones are letters?",
+                "no": "When your child looks at a page with letters mixed with numbers, shapes, or scribbles, can they point out which ones are letters?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet recognise letters.",
-                  "no": "Doesn't yet recognise letters."
+                  "en": "Treats letters just like any other shape or scribble without telling them apart.",
+                  "no": "Treats letters just like any other shape or scribble without telling them apart."
                 },
                 "learner": {
-                  "en": "Knows some letter names and their sounds; reads a few sight words.",
-                  "no": "Knows some letter names and their sounds; reads a few sight words."
+                  "en": "Picks out a few familiar letters (like the first letter of their name), though sometimes mixes up letters and numbers.",
+                  "no": "Picks out a few familiar letters (like the first letter of their name), though sometimes mixes up letters and numbers."
                 },
                 "expert": {
-                  "en": "Reads simple sentences or short stories and understands them.",
-                  "no": "Reads simple sentences or short stories and understands them."
+                  "en": "Easily tells letters apart from numbers, shapes, and drawings on their own.",
+                  "no": "Easily tells letters apart from numbers, shapes, and drawings on their own."
                 }
+              },
+              "unsure": {
+                "en": "We haven't practiced sorting letters from numbers or shapes yet.",
+                "no": "We haven't practiced sorting letters from numbers or shapes yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.2",
+              "code": "LIT-1.2",
+              "title": {
+                "en": "Case Correspondence",
+                "no": "Case Correspondence"
+              },
+              "text": {
+                "en": "Can your child match big (uppercase) letters with their small (lowercase) partners—like matching A to a or B to b?",
+                "no": "Can your child match big (uppercase) letters with their small (lowercase) partners—like matching A to a or B to b?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't connect big and small letters as being the same letter yet.",
+                  "no": "Doesn't connect big and small letters as being the same letter yet."
+                },
+                "learner": {
+                  "en": "Matches obvious pairs that look alike (like C/c or S/s), though different-looking ones (A/a, G/g) are tricky.",
+                  "no": "Matches obvious pairs that look alike (like C/c or S/s), though different-looking ones (A/a, G/g) are tricky."
+                },
+                "expert": {
+                  "en": "Matches most uppercase and lowercase letters accurately on their own.",
+                  "no": "Matches most uppercase and lowercase letters accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced matching big and small letters yet.",
+                "no": "We haven't practiced matching big and small letters yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.3",
+              "code": "LIT-1.3",
+              "title": {
+                "en": "Alphabetic Identification",
+                "no": "Alphabetic Identification"
+              },
+              "text": {
+                "en": "If you show alphabet letters out of order (not singing the ABC song), how many letters can your child name?",
+                "no": "If you show alphabet letters out of order (not singing the ABC song), how many letters can your child name?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Names fewer than 5 letters, or only recites the ABC song without knowing individual letters.",
+                  "no": "Names fewer than 5 letters, or only recites the ABC song without knowing individual letters."
+                },
+                "learner": {
+                  "en": "Names around 5 to 19 letters—especially letters from their own name or favorite books.",
+                  "no": "Names around 5 to 19 letters—especially letters from their own name or favorite books."
+                },
+                "expert": {
+                  "en": "Names 20 or more letters accurately when shown in random order.",
+                  "no": "Names 20 or more letters accurately when shown in random order."
+                }
+              },
+              "unsure": {
+                "en": "I haven't checked how many letters they know out of order.",
+                "no": "I haven't checked how many letters they know out of order."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.4",
+              "code": "LIT-2.1",
+              "title": {
+                "en": "Primary Phoneme Production",
+                "no": "Primary Phoneme Production"
+              },
+              "text": {
+                "en": "When you point to a letter (like B or M) and ask \"What sound does this make?\", how does your child do?",
+                "no": "When you point to a letter (like B or M) and ask \"What sound does this make?\", how does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't connect written letters with their spoken sounds yet.",
+                  "no": "Doesn't connect written letters with their spoken sounds yet."
+                },
+                "learner": {
+                  "en": "Knows sounds for a handful of favorite letters, though often says the letter's name instead of its sound.",
+                  "no": "Knows sounds for a handful of favorite letters, though often says the letter's name instead of its sound."
+                },
+                "expert": {
+                  "en": "Says the right letter sound (like \"/b/\" or \"/mmm/\") for most consonants and short vowels.",
+                  "no": "Says the right letter sound (like \"/b/\" or \"/mmm/\") for most consonants and short vowels."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced letter sounds yet.",
+                "no": "We haven't practiced letter sounds yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.5",
+              "code": "LIT-2.2",
+              "title": {
+                "en": "Initial Sound Detection",
+                "no": "Initial Sound Detection"
+              },
+              "text": {
+                "en": "If you say a word out loud—like \"Apple\" or \"Ball\"—can your child tell you or point to the letter it starts with?",
+                "no": "If you say a word out loud—like \"Apple\" or \"Ball\"—can your child tell you or point to the letter it starts with?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Picks a random letter or doesn't hear the starting sound of words yet.",
+                  "no": "Picks a random letter or doesn't hear the starting sound of words yet."
+                },
+                "learner": {
+                  "en": "Gets the starting letter if you stretch out the first sound (\"B-b-ball\"), though needs help otherwise.",
+                  "no": "Gets the starting letter if you stretch out the first sound (\"B-b-ball\"), though needs help otherwise."
+                },
+                "expert": {
+                  "en": "Easily hears the starting sound and picks or names the right first letter on their own.",
+                  "no": "Easily hears the starting sound and picks or names the right first letter on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried first-sound games yet.",
+                "no": "We haven't tried first-sound games yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.6",
+              "code": "LIT-2.3",
+              "title": {
+                "en": "Auditory Blending",
+                "no": "Auditory Blending"
+              },
+              "text": {
+                "en": "If you say individual sounds slowly—like \"/c/ ... /a/ ... /t/\"—can your child push the sounds together to guess the word \"Cat\"?",
+                "no": "If you say individual sounds slowly—like \"/c/ ... /a/ ... /t/\"—can your child push the sounds together to guess the word \"Cat\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Repeats the separate sounds back without hearing the full word.",
+                  "no": "Repeats the separate sounds back without hearing the full word."
+                },
+                "learner": {
+                  "en": "Blends 2 sounds together (like \"/m/ ... /e/\" = \"Me\") or gets 3-letter words if you say the sounds quickly.",
+                  "no": "Blends 2 sounds together (like \"/m/ ... /e/\" = \"Me\") or gets 3-letter words if you say the sounds quickly."
+                },
+                "expert": {
+                  "en": "Smoothly blends 3 sounds together to hear the whole word on their own.",
+                  "no": "Smoothly blends 3 sounds together to hear the whole word on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried sound-blending games with them yet.",
+                "no": "I haven't tried sound-blending games with them yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.7",
+              "code": "LIT-3.1",
+              "title": {
+                "en": "CVC Synthesis",
+                "no": "CVC Synthesis"
+              },
+              "text": {
+                "en": "Can your child sound out and read simple 3-letter words like cat, sit, map, or pot?",
+                "no": "Can your child sound out and read simple 3-letter words like cat, sit, map, or pot?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Looks at the word or guesses from a picture without sounding out the letters.",
+                  "no": "Looks at the word or guesses from a picture without sounding out the letters."
+                },
+                "learner": {
+                  "en": "Sounds out each letter slowly, though needs a little help putting the whole word together.",
+                  "no": "Sounds out each letter slowly, though needs a little help putting the whole word together."
+                },
+                "expert": {
+                  "en": "Reads simple 3-letter words smoothly on their own.",
+                  "no": "Reads simple 3-letter words smoothly on their own."
+                }
+              },
+              "unsure": {
+                "en": "They haven't started sounding out 3-letter words yet.",
+                "no": "They haven't started sounding out 3-letter words yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.8",
+              "code": "LIT-3.2",
+              "title": {
+                "en": "High-Frequency Recognition",
+                "no": "High-Frequency Recognition"
+              },
+              "text": {
+                "en": "Does your child recognize common everyday sight words by look alone—like the, was, said, is, or you?",
+                "no": "Does your child recognize common everyday sight words by look alone—like the, was, said, is, or you?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't recognize common sight words by sight yet.",
+                  "no": "Doesn't recognize common sight words by sight yet."
+                },
+                "learner": {
+                  "en": "Recognizes a few very common words (like \"the\" or \"go\") in favorite books.",
+                  "no": "Recognizes a few very common words (like \"the\" or \"go\") in favorite books."
+                },
+                "expert": {
+                  "en": "Recognizes many common sight words right away without needing to sound them out.",
+                  "no": "Recognizes many common sight words right away without needing to sound them out."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced sight words yet.",
+                "no": "We haven't practiced sight words yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.9",
+              "code": "LIT-3.3",
+              "title": {
+                "en": "Functional Environmental Reading",
+                "no": "Functional Environmental Reading"
+              },
+              "text": {
+                "en": "Out in the real world or at home, does your child recognize familiar printed words—like their own name, STOP, EXIT, or favorite store/food logos?",
+                "no": "Out in the real world or at home, does your child recognize familiar printed words—like their own name, STOP, EXIT, or favorite store/food logos?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't notice or read signs, labels, or their written name yet.",
+                  "no": "Doesn't notice or read signs, labels, or their written name yet."
+                },
+                "learner": {
+                  "en": "Recognizes their own name or 1–2 very familiar signs when pointed out.",
+                  "no": "Recognizes their own name or 1–2 very familiar signs when pointed out."
+                },
+                "expert": {
+                  "en": "Reads their own name and several everyday signs or labels on their own.",
+                  "no": "Reads their own name and several everyday signs or labels on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they read the word or just recognize the colors/logo.",
+                "no": "Hard to tell if they read the word or just recognize the colors/logo."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.10",
+              "code": "LIT-4.1",
+              "title": {
+                "en": "Word-to-Object Association",
+                "no": "Word-to-Object Association"
+              },
+              "text": {
+                "en": "If your child reads a simple printed word (like \"Dog\" or \"Cup\") without a picture next to it, can they find the matching toy or picture?",
+                "no": "If your child reads a simple printed word (like \"Dog\" or \"Cup\") without a picture next to it, can they find the matching toy or picture?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Picks a random object or needs someone to read the word out loud first.",
+                  "no": "Picks a random object or needs someone to read the word out loud first."
+                },
+                "learner": {
+                  "en": "Matches a few very familiar printed words if there are only 2 or 3 choices.",
+                  "no": "Matches a few very familiar printed words if there are only 2 or 3 choices."
+                },
+                "expert": {
+                  "en": "Reads the word and picks the exact matching object or picture on their own.",
+                  "no": "Reads the word and picks the exact matching object or picture on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried matching printed words to objects yet.",
+                "no": "We haven't tried matching printed words to objects yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.11",
+              "code": "LIT-4.2",
+              "title": {
+                "en": "Textual Directive Execution",
+                "no": "Textual Directive Execution"
+              },
+              "text": {
+                "en": "If you show your child a simple written instruction—like \"Clap hands\" or \"Jump up\"—can they read it silently and do the action?",
+                "no": "If you show your child a simple written instruction—like \"Clap hands\" or \"Jump up\"—can they read it silently and do the action?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Looks at the card without understanding what action to do unless spoken out loud.",
+                  "no": "Looks at the card without understanding what action to do unless spoken out loud."
+                },
+                "learner": {
+                  "en": "Follows short written cues if they read the words out loud first or get a small hint.",
+                  "no": "Follows short written cues if they read the words out loud first or get a small hint."
+                },
+                "expert": {
+                  "en": "Reads simple written directions and follows them right away without help.",
+                  "no": "Reads simple written directions and follows them right away without help."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried written action cards yet.",
+                "no": "We haven't tried written action cards yet."
+              }
+            },
+            {
+              "id": "foundational-academics.literacy.12",
+              "code": "LIT-4.3",
+              "title": {
+                "en": "Narrative Contextualization",
+                "no": "Narrative Contextualization"
+              },
+              "text": {
+                "en": "After reading a short 3-to-5-word sentence (like \"The cat is red\"), can your child answer a simple question like \"Who is red?\"?",
+                "no": "After reading a short 3-to-5-word sentence (like \"The cat is red\"), can your child answer a simple question like \"Who is red?\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Reads words mechanically without understanding the meaning of the sentence.",
+                  "no": "Reads words mechanically without understanding the meaning of the sentence."
+                },
+                "learner": {
+                  "en": "Answers simple questions about what they just read if they look back at the sentence.",
+                  "no": "Answers simple questions about what they just read if they look back at the sentence."
+                },
+                "expert": {
+                  "en": "Understands short sentences and answers \"Who\" or \"What\" questions accurately on their own.",
+                  "no": "Understands short sentences and answers \"Who\" or \"What\" questions accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "They aren't reading full sentences yet.",
+                "no": "They aren't reading full sentences yet."
               }
             }
           ]
@@ -3376,8 +3726,8 @@
         {
           "id": "foundational-academics.quantitative-reasoning",
           "title": {
-            "en": "Quantitative Reasoning",
-            "no": "Quantitative Reasoning"
+            "en": "Quantitative Reasoning & Math",
+            "no": "Quantitative Reasoning & Math"
           },
           "description": {
             "en": "Understanding numbers, quantity, and basic mathematical operations",
@@ -3386,24 +3736,281 @@
           "questions": [
             {
               "id": "foundational-academics.quantitative-reasoning.1",
+              "code": "NUM-1.1",
+              "title": {
+                "en": "Sequential Counting",
+                "no": "Sequential Counting"
+              },
               "text": {
-                "en": "Where is your child with numbers and counting?",
-                "no": "Where is your child with numbers and counting?"
+                "en": "How well can your child count numbers out loud in order (1, 2, 3...) and tell you what number comes next?",
+                "no": "How well can your child count numbers out loud in order (1, 2, 3...) and tell you what number comes next?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet count or recognise numerals.",
-                  "no": "Doesn't yet count or recognise numerals."
+                  "en": "Says a few random number names without counting in order yet.",
+                  "no": "Says a few random number names without counting in order yet."
                 },
                 "learner": {
-                  "en": "Counts to 10 and matches numerals 1–10 to quantities.",
-                  "no": "Counts to 10 and matches numerals 1–10 to quantities."
+                  "en": "Counts up to 10 or 15, though sometimes skips numbers or needs to start back at 1 to know what's next.",
+                  "no": "Counts up to 10 or 15, though sometimes skips numbers or needs to start back at 1 to know what's next."
                 },
                 "expert": {
-                  "en": "Adds, subtracts small numbers and solves simple word problems.",
-                  "no": "Adds, subtracts small numbers and solves simple word problems."
+                  "en": "Counts smoothly up to 20 or higher (up to 100) and knows what number comes next if you stop.",
+                  "no": "Counts smoothly up to 20 or higher (up to 100) and knows what number comes next if you stop."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell how high they can count consistently.",
+                "no": "Hard to tell how high they can count consistently."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.2",
+              "code": "NUM-1.2",
+              "title": {
+                "en": "One-to-One Correspondence",
+                "no": "One-to-One Correspondence"
+              },
+              "text": {
+                "en": "When counting real objects (like 5 blocks or grapes), does your child touch or point to one item for each number they say?",
+                "no": "When counting real objects (like 5 blocks or grapes), does your child touch or point to one item for each number they say?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Waves their hand over the pile and rattles off numbers without matching them to items.",
+                  "no": "Waves their hand over the pile and rattles off numbers without matching them to items."
+                },
+                "learner": {
+                  "en": "Counts 2 or 3 items accurately, though loses track and double-counts when there are more.",
+                  "no": "Counts 2 or 3 items accurately, though loses track and double-counts when there are more."
+                },
+                "expert": {
+                  "en": "Carefully touches or moves each item once while counting so every item gets one number.",
+                  "no": "Carefully touches or moves each item once while counting so every item gets one number."
+                }
+              },
+              "unsure": {
+                "en": "I haven't watched them count physical items carefully yet.",
+                "no": "I haven't watched them count physical items carefully yet."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.3",
+              "code": "NUM-1.3",
+              "title": {
+                "en": "Cardinality Recognition",
+                "no": "Cardinality Recognition"
+              },
+              "text": {
+                "en": "Right after your child finishes counting a small group of items (1, 2, 3, 4, 5) and you ask \"How many are there?\", what do they do?",
+                "no": "Right after your child finishes counting a small group of items (1, 2, 3, 4, 5) and you ask \"How many are there?\", what do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Says a random number or doesn't understand that counting tells \"how many.\"",
+                  "no": "Says a random number or doesn't understand that counting tells \"how many.\""
+                },
+                "learner": {
+                  "en": "Starts counting the whole pile all over again from 1 instead of just saying the last number.",
+                  "no": "Starts counting the whole pile all over again from 1 instead of just saying the last number."
+                },
+                "expert": {
+                  "en": "Answers \"5\" right away because they know the last number tells the total amount.",
+                  "no": "Answers \"5\" right away because they know the last number tells the total amount."
+                }
+              },
+              "unsure": {
+                "en": "I haven't asked \"How many?\" right after they count yet.",
+                "no": "I haven't asked \"How many?\" right after they count yet."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.4",
+              "code": "NUM-2.1",
+              "title": {
+                "en": "Relative Volume",
+                "no": "Relative Volume"
+              },
+              "text": {
+                "en": "When looking at two cups or piles of snacks, can your child tell which one has more, less, or is empty?",
+                "no": "When looking at two cups or piles of snacks, can your child tell which one has more, less, or is empty?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't compare amounts using words like \"more,\" \"less,\" or \"empty\" yet.",
+                  "no": "Doesn't compare amounts using words like \"more,\" \"less,\" or \"empty\" yet."
+                },
+                "learner": {
+                  "en": "Understands \"more\" (especially for favorite snacks!) and \"empty,\" though \"less\" is confusing.",
+                  "no": "Understands \"more\" (especially for favorite snacks!) and \"empty,\" though \"less\" is confusing."
+                },
+                "expert": {
+                  "en": "Easily points out \"more,\" \"less,\" and \"empty\" across cups, plates, and toy piles.",
+                  "no": "Easily points out \"more,\" \"less,\" and \"empty\" across cups, plates, and toy piles."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they understand \"more\" vs. \"less.\"",
+                "no": "Hard to tell if they understand \"more\" vs. \"less.\""
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.5",
+              "code": "NUM-2.2",
+              "title": {
+                "en": "Dimensional Sorting",
+                "no": "Dimensional Sorting"
+              },
+              "text": {
+                "en": "If you give your child 3 similar items of different sizes (like a big, medium, and small spoon or ball), can they line them up in size order?",
+                "no": "If you give your child 3 similar items of different sizes (like a big, medium, and small spoon or ball), can they line them up in size order?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Lines items up in random order without noticing size differences.",
+                  "no": "Lines items up in random order without noticing size differences."
+                },
+                "learner": {
+                  "en": "Picks out the biggest and smallest, though placing the middle size takes a little help.",
+                  "no": "Picks out the biggest and smallest, though placing the middle size takes a little help."
+                },
+                "expert": {
+                  "en": "Arranges items smoothly from smallest to biggest (or biggest to smallest) on their own.",
+                  "no": "Arranges items smoothly from smallest to biggest (or biggest to smallest) on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried lining up items by size yet.",
+                "no": "We haven't tried lining up items by size yet."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.6",
+              "code": "NUM-2.3",
+              "title": {
+                "en": "Ordinal Positioning",
+                "no": "Ordinal Positioning"
+              },
+              "text": {
+                "en": "When toys or people are lined up in a row, does your child understand first, middle, and last?",
+                "no": "When toys or people are lined up in a row, does your child understand first, middle, and last?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't understand position words like \"first,\" \"middle,\" or \"last\" yet.",
+                  "no": "Doesn't understand position words like \"first,\" \"middle,\" or \"last\" yet."
+                },
+                "learner": {
+                  "en": "Knows who or what is \"first,\" though \"middle\" and \"last\" are still tricky.",
+                  "no": "Knows who or what is \"first,\" though \"middle\" and \"last\" are still tricky."
+                },
+                "expert": {
+                  "en": "Correctly points out or places items in the \"first,\" \"middle,\" and \"last\" spots on their own.",
+                  "no": "Correctly points out or places items in the \"first,\" \"middle,\" and \"last\" spots on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't used words like \"first\" or \"last\" in lines yet.",
+                "no": "We haven't used words like \"first\" or \"last\" in lines yet."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.7",
+              "code": "NUM-3.1",
+              "title": {
+                "en": "Additive Composition",
+                "no": "Additive Composition"
+              },
+              "text": {
+                "en": "If you put 2 blocks together with 2 more blocks and ask \"How many altogether?\", can your child find the total?",
+                "no": "If you put 2 blocks together with 2 more blocks and ask \"How many altogether?\", can your child find the total?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't combine two groups to find a total yet.",
+                  "no": "Doesn't combine two groups to find a total yet."
+                },
+                "learner": {
+                  "en": "Counts all the items together from 1 if you remind them to count the whole group.",
+                  "no": "Counts all the items together from 1 if you remind them to count the whole group."
+                },
+                "expert": {
+                  "en": "Combines small groups of objects and finds the right total on their own.",
+                  "no": "Combines small groups of objects and finds the right total on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried simple adding with toys yet.",
+                "no": "We haven't tried simple adding with toys yet."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.8",
+              "code": "NUM-3.2",
+              "title": {
+                "en": "Reductive Logic",
+                "no": "Reductive Logic"
+              },
+              "text": {
+                "en": "If your child has 4 crackers, eats 1, and you ask \"How many are left?\", can they figure out what remains?",
+                "no": "If your child has 4 crackers, eats 1, and you ask \"How many are left?\", can they figure out what remains?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Still says the starting number or doesn't notice that taking away changes the amount.",
+                  "no": "Still says the starting number or doesn't notice that taking away changes the amount."
+                },
+                "learner": {
+                  "en": "Figures out what is left when prompted to recount the remaining items.",
+                  "no": "Figures out what is left when prompted to recount the remaining items."
+                },
+                "expert": {
+                  "en": "Counts or knows how many items are left after some are taken away.",
+                  "no": "Counts or knows how many items are left after some are taken away."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced taking-away games yet.",
+                "no": "We haven't practiced taking-away games yet."
+              }
+            },
+            {
+              "id": "foundational-academics.quantitative-reasoning.9",
+              "code": "NUM-3.3",
+              "title": {
+                "en": "Functional Measurement",
+                "no": "Functional Measurement"
+              },
+              "text": {
+                "en": "Does your child recognize everyday math tools—like telling basic time on a clock, knowing coins/bills are money, or using a ruler to measure?",
+                "no": "Does your child recognize everyday math tools—like telling basic time on a clock, knowing coins/bills are money, or using a ruler to measure?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Treats clocks, coins, and rulers just like regular toys without knowing what they measure.",
+                  "no": "Treats clocks, coins, and rulers just like regular toys without knowing what they measure."
+                },
+                "learner": {
+                  "en": "Knows coins/money buy things or points to numbers on a clock, though can't read exact amounts yet.",
+                  "no": "Knows coins/money buy things or points to numbers on a clock, though can't read exact amounts yet."
+                },
+                "expert": {
+                  "en": "Reads basic clock times, recognizes different coins/bills, or uses a ruler to measure length.",
+                  "no": "Reads basic clock times, recognizes different coins/bills, or uses a ruler to measure length."
+                }
+              },
+              "unsure": {
+                "en": "We haven't introduced clocks, money, or rulers yet.",
+                "no": "We haven't introduced clocks, money, or rulers yet."
               }
             }
           ]
@@ -3411,8 +4018,8 @@
         {
           "id": "foundational-academics.graphomotor-expression",
           "title": {
-            "en": "Graphomotor Expression",
-            "no": "Graphomotor Expression"
+            "en": "Graphomotor Expression & Writing",
+            "no": "Graphomotor Expression & Writing"
           },
           "description": {
             "en": "The physical mechanics of producing symbols and the intent of written text",
@@ -3421,24 +4028,281 @@
           "questions": [
             {
               "id": "foundational-academics.graphomotor-expression.1",
+              "code": "GRAPHO-1.1",
+              "title": {
+                "en": "Utensil Control",
+                "no": "Utensil Control"
+              },
               "text": {
-                "en": "How does your child hold a pencil and write?",
-                "no": "How does your child hold a pencil and write?"
+                "en": "How does your child hold a pencil, crayon, or marker when drawing or coloring?",
+                "no": "How does your child hold a pencil, crayon, or marker when drawing or coloring?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Scribbles only; uses a fist grip.",
-                  "no": "Scribbles only; uses a fist grip."
+                  "en": "Holds the crayon in a full fist (palmar grasp) or presses too hard/lightly to make clear marks.",
+                  "no": "Holds the crayon in a full fist (palmar grasp) or presses too hard/lightly to make clear marks."
                 },
                 "learner": {
-                  "en": "Traces lines, shapes and some letters with a proper grip.",
-                  "no": "Traces lines, shapes and some letters with a proper grip."
+                  "en": "Uses their fingers part of the time, though their grip looks awkward or they switch hands often.",
+                  "no": "Uses their fingers part of the time, though their grip looks awkward or they switch hands often."
                 },
                 "expert": {
-                  "en": "Writes their name and short words/sentences on their own.",
-                  "no": "Writes their name and short words/sentences on their own."
+                  "en": "Holds it steadily near the tip using their thumb and fingers (a neat tripod/pincer grip).",
+                  "no": "Holds it steadily near the tip using their thumb and fingers (a neat tripod/pincer grip)."
                 }
+              },
+              "unsure": {
+                "en": "They rarely hold pencils or crayons at home.",
+                "no": "They rarely hold pencils or crayons at home."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.2",
+              "code": "GRAPHO-1.2",
+              "title": {
+                "en": "Visual Tracking & Tracing",
+                "no": "Visual Tracking & Tracing"
+              },
+              "text": {
+                "en": "When given a dotted line, curve, or zig-zag to trace on paper, how steadily can your child follow the path?",
+                "no": "When given a dotted line, curve, or zig-zag to trace on paper, how steadily can your child follow the path?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Scribbles across the page without following the printed line.",
+                  "no": "Scribbles across the page without following the printed line."
+                },
+                "learner": {
+                  "en": "Follows straight lines fairly well, though curves and sharp corners go off-track.",
+                  "no": "Follows straight lines fairly well, though curves and sharp corners go off-track."
+                },
+                "expert": {
+                  "en": "Traces straight lines, curves, and zig-zags smoothly while staying right on the path.",
+                  "no": "Traces straight lines, curves, and zig-zags smoothly while staying right on the path."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried tracing worksheets or lines yet.",
+                "no": "We haven't tried tracing worksheets or lines yet."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.3",
+              "code": "GRAPHO-1.3",
+              "title": {
+                "en": "Geometric Shape Formation",
+                "no": "Geometric Shape Formation"
+              },
+              "text": {
+                "en": "If you draw a simple shape—like a circle, cross (+), or square—and ask your child to copy it, how do they do?",
+                "no": "If you draw a simple shape—like a circle, cross (+), or square—and ask your child to copy it, how do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Makes circular scribbles or dots without copying specific shapes yet.",
+                  "no": "Makes circular scribbles or dots without copying specific shapes yet."
+                },
+                "learner": {
+                  "en": "Draws a rough circle or straight lines, though closed corners on squares are tough.",
+                  "no": "Draws a rough circle or straight lines, though closed corners on squares are tough."
+                },
+                "expert": {
+                  "en": "Copies circles, crosses, and squares clearly on their own.",
+                  "no": "Copies circles, crosses, and squares clearly on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't asked them to copy shapes yet.",
+                "no": "I haven't asked them to copy shapes yet."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.4",
+              "code": "GRAPHO-2.1",
+              "title": {
+                "en": "Letter/Number Formation",
+                "no": "Letter/Number Formation"
+              },
+              "text": {
+                "en": "When writing letters or numbers, does your child form them cleanly and recognizably?",
+                "no": "When writing letters or numbers, does your child form them cleanly and recognizably?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Makes letter-like scribbles or needs dotted lines to trace every letter.",
+                  "no": "Makes letter-like scribbles or needs dotted lines to trace every letter."
+                },
+                "learner": {
+                  "en": "Writes several recognizable letters/numbers, though some are backwards or unevenly shaped.",
+                  "no": "Writes several recognizable letters/numbers, though some are backwards or unevenly shaped."
+                },
+                "expert": {
+                  "en": "Writes most letters and numbers clearly and in the right direction on their own.",
+                  "no": "Writes most letters and numbers clearly and in the right direction on their own."
+                }
+              },
+              "unsure": {
+                "en": "They haven't started writing letters or numbers yet.",
+                "no": "They haven't started writing letters or numbers yet."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.5",
+              "code": "GRAPHO-2.2",
+              "title": {
+                "en": "Linear Alignment",
+                "no": "Linear Alignment"
+              },
+              "text": {
+                "en": "When writing on lined paper, does your child keep their letters and numbers sitting neatly on the line?",
+                "no": "When writing on lined paper, does your child keep their letters and numbers sitting neatly on the line?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Writes randomly all over the page without using the lines.",
+                  "no": "Writes randomly all over the page without using the lines."
+                },
+                "learner": {
+                  "en": "Starts on the line, though letters drift upward or float off the line as they go.",
+                  "no": "Starts on the line, though letters drift upward or float off the line as they go."
+                },
+                "expert": {
+                  "en": "Keeps words and numbers neatly on the line within the margins.",
+                  "no": "Keeps words and numbers neatly on the line within the margins."
+                }
+              },
+              "unsure": {
+                "en": "We mostly use blank paper rather than lined paper.",
+                "no": "We mostly use blank paper rather than lined paper."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.6",
+              "code": "GRAPHO-2.3",
+              "title": {
+                "en": "Spacing & Sizing",
+                "no": "Spacing & Sizing"
+              },
+              "text": {
+                "en": "When writing more than one word, does your child keep letters similar in size and leave spaces between words?",
+                "no": "When writing more than one word, does your child keep letters similar in size and leave spaces between words?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Writes giant and tiny letters mixed together with no spacing.",
+                  "no": "Writes giant and tiny letters mixed together with no spacing."
+                },
+                "learner": {
+                  "en": "Keeps letters fairly even, though words often run together without spaces.",
+                  "no": "Keeps letters fairly even, though words often run together without spaces."
+                },
+                "expert": {
+                  "en": "Keeps letter sizes steady and leaves clear finger-spaces between words.",
+                  "no": "Keeps letter sizes steady and leaves clear finger-spaces between words."
+                }
+              },
+              "unsure": {
+                "en": "They only write single letters or single words right now.",
+                "no": "They only write single letters or single words right now."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.7",
+              "code": "GRAPHO-3.1",
+              "title": {
+                "en": "Near-Point Copying",
+                "no": "Near-Point Copying"
+              },
+              "text": {
+                "en": "If you write a word on a card or piece of paper right next to your child, can they copy it onto their own paper?",
+                "no": "If you write a word on a card or piece of paper right next to your child, can they copy it onto their own paper?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't copy written words from a card or model yet.",
+                  "no": "Doesn't copy written words from a card or model yet."
+                },
+                "learner": {
+                  "en": "Copies short 2- or 3-letter words, though sometimes skips or swaps letters in longer words.",
+                  "no": "Copies short 2- or 3-letter words, though sometimes skips or swaps letters in longer words."
+                },
+                "expert": {
+                  "en": "Looks at the model word and copies all the letters accurately on their own.",
+                  "no": "Looks at the model word and copies all the letters accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried copying words from a card yet.",
+                "no": "We haven't tried copying words from a card yet."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.8",
+              "code": "GRAPHO-3.2",
+              "title": {
+                "en": "Self-Identification",
+                "no": "Self-Identification"
+              },
+              "text": {
+                "en": "Can your child write their own first name from memory without looking at an example?",
+                "no": "Can your child write their own first name from memory without looking at an example?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Needs to trace their name or cannot write their name yet.",
+                  "no": "Needs to trace their name or cannot write their name yet."
+                },
+                "learner": {
+                  "en": "Writes the first letter or two from memory, or needs a quick peek at their name card to finish.",
+                  "no": "Writes the first letter or two from memory, or needs a quick peek at their name card to finish."
+                },
+                "expert": {
+                  "en": "Writes their own name clearly and in the right letter order completely from memory.",
+                  "no": "Writes their own name clearly and in the right letter order completely from memory."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced writing their name without an example yet.",
+                "no": "We haven't practiced writing their name without an example yet."
+              }
+            },
+            {
+              "id": "foundational-academics.graphomotor-expression.9",
+              "code": "GRAPHO-3.3",
+              "title": {
+                "en": "Encoding Observations",
+                "no": "Encoding Observations"
+              },
+              "text": {
+                "en": "If your child looks at a picture (like a dog running), can they write a word or short phrase on their own to describe it?",
+                "no": "If your child looks at a picture (like a dog running), can they write a word or short phrase on their own to describe it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't write words on their own to describe pictures yet.",
+                  "no": "Doesn't write words on their own to describe pictures yet."
+                },
+                "learner": {
+                  "en": "Writes a single starting letter or one familiar word if given a small hint.",
+                  "no": "Writes a single starting letter or one familiar word if given a small hint."
+                },
+                "expert": {
+                  "en": "Independently writes a fitting word or short phrase (like \"Dog run\") to describe a picture.",
+                  "no": "Independently writes a fitting word or short phrase (like \"Dog run\") to describe a picture."
+                }
+              },
+              "unsure": {
+                "en": "They aren't writing words independently yet.",
+                "no": "They aren't writing words independently yet."
               }
             }
           ]
@@ -3446,8 +4310,8 @@
         {
           "id": "foundational-academics.orthographic-construction",
           "title": {
-            "en": "Orthographic Construction",
-            "no": "Orthographic Construction"
+            "en": "Orthographic Construction & Spelling",
+            "no": "Orthographic Construction & Spelling"
           },
           "description": {
             "en": "The internal memory and rules for correct letter sequencing/spelling",
@@ -3456,24 +4320,157 @@
           "questions": [
             {
               "id": "foundational-academics.orthographic-construction.1",
+              "code": "ORTHO-1.1",
+              "title": {
+                "en": "Grapheme Selection",
+                "no": "Grapheme Selection"
+              },
               "text": {
-                "en": "Can your child spell simple words on their own?",
-                "no": "Can your child spell simple words on their own?"
+                "en": "When you say a single letter sound out loud—like \"/m/\" or \"/s/\"—can your child pick or write the matching letter?",
+                "no": "When you say a single letter sound out loud—like \"/m/\" or \"/s/\"—can your child pick or write the matching letter?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet spell — copies letters without meaning.",
-                  "no": "Doesn't yet spell — copies letters without meaning."
+                  "en": "Picks or writes a random letter without matching the sound you said.",
+                  "no": "Picks or writes a random letter without matching the sound you said."
                 },
                 "learner": {
-                  "en": "Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.",
-                  "no": "Spells 3-letter (CVC) words like 'cat', 'sun' with prompts."
+                  "en": "Gets a few favorite letter sounds right, though similar sounds (like b/d or e/i) get mixed up.",
+                  "no": "Gets a few favorite letter sounds right, though similar sounds (like b/d or e/i) get mixed up."
                 },
                 "expert": {
-                  "en": "Spells many common words and short sentences independently.",
-                  "no": "Spells many common words and short sentences independently."
+                  "en": "Immediately picks or writes the right letter for most sounds you say.",
+                  "no": "Immediately picks or writes the right letter for most sounds you say."
                 }
+              },
+              "unsure": {
+                "en": "We haven't tried sound-to-letter writing games yet.",
+                "no": "We haven't tried sound-to-letter writing games yet."
+              }
+            },
+            {
+              "id": "foundational-academics.orthographic-construction.2",
+              "code": "ORTHO-1.2",
+              "title": {
+                "en": "CVC Construction",
+                "no": "CVC Construction"
+              },
+              "text": {
+                "en": "If you say a simple 3-letter word out loud—like \"Cat\" or \"Sun\"—can your child spell it using letter tiles or a pencil?",
+                "no": "If you say a simple 3-letter word out loud—like \"Cat\" or \"Sun\"—can your child spell it using letter tiles or a pencil?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't spell 3-letter words from hearing them yet.",
+                  "no": "Doesn't spell 3-letter words from hearing them yet."
+                },
+                "learner": {
+                  "en": "Gets the first and last letters right (like writing \"C-t\" for \"Cat\"), though misses the middle vowel.",
+                  "no": "Gets the first and last letters right (like writing \"C-t\" for \"Cat\"), though misses the middle vowel."
+                },
+                "expert": {
+                  "en": "Accurately spells simple 3-letter words on their own after hearing them.",
+                  "no": "Accurately spells simple 3-letter words on their own after hearing them."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced spelling 3-letter words yet.",
+                "no": "We haven't practiced spelling 3-letter words yet."
+              }
+            },
+            {
+              "id": "foundational-academics.orthographic-construction.3",
+              "code": "ORTHO-1.3",
+              "title": {
+                "en": "Segmenting Logic",
+                "no": "Segmenting Logic"
+              },
+              "text": {
+                "en": "When trying to spell a word, can your child break it down sound by sound out loud first (like saying \"/b/ - /a/ - /t/\" for \"Bat\")?",
+                "no": "When trying to spell a word, can your child break it down sound by sound out loud first (like saying \"/b/ - /a/ - /t/\" for \"Bat\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Repeats the whole word fast without breaking it into separate sounds.",
+                  "no": "Repeats the whole word fast without breaking it into separate sounds."
+                },
+                "learner": {
+                  "en": "Hears the first sound on their own, though needs your help to hear the middle and ending sounds.",
+                  "no": "Hears the first sound on their own, though needs your help to hear the middle and ending sounds."
+                },
+                "expert": {
+                  "en": "Naturally stretches words out into individual sounds before writing or picking letters.",
+                  "no": "Naturally stretches words out into individual sounds before writing or picking letters."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed them sounding out words to spell yet.",
+                "no": "I haven't noticed them sounding out words to spell yet."
+              }
+            },
+            {
+              "id": "foundational-academics.orthographic-construction.4",
+              "code": "ORTHO-2.1",
+              "title": {
+                "en": "Scrambled Word Assembly",
+                "no": "Scrambled Word Assembly"
+              },
+              "text": {
+                "en": "If you show a picture (like a DOG) and hand your child the scrambled letters G - O - D, can they put the letters in the right order?",
+                "no": "If you show a picture (like a DOG) and hand your child the scrambled letters G - O - D, can they put the letters in the right order?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Lines up the letter tiles in random order without spelling the word.",
+                  "no": "Lines up the letter tiles in random order without spelling the word."
+                },
+                "learner": {
+                  "en": "Puts the first letter in place, though needs a hint or sound clue to order the rest.",
+                  "no": "Puts the first letter in place, though needs a hint or sound clue to order the rest."
+                },
+                "expert": {
+                  "en": "Unscrambles 3- or 4-letter words smoothly to match the picture on their own.",
+                  "no": "Unscrambles 3- or 4-letter words smoothly to match the picture on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried scrambled letter games yet.",
+                "no": "We haven't tried scrambled letter games yet."
+              }
+            },
+            {
+              "id": "foundational-academics.orthographic-construction.5",
+              "code": "ORTHO-2.2",
+              "title": {
+                "en": "Cloze Procedure (Missing Letters)",
+                "no": "Cloze Procedure (Missing Letters)"
+              },
+              "text": {
+                "en": "When shown a familiar word with one missing letter—like D _ G next to a picture of a dog—can your child fill in the missing letter?",
+                "no": "When shown a familiar word with one missing letter—like D _ G next to a picture of a dog—can your child fill in the missing letter?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't recognize which letter is missing from the word yet.",
+                  "no": "Doesn't recognize which letter is missing from the word yet."
+                },
+                "learner": {
+                  "en": "Fills in missing first or last letters easily, though missing middle vowels are harder.",
+                  "no": "Fills in missing first or last letters easily, though missing middle vowels are harder."
+                },
+                "expert": {
+                  "en": "Easily spots and fills in the missing letter for familiar words on their own.",
+                  "no": "Easily spots and fills in the missing letter for familiar words on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried fill-in-the-blank word games yet.",
+                "no": "We haven't tried fill-in-the-blank word games yet."
               }
             }
           ]

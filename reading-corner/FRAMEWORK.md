@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.10.0-skillmapper)
+# AutiBoard skills framework (v2.11.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 95 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 126 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -1597,83 +1597,579 @@ Does your child use skills learned at home in other places (school, park, family
 
 Building blocks for reading, writing, and math
 
-### Literacy · `foundational-academics.literacy`
+### Early Literacy & Reading · `foundational-academics.literacy`
 
 Communication and reading fundamentals
 
-**Where is your child with letters and reading?**
+**When your child looks at a page with letters mixed with numbers, shapes, or scribbles, can they point out which ones are letters?**
 
-- *Beginner:* Doesn't yet recognise letters.
-- *Learner:* Knows some letter names and their sounds; reads a few sight words.
-- *Expert:* Reads simple sentences or short stories and understands them.
+- *Beginner:* Treats letters just like any other shape or scribble without telling them apart.
+- *Learner:* Picks out a few familiar letters (like the first letter of their name), though sometimes mixes up letters and numbers.
+- *Expert:* Easily tells letters apart from numbers, shapes, and drawings on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.1</code></summary>
 
-Where is your child with letters and reading?
+When your child looks at a page with letters mixed with numbers, shapes, or scribbles, can they point out which ones are letters?
 
-- *Nybegynner:* Doesn't yet recognise letters.
-- *Lærer:* Knows some letter names and their sounds; reads a few sight words.
-- *Ekspert:* Reads simple sentences or short stories and understands them.
+- *Nybegynner:* Treats letters just like any other shape or scribble without telling them apart.
+- *Lærer:* Picks out a few familiar letters (like the first letter of their name), though sometimes mixes up letters and numbers.
+- *Ekspert:* Easily tells letters apart from numbers, shapes, and drawings on their own.
 
 </details>
 
-### Quantitative Reasoning · `foundational-academics.quantitative-reasoning`
+**Can your child match big (uppercase) letters with their small (lowercase) partners—like matching A to a or B to b?**
+
+- *Beginner:* Doesn't connect big and small letters as being the same letter yet.
+- *Learner:* Matches obvious pairs that look alike (like C/c or S/s), though different-looking ones (A/a, G/g) are tricky.
+- *Expert:* Matches most uppercase and lowercase letters accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.2</code></summary>
+
+Can your child match big (uppercase) letters with their small (lowercase) partners—like matching A to a or B to b?
+
+- *Nybegynner:* Doesn't connect big and small letters as being the same letter yet.
+- *Lærer:* Matches obvious pairs that look alike (like C/c or S/s), though different-looking ones (A/a, G/g) are tricky.
+- *Ekspert:* Matches most uppercase and lowercase letters accurately on their own.
+
+</details>
+
+**If you show alphabet letters out of order (not singing the ABC song), how many letters can your child name?**
+
+- *Beginner:* Names fewer than 5 letters, or only recites the ABC song without knowing individual letters.
+- *Learner:* Names around 5 to 19 letters—especially letters from their own name or favorite books.
+- *Expert:* Names 20 or more letters accurately when shown in random order.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.3</code></summary>
+
+If you show alphabet letters out of order (not singing the ABC song), how many letters can your child name?
+
+- *Nybegynner:* Names fewer than 5 letters, or only recites the ABC song without knowing individual letters.
+- *Lærer:* Names around 5 to 19 letters—especially letters from their own name or favorite books.
+- *Ekspert:* Names 20 or more letters accurately when shown in random order.
+
+</details>
+
+**When you point to a letter (like B or M) and ask "What sound does this make?", how does your child do?**
+
+- *Beginner:* Doesn't connect written letters with their spoken sounds yet.
+- *Learner:* Knows sounds for a handful of favorite letters, though often says the letter's name instead of its sound.
+- *Expert:* Says the right letter sound (like "/b/" or "/mmm/") for most consonants and short vowels.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.4</code></summary>
+
+When you point to a letter (like B or M) and ask "What sound does this make?", how does your child do?
+
+- *Nybegynner:* Doesn't connect written letters with their spoken sounds yet.
+- *Lærer:* Knows sounds for a handful of favorite letters, though often says the letter's name instead of its sound.
+- *Ekspert:* Says the right letter sound (like "/b/" or "/mmm/") for most consonants and short vowels.
+
+</details>
+
+**If you say a word out loud—like "Apple" or "Ball"—can your child tell you or point to the letter it starts with?**
+
+- *Beginner:* Picks a random letter or doesn't hear the starting sound of words yet.
+- *Learner:* Gets the starting letter if you stretch out the first sound ("B-b-ball"), though needs help otherwise.
+- *Expert:* Easily hears the starting sound and picks or names the right first letter on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.5</code></summary>
+
+If you say a word out loud—like "Apple" or "Ball"—can your child tell you or point to the letter it starts with?
+
+- *Nybegynner:* Picks a random letter or doesn't hear the starting sound of words yet.
+- *Lærer:* Gets the starting letter if you stretch out the first sound ("B-b-ball"), though needs help otherwise.
+- *Ekspert:* Easily hears the starting sound and picks or names the right first letter on their own.
+
+</details>
+
+**If you say individual sounds slowly—like "/c/ ... /a/ ... /t/"—can your child push the sounds together to guess the word "Cat"?**
+
+- *Beginner:* Repeats the separate sounds back without hearing the full word.
+- *Learner:* Blends 2 sounds together (like "/m/ ... /e/" = "Me") or gets 3-letter words if you say the sounds quickly.
+- *Expert:* Smoothly blends 3 sounds together to hear the whole word on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.6</code></summary>
+
+If you say individual sounds slowly—like "/c/ ... /a/ ... /t/"—can your child push the sounds together to guess the word "Cat"?
+
+- *Nybegynner:* Repeats the separate sounds back without hearing the full word.
+- *Lærer:* Blends 2 sounds together (like "/m/ ... /e/" = "Me") or gets 3-letter words if you say the sounds quickly.
+- *Ekspert:* Smoothly blends 3 sounds together to hear the whole word on their own.
+
+</details>
+
+**Can your child sound out and read simple 3-letter words like cat, sit, map, or pot?**
+
+- *Beginner:* Looks at the word or guesses from a picture without sounding out the letters.
+- *Learner:* Sounds out each letter slowly, though needs a little help putting the whole word together.
+- *Expert:* Reads simple 3-letter words smoothly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.7</code></summary>
+
+Can your child sound out and read simple 3-letter words like cat, sit, map, or pot?
+
+- *Nybegynner:* Looks at the word or guesses from a picture without sounding out the letters.
+- *Lærer:* Sounds out each letter slowly, though needs a little help putting the whole word together.
+- *Ekspert:* Reads simple 3-letter words smoothly on their own.
+
+</details>
+
+**Does your child recognize common everyday sight words by look alone—like the, was, said, is, or you?**
+
+- *Beginner:* Doesn't recognize common sight words by sight yet.
+- *Learner:* Recognizes a few very common words (like "the" or "go") in favorite books.
+- *Expert:* Recognizes many common sight words right away without needing to sound them out.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.8</code></summary>
+
+Does your child recognize common everyday sight words by look alone—like the, was, said, is, or you?
+
+- *Nybegynner:* Doesn't recognize common sight words by sight yet.
+- *Lærer:* Recognizes a few very common words (like "the" or "go") in favorite books.
+- *Ekspert:* Recognizes many common sight words right away without needing to sound them out.
+
+</details>
+
+**Out in the real world or at home, does your child recognize familiar printed words—like their own name, STOP, EXIT, or favorite store/food logos?**
+
+- *Beginner:* Doesn't notice or read signs, labels, or their written name yet.
+- *Learner:* Recognizes their own name or 1–2 very familiar signs when pointed out.
+- *Expert:* Reads their own name and several everyday signs or labels on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.9</code></summary>
+
+Out in the real world or at home, does your child recognize familiar printed words—like their own name, STOP, EXIT, or favorite store/food logos?
+
+- *Nybegynner:* Doesn't notice or read signs, labels, or their written name yet.
+- *Lærer:* Recognizes their own name or 1–2 very familiar signs when pointed out.
+- *Ekspert:* Reads their own name and several everyday signs or labels on their own.
+
+</details>
+
+**If your child reads a simple printed word (like "Dog" or "Cup") without a picture next to it, can they find the matching toy or picture?**
+
+- *Beginner:* Picks a random object or needs someone to read the word out loud first.
+- *Learner:* Matches a few very familiar printed words if there are only 2 or 3 choices.
+- *Expert:* Reads the word and picks the exact matching object or picture on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.10</code></summary>
+
+If your child reads a simple printed word (like "Dog" or "Cup") without a picture next to it, can they find the matching toy or picture?
+
+- *Nybegynner:* Picks a random object or needs someone to read the word out loud first.
+- *Lærer:* Matches a few very familiar printed words if there are only 2 or 3 choices.
+- *Ekspert:* Reads the word and picks the exact matching object or picture on their own.
+
+</details>
+
+**If you show your child a simple written instruction—like "Clap hands" or "Jump up"—can they read it silently and do the action?**
+
+- *Beginner:* Looks at the card without understanding what action to do unless spoken out loud.
+- *Learner:* Follows short written cues if they read the words out loud first or get a small hint.
+- *Expert:* Reads simple written directions and follows them right away without help.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.11</code></summary>
+
+If you show your child a simple written instruction—like "Clap hands" or "Jump up"—can they read it silently and do the action?
+
+- *Nybegynner:* Looks at the card without understanding what action to do unless spoken out loud.
+- *Lærer:* Follows short written cues if they read the words out loud first or get a small hint.
+- *Ekspert:* Reads simple written directions and follows them right away without help.
+
+</details>
+
+**After reading a short 3-to-5-word sentence (like "The cat is red"), can your child answer a simple question like "Who is red?"?**
+
+- *Beginner:* Reads words mechanically without understanding the meaning of the sentence.
+- *Learner:* Answers simple questions about what they just read if they look back at the sentence.
+- *Expert:* Understands short sentences and answers "Who" or "What" questions accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.12</code></summary>
+
+After reading a short 3-to-5-word sentence (like "The cat is red"), can your child answer a simple question like "Who is red?"?
+
+- *Nybegynner:* Reads words mechanically without understanding the meaning of the sentence.
+- *Lærer:* Answers simple questions about what they just read if they look back at the sentence.
+- *Ekspert:* Understands short sentences and answers "Who" or "What" questions accurately on their own.
+
+</details>
+
+### Quantitative Reasoning & Math · `foundational-academics.quantitative-reasoning`
 
 Understanding numbers, quantity, and basic mathematical operations
 
-**Where is your child with numbers and counting?**
+**How well can your child count numbers out loud in order (1, 2, 3...) and tell you what number comes next?**
 
-- *Beginner:* Doesn't yet count or recognise numerals.
-- *Learner:* Counts to 10 and matches numerals 1–10 to quantities.
-- *Expert:* Adds, subtracts small numbers and solves simple word problems.
+- *Beginner:* Says a few random number names without counting in order yet.
+- *Learner:* Counts up to 10 or 15, though sometimes skips numbers or needs to start back at 1 to know what's next.
+- *Expert:* Counts smoothly up to 20 or higher (up to 100) and knows what number comes next if you stop.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.1</code></summary>
 
-Where is your child with numbers and counting?
+How well can your child count numbers out loud in order (1, 2, 3...) and tell you what number comes next?
 
-- *Nybegynner:* Doesn't yet count or recognise numerals.
-- *Lærer:* Counts to 10 and matches numerals 1–10 to quantities.
-- *Ekspert:* Adds, subtracts small numbers and solves simple word problems.
+- *Nybegynner:* Says a few random number names without counting in order yet.
+- *Lærer:* Counts up to 10 or 15, though sometimes skips numbers or needs to start back at 1 to know what's next.
+- *Ekspert:* Counts smoothly up to 20 or higher (up to 100) and knows what number comes next if you stop.
 
 </details>
 
-### Graphomotor Expression · `foundational-academics.graphomotor-expression`
+**When counting real objects (like 5 blocks or grapes), does your child touch or point to one item for each number they say?**
+
+- *Beginner:* Waves their hand over the pile and rattles off numbers without matching them to items.
+- *Learner:* Counts 2 or 3 items accurately, though loses track and double-counts when there are more.
+- *Expert:* Carefully touches or moves each item once while counting so every item gets one number.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.2</code></summary>
+
+When counting real objects (like 5 blocks or grapes), does your child touch or point to one item for each number they say?
+
+- *Nybegynner:* Waves their hand over the pile and rattles off numbers without matching them to items.
+- *Lærer:* Counts 2 or 3 items accurately, though loses track and double-counts when there are more.
+- *Ekspert:* Carefully touches or moves each item once while counting so every item gets one number.
+
+</details>
+
+**Right after your child finishes counting a small group of items (1, 2, 3, 4, 5) and you ask "How many are there?", what do they do?**
+
+- *Beginner:* Says a random number or doesn't understand that counting tells "how many."
+- *Learner:* Starts counting the whole pile all over again from 1 instead of just saying the last number.
+- *Expert:* Answers "5" right away because they know the last number tells the total amount.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.3</code></summary>
+
+Right after your child finishes counting a small group of items (1, 2, 3, 4, 5) and you ask "How many are there?", what do they do?
+
+- *Nybegynner:* Says a random number or doesn't understand that counting tells "how many."
+- *Lærer:* Starts counting the whole pile all over again from 1 instead of just saying the last number.
+- *Ekspert:* Answers "5" right away because they know the last number tells the total amount.
+
+</details>
+
+**When looking at two cups or piles of snacks, can your child tell which one has more, less, or is empty?**
+
+- *Beginner:* Doesn't compare amounts using words like "more," "less," or "empty" yet.
+- *Learner:* Understands "more" (especially for favorite snacks!) and "empty," though "less" is confusing.
+- *Expert:* Easily points out "more," "less," and "empty" across cups, plates, and toy piles.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.4</code></summary>
+
+When looking at two cups or piles of snacks, can your child tell which one has more, less, or is empty?
+
+- *Nybegynner:* Doesn't compare amounts using words like "more," "less," or "empty" yet.
+- *Lærer:* Understands "more" (especially for favorite snacks!) and "empty," though "less" is confusing.
+- *Ekspert:* Easily points out "more," "less," and "empty" across cups, plates, and toy piles.
+
+</details>
+
+**If you give your child 3 similar items of different sizes (like a big, medium, and small spoon or ball), can they line them up in size order?**
+
+- *Beginner:* Lines items up in random order without noticing size differences.
+- *Learner:* Picks out the biggest and smallest, though placing the middle size takes a little help.
+- *Expert:* Arranges items smoothly from smallest to biggest (or biggest to smallest) on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.5</code></summary>
+
+If you give your child 3 similar items of different sizes (like a big, medium, and small spoon or ball), can they line them up in size order?
+
+- *Nybegynner:* Lines items up in random order without noticing size differences.
+- *Lærer:* Picks out the biggest and smallest, though placing the middle size takes a little help.
+- *Ekspert:* Arranges items smoothly from smallest to biggest (or biggest to smallest) on their own.
+
+</details>
+
+**When toys or people are lined up in a row, does your child understand first, middle, and last?**
+
+- *Beginner:* Doesn't understand position words like "first," "middle," or "last" yet.
+- *Learner:* Knows who or what is "first," though "middle" and "last" are still tricky.
+- *Expert:* Correctly points out or places items in the "first," "middle," and "last" spots on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.6</code></summary>
+
+When toys or people are lined up in a row, does your child understand first, middle, and last?
+
+- *Nybegynner:* Doesn't understand position words like "first," "middle," or "last" yet.
+- *Lærer:* Knows who or what is "first," though "middle" and "last" are still tricky.
+- *Ekspert:* Correctly points out or places items in the "first," "middle," and "last" spots on their own.
+
+</details>
+
+**If you put 2 blocks together with 2 more blocks and ask "How many altogether?", can your child find the total?**
+
+- *Beginner:* Doesn't combine two groups to find a total yet.
+- *Learner:* Counts all the items together from 1 if you remind them to count the whole group.
+- *Expert:* Combines small groups of objects and finds the right total on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.7</code></summary>
+
+If you put 2 blocks together with 2 more blocks and ask "How many altogether?", can your child find the total?
+
+- *Nybegynner:* Doesn't combine two groups to find a total yet.
+- *Lærer:* Counts all the items together from 1 if you remind them to count the whole group.
+- *Ekspert:* Combines small groups of objects and finds the right total on their own.
+
+</details>
+
+**If your child has 4 crackers, eats 1, and you ask "How many are left?", can they figure out what remains?**
+
+- *Beginner:* Still says the starting number or doesn't notice that taking away changes the amount.
+- *Learner:* Figures out what is left when prompted to recount the remaining items.
+- *Expert:* Counts or knows how many items are left after some are taken away.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.8</code></summary>
+
+If your child has 4 crackers, eats 1, and you ask "How many are left?", can they figure out what remains?
+
+- *Nybegynner:* Still says the starting number or doesn't notice that taking away changes the amount.
+- *Lærer:* Figures out what is left when prompted to recount the remaining items.
+- *Ekspert:* Counts or knows how many items are left after some are taken away.
+
+</details>
+
+**Does your child recognize everyday math tools—like telling basic time on a clock, knowing coins/bills are money, or using a ruler to measure?**
+
+- *Beginner:* Treats clocks, coins, and rulers just like regular toys without knowing what they measure.
+- *Learner:* Knows coins/money buy things or points to numbers on a clock, though can't read exact amounts yet.
+- *Expert:* Reads basic clock times, recognizes different coins/bills, or uses a ruler to measure length.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.9</code></summary>
+
+Does your child recognize everyday math tools—like telling basic time on a clock, knowing coins/bills are money, or using a ruler to measure?
+
+- *Nybegynner:* Treats clocks, coins, and rulers just like regular toys without knowing what they measure.
+- *Lærer:* Knows coins/money buy things or points to numbers on a clock, though can't read exact amounts yet.
+- *Ekspert:* Reads basic clock times, recognizes different coins/bills, or uses a ruler to measure length.
+
+</details>
+
+### Graphomotor Expression & Writing · `foundational-academics.graphomotor-expression`
 
 The physical mechanics of producing symbols and the intent of written text
 
-**How does your child hold a pencil and write?**
+**How does your child hold a pencil, crayon, or marker when drawing or coloring?**
 
-- *Beginner:* Scribbles only; uses a fist grip.
-- *Learner:* Traces lines, shapes and some letters with a proper grip.
-- *Expert:* Writes their name and short words/sentences on their own.
+- *Beginner:* Holds the crayon in a full fist (palmar grasp) or presses too hard/lightly to make clear marks.
+- *Learner:* Uses their fingers part of the time, though their grip looks awkward or they switch hands often.
+- *Expert:* Holds it steadily near the tip using their thumb and fingers (a neat tripod/pincer grip).
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.1</code></summary>
 
-How does your child hold a pencil and write?
+How does your child hold a pencil, crayon, or marker when drawing or coloring?
 
-- *Nybegynner:* Scribbles only; uses a fist grip.
-- *Lærer:* Traces lines, shapes and some letters with a proper grip.
-- *Ekspert:* Writes their name and short words/sentences on their own.
+- *Nybegynner:* Holds the crayon in a full fist (palmar grasp) or presses too hard/lightly to make clear marks.
+- *Lærer:* Uses their fingers part of the time, though their grip looks awkward or they switch hands often.
+- *Ekspert:* Holds it steadily near the tip using their thumb and fingers (a neat tripod/pincer grip).
 
 </details>
 
-### Orthographic Construction · `foundational-academics.orthographic-construction`
+**When given a dotted line, curve, or zig-zag to trace on paper, how steadily can your child follow the path?**
+
+- *Beginner:* Scribbles across the page without following the printed line.
+- *Learner:* Follows straight lines fairly well, though curves and sharp corners go off-track.
+- *Expert:* Traces straight lines, curves, and zig-zags smoothly while staying right on the path.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.2</code></summary>
+
+When given a dotted line, curve, or zig-zag to trace on paper, how steadily can your child follow the path?
+
+- *Nybegynner:* Scribbles across the page without following the printed line.
+- *Lærer:* Follows straight lines fairly well, though curves and sharp corners go off-track.
+- *Ekspert:* Traces straight lines, curves, and zig-zags smoothly while staying right on the path.
+
+</details>
+
+**If you draw a simple shape—like a circle, cross (+), or square—and ask your child to copy it, how do they do?**
+
+- *Beginner:* Makes circular scribbles or dots without copying specific shapes yet.
+- *Learner:* Draws a rough circle or straight lines, though closed corners on squares are tough.
+- *Expert:* Copies circles, crosses, and squares clearly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.3</code></summary>
+
+If you draw a simple shape—like a circle, cross (+), or square—and ask your child to copy it, how do they do?
+
+- *Nybegynner:* Makes circular scribbles or dots without copying specific shapes yet.
+- *Lærer:* Draws a rough circle or straight lines, though closed corners on squares are tough.
+- *Ekspert:* Copies circles, crosses, and squares clearly on their own.
+
+</details>
+
+**When writing letters or numbers, does your child form them cleanly and recognizably?**
+
+- *Beginner:* Makes letter-like scribbles or needs dotted lines to trace every letter.
+- *Learner:* Writes several recognizable letters/numbers, though some are backwards or unevenly shaped.
+- *Expert:* Writes most letters and numbers clearly and in the right direction on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.4</code></summary>
+
+When writing letters or numbers, does your child form them cleanly and recognizably?
+
+- *Nybegynner:* Makes letter-like scribbles or needs dotted lines to trace every letter.
+- *Lærer:* Writes several recognizable letters/numbers, though some are backwards or unevenly shaped.
+- *Ekspert:* Writes most letters and numbers clearly and in the right direction on their own.
+
+</details>
+
+**When writing on lined paper, does your child keep their letters and numbers sitting neatly on the line?**
+
+- *Beginner:* Writes randomly all over the page without using the lines.
+- *Learner:* Starts on the line, though letters drift upward or float off the line as they go.
+- *Expert:* Keeps words and numbers neatly on the line within the margins.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.5</code></summary>
+
+When writing on lined paper, does your child keep their letters and numbers sitting neatly on the line?
+
+- *Nybegynner:* Writes randomly all over the page without using the lines.
+- *Lærer:* Starts on the line, though letters drift upward or float off the line as they go.
+- *Ekspert:* Keeps words and numbers neatly on the line within the margins.
+
+</details>
+
+**When writing more than one word, does your child keep letters similar in size and leave spaces between words?**
+
+- *Beginner:* Writes giant and tiny letters mixed together with no spacing.
+- *Learner:* Keeps letters fairly even, though words often run together without spaces.
+- *Expert:* Keeps letter sizes steady and leaves clear finger-spaces between words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.6</code></summary>
+
+When writing more than one word, does your child keep letters similar in size and leave spaces between words?
+
+- *Nybegynner:* Writes giant and tiny letters mixed together with no spacing.
+- *Lærer:* Keeps letters fairly even, though words often run together without spaces.
+- *Ekspert:* Keeps letter sizes steady and leaves clear finger-spaces between words.
+
+</details>
+
+**If you write a word on a card or piece of paper right next to your child, can they copy it onto their own paper?**
+
+- *Beginner:* Doesn't copy written words from a card or model yet.
+- *Learner:* Copies short 2- or 3-letter words, though sometimes skips or swaps letters in longer words.
+- *Expert:* Looks at the model word and copies all the letters accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.7</code></summary>
+
+If you write a word on a card or piece of paper right next to your child, can they copy it onto their own paper?
+
+- *Nybegynner:* Doesn't copy written words from a card or model yet.
+- *Lærer:* Copies short 2- or 3-letter words, though sometimes skips or swaps letters in longer words.
+- *Ekspert:* Looks at the model word and copies all the letters accurately on their own.
+
+</details>
+
+**Can your child write their own first name from memory without looking at an example?**
+
+- *Beginner:* Needs to trace their name or cannot write their name yet.
+- *Learner:* Writes the first letter or two from memory, or needs a quick peek at their name card to finish.
+- *Expert:* Writes their own name clearly and in the right letter order completely from memory.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.8</code></summary>
+
+Can your child write their own first name from memory without looking at an example?
+
+- *Nybegynner:* Needs to trace their name or cannot write their name yet.
+- *Lærer:* Writes the first letter or two from memory, or needs a quick peek at their name card to finish.
+- *Ekspert:* Writes their own name clearly and in the right letter order completely from memory.
+
+</details>
+
+**If your child looks at a picture (like a dog running), can they write a word or short phrase on their own to describe it?**
+
+- *Beginner:* Doesn't write words on their own to describe pictures yet.
+- *Learner:* Writes a single starting letter or one familiar word if given a small hint.
+- *Expert:* Independently writes a fitting word or short phrase (like "Dog run") to describe a picture.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.9</code></summary>
+
+If your child looks at a picture (like a dog running), can they write a word or short phrase on their own to describe it?
+
+- *Nybegynner:* Doesn't write words on their own to describe pictures yet.
+- *Lærer:* Writes a single starting letter or one familiar word if given a small hint.
+- *Ekspert:* Independently writes a fitting word or short phrase (like "Dog run") to describe a picture.
+
+</details>
+
+### Orthographic Construction & Spelling · `foundational-academics.orthographic-construction`
 
 The internal memory and rules for correct letter sequencing/spelling
 
-**Can your child spell simple words on their own?**
+**When you say a single letter sound out loud—like "/m/" or "/s/"—can your child pick or write the matching letter?**
 
-- *Beginner:* Doesn't yet spell — copies letters without meaning.
-- *Learner:* Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.
-- *Expert:* Spells many common words and short sentences independently.
+- *Beginner:* Picks or writes a random letter without matching the sound you said.
+- *Learner:* Gets a few favorite letter sounds right, though similar sounds (like b/d or e/i) get mixed up.
+- *Expert:* Immediately picks or writes the right letter for most sounds you say.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.1</code></summary>
 
-Can your child spell simple words on their own?
+When you say a single letter sound out loud—like "/m/" or "/s/"—can your child pick or write the matching letter?
 
-- *Nybegynner:* Doesn't yet spell — copies letters without meaning.
-- *Lærer:* Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.
-- *Ekspert:* Spells many common words and short sentences independently.
+- *Nybegynner:* Picks or writes a random letter without matching the sound you said.
+- *Lærer:* Gets a few favorite letter sounds right, though similar sounds (like b/d or e/i) get mixed up.
+- *Ekspert:* Immediately picks or writes the right letter for most sounds you say.
+
+</details>
+
+**If you say a simple 3-letter word out loud—like "Cat" or "Sun"—can your child spell it using letter tiles or a pencil?**
+
+- *Beginner:* Doesn't spell 3-letter words from hearing them yet.
+- *Learner:* Gets the first and last letters right (like writing "C-t" for "Cat"), though misses the middle vowel.
+- *Expert:* Accurately spells simple 3-letter words on their own after hearing them.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.2</code></summary>
+
+If you say a simple 3-letter word out loud—like "Cat" or "Sun"—can your child spell it using letter tiles or a pencil?
+
+- *Nybegynner:* Doesn't spell 3-letter words from hearing them yet.
+- *Lærer:* Gets the first and last letters right (like writing "C-t" for "Cat"), though misses the middle vowel.
+- *Ekspert:* Accurately spells simple 3-letter words on their own after hearing them.
+
+</details>
+
+**When trying to spell a word, can your child break it down sound by sound out loud first (like saying "/b/ - /a/ - /t/" for "Bat")?**
+
+- *Beginner:* Repeats the whole word fast without breaking it into separate sounds.
+- *Learner:* Hears the first sound on their own, though needs your help to hear the middle and ending sounds.
+- *Expert:* Naturally stretches words out into individual sounds before writing or picking letters.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.3</code></summary>
+
+When trying to spell a word, can your child break it down sound by sound out loud first (like saying "/b/ - /a/ - /t/" for "Bat")?
+
+- *Nybegynner:* Repeats the whole word fast without breaking it into separate sounds.
+- *Lærer:* Hears the first sound on their own, though needs your help to hear the middle and ending sounds.
+- *Ekspert:* Naturally stretches words out into individual sounds before writing or picking letters.
+
+</details>
+
+**If you show a picture (like a DOG) and hand your child the scrambled letters G - O - D, can they put the letters in the right order?**
+
+- *Beginner:* Lines up the letter tiles in random order without spelling the word.
+- *Learner:* Puts the first letter in place, though needs a hint or sound clue to order the rest.
+- *Expert:* Unscrambles 3- or 4-letter words smoothly to match the picture on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.4</code></summary>
+
+If you show a picture (like a DOG) and hand your child the scrambled letters G - O - D, can they put the letters in the right order?
+
+- *Nybegynner:* Lines up the letter tiles in random order without spelling the word.
+- *Lærer:* Puts the first letter in place, though needs a hint or sound clue to order the rest.
+- *Ekspert:* Unscrambles 3- or 4-letter words smoothly to match the picture on their own.
+
+</details>
+
+**When shown a familiar word with one missing letter—like D _ G next to a picture of a dog—can your child fill in the missing letter?**
+
+- *Beginner:* Doesn't recognize which letter is missing from the word yet.
+- *Learner:* Fills in missing first or last letters easily, though missing middle vowels are harder.
+- *Expert:* Easily spots and fills in the missing letter for familiar words on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.5</code></summary>
+
+When shown a familiar word with one missing letter—like D _ G next to a picture of a dog—can your child fill in the missing letter?
+
+- *Nybegynner:* Doesn't recognize which letter is missing from the word yet.
+- *Lærer:* Fills in missing first or last letters easily, though missing middle vowels are harder.
+- *Ekspert:* Easily spots and fills in the missing letter for familiar words on their own.
 
 </details>
 
