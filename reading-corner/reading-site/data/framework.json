@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.9.0-skillmapper",
+  "version": "2.10.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -2679,24 +2679,126 @@
           "questions": [
             {
               "id": "social-intelligence.verbal-reciprocity.1",
+              "code": "ISI-1.1",
+              "title": {
+                "en": "Automatic Sentence Completion",
+                "no": "Automatic Sentence Completion"
+              },
               "text": {
-                "en": "Can your child take turns in a back-and-forth chat with you?",
-                "no": "Can your child take turns in a back-and-forth chat with you?"
+                "en": "When you start a familiar song or fun phrase and pause—like \"Ready, set...\" or \"Twinkle, twinkle, little...\"—does your child fill in the missing word?",
+                "no": "When you start a familiar song or fun phrase and pause—like \"Ready, set...\" or \"Twinkle, twinkle, little...\"—does your child fill in the missing word?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet take turns — talks at others or stays silent.",
-                  "no": "Doesn't yet take turns — talks at others or stays silent."
+                  "en": "Listens quietly or keeps singing on their own without filling in your pause.",
+                  "no": "Listens quietly or keeps singing on their own without filling in your pause."
                 },
                 "learner": {
-                  "en": "Answers a question, but conversation stops there.",
-                  "no": "Answers a question, but conversation stops there."
+                  "en": "Fills in the last word of one or two favorite songs when you pause and look excited.",
+                  "no": "Fills in the last word of one or two favorite songs when you pause and look excited."
                 },
                 "expert": {
-                  "en": "Has 3+ turn conversations and asks questions back.",
-                  "no": "Has 3+ turn conversations and asks questions back."
+                  "en": "Happily fills in missing words in familiar songs, rhymes, and daily phrases on their own.",
+                  "no": "Happily fills in missing words in familiar songs, rhymes, and daily phrases on their own."
                 }
+              },
+              "unsure": {
+                "en": "I haven't tried pausing mid-song or phrase with them yet.",
+                "no": "I haven't tried pausing mid-song or phrase with them yet."
+              }
+            },
+            {
+              "id": "social-intelligence.verbal-reciprocity.2",
+              "code": "ISI-1.2",
+              "title": {
+                "en": "Categorical/Functional Association",
+                "no": "Categorical/Functional Association"
+              },
+              "text": {
+                "en": "When you give a simple word clue without showing a picture—like \"A cow says...\" or \"You sleep in a...\"—can your child finish it?",
+                "no": "When you give a simple word clue without showing a picture—like \"A cow says...\" or \"You sleep in a...\"—can your child finish it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't answer word clues unless they can see the object or picture right in front of them.",
+                  "no": "Doesn't answer word clues unless they can see the object or picture right in front of them."
+                },
+                "learner": {
+                  "en": "Answers a few very familiar clues (like animal sounds), though new clues need hints.",
+                  "no": "Answers a few very familiar clues (like animal sounds), though new clues need hints."
+                },
+                "expert": {
+                  "en": "Easily answers simple fill-in clues about animal sounds, daily routines, and objects.",
+                  "no": "Easily answers simple fill-in clues about animal sounds, daily routines, and objects."
+                }
+              },
+              "unsure": {
+                "en": "We haven't played word-clue games like this yet.",
+                "no": "We haven't played word-clue games like this yet."
+              }
+            },
+            {
+              "id": "social-intelligence.verbal-reciprocity.3",
+              "code": "ISI-1.3",
+              "title": {
+                "en": "Personal Information Response",
+                "no": "Personal Information Response"
+              },
+              "text": {
+                "en": "When someone asks simple questions about your child—like \"What is your name?\" or \"How old are you?\"—how do they respond?",
+                "no": "When someone asks simple questions about your child—like \"What is your name?\" or \"How old are you?\"—how do they respond?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Stays quiet, repeats your question back, or walks away without answering.",
+                  "no": "Stays quiet, repeats your question back, or walks away without answering."
+                },
+                "learner": {
+                  "en": "Answers one familiar question (like their name) if you give a small prompt or starter sound.",
+                  "no": "Answers one familiar question (like their name) if you give a small prompt or starter sound."
+                },
+                "expert": {
+                  "en": "Clearly answers basic questions about their name, age, or family members on their own.",
+                  "no": "Clearly answers basic questions about their name, age, or family members on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they get shy when asked questions directly.",
+                "no": "Hard to tell, or they get shy when asked questions directly."
+              }
+            },
+            {
+              "id": "social-intelligence.verbal-reciprocity.4",
+              "code": "ISI-1.4",
+              "title": {
+                "en": "Multi-Turn Dialogue",
+                "no": "Multi-Turn Dialogue"
+              },
+              "text": {
+                "en": "Can your child keep a short back-and-forth chat going on the same topic for 2 or more turns (for example, You: \"I like pizza.\" Child: \"Me too.\" You: \"What kind?\" Child: \"Cheese.\")?",
+                "no": "Can your child keep a short back-and-forth chat going on the same topic for 2 or more turns (for example, You: \"I like pizza.\" Child: \"Me too.\" You: \"What kind?\" Child: \"Cheese.\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't respond to conversational comments or stay in back-and-forth chats yet.",
+                  "no": "Doesn't respond to conversational comments or stay in back-and-forth chats yet."
+                },
+                "learner": {
+                  "en": "Gives one short reply to your comment, then changes the subject or stops talking.",
+                  "no": "Gives one short reply to your comment, then changes the subject or stops talking."
+                },
+                "expert": {
+                  "en": "Stays on topic and goes back and forth for 2 or more turns naturally.",
+                  "no": "Stays on topic and goes back and forth for 2 or more turns naturally."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are chatting or repeating memorized lines.",
+                "no": "Hard to tell if they are chatting or repeating memorized lines."
               }
             }
           ]
@@ -2714,24 +2816,126 @@
           "questions": [
             {
               "id": "social-intelligence.collaborative-play-leisure.1",
+              "code": "ISI-2.1",
+              "title": {
+                "en": "Parallel Participation",
+                "no": "Parallel Participation"
+              },
               "text": {
-                "en": "How does your child play with other children?",
-                "no": "How does your child play with other children?"
+                "en": "When your child is playing with toys near another child, how do they do sharing the space?",
+                "no": "When your child is playing with toys near another child, how do they do sharing the space?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Plays alone, even when others are nearby.",
-                  "no": "Plays alone, even when others are nearby."
+                  "en": "Takes others' toys right away, pushes kids away, or leaves the area as soon as someone comes near.",
+                  "no": "Takes others' toys right away, pushes kids away, or leaves the area as soon as someone comes near."
                 },
                 "learner": {
-                  "en": "Plays next to others (parallel) and shares occasionally.",
-                  "no": "Plays next to others (parallel) and shares occasionally."
+                  "en": "Plays nearby for a few minutes, though they may grab a toy or need reminders to share space.",
+                  "no": "Plays nearby for a few minutes, though they may grab a toy or need reminders to share space."
                 },
                 "expert": {
-                  "en": "Joins cooperative pretend or rule-based games happily.",
-                  "no": "Joins cooperative pretend or rule-based games happily."
+                  "en": "Plays calmly side-by-side near other kids without grabbing their toys or getting upset.",
+                  "no": "Plays calmly side-by-side near other kids without grabbing their toys or getting upset."
                 }
+              },
+              "unsure": {
+                "en": "They haven't been around other kids playing lately.",
+                "no": "They haven't been around other kids playing lately."
+              }
+            },
+            {
+              "id": "social-intelligence.collaborative-play-leisure.2",
+              "code": "ISI-2.2",
+              "title": {
+                "en": "Sustained Independent Leisure",
+                "no": "Sustained Independent Leisure"
+              },
+              "text": {
+                "en": "When given a toy or activity they enjoy (like blocks, trains, or coloring), how long can your child play with it on their own?",
+                "no": "When given a toy or activity they enjoy (like blocks, trains, or coloring), how long can your child play with it on their own?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Dumps, spins, or drops toys within seconds unless an adult sits and plays with them constantly.",
+                  "no": "Dumps, spins, or drops toys within seconds unless an adult sits and plays with them constantly."
+                },
+                "learner": {
+                  "en": "Plays on their own for 2–3 minutes before wandering off or needing an adult to restart play.",
+                  "no": "Plays on their own for 2–3 minutes before wandering off or needing an adult to restart play."
+                },
+                "expert": {
+                  "en": "Plays meaningfully with the toy for 5 minutes or more without needing an adult to guide them.",
+                  "no": "Plays meaningfully with the toy for 5 minutes or more without needing an adult to guide them."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they mostly stick to screens rather than toys.",
+                "no": "Hard to tell, or they mostly stick to screens rather than toys."
+              }
+            },
+            {
+              "id": "social-intelligence.collaborative-play-leisure.3",
+              "code": "ISI-2.3",
+              "title": {
+                "en": "Interactive/Cooperative Play",
+                "no": "Interactive/Cooperative Play"
+              },
+              "text": {
+                "en": "How does your child do with simple back-and-forth play with another person—like rolling a ball, taking turns on a slide, or building one tower together?",
+                "no": "How does your child do with simple back-and-forth play with another person—like rolling a ball, taking turns on a slide, or building one tower together?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Wants to control all the toys, refuses to take turns, or walks away when someone joins.",
+                  "no": "Wants to control all the toys, refuses to take turns, or walks away when someone joins."
+                },
+                "learner": {
+                  "en": "Takes a turn or two when an adult reminds them (\"My turn, your turn\"), though waiting is tough.",
+                  "no": "Takes a turn or two when an adult reminds them (\"My turn, your turn\"), though waiting is tough."
+                },
+                "expert": {
+                  "en": "Happily takes turns and works together in simple shared games on their own.",
+                  "no": "Happily takes turns and works together in simple shared games on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't seen them try back-and-forth games recently.",
+                "no": "I haven't seen them try back-and-forth games recently."
+              }
+            },
+            {
+              "id": "social-intelligence.collaborative-play-leisure.4",
+              "code": "ISI-2.4",
+              "title": {
+                "en": "Rule-Governed Games",
+                "no": "Rule-Governed Games"
+              },
+              "text": {
+                "en": "When playing simple group games with rules—like Hide and Seek, Tag, or Musical Chairs—can your child follow along?",
+                "no": "When playing simple group games with rules—like Hide and Seek, Tag, or Musical Chairs—can your child follow along?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Runs around without following the game's idea, or gets upset by game rules.",
+                  "no": "Runs around without following the game's idea, or gets upset by game rules."
+                },
+                "learner": {
+                  "en": "Joins in the fun and runs or hides, though they need reminders about the rules or taking turns.",
+                  "no": "Joins in the fun and runs or hides, though they need reminders about the rules or taking turns."
+                },
+                "expert": {
+                  "en": "Understands the basic game rules and plays along happily with other kids or family.",
+                  "no": "Understands the basic game rules and plays along happily with other kids or family."
+                }
+              },
+              "unsure": {
+                "en": "They haven't played group rule games yet.",
+                "no": "They haven't played group rule games yet."
               }
             }
           ]
@@ -2749,24 +2953,95 @@
           "questions": [
             {
               "id": "social-intelligence.social-pragmatics-awareness.1",
+              "code": "ISI-3.1",
+              "title": {
+                "en": "Joint Attention & Referencing",
+                "no": "Joint Attention & Referencing"
+              },
               "text": {
-                "en": "Does your child use greetings, manners and personal space?",
-                "no": "Does your child use greetings, manners and personal space?"
+                "en": "If you point across the room and say \"Look at that!\"—or when something surprising happens—does your child look where you point or glance back at you to share the moment?",
+                "no": "If you point across the room and say \"Look at that!\"—or when something surprising happens—does your child look where you point or glance back at you to share the moment?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Rarely greets or shows awareness of personal space.",
-                  "no": "Rarely greets or shows awareness of personal space."
+                  "en": "Looks at your finger instead of what you're pointing at, or doesn't notice you pointing.",
+                  "no": "Looks at your finger instead of what you're pointing at, or doesn't notice you pointing."
                 },
                 "learner": {
-                  "en": "Greets when reminded; learning 'please' and 'thank you'.",
-                  "no": "Greets when reminded; learning 'please' and 'thank you'."
+                  "en": "Looks where you point if it's close by, though they rarely look back at your face afterward.",
+                  "no": "Looks where you point if it's close by, though they rarely look back at your face afterward."
                 },
                 "expert": {
-                  "en": "Uses greetings, manners and space appropriately on their own.",
-                  "no": "Uses greetings, manners and space appropriately on their own."
+                  "en": "Naturally follows your point and looks back at your face to check your reaction.",
+                  "no": "Naturally follows your point and looks back at your face to check your reaction."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are following my point or looking on their own.",
+                "no": "Hard to tell if they are following my point or looking on their own."
+              }
+            },
+            {
+              "id": "social-intelligence.social-pragmatics-awareness.2",
+              "code": "ISI-3.2",
+              "title": {
+                "en": "Spatial & Physical Boundaries",
+                "no": "Spatial & Physical Boundaries"
+              },
+              "text": {
+                "en": "When around family, friends, or other kids, how well does your child respect personal space and use gentle hands?",
+                "no": "When around family, friends, or other kids, how well does your child respect personal space and use gentle hands?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Frequently grabs, pushes, hits, or crowds into others' space without noticing.",
+                  "no": "Frequently grabs, pushes, hits, or crowds into others' space without noticing."
+                },
+                "learner": {
+                  "en": "Mostly gentle, though they sometimes stand too close, lean on others, or play too rough when excited.",
+                  "no": "Mostly gentle, though they sometimes stand too close, lean on others, or play too rough when excited."
+                },
+                "expert": {
+                  "en": "Keeps comfortable personal space and uses gentle hands consistently on their own.",
+                  "no": "Keeps comfortable personal space and uses gentle hands consistently on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on how excited or tired they are.",
+                "no": "Hard to tell, or it depends on how excited or tired they are."
+              }
+            },
+            {
+              "id": "social-intelligence.social-pragmatics-awareness.3",
+              "code": "ISI-3.3",
+              "title": {
+                "en": "Social Greetings & Closures",
+                "no": "Social Greetings & Closures"
+              },
+              "text": {
+                "en": "When someone arrives or leaves and says \"Hi\" or \"Bye-bye,\" how does your child respond?",
+                "no": "When someone arrives or leaves and says \"Hi\" or \"Bye-bye,\" how does your child respond?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Ignores people coming and going without waving, looking, or saying anything.",
+                  "no": "Ignores people coming and going without waving, looking, or saying anything."
+                },
+                "learner": {
+                  "en": "Waves or says \"Hi/Bye\" when you remind them (\"Say bye-bye!\").",
+                  "no": "Waves or says \"Hi/Bye\" when you remind them (\"Say bye-bye!\")."
+                },
+                "expert": {
+                  "en": "Waves, looks up, or says \"Hi\" and \"Bye\" naturally on their own.",
+                  "no": "Waves, looks up, or says \"Hi\" and \"Bye\" naturally on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they get too shy around visitors.",
+                "no": "Hard to tell, or they get too shy around visitors."
               }
             }
           ]
@@ -2784,24 +3059,95 @@
           "questions": [
             {
               "id": "social-intelligence.emotional-perspective-logic.1",
+              "code": "ISI-4.1",
+              "title": {
+                "en": "Emotional Identification",
+                "no": "Emotional Identification"
+              },
               "text": {
-                "en": "Can your child recognise how others feel (happy, sad, angry)?",
-                "no": "Can your child recognise how others feel (happy, sad, angry)?"
+                "en": "When someone is crying, laughing, or looking mad (in real life or in a picture book), can your child name how that person feels?",
+                "no": "When someone is crying, laughing, or looking mad (in real life or in a picture book), can your child name how that person feels?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet notice others' feelings.",
-                  "no": "Doesn't yet notice others' feelings."
+                  "en": "Doesn't connect facial expressions with feeling words yet.",
+                  "no": "Doesn't connect facial expressions with feeling words yet."
                 },
                 "learner": {
-                  "en": "Names basic emotions in pictures (happy/sad).",
-                  "no": "Names basic emotions in pictures (happy/sad)."
+                  "en": "Recognizes obvious happy or sad faces when asked, though trickier feelings are hard.",
+                  "no": "Recognizes obvious happy or sad faces when asked, though trickier feelings are hard."
                 },
                 "expert": {
-                  "en": "Notices feelings in real life and tries to comfort or share.",
-                  "no": "Notices feelings in real life and tries to comfort or share."
+                  "en": "Accurately names basic feelings like happy, sad, mad, or scared in others.",
+                  "no": "Accurately names basic feelings like happy, sad, mad, or scared in others."
                 }
+              },
+              "unsure": {
+                "en": "We haven't talked about facial expressions or feelings much yet.",
+                "no": "We haven't talked about facial expressions or feelings much yet."
+              }
+            },
+            {
+              "id": "social-intelligence.emotional-perspective-logic.2",
+              "code": "ISI-4.2",
+              "title": {
+                "en": "Empathetic Responding",
+                "no": "Empathetic Responding"
+              },
+              "text": {
+                "en": "If someone nearby gets hurt, cries, or looks upset, how does your child react?",
+                "no": "If someone nearby gets hurt, cries, or looks upset, how does your child react?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't seem to notice when someone else is upset, or laughs/gets overwhelmed by the noise.",
+                  "no": "Doesn't seem to notice when someone else is upset, or laughs/gets overwhelmed by the noise."
+                },
+                "learner": {
+                  "en": "Pauses and looks concerned when someone cries, though they don't know what to do to help.",
+                  "no": "Pauses and looks concerned when someone cries, though they don't know what to do to help."
+                },
+                "expert": {
+                  "en": "Notices right away and tries to comfort them—like offering a hug, a toy, or a tissue.",
+                  "no": "Notices right away and tries to comfort them—like offering a hug, a toy, or a tissue."
+                }
+              },
+              "unsure": {
+                "en": "Nobody has been upset around them recently to see how they react.",
+                "no": "Nobody has been upset around them recently to see how they react."
+              }
+            },
+            {
+              "id": "social-intelligence.emotional-perspective-logic.3",
+              "code": "ISI-4.3",
+              "title": {
+                "en": "Conflict Resolution",
+                "no": "Conflict Resolution"
+              },
+              "text": {
+                "en": "When another child has a toy your child wants—or takes a toy from them—how does your child handle it?",
+                "no": "When another child has a toy your child wants—or takes a toy from them—how does your child handle it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Immediately grabs, pushes, screams, or hits when someone has what they want.",
+                  "no": "Immediately grabs, pushes, screams, or hits when someone has what they want."
+                },
+                "learner": {
+                  "en": "Tries to ask or wait when reminded by an adult, though their first instinct is still to pull the toy back.",
+                  "no": "Tries to ask or wait when reminded by an adult, though their first instinct is still to pull the toy back."
+                },
+                "expert": {
+                  "en": "Uses words or signals like \"My turn,\" \"Wait,\" or asks an adult for help instead of grabbing.",
+                  "no": "Uses words or signals like \"My turn,\" \"Wait,\" or asks an adult for help instead of grabbing."
+                }
+              },
+              "unsure": {
+                "en": "They haven't had many toy conflicts with other kids lately.",
+                "no": "They haven't had many toy conflicts with other kids lately."
               }
             }
           ]

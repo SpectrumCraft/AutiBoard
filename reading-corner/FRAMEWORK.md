@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.9.0-skillmapper)
+# AutiBoard skills framework (v2.10.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 85 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 95 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -1269,19 +1269,67 @@ The ability to engage in back-and-forth exchanges, shared play, and the navigati
 
 Answering questions and completing verbal sequences without a visual model
 
-**Can your child take turns in a back-and-forth chat with you?**
+**When you start a familiar song or fun phrase and pause—like "Ready, set..." or "Twinkle, twinkle, little..."—does your child fill in the missing word?**
 
-- *Beginner:* Doesn't yet take turns — talks at others or stays silent.
-- *Learner:* Answers a question, but conversation stops there.
-- *Expert:* Has 3+ turn conversations and asks questions back.
+- *Beginner:* Listens quietly or keeps singing on their own without filling in your pause.
+- *Learner:* Fills in the last word of one or two favorite songs when you pause and look excited.
+- *Expert:* Happily fills in missing words in familiar songs, rhymes, and daily phrases on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.1</code></summary>
 
-Can your child take turns in a back-and-forth chat with you?
+When you start a familiar song or fun phrase and pause—like "Ready, set..." or "Twinkle, twinkle, little..."—does your child fill in the missing word?
 
-- *Nybegynner:* Doesn't yet take turns — talks at others or stays silent.
-- *Lærer:* Answers a question, but conversation stops there.
-- *Ekspert:* Has 3+ turn conversations and asks questions back.
+- *Nybegynner:* Listens quietly or keeps singing on their own without filling in your pause.
+- *Lærer:* Fills in the last word of one or two favorite songs when you pause and look excited.
+- *Ekspert:* Happily fills in missing words in familiar songs, rhymes, and daily phrases on their own.
+
+</details>
+
+**When you give a simple word clue without showing a picture—like "A cow says..." or "You sleep in a..."—can your child finish it?**
+
+- *Beginner:* Doesn't answer word clues unless they can see the object or picture right in front of them.
+- *Learner:* Answers a few very familiar clues (like animal sounds), though new clues need hints.
+- *Expert:* Easily answers simple fill-in clues about animal sounds, daily routines, and objects.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.2</code></summary>
+
+When you give a simple word clue without showing a picture—like "A cow says..." or "You sleep in a..."—can your child finish it?
+
+- *Nybegynner:* Doesn't answer word clues unless they can see the object or picture right in front of them.
+- *Lærer:* Answers a few very familiar clues (like animal sounds), though new clues need hints.
+- *Ekspert:* Easily answers simple fill-in clues about animal sounds, daily routines, and objects.
+
+</details>
+
+**When someone asks simple questions about your child—like "What is your name?" or "How old are you?"—how do they respond?**
+
+- *Beginner:* Stays quiet, repeats your question back, or walks away without answering.
+- *Learner:* Answers one familiar question (like their name) if you give a small prompt or starter sound.
+- *Expert:* Clearly answers basic questions about their name, age, or family members on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.3</code></summary>
+
+When someone asks simple questions about your child—like "What is your name?" or "How old are you?"—how do they respond?
+
+- *Nybegynner:* Stays quiet, repeats your question back, or walks away without answering.
+- *Lærer:* Answers one familiar question (like their name) if you give a small prompt or starter sound.
+- *Ekspert:* Clearly answers basic questions about their name, age, or family members on their own.
+
+</details>
+
+**Can your child keep a short back-and-forth chat going on the same topic for 2 or more turns (for example, You: "I like pizza." Child: "Me too." You: "What kind?" Child: "Cheese.")?**
+
+- *Beginner:* Doesn't respond to conversational comments or stay in back-and-forth chats yet.
+- *Learner:* Gives one short reply to your comment, then changes the subject or stops talking.
+- *Expert:* Stays on topic and goes back and forth for 2 or more turns naturally.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.4</code></summary>
+
+Can your child keep a short back-and-forth chat going on the same topic for 2 or more turns (for example, You: "I like pizza." Child: "Me too." You: "What kind?" Child: "Cheese.")?
+
+- *Nybegynner:* Doesn't respond to conversational comments or stay in back-and-forth chats yet.
+- *Lærer:* Gives one short reply to your comment, then changes the subject or stops talking.
+- *Ekspert:* Stays on topic and goes back and forth for 2 or more turns naturally.
 
 </details>
 
@@ -1289,19 +1337,67 @@ Can your child take turns in a back-and-forth chat with you?
 
 Engaging with materials and peers in a socially appropriate way
 
-**How does your child play with other children?**
+**When your child is playing with toys near another child, how do they do sharing the space?**
 
-- *Beginner:* Plays alone, even when others are nearby.
-- *Learner:* Plays next to others (parallel) and shares occasionally.
-- *Expert:* Joins cooperative pretend or rule-based games happily.
+- *Beginner:* Takes others' toys right away, pushes kids away, or leaves the area as soon as someone comes near.
+- *Learner:* Plays nearby for a few minutes, though they may grab a toy or need reminders to share space.
+- *Expert:* Plays calmly side-by-side near other kids without grabbing their toys or getting upset.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.1</code></summary>
 
-How does your child play with other children?
+When your child is playing with toys near another child, how do they do sharing the space?
 
-- *Nybegynner:* Plays alone, even when others are nearby.
-- *Lærer:* Plays next to others (parallel) and shares occasionally.
-- *Ekspert:* Joins cooperative pretend or rule-based games happily.
+- *Nybegynner:* Takes others' toys right away, pushes kids away, or leaves the area as soon as someone comes near.
+- *Lærer:* Plays nearby for a few minutes, though they may grab a toy or need reminders to share space.
+- *Ekspert:* Plays calmly side-by-side near other kids without grabbing their toys or getting upset.
+
+</details>
+
+**When given a toy or activity they enjoy (like blocks, trains, or coloring), how long can your child play with it on their own?**
+
+- *Beginner:* Dumps, spins, or drops toys within seconds unless an adult sits and plays with them constantly.
+- *Learner:* Plays on their own for 2–3 minutes before wandering off or needing an adult to restart play.
+- *Expert:* Plays meaningfully with the toy for 5 minutes or more without needing an adult to guide them.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.2</code></summary>
+
+When given a toy or activity they enjoy (like blocks, trains, or coloring), how long can your child play with it on their own?
+
+- *Nybegynner:* Dumps, spins, or drops toys within seconds unless an adult sits and plays with them constantly.
+- *Lærer:* Plays on their own for 2–3 minutes before wandering off or needing an adult to restart play.
+- *Ekspert:* Plays meaningfully with the toy for 5 minutes or more without needing an adult to guide them.
+
+</details>
+
+**How does your child do with simple back-and-forth play with another person—like rolling a ball, taking turns on a slide, or building one tower together?**
+
+- *Beginner:* Wants to control all the toys, refuses to take turns, or walks away when someone joins.
+- *Learner:* Takes a turn or two when an adult reminds them ("My turn, your turn"), though waiting is tough.
+- *Expert:* Happily takes turns and works together in simple shared games on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.3</code></summary>
+
+How does your child do with simple back-and-forth play with another person—like rolling a ball, taking turns on a slide, or building one tower together?
+
+- *Nybegynner:* Wants to control all the toys, refuses to take turns, or walks away when someone joins.
+- *Lærer:* Takes a turn or two when an adult reminds them ("My turn, your turn"), though waiting is tough.
+- *Ekspert:* Happily takes turns and works together in simple shared games on their own.
+
+</details>
+
+**When playing simple group games with rules—like Hide and Seek, Tag, or Musical Chairs—can your child follow along?**
+
+- *Beginner:* Runs around without following the game's idea, or gets upset by game rules.
+- *Learner:* Joins in the fun and runs or hides, though they need reminders about the rules or taking turns.
+- *Expert:* Understands the basic game rules and plays along happily with other kids or family.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.4</code></summary>
+
+When playing simple group games with rules—like Hide and Seek, Tag, or Musical Chairs—can your child follow along?
+
+- *Nybegynner:* Runs around without following the game's idea, or gets upset by game rules.
+- *Lærer:* Joins in the fun and runs or hides, though they need reminders about the rules or taking turns.
+- *Ekspert:* Understands the basic game rules and plays along happily with other kids or family.
 
 </details>
 
@@ -1309,19 +1405,51 @@ How does your child play with other children?
 
 Navigating the unwritten 'rules' of being with others
 
-**Does your child use greetings, manners and personal space?**
+**If you point across the room and say "Look at that!"—or when something surprising happens—does your child look where you point or glance back at you to share the moment?**
 
-- *Beginner:* Rarely greets or shows awareness of personal space.
-- *Learner:* Greets when reminded; learning 'please' and 'thank you'.
-- *Expert:* Uses greetings, manners and space appropriately on their own.
+- *Beginner:* Looks at your finger instead of what you're pointing at, or doesn't notice you pointing.
+- *Learner:* Looks where you point if it's close by, though they rarely look back at your face afterward.
+- *Expert:* Naturally follows your point and looks back at your face to check your reaction.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.1</code></summary>
 
-Does your child use greetings, manners and personal space?
+If you point across the room and say "Look at that!"—or when something surprising happens—does your child look where you point or glance back at you to share the moment?
 
-- *Nybegynner:* Rarely greets or shows awareness of personal space.
-- *Lærer:* Greets when reminded; learning 'please' and 'thank you'.
-- *Ekspert:* Uses greetings, manners and space appropriately on their own.
+- *Nybegynner:* Looks at your finger instead of what you're pointing at, or doesn't notice you pointing.
+- *Lærer:* Looks where you point if it's close by, though they rarely look back at your face afterward.
+- *Ekspert:* Naturally follows your point and looks back at your face to check your reaction.
+
+</details>
+
+**When around family, friends, or other kids, how well does your child respect personal space and use gentle hands?**
+
+- *Beginner:* Frequently grabs, pushes, hits, or crowds into others' space without noticing.
+- *Learner:* Mostly gentle, though they sometimes stand too close, lean on others, or play too rough when excited.
+- *Expert:* Keeps comfortable personal space and uses gentle hands consistently on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.2</code></summary>
+
+When around family, friends, or other kids, how well does your child respect personal space and use gentle hands?
+
+- *Nybegynner:* Frequently grabs, pushes, hits, or crowds into others' space without noticing.
+- *Lærer:* Mostly gentle, though they sometimes stand too close, lean on others, or play too rough when excited.
+- *Ekspert:* Keeps comfortable personal space and uses gentle hands consistently on their own.
+
+</details>
+
+**When someone arrives or leaves and says "Hi" or "Bye-bye," how does your child respond?**
+
+- *Beginner:* Ignores people coming and going without waving, looking, or saying anything.
+- *Learner:* Waves or says "Hi/Bye" when you remind them ("Say bye-bye!").
+- *Expert:* Waves, looks up, or says "Hi" and "Bye" naturally on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.3</code></summary>
+
+When someone arrives or leaves and says "Hi" or "Bye-bye," how does your child respond?
+
+- *Nybegynner:* Ignores people coming and going without waving, looking, or saying anything.
+- *Lærer:* Waves or says "Hi/Bye" when you remind them ("Say bye-bye!").
+- *Ekspert:* Waves, looks up, or says "Hi" and "Bye" naturally on their own.
 
 </details>
 
@@ -1329,19 +1457,51 @@ Does your child use greetings, manners and personal space?
 
 Recognizing the internal states of self and others
 
-**Can your child recognise how others feel (happy, sad, angry)?**
+**When someone is crying, laughing, or looking mad (in real life or in a picture book), can your child name how that person feels?**
 
-- *Beginner:* Doesn't yet notice others' feelings.
-- *Learner:* Names basic emotions in pictures (happy/sad).
-- *Expert:* Notices feelings in real life and tries to comfort or share.
+- *Beginner:* Doesn't connect facial expressions with feeling words yet.
+- *Learner:* Recognizes obvious happy or sad faces when asked, though trickier feelings are hard.
+- *Expert:* Accurately names basic feelings like happy, sad, mad, or scared in others.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.1</code></summary>
 
-Can your child recognise how others feel (happy, sad, angry)?
+When someone is crying, laughing, or looking mad (in real life or in a picture book), can your child name how that person feels?
 
-- *Nybegynner:* Doesn't yet notice others' feelings.
-- *Lærer:* Names basic emotions in pictures (happy/sad).
-- *Ekspert:* Notices feelings in real life and tries to comfort or share.
+- *Nybegynner:* Doesn't connect facial expressions with feeling words yet.
+- *Lærer:* Recognizes obvious happy or sad faces when asked, though trickier feelings are hard.
+- *Ekspert:* Accurately names basic feelings like happy, sad, mad, or scared in others.
+
+</details>
+
+**If someone nearby gets hurt, cries, or looks upset, how does your child react?**
+
+- *Beginner:* Doesn't seem to notice when someone else is upset, or laughs/gets overwhelmed by the noise.
+- *Learner:* Pauses and looks concerned when someone cries, though they don't know what to do to help.
+- *Expert:* Notices right away and tries to comfort them—like offering a hug, a toy, or a tissue.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.2</code></summary>
+
+If someone nearby gets hurt, cries, or looks upset, how does your child react?
+
+- *Nybegynner:* Doesn't seem to notice when someone else is upset, or laughs/gets overwhelmed by the noise.
+- *Lærer:* Pauses and looks concerned when someone cries, though they don't know what to do to help.
+- *Ekspert:* Notices right away and tries to comfort them—like offering a hug, a toy, or a tissue.
+
+</details>
+
+**When another child has a toy your child wants—or takes a toy from them—how does your child handle it?**
+
+- *Beginner:* Immediately grabs, pushes, screams, or hits when someone has what they want.
+- *Learner:* Tries to ask or wait when reminded by an adult, though their first instinct is still to pull the toy back.
+- *Expert:* Uses words or signals like "My turn," "Wait," or asks an adult for help instead of grabbing.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.3</code></summary>
+
+When another child has a toy your child wants—or takes a toy from them—how does your child handle it?
+
+- *Nybegynner:* Immediately grabs, pushes, screams, or hits when someone has what they want.
+- *Lærer:* Tries to ask or wait when reminded by an adult, though their first instinct is still to pull the toy back.
+- *Ekspert:* Uses words or signals like "My turn," "Wait," or asks an adult for help instead of grabbing.
 
 </details>
 
