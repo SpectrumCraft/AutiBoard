@@ -606,3 +606,8 @@ body.q-mode .g-top { display: none; }
 /* progress: sticky footer with the three actions */
 .g-prog-foot { position: sticky; bottom: 0; z-index: 5; justify-content: center; gap: 12px; margin: 24px calc(50% - 50vw) 0; width: 100vw; box-sizing: border-box; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.05); }
 @media (max-width: 600px) { .g-prog-foot { gap: 8px; } .g-prog-foot > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; text-align: center; font-size: .85rem; } }
+/* Progress section uses the full screen width (capped like the top bar) */
+.grown.g-full, .grown.page.g-full { max-width: 1440px; padding-left: 24px; padding-right: 24px; }
+body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 24px; }
+.q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.q-prog { max-width: 480px; }
