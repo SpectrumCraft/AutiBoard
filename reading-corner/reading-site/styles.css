@@ -588,3 +588,4 @@ body.q-mode .g-top { display: none; }
 .g-top-title h1 { font-family: "Poppins", "Avenir Next", var(--font-en); font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin: 0; }
 .g-top-title p { margin: 2px 0 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.2; }
 .g-prog { margin: 32px 0 24px; }
+@media (max-width: 600px) { .g-topbar-in:has(.g-top-title:not([hidden])) .g-brand { font-size: 0; gap: 0; } }
