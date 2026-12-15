@@ -589,3 +589,17 @@ body.q-mode .g-top { display: none; }
 .g-top-title p { margin: 2px 0 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.2; }
 .g-prog { margin: 32px 0 24px; }
 @media (max-width: 600px) { .g-topbar-in:has(.g-top-title:not([hidden])) .g-brand { font-size: 0; gap: 0; } }
+/* pillar colours: list tiles, bars and chart legend */
+.g-dim summary { justify-content: flex-start; flex-wrap: nowrap; padding: 12px 0; }
+.g-dim summary > .g-muted { margin-left: auto; white-space: nowrap; }
+.g-dim-ic { flex: none; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--pc) 14%, #fff); position: relative; }
+.g-dim-ic::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--pc); }
+.g-dim-name { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.g-dim-bar { display: block; height: 6px; max-width: 160px; border-radius: 3px; background: color-mix(in srgb, var(--pc) 14%, #fff); overflow: hidden; }
+.g-dim-bar > span { display: block; height: 100%; background: var(--pc); border-radius: 3px; }
+.g-dim summary b::after { color: var(--pc); }
+.g-legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-size: .85rem; }
+.g-legend li { display: flex; align-items: center; gap: 8px; }
+.g-legend li b { margin-left: auto; font-size: .8rem; }
+.g-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.sp-note { fill: var(--ink-soft); font-weight: 400; }

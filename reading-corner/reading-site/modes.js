@@ -404,11 +404,23 @@
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
     chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
     Care.spider(svg, rows);
+    var legend = el("ul", "g-legend");
+    rows.forEach(function (r, i) {
+      var li = el("li"), dot = el("span", "g-dot"); dot.style.background = Care.pillarColor(i);
+      li.appendChild(dot); li.appendChild(el("span", "", tx(r.dim.title).split(" ")[0]));
+      var v = el("b", "", r.now === null ? "–" : Care.word(r.now)); v.style.color = Care.pillarColor(i); li.appendChild(v);
+      legend.appendChild(li);
+    });
+    chart.appendChild(legend);
     // each area: tap for its skills and their history
     var list = el("div", "g-dims");
-    rows.forEach(function (r) {
-      var det = el("details", "g-dim"), sum = el("summary");
-      sum.appendChild(el("b", "", tx(r.dim.title)));
+    rows.forEach(function (r, i) {
+      var det = el("details", "g-dim"), sum = el("summary"), col = Care.pillarColor(i);
+      det.style.setProperty("--pc", col);
+      var ic = el("span", "g-dim-ic"); ic.setAttribute("aria-hidden", "true"); sum.appendChild(ic);
+      var nm = el("span", "g-dim-name"); nm.appendChild(el("b", "", tx(r.dim.title)));
+      var bar = el("span", "g-dim-bar"), fill = el("span"); fill.style.width = (r.now === null ? 0 : Math.round(r.now / 3 * 100)) + "%";
+      bar.appendChild(fill); nm.appendChild(bar); sum.appendChild(nm);
       var w = Care.word(r.now); if (r.prev !== null && Care.step(r.prev) !== Care.step(r.now)) w = Care.word(r.prev) + " → " + w;
       sum.appendChild(el("span", "g-muted", w));
       det.appendChild(sum);
