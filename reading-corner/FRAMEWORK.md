@@ -2179,7 +2179,7 @@ When shown a familiar word with one missing letter—like D _ G next to a pictur
 
 Self-care and motor skills for independence across environments.
 
-### Independent Dressing & Apparel Management · `physical-autonomy.gross-motor-development`
+### Independent Dressing & Apparel Management · `physical-autonomy.dressing`
 
 Large body movements, balance, and coordination
 
@@ -2189,7 +2189,7 @@ Large body movements, balance, and coordination
 - *Learner:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
 - *Expert:* Takes off simple clothing items smoothly on their own when asked.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.1</code></summary>
 
 When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?
 
@@ -2205,7 +2205,7 @@ When it is time to undress, can your child take off simple unfastened clothes on
 - *Learner:* Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out.
 - *Expert:* Puts on shirts, pants, and socks with the front facing forward on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.2</code></summary>
 
 How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?
 
@@ -2221,7 +2221,7 @@ How well can your child put on everyday clothes—like a pull-over shirt, pants,
 - *Learner:* Slips shoes on and off easily, though frequently puts them on the wrong feet.
 - *Expert:* Puts shoes on the right feet and takes them off independently.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.3</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.3</code></summary>
 
 When putting on or taking off shoes, how does your child do?
 
@@ -2237,7 +2237,7 @@ When putting on or taking off shoes, how does your child do?
 - *Learner:* Zips a jacket up or down once you connect the bottom pin for them.
 - *Expert:* Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.4</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.4</code></summary>
 
 How does your child handle zippers (on jackets or backpacks) and snap buttons?
 
@@ -2253,7 +2253,7 @@ How does your child handle zippers (on jackets or backpacks) and snap buttons?
 - *Learner:* Unbuttons easily, though pushing buttons through holes takes a lot of effort or help.
 - *Expert:* Fastens and unfastens medium or large buttons smoothly on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.5</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.5</code></summary>
 
 Can your child push medium or large buttons through buttonholes on a shirt or coat?
 
@@ -2269,7 +2269,7 @@ Can your child push medium or large buttons through buttonholes on a shirt or co
 - *Learner:* Starts the first cross-over knot, though making the loops is still tricky.
 - *Expert:* Ties shoelaces or drawstrings into a neat, secure bow on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.6</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.6</code></summary>
 
 Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?
 
@@ -2279,7 +2279,7 @@ Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?
 
 </details>
 
-### Nutritional & Mealtime Autonomy · `physical-autonomy.fine-motor-development`
+### Nutritional & Mealtime Autonomy · `physical-autonomy.mealtime`
 
 Small muscle control for manipulation and precision tasks
 
@@ -2289,7 +2289,7 @@ Small muscle control for manipulation and precision tasks
 - *Learner:* Drinks well using two hands, though occasional spills happen if the cup is full.
 - *Expert:* Picks up, drinks from, and sets down an open cup cleanly without spilling.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.1</code></summary>
 
 When drinking from a regular open cup (without a lid or straw), how steady is your child?
 
@@ -2305,7 +2305,7 @@ When drinking from a regular open cup (without a lid or straw), how steady is yo
 - *Learner:* Scoops thicker foods well with a spoon, though slippery foods or forks are still messy.
 - *Expert:* Uses both a spoon and a fork neatly on their own throughout a meal.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.2</code></summary>
 
 During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?
 
@@ -2321,7 +2321,7 @@ During meals, how well does your child use a spoon to scoop food (like yogurt or
 - *Learner:* Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still.
 - *Expert:* Holds the food steady and spreads or cuts soft items safely on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.3</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.3</code></summary>
 
 Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?
 
@@ -2337,7 +2337,7 @@ Can your child use a butter knife or fork edge to spread soft toppings (like but
 - *Learner:* Pours well if you hold the cup steady or remind them when to stop.
 - *Expert:* Pours carefully and stops before the cup overflows on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.4</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.4</code></summary>
 
 Can your child pour water or milk from a small pitcher or carton into their own cup?
 
@@ -2353,7 +2353,7 @@ Can your child pour water or milk from a small pitcher or carton into their own 
 - *Learner:* Opens loose containers or starts tearing bags, though tight seals need help.
 - *Expert:* Opens snack bags, peel-off lids, and lunch containers easily on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.5</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.5</code></summary>
 
 When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?
 
@@ -2369,7 +2369,7 @@ When given a snack wrapper, yogurt lid, or lunchbox container, can your child op
 - *Learner:* Carries their cup or plate when reminded, though needs help wiping up messes.
 - *Expert:* Clears their dishes to the sink and wipes their spot cleanly with little or no reminding.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.6</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.6</code></summary>
 
 When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?
 
@@ -2379,7 +2379,7 @@ When finished eating, does your child carry their plate or cup to the sink and w
 
 </details>
 
-### Personal Hygiene & Toileting Routines · `physical-autonomy.daily-living-self`
+### Personal Hygiene & Toileting Routines · `physical-autonomy.hygiene-toileting`
 
 Independence in personal hygiene, dressing, and feeding
 
@@ -2389,7 +2389,7 @@ Independence in personal hygiene, dressing, and feeding
 - *Learner:* Rinses and dries hands well, though needs reminders to use soap or rub long enough.
 - *Expert:* Completes the full handwashing and drying routine thoroughly on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.1</code></summary>
 
 When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?
 
@@ -2405,7 +2405,7 @@ When washing hands, how many steps can your child do on their own (turning on wa
 - *Learner:* Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up.
 - *Expert:* Brushes teeth across all sides and wipes their face or nose cleanly on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.2</code></summary>
 
 How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?
 
@@ -2421,7 +2421,7 @@ How does your child do with brushing their teeth, wiping their mouth/nose with a
 - *Learner:* Brushes the front of their hair or washes their arms/tummy, though misses spots in back.
 - *Expert:* Brushes their hair and washes their body parts thoroughly on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.3</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.3</code></summary>
 
 During bath time or getting ready, can your child brush their own hair and wash their body with soap?
 
@@ -2437,7 +2437,7 @@ During bath time or getting ready, can your child brush their own hair and wash 
 - *Learner:* Stays dry when taken on a regular schedule, though may have accidents when busy playing.
 - *Expert:* Stays dry all day and goes to the bathroom—or clearly asks to go—on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.4</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.4</code></summary>
 
 During the day, how reliably does your child stay dry and let you know when they need the bathroom?
 
@@ -2453,7 +2453,7 @@ During the day, how reliably does your child stay dry and let you know when they
 - *Learner:* Uses the toilet well once helped onto the seat or reminded to pull clothes down.
 - *Expert:* Pulls pants down, sits or stands properly, and uses the toilet reliably on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.5</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.5</code></summary>
 
 Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?
 
@@ -2469,7 +2469,7 @@ Once in the bathroom, can your child pull their pants down and use the toilet pr
 - *Learner:* Flushes and pulls pants up, though still needs an adult to help wipe thoroughly.
 - *Expert:* Wipes cleanly, flushes the toilet, and fixes their clothes independently.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.6</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.6</code></summary>
 
 After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?
 
@@ -2479,7 +2479,7 @@ After using the toilet, does your child wipe cleanly, flush, and pull their pant
 
 </details>
 
-### Neuromotor & Dexterity Foundations · `physical-autonomy.safety-community-awareness`
+### Neuromotor & Dexterity Foundations · `physical-autonomy.neuromotor-dexterity`
 
 Recognizing dangers and navigating public environments safely
 
@@ -2489,7 +2489,7 @@ Recognizing dangers and navigating public environments safely
 - *Learner:* Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly.
 - *Expert:* Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.1</code></summary>
 
 How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?
 
@@ -2505,7 +2505,7 @@ How smoothly does your child run, climb stairs (one foot per step), and jump wit
 - *Learner:* Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot.
 - *Expert:* Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.2</code></summary>
 
 During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?
 
@@ -2521,7 +2521,7 @@ During active play, can your child catch a bounced ball, kick a ball forward, an
 - *Learner:* Uses both hands for larger toys, though small beads or tight lids are tricky.
 - *Expert:* Uses both hands together easily to open lids, string beads, or build snap-together toys.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.3</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.3</code></summary>
 
 Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?
 
@@ -2537,7 +2537,7 @@ Can your child use both hands together smoothly—like holding a jar steady with
 - *Learner:* Snips the edges of paper well, though staying on a longer line is still hard.
 - *Expert:* Holds scissors with thumb on top and cuts smoothly along straight or curved lines.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.4</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.4</code></summary>
 
 How does your child do when holding child-safe scissors and cutting paper along a line?
 
