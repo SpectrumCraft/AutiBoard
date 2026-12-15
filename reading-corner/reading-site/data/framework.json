@@ -2265,7 +2265,8 @@
               "unsure": {
                 "en": "Hard to tell if they are adding the ending clearly.",
                 "no": "Hard to tell if they are adding the ending clearly."
-              }
+              },
+              "img": "images/checkin/slm-1.1.svg"
             },
             {
               "id": "structural-language.morphological-inflections.2",
@@ -2296,7 +2297,8 @@
               "unsure": {
                 "en": "I haven't noticed them using \"-ing\" endings yet.",
                 "no": "I haven't noticed them using \"-ing\" endings yet."
-              }
+              },
+              "img": "images/checkin/slm-1.2.svg"
             },
             {
               "id": "structural-language.morphological-inflections.3",
@@ -2327,7 +2329,8 @@
               "unsure": {
                 "en": "They don't talk about past events enough to tell.",
                 "no": "They don't talk about past events enough to tell."
-              }
+              },
+              "img": "images/checkin/slm-1.3.svg"
             }
           ]
         },
@@ -2371,7 +2374,8 @@
               "unsure": {
                 "en": "Hard to tell if they are building a sentence or repeating a memorized phrase.",
                 "no": "Hard to tell if they are building a sentence or repeating a memorized phrase."
-              }
+              },
+              "img": "images/checkin/slm-2.1.svg"
             },
             {
               "id": "structural-language.syntactic-complexity.2",
@@ -2402,7 +2406,8 @@
               "unsure": {
                 "en": "They don't combine describing words with object names yet.",
                 "no": "They don't combine describing words with object names yet."
-              }
+              },
+              "img": "images/checkin/slm-2.2.svg"
             },
             {
               "id": "structural-language.syntactic-complexity.3",
@@ -2433,7 +2438,8 @@
               "unsure": {
                 "en": "Hard to tell if their longer phrases are original sentences or memorized scripts.",
                 "no": "Hard to tell if their longer phrases are original sentences or memorized scripts."
-              }
+              },
+              "img": "images/checkin/slm-2.3.svg"
             }
           ]
         },
@@ -2477,7 +2483,8 @@
               "unsure": {
                 "en": "Hard to tell if they use pronouns consistently.",
                 "no": "Hard to tell if they use pronouns consistently."
-              }
+              },
+              "img": "images/checkin/slm-3.1.svg"
             },
             {
               "id": "structural-language.functional-grammar-referencing.2",
@@ -2508,7 +2515,8 @@
               "unsure": {
                 "en": "I haven't heard them use location words in sentences yet.",
                 "no": "I haven't heard them use location words in sentences yet."
-              }
+              },
+              "img": "images/checkin/slm-3.2.svg"
             },
             {
               "id": "structural-language.functional-grammar-referencing.3",
@@ -2539,7 +2547,8 @@
               "unsure": {
                 "en": "Hard to tell, or they mostly use body language to say no.",
                 "no": "Hard to tell, or they mostly use body language to say no."
-              }
+              },
+              "img": "images/checkin/slm-3.3.svg"
             }
           ]
         },
@@ -2583,7 +2592,8 @@
               "unsure": {
                 "en": "I haven't noticed them using \"and\" or \"then\" yet.",
                 "no": "I haven't noticed them using \"and\" or \"then\" yet."
-              }
+              },
+              "img": "images/checkin/slm-4.1.svg"
             },
             {
               "id": "structural-language.connective-explanatory-logic.2",
@@ -2614,7 +2624,8 @@
               "unsure": {
                 "en": "Hard to tell if they understand cause-and-effect words yet.",
                 "no": "Hard to tell if they understand cause-and-effect words yet."
-              }
+              },
+              "img": "images/checkin/slm-4.2.svg"
             },
             {
               "id": "structural-language.connective-explanatory-logic.3",
@@ -2645,7 +2656,8 @@
               "unsure": {
                 "en": "We haven't heard them compare things this way yet.",
                 "no": "We haven't heard them compare things this way yet."
-              }
+              },
+              "img": "images/checkin/slm-4.3.svg"
             }
           ]
         }
