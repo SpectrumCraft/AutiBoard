@@ -386,7 +386,8 @@
 
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
-    var head = el("div", "g-prog-head"); head.appendChild(el("h1", "", L("Progress", "Fremgang"))); p.appendChild(head);
+    var head = $("gTopTitle"); head.textContent = ""; head.hidden = CUR !== "progress";
+    head.appendChild(el("h1", "", L("Progress", "Fremgang")));
     if (!D || !D.care) { card(p, L("Progress", "Fremgang"), L("Progress shows here when you are online.", "Fremgang vises her når du er på nett.")); return; }
     if (!D.care.consent) { card(p, L("Progress", "Fremgang"), L("Progress needs check-ins, which a parent turns on from the account page.", "Fremgang krever kartlegging, som en forelder slår på fra kontosiden.")); return; }
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
@@ -616,6 +617,7 @@
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
+    if ($("gTopTitle")) $("gTopTitle").hidden = CUR !== "progress" || !$("gTopTitle").firstChild;
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("gHello").textContent = ME && ME.role === "caregiver"
