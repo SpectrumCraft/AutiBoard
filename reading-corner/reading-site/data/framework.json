@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.8.0-skillmapper",
+  "version": "2.9.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -2238,24 +2238,95 @@
           "questions": [
             {
               "id": "structural-language.morphological-inflections.1",
+              "code": "SLM-1.1",
+              "title": {
+                "en": "Pluralization Mechanics",
+                "no": "Pluralization Mechanics"
+              },
               "text": {
-                "en": "Does your child use word endings correctly (plurals, -ing, -ed)?",
-                "no": "Does your child use word endings correctly (plurals, -ing, -ed)?"
+                "en": "When talking about more than one thing, does your child add the \"-s\" or \"-es\" ending (like saying \"two cars\" or \"three boxes\" instead of \"two car\")?",
+                "no": "When talking about more than one thing, does your child add the \"-s\" or \"-es\" ending (like saying \"two cars\" or \"three boxes\" instead of \"two car\")?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Uses only single root words ('dog', 'run').",
-                  "no": "Uses only single root words ('dog', 'run')."
+                  "en": "Always uses the single word (like \"two ball\" or \"many shoe\") without endings.",
+                  "no": "Always uses the single word (like \"two ball\" or \"many shoe\") without endings."
                 },
                 "learner": {
-                  "en": "Uses some endings inconsistently ('runned', 'foots').",
-                  "no": "Uses some endings inconsistently ('runned', 'foots')."
+                  "en": "Adds \"-s\" sometimes on familiar words, though they still drop it often.",
+                  "no": "Adds \"-s\" sometimes on familiar words, though they still drop it often."
                 },
                 "expert": {
-                  "en": "Uses plurals, past tense and -ing endings correctly most of the time.",
-                  "no": "Uses plurals, past tense and -ing endings correctly most of the time."
+                  "en": "Consistently adds the right plural ending when talking about multiple items.",
+                  "no": "Consistently adds the right plural ending when talking about multiple items."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are adding the ending clearly.",
+                "no": "Hard to tell if they are adding the ending clearly."
+              }
+            },
+            {
+              "id": "structural-language.morphological-inflections.2",
+              "code": "SLM-1.2",
+              "title": {
+                "en": "Progressive Verb Tense",
+                "no": "Progressive Verb Tense"
+              },
+              "text": {
+                "en": "When describing something happening right now, does your child use \"-ing\" endings (like saying \"Running\" or \"He is eating\" instead of \"He eat\")?",
+                "no": "When describing something happening right now, does your child use \"-ing\" endings (like saying \"Running\" or \"He is eating\" instead of \"He eat\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only uses base action words (like \"jump\" or \"eat\") without \"-ing.\"",
+                  "no": "Only uses base action words (like \"jump\" or \"eat\") without \"-ing.\""
+                },
+                "learner": {
+                  "en": "Uses \"-ing\" on a few favorite action words, though they often use plain words.",
+                  "no": "Uses \"-ing\" on a few favorite action words, though they often use plain words."
+                },
+                "expert": {
+                  "en": "Naturally uses \"-ing\" words to talk about actions happening in the moment.",
+                  "no": "Naturally uses \"-ing\" words to talk about actions happening in the moment."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed them using \"-ing\" endings yet.",
+                "no": "I haven't noticed them using \"-ing\" endings yet."
+              }
+            },
+            {
+              "id": "structural-language.morphological-inflections.3",
+              "code": "SLM-1.3",
+              "title": {
+                "en": "Past Tense Logic",
+                "no": "Past Tense Logic"
+              },
+              "text": {
+                "en": "When talking about something that already happened, does your child use past-tense words (like \"I jumped,\" \"We went,\" or \"I ate\")?",
+                "no": "When talking about something that already happened, does your child use past-tense words (like \"I jumped,\" \"We went,\" or \"I ate\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Talks about past events using present words (like \"Yesterday I eat\") or doesn't talk about the past yet.",
+                  "no": "Talks about past events using present words (like \"Yesterday I eat\") or doesn't talk about the past yet."
+                },
+                "learner": {
+                  "en": "Tries to show past actions (sometimes saying \"goed\" or \"eated\"), or uses a few memorized past words.",
+                  "no": "Tries to show past actions (sometimes saying \"goed\" or \"eated\"), or uses a few memorized past words."
+                },
+                "expert": {
+                  "en": "Correctly uses both regular (\"-ed\") and common irregular past words (like \"ate\" or \"went\").",
+                  "no": "Correctly uses both regular (\"-ed\") and common irregular past words (like \"ate\" or \"went\")."
+                }
+              },
+              "unsure": {
+                "en": "They don't talk about past events enough to tell.",
+                "no": "They don't talk about past events enough to tell."
               }
             }
           ]
@@ -2273,24 +2344,95 @@
           "questions": [
             {
               "id": "structural-language.syntactic-complexity.1",
+              "code": "SLM-2.1",
+              "title": {
+                "en": "Carrier Phrase Integration",
+                "no": "Carrier Phrase Integration"
+              },
               "text": {
-                "en": "How long are the sentences your child speaks?",
-                "no": "How long are the sentences your child speaks?"
+                "en": "Instead of saying just one word for what they want or see, does your child use a starter phrase (like \"I want juice\" or \"I see a dog\")?",
+                "no": "Instead of saying just one word for what they want or see, does your child use a starter phrase (like \"I want juice\" or \"I see a dog\")?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Mostly single words.",
-                  "no": "Mostly single words."
+                  "en": "Uses single words only (like \"Juice\" or \"Dog\") without starter phrases.",
+                  "no": "Uses single words only (like \"Juice\" or \"Dog\") without starter phrases."
                 },
                 "learner": {
-                  "en": "Two- to three-word phrases ('want juice', 'daddy go car').",
-                  "no": "Two- to three-word phrases ('want juice', 'daddy go car')."
+                  "en": "Uses one or two favorite starter phrases for preferred snacks or toys, though often falls back to single words.",
+                  "no": "Uses one or two favorite starter phrases for preferred snacks or toys, though often falls back to single words."
                 },
                 "expert": {
-                  "en": "Full sentences of 5+ words with proper grammar.",
-                  "no": "Full sentences of 5+ words with proper grammar."
+                  "en": "Regularly uses starter phrases like \"I want,\" \"I see,\" or \"Give me\" with many different words.",
+                  "no": "Regularly uses starter phrases like \"I want,\" \"I see,\" or \"Give me\" with many different words."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are building a sentence or repeating a memorized phrase.",
+                "no": "Hard to tell if they are building a sentence or repeating a memorized phrase."
+              }
+            },
+            {
+              "id": "structural-language.syntactic-complexity.2",
+              "code": "SLM-2.2",
+              "title": {
+                "en": "Attribute-Noun Coupling",
+                "no": "Attribute-Noun Coupling"
+              },
+              "text": {
+                "en": "When your child uses describing words with an object name, do they put them in the right order (like \"Big red ball\" instead of \"Ball red big\")?",
+                "no": "When your child uses describing words with an object name, do they put them in the right order (like \"Big red ball\" instead of \"Ball red big\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Uses single words only, or puts words in a jumbled order.",
+                  "no": "Uses single words only, or puts words in a jumbled order."
+                },
+                "learner": {
+                  "en": "Combines two words (like \"Blue car\") most of the time, though longer descriptions get mixed up.",
+                  "no": "Combines two words (like \"Blue car\") most of the time, though longer descriptions get mixed up."
+                },
+                "expert": {
+                  "en": "Naturally puts describing words before the object name in smooth, natural order.",
+                  "no": "Naturally puts describing words before the object name in smooth, natural order."
+                }
+              },
+              "unsure": {
+                "en": "They don't combine describing words with object names yet.",
+                "no": "They don't combine describing words with object names yet."
+              }
+            },
+            {
+              "id": "structural-language.syntactic-complexity.3",
+              "code": "SLM-2.3",
+              "title": {
+                "en": "Subject-Verb-Object (SVO) Flow",
+                "no": "Subject-Verb-Object (SVO) Flow"
+              },
+              "text": {
+                "en": "Does your child put together 3-word sentences that tell who is doing what to something (like \"Mommy wash cup\" or \"Dog eat food\")?",
+                "no": "Does your child put together 3-word sentences that tell who is doing what to something (like \"Mommy wash cup\" or \"Dog eat food\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Speaks mostly in single words rather than putting actions and objects together.",
+                  "no": "Speaks mostly in single words rather than putting actions and objects together."
+                },
+                "learner": {
+                  "en": "Builds 2-word combos (like \"Mommy wash\" or \"Wash cup\"), occasionally stretching to 3 words.",
+                  "no": "Builds 2-word combos (like \"Mommy wash\" or \"Wash cup\"), occasionally stretching to 3 words."
+                },
+                "expert": {
+                  "en": "Regularly builds clear 3-word sentences with a person, an action, and an object.",
+                  "no": "Regularly builds clear 3-word sentences with a person, an action, and an object."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if their longer phrases are original sentences or memorized scripts.",
+                "no": "Hard to tell if their longer phrases are original sentences or memorized scripts."
               }
             }
           ]
@@ -2308,24 +2450,95 @@
           "questions": [
             {
               "id": "structural-language.functional-grammar-referencing.1",
+              "code": "SLM-3.1",
+              "title": {
+                "en": "Pronoun Differentiation",
+                "no": "Pronoun Differentiation"
+              },
               "text": {
-                "en": "Does your child use pronouns and prepositions correctly (I/you, on/under/in)?",
-                "no": "Does your child use pronouns and prepositions correctly (I/you, on/under/in)?"
+                "en": "Does your child use words like I, you, he, she, or it correctly instead of always saying people's names?",
+                "no": "Does your child use words like I, you, he, she, or it correctly instead of always saying people's names?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet use pronouns or position words.",
-                  "no": "Doesn't yet use pronouns or position words."
+                  "en": "Always uses names (like \"Aarav want\" instead of \"I want\") or doesn't use pronouns yet.",
+                  "no": "Always uses names (like \"Aarav want\" instead of \"I want\") or doesn't use pronouns yet."
                 },
                 "learner": {
-                  "en": "Uses them sometimes, often mixed up ('me go', 'in' for 'on').",
-                  "no": "Uses them sometimes, often mixed up ('me go', 'in' for 'on')."
+                  "en": "Uses \"I\" or \"it\" sometimes, though they still mix up \"you/I\" or refer to themselves by their own name.",
+                  "no": "Uses \"I\" or \"it\" sometimes, though they still mix up \"you/I\" or refer to themselves by their own name."
                 },
                 "expert": {
-                  "en": "Uses pronouns and position words correctly in conversation.",
-                  "no": "Uses pronouns and position words correctly in conversation."
+                  "en": "Uses \"I,\" \"you,\" \"he,\" \"she,\" and \"it\" naturally and accurately in everyday talk.",
+                  "no": "Uses \"I,\" \"you,\" \"he,\" \"she,\" and \"it\" naturally and accurately in everyday talk."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they use pronouns consistently.",
+                "no": "Hard to tell if they use pronouns consistently."
+              }
+            },
+            {
+              "id": "structural-language.functional-grammar-referencing.2",
+              "code": "SLM-3.2",
+              "title": {
+                "en": "Prepositional Accuracy",
+                "no": "Prepositional Accuracy"
+              },
+              "text": {
+                "en": "Does your child use location words like in, on, under, or next to inside sentences (like \"Ball under table\" or \"Put it in the box\")?",
+                "no": "Does your child use location words like in, on, under, or next to inside sentences (like \"Ball under table\" or \"Put it in the box\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Leaves out location words (saying \"Ball table\") or points instead of using words.",
+                  "no": "Leaves out location words (saying \"Ball table\") or points instead of using words."
+                },
+                "learner": {
+                  "en": "Uses \"in\" or \"on\" sometimes, though trickier words like \"under\" or \"behind\" are left out.",
+                  "no": "Uses \"in\" or \"on\" sometimes, though trickier words like \"under\" or \"behind\" are left out."
+                },
+                "expert": {
+                  "en": "Clearly uses several location words in sentences to explain where things are.",
+                  "no": "Clearly uses several location words in sentences to explain where things are."
+                }
+              },
+              "unsure": {
+                "en": "I haven't heard them use location words in sentences yet.",
+                "no": "I haven't heard them use location words in sentences yet."
+              }
+            },
+            {
+              "id": "structural-language.functional-grammar-referencing.3",
+              "code": "SLM-3.3",
+              "title": {
+                "en": "Negation & Denial",
+                "no": "Negation & Denial"
+              },
+              "text": {
+                "en": "When your child doesn't want something or disagrees, do they use words like not or don't in a phrase (like \"I don't want\" or \"Not mine\") instead of just yelling \"No\"?",
+                "no": "When your child doesn't want something or disagrees, do they use words like not or don't in a phrase (like \"I don't want\" or \"Not mine\") instead of just yelling \"No\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only says \"No\" by itself, pushes things away, or cries to show they don't want something.",
+                  "no": "Only says \"No\" by itself, pushes things away, or cries to show they don't want something."
+                },
+                "learner": {
+                  "en": "Uses simple 2-word refusals like \"No juice\" or \"No go,\" though full phrases are rare.",
+                  "no": "Uses simple 2-word refusals like \"No juice\" or \"No go,\" though full phrases are rare."
+                },
+                "expert": {
+                  "en": "Uses \"no,\" \"not,\" and \"don't\" smoothly inside sentences to refuse or correct something.",
+                  "no": "Uses \"no,\" \"not,\" and \"don't\" smoothly inside sentences to refuse or correct something."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they mostly use body language to say no.",
+                "no": "Hard to tell, or they mostly use body language to say no."
               }
             }
           ]
@@ -2343,24 +2556,95 @@
           "questions": [
             {
               "id": "structural-language.connective-explanatory-logic.1",
+              "code": "SLM-4.1",
+              "title": {
+                "en": "Conjunction Usage",
+                "no": "Conjunction Usage"
+              },
               "text": {
-                "en": "Can your child use connecting words to explain (because, and, but, so)?",
-                "no": "Can your child use connecting words to explain (because, and, but, so)?"
+                "en": "Does your child use connecting words like and or then to link things together (like \"I want juice and cookies\" or \"Eat first, then play\")?",
+                "no": "Does your child use connecting words like and or then to link things together (like \"I want juice and cookies\" or \"Eat first, then play\")?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet connect ideas — speaks in single thoughts.",
-                  "no": "Doesn't yet connect ideas — speaks in single thoughts."
+                  "en": "Speaks in single words or separate short phrases without connecting words.",
+                  "no": "Speaks in single words or separate short phrases without connecting words."
                 },
                 "learner": {
-                  "en": "Uses 'and' to join two ideas.",
-                  "no": "Uses 'and' to join two ideas."
+                  "en": "Uses \"and\" occasionally when listing two favorite things, though usually pauses between short phrases.",
+                  "no": "Uses \"and\" occasionally when listing two favorite things, though usually pauses between short phrases."
                 },
                 "expert": {
-                  "en": "Uses 'because', 'but', 'so' to explain reasons and choices.",
-                  "no": "Uses 'because', 'but', 'so' to explain reasons and choices."
+                  "en": "Naturally uses \"and\" or \"then\" to list items or connect two actions in one thought.",
+                  "no": "Naturally uses \"and\" or \"then\" to list items or connect two actions in one thought."
                 }
+              },
+              "unsure": {
+                "en": "I haven't noticed them using \"and\" or \"then\" yet.",
+                "no": "I haven't noticed them using \"and\" or \"then\" yet."
+              }
+            },
+            {
+              "id": "structural-language.connective-explanatory-logic.2",
+              "code": "SLM-4.2",
+              "title": {
+                "en": "Causal Linking",
+                "no": "Causal Linking"
+              },
+              "text": {
+                "en": "Does your child use because or so to explain why something happened or how they feel (like \"I'm sad because it's raining\")?",
+                "no": "Does your child use because or so to explain why something happened or how they feel (like \"I'm sad because it's raining\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't explain reasons or use \"because\" or \"so\" yet.",
+                  "no": "Doesn't explain reasons or use \"because\" or \"so\" yet."
+                },
+                "learner": {
+                  "en": "Gives simple reasons when you ask \"Why?\", though they rarely use \"because\" on their own.",
+                  "no": "Gives simple reasons when you ask \"Why?\", though they rarely use \"because\" on their own."
+                },
+                "expert": {
+                  "en": "Regularly uses \"because\" or \"so\" to give clear reasons for feelings, rules, or events.",
+                  "no": "Regularly uses \"because\" or \"so\" to give clear reasons for feelings, rules, or events."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they understand cause-and-effect words yet.",
+                "no": "Hard to tell if they understand cause-and-effect words yet."
+              }
+            },
+            {
+              "id": "structural-language.connective-explanatory-logic.3",
+              "code": "SLM-4.3",
+              "title": {
+                "en": "Comparative Language",
+                "no": "Comparative Language"
+              },
+              "text": {
+                "en": "Does your child use comparing words ending in -er or -est—like bigger, faster, or the biggest—when comparing things?",
+                "no": "Does your child use comparing words ending in -er or -est—like bigger, faster, or the biggest—when comparing things?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Uses only basic words (like \"big\" or \"fast\") without comparing two or more things.",
+                  "no": "Uses only basic words (like \"big\" or \"fast\") without comparing two or more things."
+                },
+                "learner": {
+                  "en": "Uses one or two favorite comparing words (like \"bigger\") in familiar play, though sometimes gets the endings wrong.",
+                  "no": "Uses one or two favorite comparing words (like \"bigger\") in familiar play, though sometimes gets the endings wrong."
+                },
+                "expert": {
+                  "en": "Accurately uses words like \"bigger,\" \"smaller,\" \"faster,\" or \"biggest\" to compare toys or people.",
+                  "no": "Accurately uses words like \"bigger,\" \"smaller,\" \"faster,\" or \"biggest\" to compare toys or people."
+                }
+              },
+              "unsure": {
+                "en": "We haven't heard them compare things this way yet.",
+                "no": "We haven't heard them compare things this way yet."
               }
             }
           ]

@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.8.0-skillmapper)
+# AutiBoard skills framework (v2.9.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 77 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 85 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -1055,19 +1055,51 @@ The transition from single-word labels to complex, grammatically correct sentenc
 
 Modifying base words to indicate number or time
 
-**Does your child use word endings correctly (plurals, -ing, -ed)?**
+**When talking about more than one thing, does your child add the "-s" or "-es" ending (like saying "two cars" or "three boxes" instead of "two car")?**
 
-- *Beginner:* Uses only single root words ('dog', 'run').
-- *Learner:* Uses some endings inconsistently ('runned', 'foots').
-- *Expert:* Uses plurals, past tense and -ing endings correctly most of the time.
+- *Beginner:* Always uses the single word (like "two ball" or "many shoe") without endings.
+- *Learner:* Adds "-s" sometimes on familiar words, though they still drop it often.
+- *Expert:* Consistently adds the right plural ending when talking about multiple items.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.1</code></summary>
 
-Does your child use word endings correctly (plurals, -ing, -ed)?
+When talking about more than one thing, does your child add the "-s" or "-es" ending (like saying "two cars" or "three boxes" instead of "two car")?
 
-- *Nybegynner:* Uses only single root words ('dog', 'run').
-- *Lærer:* Uses some endings inconsistently ('runned', 'foots').
-- *Ekspert:* Uses plurals, past tense and -ing endings correctly most of the time.
+- *Nybegynner:* Always uses the single word (like "two ball" or "many shoe") without endings.
+- *Lærer:* Adds "-s" sometimes on familiar words, though they still drop it often.
+- *Ekspert:* Consistently adds the right plural ending when talking about multiple items.
+
+</details>
+
+**When describing something happening right now, does your child use "-ing" endings (like saying "Running" or "He is eating" instead of "He eat")?**
+
+- *Beginner:* Only uses base action words (like "jump" or "eat") without "-ing."
+- *Learner:* Uses "-ing" on a few favorite action words, though they often use plain words.
+- *Expert:* Naturally uses "-ing" words to talk about actions happening in the moment.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.2</code></summary>
+
+When describing something happening right now, does your child use "-ing" endings (like saying "Running" or "He is eating" instead of "He eat")?
+
+- *Nybegynner:* Only uses base action words (like "jump" or "eat") without "-ing."
+- *Lærer:* Uses "-ing" on a few favorite action words, though they often use plain words.
+- *Ekspert:* Naturally uses "-ing" words to talk about actions happening in the moment.
+
+</details>
+
+**When talking about something that already happened, does your child use past-tense words (like "I jumped," "We went," or "I ate")?**
+
+- *Beginner:* Talks about past events using present words (like "Yesterday I eat") or doesn't talk about the past yet.
+- *Learner:* Tries to show past actions (sometimes saying "goed" or "eated"), or uses a few memorized past words.
+- *Expert:* Correctly uses both regular ("-ed") and common irregular past words (like "ate" or "went").
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.3</code></summary>
+
+When talking about something that already happened, does your child use past-tense words (like "I jumped," "We went," or "I ate")?
+
+- *Nybegynner:* Talks about past events using present words (like "Yesterday I eat") or doesn't talk about the past yet.
+- *Lærer:* Tries to show past actions (sometimes saying "goed" or "eated"), or uses a few memorized past words.
+- *Ekspert:* Correctly uses both regular ("-ed") and common irregular past words (like "ate" or "went").
 
 </details>
 
@@ -1075,19 +1107,51 @@ Does your child use word endings correctly (plurals, -ing, -ed)?
 
 Increasing the length and variety of word combinations
 
-**How long are the sentences your child speaks?**
+**Instead of saying just one word for what they want or see, does your child use a starter phrase (like "I want juice" or "I see a dog")?**
 
-- *Beginner:* Mostly single words.
-- *Learner:* Two- to three-word phrases ('want juice', 'daddy go car').
-- *Expert:* Full sentences of 5+ words with proper grammar.
+- *Beginner:* Uses single words only (like "Juice" or "Dog") without starter phrases.
+- *Learner:* Uses one or two favorite starter phrases for preferred snacks or toys, though often falls back to single words.
+- *Expert:* Regularly uses starter phrases like "I want," "I see," or "Give me" with many different words.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.1</code></summary>
 
-How long are the sentences your child speaks?
+Instead of saying just one word for what they want or see, does your child use a starter phrase (like "I want juice" or "I see a dog")?
 
-- *Nybegynner:* Mostly single words.
-- *Lærer:* Two- to three-word phrases ('want juice', 'daddy go car').
-- *Ekspert:* Full sentences of 5+ words with proper grammar.
+- *Nybegynner:* Uses single words only (like "Juice" or "Dog") without starter phrases.
+- *Lærer:* Uses one or two favorite starter phrases for preferred snacks or toys, though often falls back to single words.
+- *Ekspert:* Regularly uses starter phrases like "I want," "I see," or "Give me" with many different words.
+
+</details>
+
+**When your child uses describing words with an object name, do they put them in the right order (like "Big red ball" instead of "Ball red big")?**
+
+- *Beginner:* Uses single words only, or puts words in a jumbled order.
+- *Learner:* Combines two words (like "Blue car") most of the time, though longer descriptions get mixed up.
+- *Expert:* Naturally puts describing words before the object name in smooth, natural order.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.2</code></summary>
+
+When your child uses describing words with an object name, do they put them in the right order (like "Big red ball" instead of "Ball red big")?
+
+- *Nybegynner:* Uses single words only, or puts words in a jumbled order.
+- *Lærer:* Combines two words (like "Blue car") most of the time, though longer descriptions get mixed up.
+- *Ekspert:* Naturally puts describing words before the object name in smooth, natural order.
+
+</details>
+
+**Does your child put together 3-word sentences that tell who is doing what to something (like "Mommy wash cup" or "Dog eat food")?**
+
+- *Beginner:* Speaks mostly in single words rather than putting actions and objects together.
+- *Learner:* Builds 2-word combos (like "Mommy wash" or "Wash cup"), occasionally stretching to 3 words.
+- *Expert:* Regularly builds clear 3-word sentences with a person, an action, and an object.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.3</code></summary>
+
+Does your child put together 3-word sentences that tell who is doing what to something (like "Mommy wash cup" or "Dog eat food")?
+
+- *Nybegynner:* Speaks mostly in single words rather than putting actions and objects together.
+- *Lærer:* Builds 2-word combos (like "Mommy wash" or "Wash cup"), occasionally stretching to 3 words.
+- *Ekspert:* Regularly builds clear 3-word sentences with a person, an action, and an object.
 
 </details>
 
@@ -1095,19 +1159,51 @@ How long are the sentences your child speaks?
 
 Using words that clarify relationships between people and things
 
-**Does your child use pronouns and prepositions correctly (I/you, on/under/in)?**
+**Does your child use words like I, you, he, she, or it correctly instead of always saying people's names?**
 
-- *Beginner:* Doesn't yet use pronouns or position words.
-- *Learner:* Uses them sometimes, often mixed up ('me go', 'in' for 'on').
-- *Expert:* Uses pronouns and position words correctly in conversation.
+- *Beginner:* Always uses names (like "Aarav want" instead of "I want") or doesn't use pronouns yet.
+- *Learner:* Uses "I" or "it" sometimes, though they still mix up "you/I" or refer to themselves by their own name.
+- *Expert:* Uses "I," "you," "he," "she," and "it" naturally and accurately in everyday talk.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.1</code></summary>
 
-Does your child use pronouns and prepositions correctly (I/you, on/under/in)?
+Does your child use words like I, you, he, she, or it correctly instead of always saying people's names?
 
-- *Nybegynner:* Doesn't yet use pronouns or position words.
-- *Lærer:* Uses them sometimes, often mixed up ('me go', 'in' for 'on').
-- *Ekspert:* Uses pronouns and position words correctly in conversation.
+- *Nybegynner:* Always uses names (like "Aarav want" instead of "I want") or doesn't use pronouns yet.
+- *Lærer:* Uses "I" or "it" sometimes, though they still mix up "you/I" or refer to themselves by their own name.
+- *Ekspert:* Uses "I," "you," "he," "she," and "it" naturally and accurately in everyday talk.
+
+</details>
+
+**Does your child use location words like in, on, under, or next to inside sentences (like "Ball under table" or "Put it in the box")?**
+
+- *Beginner:* Leaves out location words (saying "Ball table") or points instead of using words.
+- *Learner:* Uses "in" or "on" sometimes, though trickier words like "under" or "behind" are left out.
+- *Expert:* Clearly uses several location words in sentences to explain where things are.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.2</code></summary>
+
+Does your child use location words like in, on, under, or next to inside sentences (like "Ball under table" or "Put it in the box")?
+
+- *Nybegynner:* Leaves out location words (saying "Ball table") or points instead of using words.
+- *Lærer:* Uses "in" or "on" sometimes, though trickier words like "under" or "behind" are left out.
+- *Ekspert:* Clearly uses several location words in sentences to explain where things are.
+
+</details>
+
+**When your child doesn't want something or disagrees, do they use words like not or don't in a phrase (like "I don't want" or "Not mine") instead of just yelling "No"?**
+
+- *Beginner:* Only says "No" by itself, pushes things away, or cries to show they don't want something.
+- *Learner:* Uses simple 2-word refusals like "No juice" or "No go," though full phrases are rare.
+- *Expert:* Uses "no," "not," and "don't" smoothly inside sentences to refuse or correct something.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.3</code></summary>
+
+When your child doesn't want something or disagrees, do they use words like not or don't in a phrase (like "I don't want" or "Not mine") instead of just yelling "No"?
+
+- *Nybegynner:* Only says "No" by itself, pushes things away, or cries to show they don't want something.
+- *Lærer:* Uses simple 2-word refusals like "No juice" or "No go," though full phrases are rare.
+- *Ekspert:* Uses "no," "not," and "don't" smoothly inside sentences to refuse or correct something.
 
 </details>
 
@@ -1115,19 +1211,51 @@ Does your child use pronouns and prepositions correctly (I/you, on/under/in)?
 
 Using 'glue words' to link multiple ideas
 
-**Can your child use connecting words to explain (because, and, but, so)?**
+**Does your child use connecting words like and or then to link things together (like "I want juice and cookies" or "Eat first, then play")?**
 
-- *Beginner:* Doesn't yet connect ideas — speaks in single thoughts.
-- *Learner:* Uses 'and' to join two ideas.
-- *Expert:* Uses 'because', 'but', 'so' to explain reasons and choices.
+- *Beginner:* Speaks in single words or separate short phrases without connecting words.
+- *Learner:* Uses "and" occasionally when listing two favorite things, though usually pauses between short phrases.
+- *Expert:* Naturally uses "and" or "then" to list items or connect two actions in one thought.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.1</code></summary>
 
-Can your child use connecting words to explain (because, and, but, so)?
+Does your child use connecting words like and or then to link things together (like "I want juice and cookies" or "Eat first, then play")?
 
-- *Nybegynner:* Doesn't yet connect ideas — speaks in single thoughts.
-- *Lærer:* Uses 'and' to join two ideas.
-- *Ekspert:* Uses 'because', 'but', 'so' to explain reasons and choices.
+- *Nybegynner:* Speaks in single words or separate short phrases without connecting words.
+- *Lærer:* Uses "and" occasionally when listing two favorite things, though usually pauses between short phrases.
+- *Ekspert:* Naturally uses "and" or "then" to list items or connect two actions in one thought.
+
+</details>
+
+**Does your child use because or so to explain why something happened or how they feel (like "I'm sad because it's raining")?**
+
+- *Beginner:* Doesn't explain reasons or use "because" or "so" yet.
+- *Learner:* Gives simple reasons when you ask "Why?", though they rarely use "because" on their own.
+- *Expert:* Regularly uses "because" or "so" to give clear reasons for feelings, rules, or events.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.2</code></summary>
+
+Does your child use because or so to explain why something happened or how they feel (like "I'm sad because it's raining")?
+
+- *Nybegynner:* Doesn't explain reasons or use "because" or "so" yet.
+- *Lærer:* Gives simple reasons when you ask "Why?", though they rarely use "because" on their own.
+- *Ekspert:* Regularly uses "because" or "so" to give clear reasons for feelings, rules, or events.
+
+</details>
+
+**Does your child use comparing words ending in -er or -est—like bigger, faster, or the biggest—when comparing things?**
+
+- *Beginner:* Uses only basic words (like "big" or "fast") without comparing two or more things.
+- *Learner:* Uses one or two favorite comparing words (like "bigger") in familiar play, though sometimes gets the endings wrong.
+- *Expert:* Accurately uses words like "bigger," "smaller," "faster," or "biggest" to compare toys or people.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.3</code></summary>
+
+Does your child use comparing words ending in -er or -est—like bigger, faster, or the biggest—when comparing things?
+
+- *Nybegynner:* Uses only basic words (like "big" or "fast") without comparing two or more things.
+- *Lærer:* Uses one or two favorite comparing words (like "bigger") in familiar play, though sometimes gets the endings wrong.
+- *Ekspert:* Accurately uses words like "bigger," "smaller," "faster," or "biggest" to compare toys or people.
 
 </details>
 
