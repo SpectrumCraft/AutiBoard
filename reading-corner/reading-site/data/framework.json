@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.11.0-skillmapper",
+  "version": "2.12.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -4509,8 +4509,8 @@
         {
           "id": "physical-autonomy.gross-motor-development",
           "title": {
-            "en": "Gross Motor Development",
-            "no": "Gross Motor Development"
+            "en": "Independent Dressing & Apparel Management",
+            "no": "Independent Dressing & Apparel Management"
           },
           "description": {
             "en": "Large body movements, balance, and coordination",
@@ -4519,24 +4519,188 @@
           "questions": [
             {
               "id": "physical-autonomy.gross-motor-development.1",
+              "code": "DRS-1.1",
+              "title": {
+                "en": "Basic Garment Removal",
+                "no": "Basic Garment Removal"
+              },
               "text": {
-                "en": "How does your child handle big body movements (running, jumping, climbing, balance)?",
-                "no": "How does your child handle big body movements (running, jumping, climbing, balance)?"
+                "en": "When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?",
+                "no": "When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Avoids or struggles with big movements; often falls.",
-                  "no": "Avoids or struggles with big movements; often falls."
+                  "en": "Needs an adult to take off almost all of their clothes.",
+                  "no": "Needs an adult to take off almost all of their clothes."
                 },
                 "learner": {
-                  "en": "Runs, jumps, climbs with support or caution.",
-                  "no": "Runs, jumps, climbs with support or caution."
+                  "en": "Pulls off socks or hats easily, though pants or shirts need a little help getting started.",
+                  "no": "Pulls off socks or hats easily, though pants or shirts need a little help getting started."
                 },
                 "expert": {
-                  "en": "Runs, hops on one foot, climbs and balances confidently.",
-                  "no": "Runs, hops on one foot, climbs and balances confidently."
+                  "en": "Takes off simple clothing items smoothly on their own when asked.",
+                  "no": "Takes off simple clothing items smoothly on their own when asked."
                 }
+              },
+              "unsure": {
+                "en": "I usually undress them quickly myself to save time.",
+                "no": "I usually undress them quickly myself to save time."
+              }
+            },
+            {
+              "id": "physical-autonomy.gross-motor-development.2",
+              "code": "DRS-1.2",
+              "title": {
+                "en": "Upper & Lower Body Dressing",
+                "no": "Upper & Lower Body Dressing"
+              },
+              "text": {
+                "en": "How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?",
+                "no": "How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Needs full hands-on help to get arms, legs, or head through clothes.",
+                  "no": "Needs full hands-on help to get arms, legs, or head through clothes."
+                },
+                "learner": {
+                  "en": "Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out.",
+                  "no": "Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out."
+                },
+                "expert": {
+                  "en": "Puts on shirts, pants, and socks with the front facing forward on their own.",
+                  "no": "Puts on shirts, pants, and socks with the front facing forward on their own."
+                }
+              },
+              "unsure": {
+                "en": "I usually dress them myself.",
+                "no": "I usually dress them myself."
+              }
+            },
+            {
+              "id": "physical-autonomy.gross-motor-development.3",
+              "code": "DRS-1.3",
+              "title": {
+                "en": "Footwear Management",
+                "no": "Footwear Management"
+              },
+              "text": {
+                "en": "When putting on or taking off shoes, how does your child do?",
+                "no": "When putting on or taking off shoes, how does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Needs help pushing their feet into shoes or pulling them off.",
+                  "no": "Needs help pushing their feet into shoes or pulling them off."
+                },
+                "learner": {
+                  "en": "Slips shoes on and off easily, though frequently puts them on the wrong feet.",
+                  "no": "Slips shoes on and off easily, though frequently puts them on the wrong feet."
+                },
+                "expert": {
+                  "en": "Puts shoes on the right feet and takes them off independently.",
+                  "no": "Puts shoes on the right feet and takes them off independently."
+                }
+              },
+              "unsure": {
+                "en": "They mostly wear slip-ons or I put their shoes on for them.",
+                "no": "They mostly wear slip-ons or I put their shoes on for them."
+              }
+            },
+            {
+              "id": "physical-autonomy.gross-motor-development.4",
+              "code": "DRS-2.1",
+              "title": {
+                "en": "Zipper & Snap Operation",
+                "no": "Zipper & Snap Operation"
+              },
+              "text": {
+                "en": "How does your child handle zippers (on jackets or backpacks) and snap buttons?",
+                "no": "How does your child handle zippers (on jackets or backpacks) and snap buttons?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Pulls on zippers without sliding them, or needs help with all zippers and snaps.",
+                  "no": "Pulls on zippers without sliding them, or needs help with all zippers and snaps."
+                },
+                "learner": {
+                  "en": "Zips a jacket up or down once you connect the bottom pin for them.",
+                  "no": "Zips a jacket up or down once you connect the bottom pin for them."
+                },
+                "expert": {
+                  "en": "Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own.",
+                  "no": "Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own."
+                }
+              },
+              "unsure": {
+                "en": "Their clothes mostly have elastic or Velcro instead.",
+                "no": "Their clothes mostly have elastic or Velcro instead."
+              }
+            },
+            {
+              "id": "physical-autonomy.gross-motor-development.5",
+              "code": "DRS-2.2",
+              "title": {
+                "en": "Buttoning Mechanics",
+                "no": "Buttoning Mechanics"
+              },
+              "text": {
+                "en": "Can your child push medium or large buttons through buttonholes on a shirt or coat?",
+                "no": "Can your child push medium or large buttons through buttonholes on a shirt or coat?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't fasten or unfasten buttons yet.",
+                  "no": "Doesn't fasten or unfasten buttons yet."
+                },
+                "learner": {
+                  "en": "Unbuttons easily, though pushing buttons through holes takes a lot of effort or help.",
+                  "no": "Unbuttons easily, though pushing buttons through holes takes a lot of effort or help."
+                },
+                "expert": {
+                  "en": "Fastens and unfastens medium or large buttons smoothly on their own.",
+                  "no": "Fastens and unfastens medium or large buttons smoothly on their own."
+                }
+              },
+              "unsure": {
+                "en": "They rarely wear clothes with buttons.",
+                "no": "They rarely wear clothes with buttons."
+              }
+            },
+            {
+              "id": "physical-autonomy.gross-motor-development.6",
+              "code": "DRS-2.3",
+              "title": {
+                "en": "Tying & Lacing",
+                "no": "Tying & Lacing"
+              },
+              "text": {
+                "en": "Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?",
+                "no": "Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't tie knots or shoelaces yet.",
+                  "no": "Doesn't tie knots or shoelaces yet."
+                },
+                "learner": {
+                  "en": "Starts the first cross-over knot, though making the loops is still tricky.",
+                  "no": "Starts the first cross-over knot, though making the loops is still tricky."
+                },
+                "expert": {
+                  "en": "Ties shoelaces or drawstrings into a neat, secure bow on their own.",
+                  "no": "Ties shoelaces or drawstrings into a neat, secure bow on their own."
+                }
+              },
+              "unsure": {
+                "en": "They only wear Velcro or slip-on shoes right now.",
+                "no": "They only wear Velcro or slip-on shoes right now."
               }
             }
           ]
@@ -4544,8 +4708,8 @@
         {
           "id": "physical-autonomy.fine-motor-development",
           "title": {
-            "en": "Fine Motor Development",
-            "no": "Fine Motor Development"
+            "en": "Nutritional & Mealtime Autonomy",
+            "no": "Nutritional & Mealtime Autonomy"
           },
           "description": {
             "en": "Small muscle control for manipulation and precision tasks",
@@ -4554,24 +4718,188 @@
           "questions": [
             {
               "id": "physical-autonomy.fine-motor-development.1",
+              "code": "EAT-1.1",
+              "title": {
+                "en": "Open-Cup Drinking",
+                "no": "Open-Cup Drinking"
+              },
               "text": {
-                "en": "How does your child use their hands for small tasks (buttons, scissors, threading)?",
-                "no": "How does your child use their hands for small tasks (buttons, scissors, threading)?"
+                "en": "When drinking from a regular open cup (without a lid or straw), how steady is your child?",
+                "no": "When drinking from a regular open cup (without a lid or straw), how steady is your child?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Has difficulty with small hand tasks; needs full help.",
-                  "no": "Has difficulty with small hand tasks; needs full help."
+                  "en": "Uses sippy cups or straws only, or spills right away with an open cup.",
+                  "no": "Uses sippy cups or straws only, or spills right away with an open cup."
                 },
                 "learner": {
-                  "en": "Manages large buttons, scribbles, simple cutting with help.",
-                  "no": "Manages large buttons, scribbles, simple cutting with help."
+                  "en": "Drinks well using two hands, though occasional spills happen if the cup is full.",
+                  "no": "Drinks well using two hands, though occasional spills happen if the cup is full."
                 },
                 "expert": {
-                  "en": "Uses scissors, buttons clothes, threads beads independently.",
-                  "no": "Uses scissors, buttons clothes, threads beads independently."
+                  "en": "Picks up, drinks from, and sets down an open cup cleanly without spilling.",
+                  "no": "Picks up, drinks from, and sets down an open cup cleanly without spilling."
                 }
+              },
+              "unsure": {
+                "en": "We haven't tried an open cup lately.",
+                "no": "We haven't tried an open cup lately."
+              }
+            },
+            {
+              "id": "physical-autonomy.fine-motor-development.2",
+              "code": "EAT-1.2",
+              "title": {
+                "en": "Scoop & Pierce Mechanics",
+                "no": "Scoop & Pierce Mechanics"
+              },
+              "text": {
+                "en": "During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?",
+                "no": "During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Eats mostly with their fingers or needs an adult to feed them.",
+                  "no": "Eats mostly with their fingers or needs an adult to feed them."
+                },
+                "learner": {
+                  "en": "Scoops thicker foods well with a spoon, though slippery foods or forks are still messy.",
+                  "no": "Scoops thicker foods well with a spoon, though slippery foods or forks are still messy."
+                },
+                "expert": {
+                  "en": "Uses both a spoon and a fork neatly on their own throughout a meal.",
+                  "no": "Uses both a spoon and a fork neatly on their own throughout a meal."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they prefer finger foods at most meals.",
+                "no": "Hard to tell, or they prefer finger foods at most meals."
+              }
+            },
+            {
+              "id": "physical-autonomy.fine-motor-development.3",
+              "code": "EAT-1.3",
+              "title": {
+                "en": "Spreading & Cutting",
+                "no": "Spreading & Cutting"
+              },
+              "text": {
+                "en": "Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?",
+                "no": "Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Needs an adult to cut and prepare every bite beforehand.",
+                  "no": "Needs an adult to cut and prepare every bite beforehand."
+                },
+                "learner": {
+                  "en": "Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still.",
+                  "no": "Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still."
+                },
+                "expert": {
+                  "en": "Holds the food steady and spreads or cuts soft items safely on their own.",
+                  "no": "Holds the food steady and spreads or cuts soft items safely on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't let them try spreading or cutting food yet.",
+                "no": "We haven't let them try spreading or cutting food yet."
+              }
+            },
+            {
+              "id": "physical-autonomy.fine-motor-development.4",
+              "code": "EAT-2.1",
+              "title": {
+                "en": "Liquid Pouring",
+                "no": "Liquid Pouring"
+              },
+              "text": {
+                "en": "Can your child pour water or milk from a small pitcher or carton into their own cup?",
+                "no": "Can your child pour water or milk from a small pitcher or carton into their own cup?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Pours too fast, overflows the cup, or doesn't pour drinks yet.",
+                  "no": "Pours too fast, overflows the cup, or doesn't pour drinks yet."
+                },
+                "learner": {
+                  "en": "Pours well if you hold the cup steady or remind them when to stop.",
+                  "no": "Pours well if you hold the cup steady or remind them when to stop."
+                },
+                "expert": {
+                  "en": "Pours carefully and stops before the cup overflows on their own.",
+                  "no": "Pours carefully and stops before the cup overflows on their own."
+                }
+              },
+              "unsure": {
+                "en": "I always pour their drinks for them.",
+                "no": "I always pour their drinks for them."
+              }
+            },
+            {
+              "id": "physical-autonomy.fine-motor-development.5",
+              "code": "EAT-2.2",
+              "title": {
+                "en": "Package Opening",
+                "no": "Package Opening"
+              },
+              "text": {
+                "en": "When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?",
+                "no": "When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Hands every unopened package straight to an adult or gets frustrated.",
+                  "no": "Hands every unopened package straight to an adult or gets frustrated."
+                },
+                "learner": {
+                  "en": "Opens loose containers or starts tearing bags, though tight seals need help.",
+                  "no": "Opens loose containers or starts tearing bags, though tight seals need help."
+                },
+                "expert": {
+                  "en": "Opens snack bags, peel-off lids, and lunch containers easily on their own.",
+                  "no": "Opens snack bags, peel-off lids, and lunch containers easily on their own."
+                }
+              },
+              "unsure": {
+                "en": "I usually open snacks before handing them over.",
+                "no": "I usually open snacks before handing them over."
+              }
+            },
+            {
+              "id": "physical-autonomy.fine-motor-development.6",
+              "code": "EAT-2.3",
+              "title": {
+                "en": "Table Clearing",
+                "no": "Table Clearing"
+              },
+              "text": {
+                "en": "When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?",
+                "no": "When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Walks away from the table leaving everything behind.",
+                  "no": "Walks away from the table leaving everything behind."
+                },
+                "learner": {
+                  "en": "Carries their cup or plate when reminded, though needs help wiping up messes.",
+                  "no": "Carries their cup or plate when reminded, though needs help wiping up messes."
+                },
+                "expert": {
+                  "en": "Clears their dishes to the sink and wipes their spot cleanly with little or no reminding.",
+                  "no": "Clears their dishes to the sink and wipes their spot cleanly with little or no reminding."
+                }
+              },
+              "unsure": {
+                "en": "We haven't made clearing dishes part of their routine yet.",
+                "no": "We haven't made clearing dishes part of their routine yet."
               }
             }
           ]
@@ -4579,8 +4907,8 @@
         {
           "id": "physical-autonomy.daily-living-self",
           "title": {
-            "en": "Daily Living & Self-Care",
-            "no": "Daily Living & Self-Care"
+            "en": "Personal Hygiene & Toileting Routines",
+            "no": "Personal Hygiene & Toileting Routines"
           },
           "description": {
             "en": "Independence in personal hygiene, dressing, and feeding",
@@ -4589,24 +4917,188 @@
           "questions": [
             {
               "id": "physical-autonomy.daily-living-self.1",
+              "code": "HYG-1.1",
+              "title": {
+                "en": "Handwashing Sequence",
+                "no": "Handwashing Sequence"
+              },
               "text": {
-                "en": "How independent is your child with self-care (eating, dressing, toileting, brushing)?",
-                "no": "How independent is your child with self-care (eating, dressing, toileting, brushing)?"
+                "en": "When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?",
+                "no": "When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Needs full help with most self-care tasks.",
-                  "no": "Needs full help with most self-care tasks."
+                  "en": "Just puts hands briefly under water or needs hands-on help for every step.",
+                  "no": "Just puts hands briefly under water or needs hands-on help for every step."
                 },
                 "learner": {
-                  "en": "Does parts of self-care with reminders or step-by-step help.",
-                  "no": "Does parts of self-care with reminders or step-by-step help."
+                  "en": "Rinses and dries hands well, though needs reminders to use soap or rub long enough.",
+                  "no": "Rinses and dries hands well, though needs reminders to use soap or rub long enough."
                 },
                 "expert": {
-                  "en": "Eats, dresses, toilets and brushes teeth on their own.",
-                  "no": "Eats, dresses, toilets and brushes teeth on their own."
+                  "en": "Completes the full handwashing and drying routine thoroughly on their own.",
+                  "no": "Completes the full handwashing and drying routine thoroughly on their own."
                 }
+              },
+              "unsure": {
+                "en": "I usually wash their hands with them.",
+                "no": "I usually wash their hands with them."
+              }
+            },
+            {
+              "id": "physical-autonomy.daily-living-self.2",
+              "code": "HYG-1.2",
+              "title": {
+                "en": "Oral & Facial Care",
+                "no": "Oral & Facial Care"
+              },
+              "text": {
+                "en": "How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?",
+                "no": "How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Chews on the toothbrush, resists face wiping, or needs full adult help.",
+                  "no": "Chews on the toothbrush, resists face wiping, or needs full adult help."
+                },
+                "learner": {
+                  "en": "Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up.",
+                  "no": "Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up."
+                },
+                "expert": {
+                  "en": "Brushes teeth across all sides and wipes their face or nose cleanly on their own.",
+                  "no": "Brushes teeth across all sides and wipes their face or nose cleanly on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell how thoroughly they brush on their own.",
+                "no": "Hard to tell how thoroughly they brush on their own."
+              }
+            },
+            {
+              "id": "physical-autonomy.daily-living-self.3",
+              "code": "HYG-1.3",
+              "title": {
+                "en": "Hair & Body Brushing",
+                "no": "Hair & Body Brushing"
+              },
+              "text": {
+                "en": "During bath time or getting ready, can your child brush their own hair and wash their body with soap?",
+                "no": "During bath time or getting ready, can your child brush their own hair and wash their body with soap?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Needs an adult to brush their hair and wash their whole body.",
+                  "no": "Needs an adult to brush their hair and wash their whole body."
+                },
+                "learner": {
+                  "en": "Brushes the front of their hair or washes their arms/tummy, though misses spots in back.",
+                  "no": "Brushes the front of their hair or washes their arms/tummy, though misses spots in back."
+                },
+                "expert": {
+                  "en": "Brushes their hair and washes their body parts thoroughly on their own.",
+                  "no": "Brushes their hair and washes their body parts thoroughly on their own."
+                }
+              },
+              "unsure": {
+                "en": "I still handle hair brushing and bath washing for them.",
+                "no": "I still handle hair brushing and bath washing for them."
+              }
+            },
+            {
+              "id": "physical-autonomy.daily-living-self.4",
+              "code": "HYG-2.1",
+              "title": {
+                "en": "Continence & Signaling",
+                "no": "Continence & Signaling"
+              },
+              "text": {
+                "en": "During the day, how reliably does your child stay dry and let you know when they need the bathroom?",
+                "no": "During the day, how reliably does your child stay dry and let you know when they need the bathroom?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Wears diapers/pull-ups full-time or does not signal before going yet.",
+                  "no": "Wears diapers/pull-ups full-time or does not signal before going yet."
+                },
+                "learner": {
+                  "en": "Stays dry when taken on a regular schedule, though may have accidents when busy playing.",
+                  "no": "Stays dry when taken on a regular schedule, though may have accidents when busy playing."
+                },
+                "expert": {
+                  "en": "Stays dry all day and goes to the bathroom—or clearly asks to go—on their own.",
+                  "no": "Stays dry all day and goes to the bathroom—or clearly asks to go—on their own."
+                }
+              },
+              "unsure": {
+                "en": "We are just starting potty training right now.",
+                "no": "We are just starting potty training right now."
+              }
+            },
+            {
+              "id": "physical-autonomy.daily-living-self.5",
+              "code": "HYG-2.2",
+              "title": {
+                "en": "Toilet Execution",
+                "no": "Toilet Execution"
+              },
+              "text": {
+                "en": "Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?",
+                "no": "Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Resists sitting on the toilet or needs full physical help at every step.",
+                  "no": "Resists sitting on the toilet or needs full physical help at every step."
+                },
+                "learner": {
+                  "en": "Uses the toilet well once helped onto the seat or reminded to pull clothes down.",
+                  "no": "Uses the toilet well once helped onto the seat or reminded to pull clothes down."
+                },
+                "expert": {
+                  "en": "Pulls pants down, sits or stands properly, and uses the toilet reliably on their own.",
+                  "no": "Pulls pants down, sits or stands properly, and uses the toilet reliably on their own."
+                }
+              },
+              "unsure": {
+                "en": "They aren't using the toilet yet.",
+                "no": "They aren't using the toilet yet."
+              }
+            },
+            {
+              "id": "physical-autonomy.daily-living-self.6",
+              "code": "HYG-2.3",
+              "title": {
+                "en": "Post-Toileting Hygiene",
+                "no": "Post-Toileting Hygiene"
+              },
+              "text": {
+                "en": "After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?",
+                "no": "After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Jumps off the toilet right away without wiping, flushing, or pulling pants up.",
+                  "no": "Jumps off the toilet right away without wiping, flushing, or pulling pants up."
+                },
+                "learner": {
+                  "en": "Flushes and pulls pants up, though still needs an adult to help wipe thoroughly.",
+                  "no": "Flushes and pulls pants up, though still needs an adult to help wipe thoroughly."
+                },
+                "expert": {
+                  "en": "Wipes cleanly, flushes the toilet, and fixes their clothes independently.",
+                  "no": "Wipes cleanly, flushes the toilet, and fixes their clothes independently."
+                }
+              },
+              "unsure": {
+                "en": "I always assist them after using the toilet.",
+                "no": "I always assist them after using the toilet."
               }
             }
           ]
@@ -4614,8 +5106,8 @@
         {
           "id": "physical-autonomy.safety-community-awareness",
           "title": {
-            "en": "Safety & Community Awareness",
-            "no": "Safety & Community Awareness"
+            "en": "Neuromotor & Dexterity Foundations",
+            "no": "Neuromotor & Dexterity Foundations"
           },
           "description": {
             "en": "Recognizing dangers and navigating public environments safely",
@@ -4624,24 +5116,126 @@
           "questions": [
             {
               "id": "physical-autonomy.safety-community-awareness.1",
+              "code": "MOT-1.1",
+              "title": {
+                "en": "Locomotion & Agility",
+                "no": "Locomotion & Agility"
+              },
               "text": {
-                "en": "How aware is your child of safety (roads, strangers, hot things)?",
-                "no": "How aware is your child of safety (roads, strangers, hot things)?"
+                "en": "How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?",
+                "no": "How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet show awareness of danger; needs constant supervision.",
-                  "no": "Doesn't yet show awareness of danger; needs constant supervision."
+                  "en": "Trips easily when running, crawls up stairs, or cannot jump with both feet off the ground yet.",
+                  "no": "Trips easily when running, crawls up stairs, or cannot jump with both feet off the ground yet."
                 },
                 "learner": {
-                  "en": "Stops at the road or avoids hot things when reminded.",
-                  "no": "Stops at the road or avoids hot things when reminded."
+                  "en": "Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly.",
+                  "no": "Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly."
                 },
                 "expert": {
-                  "en": "Follows safety rules independently and can tell you why they matter.",
-                  "no": "Follows safety rules independently and can tell you why they matter."
+                  "en": "Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily.",
+                  "no": "Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they avoid active climbing and jumping.",
+                "no": "Hard to tell, or they avoid active climbing and jumping."
+              }
+            },
+            {
+              "id": "physical-autonomy.safety-community-awareness.2",
+              "code": "MOT-1.2",
+              "title": {
+                "en": "Ball Handling & Dynamic Balance",
+                "no": "Ball Handling & Dynamic Balance"
+              },
+              "text": {
+                "en": "During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?",
+                "no": "During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Misses or avoids balls thrown/rolled to them and cannot stand on one foot yet.",
+                  "no": "Misses or avoids balls thrown/rolled to them and cannot stand on one foot yet."
+                },
+                "learner": {
+                  "en": "Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot.",
+                  "no": "Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot."
+                },
+                "expert": {
+                  "en": "Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds.",
+                  "no": "Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds."
+                }
+              },
+              "unsure": {
+                "en": "We haven't played ball or balance games recently.",
+                "no": "We haven't played ball or balance games recently."
+              }
+            },
+            {
+              "id": "physical-autonomy.safety-community-awareness.3",
+              "code": "MOT-2.1",
+              "title": {
+                "en": "Bilateral Hand Coordination",
+                "no": "Bilateral Hand Coordination"
+              },
+              "text": {
+                "en": "Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?",
+                "no": "Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Mostly uses one hand at a time without holding objects steady with the other hand.",
+                  "no": "Mostly uses one hand at a time without holding objects steady with the other hand."
+                },
+                "learner": {
+                  "en": "Uses both hands for larger toys, though small beads or tight lids are tricky.",
+                  "no": "Uses both hands for larger toys, though small beads or tight lids are tricky."
+                },
+                "expert": {
+                  "en": "Uses both hands together easily to open lids, string beads, or build snap-together toys.",
+                  "no": "Uses both hands together easily to open lids, string beads, or build snap-together toys."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried threading beads or twisting lids lately.",
+                "no": "We haven't tried threading beads or twisting lids lately."
+              }
+            },
+            {
+              "id": "physical-autonomy.safety-community-awareness.4",
+              "code": "MOT-2.2",
+              "title": {
+                "en": "Scissor & Tool Precision",
+                "no": "Scissor & Tool Precision"
+              },
+              "text": {
+                "en": "How does your child do when holding child-safe scissors and cutting paper along a line?",
+                "no": "How does your child do when holding child-safe scissors and cutting paper along a line?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Uses two hands to pull scissors open, tears the paper instead, or doesn't use scissors yet.",
+                  "no": "Uses two hands to pull scissors open, tears the paper instead, or doesn't use scissors yet."
+                },
+                "learner": {
+                  "en": "Snips the edges of paper well, though staying on a longer line is still hard.",
+                  "no": "Snips the edges of paper well, though staying on a longer line is still hard."
+                },
+                "expert": {
+                  "en": "Holds scissors with thumb on top and cuts smoothly along straight or curved lines.",
+                  "no": "Holds scissors with thumb on top and cuts smoothly along straight or curved lines."
+                }
+              },
+              "unsure": {
+                "en": "We haven't practiced using scissors at home yet.",
+                "no": "We haven't practiced using scissors at home yet."
               }
             }
           ]

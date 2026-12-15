@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.11.0-skillmapper)
+# AutiBoard skills framework (v2.12.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 126 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 144 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -2179,83 +2179,371 @@ When shown a familiar word with one missing letter—like D _ G next to a pictur
 
 Self-care and motor skills for independence across environments.
 
-### Gross Motor Development · `physical-autonomy.gross-motor-development`
+### Independent Dressing & Apparel Management · `physical-autonomy.gross-motor-development`
 
 Large body movements, balance, and coordination
 
-**How does your child handle big body movements (running, jumping, climbing, balance)?**
+**When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?**
 
-- *Beginner:* Avoids or struggles with big movements; often falls.
-- *Learner:* Runs, jumps, climbs with support or caution.
-- *Expert:* Runs, hops on one foot, climbs and balances confidently.
+- *Beginner:* Needs an adult to take off almost all of their clothes.
+- *Learner:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
+- *Expert:* Takes off simple clothing items smoothly on their own when asked.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.1</code></summary>
 
-How does your child handle big body movements (running, jumping, climbing, balance)?
+When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?
 
-- *Nybegynner:* Avoids or struggles with big movements; often falls.
-- *Lærer:* Runs, jumps, climbs with support or caution.
-- *Ekspert:* Runs, hops on one foot, climbs and balances confidently.
+- *Nybegynner:* Needs an adult to take off almost all of their clothes.
+- *Lærer:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
+- *Ekspert:* Takes off simple clothing items smoothly on their own when asked.
 
 </details>
 
-### Fine Motor Development · `physical-autonomy.fine-motor-development`
+**How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?**
+
+- *Beginner:* Needs full hands-on help to get arms, legs, or head through clothes.
+- *Learner:* Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out.
+- *Expert:* Puts on shirts, pants, and socks with the front facing forward on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.2</code></summary>
+
+How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?
+
+- *Nybegynner:* Needs full hands-on help to get arms, legs, or head through clothes.
+- *Lærer:* Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out.
+- *Ekspert:* Puts on shirts, pants, and socks with the front facing forward on their own.
+
+</details>
+
+**When putting on or taking off shoes, how does your child do?**
+
+- *Beginner:* Needs help pushing their feet into shoes or pulling them off.
+- *Learner:* Slips shoes on and off easily, though frequently puts them on the wrong feet.
+- *Expert:* Puts shoes on the right feet and takes them off independently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.3</code></summary>
+
+When putting on or taking off shoes, how does your child do?
+
+- *Nybegynner:* Needs help pushing their feet into shoes or pulling them off.
+- *Lærer:* Slips shoes on and off easily, though frequently puts them on the wrong feet.
+- *Ekspert:* Puts shoes on the right feet and takes them off independently.
+
+</details>
+
+**How does your child handle zippers (on jackets or backpacks) and snap buttons?**
+
+- *Beginner:* Pulls on zippers without sliding them, or needs help with all zippers and snaps.
+- *Learner:* Zips a jacket up or down once you connect the bottom pin for them.
+- *Expert:* Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.4</code></summary>
+
+How does your child handle zippers (on jackets or backpacks) and snap buttons?
+
+- *Nybegynner:* Pulls on zippers without sliding them, or needs help with all zippers and snaps.
+- *Lærer:* Zips a jacket up or down once you connect the bottom pin for them.
+- *Ekspert:* Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own.
+
+</details>
+
+**Can your child push medium or large buttons through buttonholes on a shirt or coat?**
+
+- *Beginner:* Doesn't fasten or unfasten buttons yet.
+- *Learner:* Unbuttons easily, though pushing buttons through holes takes a lot of effort or help.
+- *Expert:* Fastens and unfastens medium or large buttons smoothly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.5</code></summary>
+
+Can your child push medium or large buttons through buttonholes on a shirt or coat?
+
+- *Nybegynner:* Doesn't fasten or unfasten buttons yet.
+- *Lærer:* Unbuttons easily, though pushing buttons through holes takes a lot of effort or help.
+- *Ekspert:* Fastens and unfastens medium or large buttons smoothly on their own.
+
+</details>
+
+**Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?**
+
+- *Beginner:* Doesn't tie knots or shoelaces yet.
+- *Learner:* Starts the first cross-over knot, though making the loops is still tricky.
+- *Expert:* Ties shoelaces or drawstrings into a neat, secure bow on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.6</code></summary>
+
+Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?
+
+- *Nybegynner:* Doesn't tie knots or shoelaces yet.
+- *Lærer:* Starts the first cross-over knot, though making the loops is still tricky.
+- *Ekspert:* Ties shoelaces or drawstrings into a neat, secure bow on their own.
+
+</details>
+
+### Nutritional & Mealtime Autonomy · `physical-autonomy.fine-motor-development`
 
 Small muscle control for manipulation and precision tasks
 
-**How does your child use their hands for small tasks (buttons, scissors, threading)?**
+**When drinking from a regular open cup (without a lid or straw), how steady is your child?**
 
-- *Beginner:* Has difficulty with small hand tasks; needs full help.
-- *Learner:* Manages large buttons, scribbles, simple cutting with help.
-- *Expert:* Uses scissors, buttons clothes, threads beads independently.
+- *Beginner:* Uses sippy cups or straws only, or spills right away with an open cup.
+- *Learner:* Drinks well using two hands, though occasional spills happen if the cup is full.
+- *Expert:* Picks up, drinks from, and sets down an open cup cleanly without spilling.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.1</code></summary>
 
-How does your child use their hands for small tasks (buttons, scissors, threading)?
+When drinking from a regular open cup (without a lid or straw), how steady is your child?
 
-- *Nybegynner:* Has difficulty with small hand tasks; needs full help.
-- *Lærer:* Manages large buttons, scribbles, simple cutting with help.
-- *Ekspert:* Uses scissors, buttons clothes, threads beads independently.
+- *Nybegynner:* Uses sippy cups or straws only, or spills right away with an open cup.
+- *Lærer:* Drinks well using two hands, though occasional spills happen if the cup is full.
+- *Ekspert:* Picks up, drinks from, and sets down an open cup cleanly without spilling.
 
 </details>
 
-### Daily Living & Self-Care · `physical-autonomy.daily-living-self`
+**During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?**
+
+- *Beginner:* Eats mostly with their fingers or needs an adult to feed them.
+- *Learner:* Scoops thicker foods well with a spoon, though slippery foods or forks are still messy.
+- *Expert:* Uses both a spoon and a fork neatly on their own throughout a meal.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.2</code></summary>
+
+During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?
+
+- *Nybegynner:* Eats mostly with their fingers or needs an adult to feed them.
+- *Lærer:* Scoops thicker foods well with a spoon, though slippery foods or forks are still messy.
+- *Ekspert:* Uses both a spoon and a fork neatly on their own throughout a meal.
+
+</details>
+
+**Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?**
+
+- *Beginner:* Needs an adult to cut and prepare every bite beforehand.
+- *Learner:* Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still.
+- *Expert:* Holds the food steady and spreads or cuts soft items safely on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.3</code></summary>
+
+Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?
+
+- *Nybegynner:* Needs an adult to cut and prepare every bite beforehand.
+- *Lærer:* Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still.
+- *Ekspert:* Holds the food steady and spreads or cuts soft items safely on their own.
+
+</details>
+
+**Can your child pour water or milk from a small pitcher or carton into their own cup?**
+
+- *Beginner:* Pours too fast, overflows the cup, or doesn't pour drinks yet.
+- *Learner:* Pours well if you hold the cup steady or remind them when to stop.
+- *Expert:* Pours carefully and stops before the cup overflows on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.4</code></summary>
+
+Can your child pour water or milk from a small pitcher or carton into their own cup?
+
+- *Nybegynner:* Pours too fast, overflows the cup, or doesn't pour drinks yet.
+- *Lærer:* Pours well if you hold the cup steady or remind them when to stop.
+- *Ekspert:* Pours carefully and stops before the cup overflows on their own.
+
+</details>
+
+**When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?**
+
+- *Beginner:* Hands every unopened package straight to an adult or gets frustrated.
+- *Learner:* Opens loose containers or starts tearing bags, though tight seals need help.
+- *Expert:* Opens snack bags, peel-off lids, and lunch containers easily on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.5</code></summary>
+
+When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?
+
+- *Nybegynner:* Hands every unopened package straight to an adult or gets frustrated.
+- *Lærer:* Opens loose containers or starts tearing bags, though tight seals need help.
+- *Ekspert:* Opens snack bags, peel-off lids, and lunch containers easily on their own.
+
+</details>
+
+**When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?**
+
+- *Beginner:* Walks away from the table leaving everything behind.
+- *Learner:* Carries their cup or plate when reminded, though needs help wiping up messes.
+- *Expert:* Clears their dishes to the sink and wipes their spot cleanly with little or no reminding.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.6</code></summary>
+
+When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?
+
+- *Nybegynner:* Walks away from the table leaving everything behind.
+- *Lærer:* Carries their cup or plate when reminded, though needs help wiping up messes.
+- *Ekspert:* Clears their dishes to the sink and wipes their spot cleanly with little or no reminding.
+
+</details>
+
+### Personal Hygiene & Toileting Routines · `physical-autonomy.daily-living-self`
 
 Independence in personal hygiene, dressing, and feeding
 
-**How independent is your child with self-care (eating, dressing, toileting, brushing)?**
+**When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?**
 
-- *Beginner:* Needs full help with most self-care tasks.
-- *Learner:* Does parts of self-care with reminders or step-by-step help.
-- *Expert:* Eats, dresses, toilets and brushes teeth on their own.
+- *Beginner:* Just puts hands briefly under water or needs hands-on help for every step.
+- *Learner:* Rinses and dries hands well, though needs reminders to use soap or rub long enough.
+- *Expert:* Completes the full handwashing and drying routine thoroughly on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.1</code></summary>
 
-How independent is your child with self-care (eating, dressing, toileting, brushing)?
+When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?
 
-- *Nybegynner:* Needs full help with most self-care tasks.
-- *Lærer:* Does parts of self-care with reminders or step-by-step help.
-- *Ekspert:* Eats, dresses, toilets and brushes teeth on their own.
+- *Nybegynner:* Just puts hands briefly under water or needs hands-on help for every step.
+- *Lærer:* Rinses and dries hands well, though needs reminders to use soap or rub long enough.
+- *Ekspert:* Completes the full handwashing and drying routine thoroughly on their own.
 
 </details>
 
-### Safety & Community Awareness · `physical-autonomy.safety-community-awareness`
+**How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?**
+
+- *Beginner:* Chews on the toothbrush, resists face wiping, or needs full adult help.
+- *Learner:* Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up.
+- *Expert:* Brushes teeth across all sides and wipes their face or nose cleanly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.2</code></summary>
+
+How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?
+
+- *Nybegynner:* Chews on the toothbrush, resists face wiping, or needs full adult help.
+- *Lærer:* Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up.
+- *Ekspert:* Brushes teeth across all sides and wipes their face or nose cleanly on their own.
+
+</details>
+
+**During bath time or getting ready, can your child brush their own hair and wash their body with soap?**
+
+- *Beginner:* Needs an adult to brush their hair and wash their whole body.
+- *Learner:* Brushes the front of their hair or washes their arms/tummy, though misses spots in back.
+- *Expert:* Brushes their hair and washes their body parts thoroughly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.3</code></summary>
+
+During bath time or getting ready, can your child brush their own hair and wash their body with soap?
+
+- *Nybegynner:* Needs an adult to brush their hair and wash their whole body.
+- *Lærer:* Brushes the front of their hair or washes their arms/tummy, though misses spots in back.
+- *Ekspert:* Brushes their hair and washes their body parts thoroughly on their own.
+
+</details>
+
+**During the day, how reliably does your child stay dry and let you know when they need the bathroom?**
+
+- *Beginner:* Wears diapers/pull-ups full-time or does not signal before going yet.
+- *Learner:* Stays dry when taken on a regular schedule, though may have accidents when busy playing.
+- *Expert:* Stays dry all day and goes to the bathroom—or clearly asks to go—on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.4</code></summary>
+
+During the day, how reliably does your child stay dry and let you know when they need the bathroom?
+
+- *Nybegynner:* Wears diapers/pull-ups full-time or does not signal before going yet.
+- *Lærer:* Stays dry when taken on a regular schedule, though may have accidents when busy playing.
+- *Ekspert:* Stays dry all day and goes to the bathroom—or clearly asks to go—on their own.
+
+</details>
+
+**Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?**
+
+- *Beginner:* Resists sitting on the toilet or needs full physical help at every step.
+- *Learner:* Uses the toilet well once helped onto the seat or reminded to pull clothes down.
+- *Expert:* Pulls pants down, sits or stands properly, and uses the toilet reliably on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.5</code></summary>
+
+Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?
+
+- *Nybegynner:* Resists sitting on the toilet or needs full physical help at every step.
+- *Lærer:* Uses the toilet well once helped onto the seat or reminded to pull clothes down.
+- *Ekspert:* Pulls pants down, sits or stands properly, and uses the toilet reliably on their own.
+
+</details>
+
+**After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?**
+
+- *Beginner:* Jumps off the toilet right away without wiping, flushing, or pulling pants up.
+- *Learner:* Flushes and pulls pants up, though still needs an adult to help wipe thoroughly.
+- *Expert:* Wipes cleanly, flushes the toilet, and fixes their clothes independently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.6</code></summary>
+
+After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?
+
+- *Nybegynner:* Jumps off the toilet right away without wiping, flushing, or pulling pants up.
+- *Lærer:* Flushes and pulls pants up, though still needs an adult to help wipe thoroughly.
+- *Ekspert:* Wipes cleanly, flushes the toilet, and fixes their clothes independently.
+
+</details>
+
+### Neuromotor & Dexterity Foundations · `physical-autonomy.safety-community-awareness`
 
 Recognizing dangers and navigating public environments safely
 
-**How aware is your child of safety (roads, strangers, hot things)?**
+**How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?**
 
-- *Beginner:* Doesn't yet show awareness of danger; needs constant supervision.
-- *Learner:* Stops at the road or avoids hot things when reminded.
-- *Expert:* Follows safety rules independently and can tell you why they matter.
+- *Beginner:* Trips easily when running, crawls up stairs, or cannot jump with both feet off the ground yet.
+- *Learner:* Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly.
+- *Expert:* Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.1</code></summary>
 
-How aware is your child of safety (roads, strangers, hot things)?
+How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?
 
-- *Nybegynner:* Doesn't yet show awareness of danger; needs constant supervision.
-- *Lærer:* Stops at the road or avoids hot things when reminded.
-- *Ekspert:* Follows safety rules independently and can tell you why they matter.
+- *Nybegynner:* Trips easily when running, crawls up stairs, or cannot jump with both feet off the ground yet.
+- *Lærer:* Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly.
+- *Ekspert:* Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily.
+
+</details>
+
+**During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?**
+
+- *Beginner:* Misses or avoids balls thrown/rolled to them and cannot stand on one foot yet.
+- *Learner:* Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot.
+- *Expert:* Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.2</code></summary>
+
+During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?
+
+- *Nybegynner:* Misses or avoids balls thrown/rolled to them and cannot stand on one foot yet.
+- *Lærer:* Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot.
+- *Ekspert:* Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds.
+
+</details>
+
+**Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?**
+
+- *Beginner:* Mostly uses one hand at a time without holding objects steady with the other hand.
+- *Learner:* Uses both hands for larger toys, though small beads or tight lids are tricky.
+- *Expert:* Uses both hands together easily to open lids, string beads, or build snap-together toys.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.3</code></summary>
+
+Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?
+
+- *Nybegynner:* Mostly uses one hand at a time without holding objects steady with the other hand.
+- *Lærer:* Uses both hands for larger toys, though small beads or tight lids are tricky.
+- *Ekspert:* Uses both hands together easily to open lids, string beads, or build snap-together toys.
+
+</details>
+
+**How does your child do when holding child-safe scissors and cutting paper along a line?**
+
+- *Beginner:* Uses two hands to pull scissors open, tears the paper instead, or doesn't use scissors yet.
+- *Learner:* Snips the edges of paper well, though staying on a longer line is still hard.
+- *Expert:* Holds scissors with thumb on top and cuts smoothly along straight or curved lines.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.4</code></summary>
+
+How does your child do when holding child-safe scissors and cutting paper along a line?
+
+- *Nybegynner:* Uses two hands to pull scissors open, tears the paper instead, or doesn't use scissors yet.
+- *Lærer:* Snips the edges of paper well, though staying on a longer line is still hard.
+- *Ekspert:* Holds scissors with thumb on top and cuts smoothly along straight or curved lines.
 
 </details>
 
