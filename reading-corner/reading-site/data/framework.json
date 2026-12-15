@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.6.1-skillmapper",
+  "version": "2.7.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -1268,24 +1268,95 @@
           "questions": [
             {
               "id": "observational-learning.gross-fine-motor.1",
+              "code": "MIM-4.1.1",
+              "title": {
+                "en": "Functional Large Muscle Copying",
+                "no": "Functional Large Muscle Copying"
+              },
               "text": {
-                "en": "Does your child copy your body movements (clapping, waving, jumping)?",
-                "no": "Does your child copy your body movements (clapping, waving, jumping)?"
+                "en": "When you show your child a big body movement—like clapping, waving, or jumping—and say \"Do this,\" what do they do?",
+                "no": "When you show your child a big body movement—like clapping, waving, or jumping—and say \"Do this,\" what do they do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Needs hand-over-hand help to copy.",
-                  "no": "Needs hand-over-hand help to copy."
+                  "en": "Watches you without copying, or does a different movement instead.",
+                  "no": "Watches you without copying, or does a different movement instead."
                 },
                 "learner": {
-                  "en": "Copies after you say 'Do this' and demonstrate.",
-                  "no": "Copies after you say 'Do this' and demonstrate."
+                  "en": "Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start.",
+                  "no": "Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start."
                 },
                 "expert": {
-                  "en": "Copies new actions instantly, even without being asked.",
-                  "no": "Copies new actions instantly, even without being asked."
+                  "en": "Copies big body movements right away just by watching you.",
+                  "no": "Copies big body movements right away just by watching you."
                 }
+              },
+              "unsure": {
+                "en": "I haven't tried showing movements for them to copy yet.",
+                "no": "I haven't tried showing movements for them to copy yet."
+              }
+            },
+            {
+              "id": "observational-learning.gross-fine-motor.2",
+              "code": "MIM-4.1.2",
+              "title": {
+                "en": "Fine Motor Precision",
+                "no": "Fine Motor Precision"
+              },
+              "text": {
+                "en": "Can your child copy smaller hand or finger movements—like pointing with one finger, giving a \"thumbs up,\" or wiggling fingers?",
+                "no": "Can your child copy smaller hand or finger movements—like pointing with one finger, giving a \"thumbs up,\" or wiggling fingers?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't copy hand or finger movements yet.",
+                  "no": "Doesn't copy hand or finger movements yet."
+                },
+                "learner": {
+                  "en": "Tries to copy with their whole hand, though exact finger positions are tricky.",
+                  "no": "Tries to copy with their whole hand, though exact finger positions are tricky."
+                },
+                "expert": {
+                  "en": "Copies specific hand and finger movements accurately on their own.",
+                  "no": "Copies specific hand and finger movements accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are trying to copy my fingers.",
+                "no": "Hard to tell if they are trying to copy my fingers."
+              }
+            },
+            {
+              "id": "observational-learning.gross-fine-motor.3",
+              "code": "MIM-4.1.3",
+              "title": {
+                "en": "Static Posture Maintenance",
+                "no": "Static Posture Maintenance"
+              },
+              "text": {
+                "en": "If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?",
+                "no": "If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't copy held poses yet.",
+                  "no": "Doesn't copy held poses yet."
+                },
+                "learner": {
+                  "en": "Briefly puts their hands or arms near the right spot, then drops them right away.",
+                  "no": "Briefly puts their hands or arms near the right spot, then drops them right away."
+                },
+                "expert": {
+                  "en": "Copies the pose and holds it for a few seconds just like you.",
+                  "no": "Copies the pose and holds it for a few seconds just like you."
+                }
+              },
+              "unsure": {
+                "en": "We haven't played copy-the-pose games yet.",
+                "no": "We haven't played copy-the-pose games yet."
               }
             }
           ]
@@ -1303,24 +1374,95 @@
           "questions": [
             {
               "id": "observational-learning.object-functional-modeling.1",
+              "code": "MIM-4.2.1",
+              "title": {
+                "en": "Singular Object Interaction",
+                "no": "Singular Object Interaction"
+              },
               "text": {
-                "en": "Can your child copy how you use objects (stirring a spoon, pushing a car, brushing a doll's hair)?",
-                "no": "Can your child copy how you use objects (stirring a spoon, pushing a car, brushing a doll's hair)?"
+                "en": "When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?",
+                "no": "When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Holds the object but doesn't use it the way it was shown.",
-                  "no": "Holds the object but doesn't use it the way it was shown."
+                  "en": "Holds, mouths, drops, or spins the toy instead of copying what you did.",
+                  "no": "Holds, mouths, drops, or spins the toy instead of copying what you did."
                 },
                 "learner": {
-                  "en": "Copies the action with the object when you demonstrate.",
-                  "no": "Copies the action with the object when you demonstrate."
+                  "en": "Copies the action with favorite toys, though they sometimes go back to playing their own way.",
+                  "no": "Copies the action with favorite toys, though they sometimes go back to playing their own way."
                 },
                 "expert": {
-                  "en": "Picks up new objects and uses them correctly after watching just once.",
-                  "no": "Picks up new objects and uses them correctly after watching just once."
+                  "en": "Repeats the exact action you just showed them on their own.",
+                  "no": "Repeats the exact action you just showed them on their own."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are copying me or just playing normally.",
+                "no": "Hard to tell if they are copying me or just playing normally."
+              }
+            },
+            {
+              "id": "observational-learning.object-functional-modeling.2",
+              "code": "MIM-4.2.2",
+              "title": {
+                "en": "Dual-Object Coordination",
+                "no": "Dual-Object Coordination"
+              },
+              "text": {
+                "en": "If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?",
+                "no": "If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Plays with only one item at a time and doesn't put them together like you showed.",
+                  "no": "Plays with only one item at a time and doesn't put them together like you showed."
+                },
+                "learner": {
+                  "en": "Copies simple combinations if the items are right in front of them, though they may need a reminder.",
+                  "no": "Copies simple combinations if the items are right in front of them, though they may need a reminder."
+                },
+                "expert": {
+                  "en": "Watches and copies two-item actions smoothly on their own.",
+                  "no": "Watches and copies two-item actions smoothly on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried showing two-object actions like this yet.",
+                "no": "I haven't tried showing two-object actions like this yet."
+              }
+            },
+            {
+              "id": "observational-learning.object-functional-modeling.3",
+              "code": "MIM-4.2.3",
+              "title": {
+                "en": "Complex Material Handling",
+                "no": "Complex Material Handling"
+              },
+              "text": {
+                "en": "When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?",
+                "no": "When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Bangs, waves, or explores the tool without using it the way you showed.",
+                  "no": "Bangs, waves, or explores the tool without using it the way you showed."
+                },
+                "learner": {
+                  "en": "Tries to use the tool the right way, though they need a little help with grip or pressure.",
+                  "no": "Tries to use the tool the right way, though they need a little help with grip or pressure."
+                },
+                "expert": {
+                  "en": "Watches how you use the tool and copies the right motion on their own.",
+                  "no": "Watches how you use the tool and copies the right motion on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't used tools like stamps or rolling pins together yet.",
+                "no": "We haven't used tools like stamps or rolling pins together yet."
               }
             }
           ]
@@ -1338,24 +1480,95 @@
           "questions": [
             {
               "id": "observational-learning.phonological-vocal-echoics.1",
+              "code": "MIM-4.3.1",
+              "title": {
+                "en": "Isolated Phoneme Reproduction",
+                "no": "Isolated Phoneme Reproduction"
+              },
               "text": {
-                "en": "Does your child repeat sounds or words you say?",
-                "no": "Does your child repeat sounds or words you say?"
+                "en": "When you make a single simple sound—like \"Ah,\" \"Mmm,\" or \"Buh\"—and pause for your child to repeat it, what happens?",
+                "no": "When you make a single simple sound—like \"Ah,\" \"Mmm,\" or \"Buh\"—and pause for your child to repeat it, what happens?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Does not yet echo sounds or words.",
-                  "no": "Does not yet echo sounds or words."
+                  "en": "Stays quiet or makes unrelated sounds instead of repeating yours.",
+                  "no": "Stays quiet or makes unrelated sounds instead of repeating yours."
                 },
                 "learner": {
-                  "en": "Repeats single sounds or simple words when asked.",
-                  "no": "Repeats single sounds or simple words when asked."
+                  "en": "Repeats a few favorite sounds sometimes, especially during songs or playful games.",
+                  "no": "Repeats a few favorite sounds sometimes, especially during songs or playful games."
                 },
                 "expert": {
-                  "en": "Repeats new words and short phrases clearly and easily.",
-                  "no": "Repeats new words and short phrases clearly and easily."
+                  "en": "Repeats single vowel and consonant sounds right after hearing you.",
+                  "no": "Repeats single vowel and consonant sounds right after hearing you."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are repeating me or making sounds on their own.",
+                "no": "Hard to tell if they are repeating me or making sounds on their own."
+              }
+            },
+            {
+              "id": "observational-learning.phonological-vocal-echoics.2",
+              "code": "MIM-4.3.2",
+              "title": {
+                "en": "Syllabic Blending",
+                "no": "Syllabic Blending"
+              },
+              "text": {
+                "en": "Can your child repeat two sounds put together right after you say them—like \"Ma-ma,\" \"Ba-na,\" or \"Bye-bye\"?",
+                "no": "Can your child repeat two sounds put together right after you say them—like \"Ma-ma,\" \"Ba-na,\" or \"Bye-bye\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't repeat combined sounds yet.",
+                  "no": "Doesn't repeat combined sounds yet."
+                },
+                "learner": {
+                  "en": "Repeats just one part of the sound (like \"Ba\" for \"Ba-na\") or gets close.",
+                  "no": "Repeats just one part of the sound (like \"Ba\" for \"Ba-na\") or gets close."
+                },
+                "expert": {
+                  "en": "Repeats two-syllable sounds or short words clearly right after you.",
+                  "no": "Repeats two-syllable sounds or short words clearly right after you."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed them repeating two-part sounds yet.",
+                "no": "I haven't noticed them repeating two-part sounds yet."
+              }
+            },
+            {
+              "id": "observational-learning.phonological-vocal-echoics.3",
+              "code": "MIM-4.3.3",
+              "title": {
+                "en": "Prosody & Inflection",
+                "no": "Prosody & Inflection"
+              },
+              "text": {
+                "en": "When you change how your voice sounds—like whispering, cheering loudly, or using a playful \"Uh-oh!\" voice—does your child copy your tone?",
+                "no": "When you change how your voice sounds—like whispering, cheering loudly, or using a playful \"Uh-oh!\" voice—does your child copy your tone?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Uses the same flat volume or tone without matching how your voice sounds.",
+                  "no": "Uses the same flat volume or tone without matching how your voice sounds."
+                },
+                "learner": {
+                  "en": "Copies fun voices or volume changes occasionally during songs or silly play.",
+                  "no": "Copies fun voices or volume changes occasionally during songs or silly play."
+                },
+                "expert": {
+                  "en": "Matches your volume, pitch, or playful expression when copying sounds or words.",
+                  "no": "Matches your volume, pitch, or playful expression when copying sounds or words."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are copying my tone of voice.",
+                "no": "Hard to tell if they are copying my tone of voice."
               }
             }
           ]
@@ -1373,24 +1586,95 @@
           "questions": [
             {
               "id": "observational-learning.dynamic-sequence-observation.1",
+              "code": "MIM-4.4.1",
+              "title": {
+                "en": "Chained Action Imitation",
+                "no": "Chained Action Imitation"
+              },
               "text": {
-                "en": "Can your child copy a short sequence of actions (e.g., 'Put on hat, then shoes, then open door')?",
-                "no": "Can your child copy a short sequence of actions (e.g., 'Put on hat, then shoes, then open door')?"
+                "en": "If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?",
+                "no": "If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet follow a sequence — copies only one action.",
-                  "no": "Doesn't yet follow a sequence — copies only one action."
+                  "en": "Only copies one action at a time, or gets confused when two actions are combined.",
+                  "no": "Only copies one action at a time, or gets confused when two actions are combined."
                 },
                 "learner": {
-                  "en": "Copies a 2-step sequence after watching.",
-                  "no": "Copies a 2-step sequence after watching."
+                  "en": "Copies the first or last action, but forgets the middle step unless shown again.",
+                  "no": "Copies the first or last action, but forgets the middle step unless shown again."
                 },
                 "expert": {
-                  "en": "Copies 3+ step sequences from memory, even later in the day.",
-                  "no": "Copies 3+ step sequences from memory, even later in the day."
+                  "en": "Watches the whole sequence and copies all 2–3 steps in the right order.",
+                  "no": "Watches the whole sequence and copies all 2–3 steps in the right order."
                 }
+              },
+              "unsure": {
+                "en": "We haven't tried copying 2- or 3-step movements yet.",
+                "no": "We haven't tried copying 2- or 3-step movements yet."
+              }
+            },
+            {
+              "id": "observational-learning.dynamic-sequence-observation.2",
+              "code": "MIM-4.4.2",
+              "title": {
+                "en": "Environmental Social Mimicry",
+                "no": "Environmental Social Mimicry"
+              },
+              "text": {
+                "en": "In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?",
+                "no": "In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Does their own thing without noticing or copying what kids or adults around them are doing.",
+                  "no": "Does their own thing without noticing or copying what kids or adults around them are doing."
+                },
+                "learner": {
+                  "en": "Occasionally follows what others do, though they still need an adult to call them over most of the time.",
+                  "no": "Occasionally follows what others do, though they still need an adult to call them over most of the time."
+                },
+                "expert": {
+                  "en": "Notices what others are doing and naturally joins in or copies them on their own.",
+                  "no": "Notices what others are doing and naturally joins in or copies them on their own."
+                }
+              },
+              "unsure": {
+                "en": "They haven't been in many group settings lately to tell.",
+                "no": "They haven't been in many group settings lately to tell."
+              }
+            },
+            {
+              "id": "observational-learning.dynamic-sequence-observation.3",
+              "code": "MIM-4.4.3",
+              "title": {
+                "en": "Delayed Modeling",
+                "no": "Delayed Modeling"
+              },
+              "text": {
+                "en": "Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?",
+                "no": "Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only copies things right in the moment, or doesn't copy actions seen earlier.",
+                  "no": "Only copies things right in the moment, or doesn't copy actions seen earlier."
+                },
+                "learner": {
+                  "en": "Occasionally copies something they saw earlier, usually from a favorite show or family member.",
+                  "no": "Occasionally copies something they saw earlier, usually from a favorite show or family member."
+                },
+                "expert": {
+                  "en": "Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier.",
+                  "no": "Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if their play ideas came from watching someone earlier.",
+                "no": "Hard to tell if their play ideas came from watching someone earlier."
               }
             }
           ]

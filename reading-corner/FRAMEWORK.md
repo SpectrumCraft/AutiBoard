@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.6.1-skillmapper)
+# AutiBoard skills framework (v2.7.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 59 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 67 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -595,19 +595,51 @@ Learning by watching and duplicating others.
 
 The ability to copy large and small body movements
 
-**Does your child copy your body movements (clapping, waving, jumping)?**
+**When you show your child a big body movement—like clapping, waving, or jumping—and say "Do this," what do they do?**
 
-- *Beginner:* Needs hand-over-hand help to copy.
-- *Learner:* Copies after you say 'Do this' and demonstrate.
-- *Expert:* Copies new actions instantly, even without being asked.
+- *Beginner:* Watches you without copying, or does a different movement instead.
+- *Learner:* Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start.
+- *Expert:* Copies big body movements right away just by watching you.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.gross-fine-motor.1</code></summary>
 
-Does your child copy your body movements (clapping, waving, jumping)?
+When you show your child a big body movement—like clapping, waving, or jumping—and say "Do this," what do they do?
 
-- *Nybegynner:* Needs hand-over-hand help to copy.
-- *Lærer:* Copies after you say 'Do this' and demonstrate.
-- *Ekspert:* Copies new actions instantly, even without being asked.
+- *Nybegynner:* Watches you without copying, or does a different movement instead.
+- *Lærer:* Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start.
+- *Ekspert:* Copies big body movements right away just by watching you.
+
+</details>
+
+**Can your child copy smaller hand or finger movements—like pointing with one finger, giving a "thumbs up," or wiggling fingers?**
+
+- *Beginner:* Doesn't copy hand or finger movements yet.
+- *Learner:* Tries to copy with their whole hand, though exact finger positions are tricky.
+- *Expert:* Copies specific hand and finger movements accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.gross-fine-motor.2</code></summary>
+
+Can your child copy smaller hand or finger movements—like pointing with one finger, giving a "thumbs up," or wiggling fingers?
+
+- *Nybegynner:* Doesn't copy hand or finger movements yet.
+- *Lærer:* Tries to copy with their whole hand, though exact finger positions are tricky.
+- *Ekspert:* Copies specific hand and finger movements accurately on their own.
+
+</details>
+
+**If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?**
+
+- *Beginner:* Doesn't copy held poses yet.
+- *Learner:* Briefly puts their hands or arms near the right spot, then drops them right away.
+- *Expert:* Copies the pose and holds it for a few seconds just like you.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.gross-fine-motor.3</code></summary>
+
+If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?
+
+- *Nybegynner:* Doesn't copy held poses yet.
+- *Lærer:* Briefly puts their hands or arms near the right spot, then drops them right away.
+- *Ekspert:* Copies the pose and holds it for a few seconds just like you.
 
 </details>
 
@@ -615,19 +647,51 @@ Does your child copy your body movements (clapping, waving, jumping)?
 
 Watching how an object is used and repeating that specific action
 
-**Can your child copy how you use objects (stirring a spoon, pushing a car, brushing a doll's hair)?**
+**When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?**
 
-- *Beginner:* Holds the object but doesn't use it the way it was shown.
-- *Learner:* Copies the action with the object when you demonstrate.
-- *Expert:* Picks up new objects and uses them correctly after watching just once.
+- *Beginner:* Holds, mouths, drops, or spins the toy instead of copying what you did.
+- *Learner:* Copies the action with favorite toys, though they sometimes go back to playing their own way.
+- *Expert:* Repeats the exact action you just showed them on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.object-functional-modeling.1</code></summary>
 
-Can your child copy how you use objects (stirring a spoon, pushing a car, brushing a doll's hair)?
+When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?
 
-- *Nybegynner:* Holds the object but doesn't use it the way it was shown.
-- *Lærer:* Copies the action with the object when you demonstrate.
-- *Ekspert:* Picks up new objects and uses them correctly after watching just once.
+- *Nybegynner:* Holds, mouths, drops, or spins the toy instead of copying what you did.
+- *Lærer:* Copies the action with favorite toys, though they sometimes go back to playing their own way.
+- *Ekspert:* Repeats the exact action you just showed them on their own.
+
+</details>
+
+**If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?**
+
+- *Beginner:* Plays with only one item at a time and doesn't put them together like you showed.
+- *Learner:* Copies simple combinations if the items are right in front of them, though they may need a reminder.
+- *Expert:* Watches and copies two-item actions smoothly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.object-functional-modeling.2</code></summary>
+
+If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?
+
+- *Nybegynner:* Plays with only one item at a time and doesn't put them together like you showed.
+- *Lærer:* Copies simple combinations if the items are right in front of them, though they may need a reminder.
+- *Ekspert:* Watches and copies two-item actions smoothly on their own.
+
+</details>
+
+**When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?**
+
+- *Beginner:* Bangs, waves, or explores the tool without using it the way you showed.
+- *Learner:* Tries to use the tool the right way, though they need a little help with grip or pressure.
+- *Expert:* Watches how you use the tool and copies the right motion on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.object-functional-modeling.3</code></summary>
+
+When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?
+
+- *Nybegynner:* Bangs, waves, or explores the tool without using it the way you showed.
+- *Lærer:* Tries to use the tool the right way, though they need a little help with grip or pressure.
+- *Ekspert:* Watches how you use the tool and copies the right motion on their own.
 
 </details>
 
@@ -635,19 +699,51 @@ Can your child copy how you use objects (stirring a spoon, pushing a car, brushi
 
 The 'Echoic' ability—repeating sounds, words, and rhythms
 
-**Does your child repeat sounds or words you say?**
+**When you make a single simple sound—like "Ah," "Mmm," or "Buh"—and pause for your child to repeat it, what happens?**
 
-- *Beginner:* Does not yet echo sounds or words.
-- *Learner:* Repeats single sounds or simple words when asked.
-- *Expert:* Repeats new words and short phrases clearly and easily.
+- *Beginner:* Stays quiet or makes unrelated sounds instead of repeating yours.
+- *Learner:* Repeats a few favorite sounds sometimes, especially during songs or playful games.
+- *Expert:* Repeats single vowel and consonant sounds right after hearing you.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.phonological-vocal-echoics.1</code></summary>
 
-Does your child repeat sounds or words you say?
+When you make a single simple sound—like "Ah," "Mmm," or "Buh"—and pause for your child to repeat it, what happens?
 
-- *Nybegynner:* Does not yet echo sounds or words.
-- *Lærer:* Repeats single sounds or simple words when asked.
-- *Ekspert:* Repeats new words and short phrases clearly and easily.
+- *Nybegynner:* Stays quiet or makes unrelated sounds instead of repeating yours.
+- *Lærer:* Repeats a few favorite sounds sometimes, especially during songs or playful games.
+- *Ekspert:* Repeats single vowel and consonant sounds right after hearing you.
+
+</details>
+
+**Can your child repeat two sounds put together right after you say them—like "Ma-ma," "Ba-na," or "Bye-bye"?**
+
+- *Beginner:* Doesn't repeat combined sounds yet.
+- *Learner:* Repeats just one part of the sound (like "Ba" for "Ba-na") or gets close.
+- *Expert:* Repeats two-syllable sounds or short words clearly right after you.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.phonological-vocal-echoics.2</code></summary>
+
+Can your child repeat two sounds put together right after you say them—like "Ma-ma," "Ba-na," or "Bye-bye"?
+
+- *Nybegynner:* Doesn't repeat combined sounds yet.
+- *Lærer:* Repeats just one part of the sound (like "Ba" for "Ba-na") or gets close.
+- *Ekspert:* Repeats two-syllable sounds or short words clearly right after you.
+
+</details>
+
+**When you change how your voice sounds—like whispering, cheering loudly, or using a playful "Uh-oh!" voice—does your child copy your tone?**
+
+- *Beginner:* Uses the same flat volume or tone without matching how your voice sounds.
+- *Learner:* Copies fun voices or volume changes occasionally during songs or silly play.
+- *Expert:* Matches your volume, pitch, or playful expression when copying sounds or words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.phonological-vocal-echoics.3</code></summary>
+
+When you change how your voice sounds—like whispering, cheering loudly, or using a playful "Uh-oh!" voice—does your child copy your tone?
+
+- *Nybegynner:* Uses the same flat volume or tone without matching how your voice sounds.
+- *Lærer:* Copies fun voices or volume changes occasionally during songs or silly play.
+- *Ekspert:* Matches your volume, pitch, or playful expression when copying sounds or words.
 
 </details>
 
@@ -655,19 +751,51 @@ Does your child repeat sounds or words you say?
 
 Watching a series of actions and performing the routine
 
-**Can your child copy a short sequence of actions (e.g., 'Put on hat, then shoes, then open door')?**
+**If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?**
 
-- *Beginner:* Doesn't yet follow a sequence — copies only one action.
-- *Learner:* Copies a 2-step sequence after watching.
-- *Expert:* Copies 3+ step sequences from memory, even later in the day.
+- *Beginner:* Only copies one action at a time, or gets confused when two actions are combined.
+- *Learner:* Copies the first or last action, but forgets the middle step unless shown again.
+- *Expert:* Watches the whole sequence and copies all 2–3 steps in the right order.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.dynamic-sequence-observation.1</code></summary>
 
-Can your child copy a short sequence of actions (e.g., 'Put on hat, then shoes, then open door')?
+If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?
 
-- *Nybegynner:* Doesn't yet follow a sequence — copies only one action.
-- *Lærer:* Copies a 2-step sequence after watching.
-- *Ekspert:* Copies 3+ step sequences from memory, even later in the day.
+- *Nybegynner:* Only copies one action at a time, or gets confused when two actions are combined.
+- *Lærer:* Copies the first or last action, but forgets the middle step unless shown again.
+- *Ekspert:* Watches the whole sequence and copies all 2–3 steps in the right order.
+
+</details>
+
+**In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?**
+
+- *Beginner:* Does their own thing without noticing or copying what kids or adults around them are doing.
+- *Learner:* Occasionally follows what others do, though they still need an adult to call them over most of the time.
+- *Expert:* Notices what others are doing and naturally joins in or copies them on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.dynamic-sequence-observation.2</code></summary>
+
+In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?
+
+- *Nybegynner:* Does their own thing without noticing or copying what kids or adults around them are doing.
+- *Lærer:* Occasionally follows what others do, though they still need an adult to call them over most of the time.
+- *Ekspert:* Notices what others are doing and naturally joins in or copies them on their own.
+
+</details>
+
+**Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?**
+
+- *Beginner:* Only copies things right in the moment, or doesn't copy actions seen earlier.
+- *Learner:* Occasionally copies something they saw earlier, usually from a favorite show or family member.
+- *Expert:* Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.dynamic-sequence-observation.3</code></summary>
+
+Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?
+
+- *Nybegynner:* Only copies things right in the moment, or doesn't copy actions seen earlier.
+- *Lærer:* Occasionally copies something they saw earlier, usually from a favorite show or family member.
+- *Ekspert:* Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier.
 
 </details>
 
