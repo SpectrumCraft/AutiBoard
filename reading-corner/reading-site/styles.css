@@ -582,3 +582,7 @@ body.q-mode .g-top { display: none; }
 .g-prog-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .g-prog-grid .g-dims { margin-top: 0; }
 @media (max-width: 860px) { .g-prog-grid { grid-template-columns: 1fr; gap: 8px; } }
+.g-prog-head { text-align: center; margin: 16px 0 28px; }
+.g-prog-head h1 { font-family: "Poppins", "Avenir Next", var(--font-en); font-size: 1.9rem; margin: 0; }
+.g-prog-head p { margin: 6px 0 0; color: var(--ink-soft); }
+.g-prog { margin: 0 0 24px; }

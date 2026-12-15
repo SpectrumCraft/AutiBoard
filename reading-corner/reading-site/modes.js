@@ -386,6 +386,7 @@
 
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
+    var head = el("div", "g-prog-head"); head.appendChild(el("h1", "", L("Progress", "Fremgang"))); p.appendChild(head);
     if (!D || !D.care) { card(p, L("Progress", "Fremgang"), L("Progress shows here when you are online.", "Fremgang vises her når du er på nett.")); return; }
     if (!D.care.consent) { card(p, L("Progress", "Fremgang"), L("Progress needs check-ins, which a parent turns on from the account page.", "Fremgang krever kartlegging, som en forelder slår på fra kontosiden.")); return; }
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
@@ -396,8 +397,8 @@
       if (can("checkIn")) linkBtn(c0, "checkin", L("Start the check-in", "Start kartleggingen"));
       return;
     }
-    var c = card(p, L("How things look now", "Slik ser det ut nå"), L("Last check-in " + Care.fmtDate(last.completedAt) + ". The dashed line is the check-in before. The shape is your child's own profile, not a test score.",
-      "Siste kartlegging " + Care.fmtDate(last.completedAt) + ". Den stiplede linjen er kartleggingen før. Formen er barnets egen profil, ikke en testskår."));
+    head.appendChild(el("p", "", L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))));
+    var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
     chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
@@ -615,7 +616,7 @@
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
-    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family";
+    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
