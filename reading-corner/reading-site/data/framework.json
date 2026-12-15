@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.7.0-skillmapper",
+  "version": "2.8.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -1709,24 +1709,126 @@
           "questions": [
             {
               "id": "expressive-outreach.functional-requesting.1",
+              "code": "EXP-5.1.1",
+              "title": {
+                "en": "Single-Item Signaling",
+                "no": "Single-Item Signaling"
+              },
               "text": {
-                "en": "How does your child let you know what they want (food, toy, help)?",
-                "no": "How does your child let you know what they want (food, toy, help)?"
+                "en": "When your child sees a favorite snack or toy they want, how do they ask for it?",
+                "no": "When your child sees a favorite snack or toy they want, how do they ask for it?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Cries, pulls, or has a meltdown without clear signals.",
-                  "no": "Cries, pulls, or has a meltdown without clear signals."
+                  "en": "Reaches, grabs, cries, or pulls your hand toward it instead of asking.",
+                  "no": "Reaches, grabs, cries, or pulls your hand toward it instead of asking."
                 },
                 "learner": {
-                  "en": "Points, hands you a picture, or says a word when prompted.",
-                  "no": "Points, hands you a picture, or says a word when prompted."
+                  "en": "Tries to ask when you model the word or give a small prompt (\"Say cookie\").",
+                  "no": "Tries to ask when you model the word or give a small prompt (\"Say cookie\")."
                 },
                 "expert": {
-                  "en": "Spontaneously asks using full words or short sentences ('I want juice').",
-                  "no": "Spontaneously asks using full words or short sentences ('I want juice')."
+                  "en": "Clearly asks for it on their own using a word, sign, or picture card.",
+                  "no": "Clearly asks for it on their own using a word, sign, or picture card."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or I usually hand it to them before they ask.",
+                "no": "Hard to tell, or I usually hand it to them before they ask."
+              }
+            },
+            {
+              "id": "expressive-outreach.functional-requesting.2",
+              "code": "EXP-5.1.2",
+              "title": {
+                "en": "General Assistance Signaling",
+                "no": "General Assistance Signaling"
+              },
+              "text": {
+                "en": "When your child needs help—like opening a tight jar, reaching a high toy, or getting picked up—what do they do?",
+                "no": "When your child needs help—like opening a tight jar, reaching a high toy, or getting picked up—what do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Gets frustrated, throws the item, or gives up without asking for help.",
+                  "no": "Gets frustrated, throws the item, or gives up without asking for help."
+                },
+                "learner": {
+                  "en": "Hands you the item or looks at you, and uses the word or sign when reminded.",
+                  "no": "Hands you the item or looks at you, and uses the word or sign when reminded."
+                },
+                "expert": {
+                  "en": "Uses a clear word, sign, or picture (like \"Help,\" \"Open,\" or \"Up\") on their own.",
+                  "no": "Uses a clear word, sign, or picture (like \"Help,\" \"Open,\" or \"Up\") on their own."
+                }
+              },
+              "unsure": {
+                "en": "I usually step in to help before they need to ask.",
+                "no": "I usually step in to help before they need to ask."
+              }
+            },
+            {
+              "id": "expressive-outreach.functional-requesting.3",
+              "code": "EXP-5.1.3",
+              "title": {
+                "en": "Missing Item Retrieval",
+                "no": "Missing Item Retrieval"
+              },
+              "text": {
+                "en": "If something needed for an activity is missing (like getting a bowl of cereal without a spoon, or shoes without socks), does your child ask for it?",
+                "no": "If something needed for an activity is missing (like getting a bowl of cereal without a spoon, or shoes without socks), does your child ask for it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Stares at the bowl, eats with their hands, or walks away without asking for the missing item.",
+                  "no": "Stares at the bowl, eats with their hands, or walks away without asking for the missing item."
+                },
+                "learner": {
+                  "en": "Looks around for the missing item and names it if you ask \"What do you need?\"",
+                  "no": "Looks around for the missing item and names it if you ask \"What do you need?\""
+                },
+                "expert": {
+                  "en": "Notices what is missing and asks for it clearly on their own (e.g., \"Spoon\").",
+                  "no": "Notices what is missing and asks for it clearly on their own (e.g., \"Spoon\")."
+                }
+              },
+              "unsure": {
+                "en": "We haven't had a situation like this come up lately.",
+                "no": "We haven't had a situation like this come up lately."
+              }
+            },
+            {
+              "id": "expressive-outreach.functional-requesting.4",
+              "code": "EXP-5.1.4",
+              "title": {
+                "en": "Action & Attention Requests",
+                "no": "Action & Attention Requests"
+              },
+              "text": {
+                "en": "When your child wants you to do something fun with them—like pushing them on a swing, tickling, or watching them jump—how do they let you know?",
+                "no": "When your child wants you to do something fun with them—like pushing them on a swing, tickling, or watching them jump—how do they let you know?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't ask for playful actions or your attention yet.",
+                  "no": "Doesn't ask for playful actions or your attention yet."
+                },
+                "learner": {
+                  "en": "Pulls you over or starts the motion, and uses a word when prompted.",
+                  "no": "Pulls you over or starts the motion, and uses a word when prompted."
+                },
+                "expert": {
+                  "en": "Uses words, signs, or clear phrases (like \"Push me\" or \"Watch!\") on their own.",
+                  "no": "Uses words, signs, or clear phrases (like \"Push me\" or \"Watch!\") on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they mostly prefer playing on their own.",
+                "no": "Hard to tell, or they mostly prefer playing on their own."
               }
             }
           ]
@@ -1744,24 +1846,126 @@
           "questions": [
             {
               "id": "expressive-outreach.environmental-identification.1",
+              "code": "EXP-5.2.1",
+              "title": {
+                "en": "Primary Object Labeling",
+                "no": "Primary Object Labeling"
+              },
               "text": {
-                "en": "Does your child name things they see (a dog, a car, mum)?",
-                "no": "Does your child name things they see (a dog, a car, mum)?"
+                "en": "When your child sees everyday objects or toys around the house, do they name them just to share (not because they want them)?",
+                "no": "When your child sees everyday objects or toys around the house, do they name them just to share (not because they want them)?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet name things spontaneously.",
-                  "no": "Doesn't yet name things spontaneously."
+                  "en": "Doesn't name objects yet, even when asked.",
+                  "no": "Doesn't name objects yet, even when asked."
                 },
                 "learner": {
-                  "en": "Names objects when you ask 'What's that?'",
-                  "no": "Names objects when you ask 'What's that?'"
+                  "en": "Names familiar objects when you point and ask \"What is that?\"",
+                  "no": "Names familiar objects when you point and ask \"What is that?\""
                 },
                 "expert": {
-                  "en": "Spontaneously labels things and tells you about them ('Look, big bus!').",
-                  "no": "Spontaneously labels things and tells you about them ('Look, big bus!')."
+                  "en": "Naturally names common objects (like \"Ball,\" \"Car,\" or \"Tree\") on their own.",
+                  "no": "Naturally names common objects (like \"Ball,\" \"Car,\" or \"Tree\") on their own."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are naming things or asking for them.",
+                "no": "Hard to tell if they are naming things or asking for them."
+              }
+            },
+            {
+              "id": "expressive-outreach.environmental-identification.2",
+              "code": "EXP-5.2.2",
+              "title": {
+                "en": "Pictorial Identification",
+                "no": "Pictorial Identification"
+              },
+              "text": {
+                "en": "While looking at books, photos, or shows together, does your child point out and name pictures they see?",
+                "no": "While looking at books, photos, or shows together, does your child point out and name pictures they see?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Looks at pictures or flips pages without naming what is shown.",
+                  "no": "Looks at pictures or flips pages without naming what is shown."
+                },
+                "learner": {
+                  "en": "Names pictures when you point to them and ask \"Who's this?\"",
+                  "no": "Names pictures when you point to them and ask \"Who's this?\""
+                },
+                "expert": {
+                  "en": "Spontaneously names animals, objects, or characters in pictures (e.g., \"Look, a lion!\").",
+                  "no": "Spontaneously names animals, objects, or characters in pictures (e.g., \"Look, a lion!\")."
+                }
+              },
+              "unsure": {
+                "en": "We haven't looked at picture books together recently.",
+                "no": "We haven't looked at picture books together recently."
+              }
+            },
+            {
+              "id": "expressive-outreach.environmental-identification.3",
+              "code": "EXP-5.2.3",
+              "title": {
+                "en": "Action Identification",
+                "no": "Action Identification"
+              },
+              "text": {
+                "en": "Can your child name what someone else is doing—like saying \"Jumping,\" \"Eating,\" or \"Daddy sleeping\"?",
+                "no": "Can your child name what someone else is doing—like saying \"Jumping,\" \"Eating,\" or \"Daddy sleeping\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only names people or objects, not the actions they are doing.",
+                  "no": "Only names people or objects, not the actions they are doing."
+                },
+                "learner": {
+                  "en": "Names 1 or 2 common actions when asked \"What is he doing?\"",
+                  "no": "Names 1 or 2 common actions when asked \"What is he doing?\""
+                },
+                "expert": {
+                  "en": "Easily names everyday actions in real life or in pictures on their own.",
+                  "no": "Easily names everyday actions in real life or in pictures on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't asked them to name actions yet.",
+                "no": "I haven't asked them to name actions yet."
+              }
+            },
+            {
+              "id": "expressive-outreach.environmental-identification.4",
+              "code": "EXP-5.2.4",
+              "title": {
+                "en": "Significant Person Naming",
+                "no": "Significant Person Naming"
+              },
+              "text": {
+                "en": "When family members, friends, or teachers walk in (or appear in photos), does your child say their names?",
+                "no": "When family members, friends, or teachers walk in (or appear in photos), does your child say their names?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't call people by their names yet.",
+                  "no": "Doesn't call people by their names yet."
+                },
+                "learner": {
+                  "en": "Names 1 or 2 closest family members (like Mama or Dada), especially when prompted.",
+                  "no": "Names 1 or 2 closest family members (like Mama or Dada), especially when prompted."
+                },
+                "expert": {
+                  "en": "Greets or names familiar people accurately on their own.",
+                  "no": "Greets or names familiar people accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they are shy around others.",
+                "no": "Hard to tell, or they are shy around others."
               }
             }
           ]
@@ -1779,24 +1983,95 @@
           "questions": [
             {
               "id": "expressive-outreach.feature-property-description.1",
+              "code": "EXP-5.3.1",
+              "title": {
+                "en": "Color & Shape Identification",
+                "no": "Color & Shape Identification"
+              },
               "text": {
-                "en": "Can your child describe an object (its colour, size, or what it does)?",
-                "no": "Can your child describe an object (its colour, size, or what it does)?"
+                "en": "Does your child add color or shape words when naming things—like saying \"Red ball\" or \"Blue car\"?",
+                "no": "Does your child add color or shape words when naming things—like saying \"Red ball\" or \"Blue car\"?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet describe — only names the object.",
-                  "no": "Doesn't yet describe — only names the object."
+                  "en": "Uses single object names only (just \"Ball\") without describing colors or shapes.",
+                  "no": "Uses single object names only (just \"Ball\") without describing colors or shapes."
                 },
                 "learner": {
-                  "en": "Adds one feature ('red ball', 'big dog') when prompted.",
-                  "no": "Adds one feature ('red ball', 'big dog') when prompted."
+                  "en": "Names colors or shapes if you ask \"What color is it?\" first.",
+                  "no": "Names colors or shapes if you ask \"What color is it?\" first."
                 },
                 "expert": {
-                  "en": "Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').",
-                  "no": "Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks')."
+                  "en": "Regularly combines color or shape words with object names on their own.",
+                  "no": "Regularly combines color or shape words with object names on their own."
                 }
+              },
+              "unsure": {
+                "en": "We haven't practiced color or shape words much yet.",
+                "no": "We haven't practiced color or shape words much yet."
+              }
+            },
+            {
+              "id": "expressive-outreach.feature-property-description.2",
+              "code": "EXP-5.3.2",
+              "title": {
+                "en": "Size & Magnitude Labeling",
+                "no": "Size & Magnitude Labeling"
+              },
+              "text": {
+                "en": "Does your child use size or speed words—like big/little, tall/short, or fast/slow—when talking about things?",
+                "no": "Does your child use size or speed words—like big/little, tall/short, or fast/slow—when talking about things?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't use size or speed words yet.",
+                  "no": "Doesn't use size or speed words yet."
+                },
+                "learner": {
+                  "en": "Uses words like \"big\" or \"fast\" occasionally when copying you or answering a question.",
+                  "no": "Uses words like \"big\" or \"fast\" occasionally when copying you or answering a question."
+                },
+                "expert": {
+                  "en": "Naturally uses size or speed words to describe toys, vehicles, or animals.",
+                  "no": "Naturally uses size or speed words to describe toys, vehicles, or animals."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they use these words on their own.",
+                "no": "Hard to tell if they use these words on their own."
+              }
+            },
+            {
+              "id": "expressive-outreach.feature-property-description.3",
+              "code": "EXP-5.3.3",
+              "title": {
+                "en": "Possession Identification",
+                "no": "Possession Identification"
+              },
+              "text": {
+                "en": "Can your child say who something belongs to—like saying \"My cup,\" \"Mommy's shoes,\" or \"Daddy's phone\"?",
+                "no": "Can your child say who something belongs to—like saying \"My cup,\" \"Mommy's shoes,\" or \"Daddy's phone\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't use words to show who things belong to yet.",
+                  "no": "Doesn't use words to show who things belong to yet."
+                },
+                "learner": {
+                  "en": "Says \"Mine!\" for their own things, though naming other people's items is harder.",
+                  "no": "Says \"Mine!\" for their own things, though naming other people's items is harder."
+                },
+                "expert": {
+                  "en": "Clearly uses names or words like \"my,\" \"mine,\" or \"yours\" to show who owns things.",
+                  "no": "Clearly uses names or words like \"my,\" \"mine,\" or \"yours\" to show who owns things."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it hasn't come up lately.",
+                "no": "Hard to tell, or it hasn't come up lately."
               }
             }
           ]
@@ -1814,24 +2089,95 @@
           "questions": [
             {
               "id": "expressive-outreach.spontaneous-narrative-initiation.1",
+              "code": "EXP-5.4.1",
+              "title": {
+                "en": "Sensory Observations",
+                "no": "Sensory Observations"
+              },
               "text": {
-                "en": "Does your child start conversations or tell you about their day on their own?",
-                "no": "Does your child start conversations or tell you about their day on their own?"
+                "en": "When your child notices something loud, cold, yucky, or bright, do they comment on it out loud (like \"Loud truck!\" or \"Cold water\")?",
+                "no": "When your child notices something loud, cold, yucky, or bright, do they comment on it out loud (like \"Loud truck!\" or \"Cold water\")?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet initiate — only responds when asked.",
-                  "no": "Doesn't yet initiate — only responds when asked."
+                  "en": "Reacts physically (covers ears, pulls away) without using words to describe it.",
+                  "no": "Reacts physically (covers ears, pulls away) without using words to describe it."
                 },
                 "learner": {
-                  "en": "Shares short comments ('I went park').",
-                  "no": "Shares short comments ('I went park')."
+                  "en": "Comments on strong sensations (like loud noises or yummy food) every now and then.",
+                  "no": "Comments on strong sensations (like loud noises or yummy food) every now and then."
                 },
                 "expert": {
-                  "en": "Tells full stories or news without being asked.",
-                  "no": "Tells full stories or news without being asked."
+                  "en": "Regularly shares short comments about sounds, smells, tastes, or textures on their own.",
+                  "no": "Regularly shares short comments about sounds, smells, tastes, or textures on their own."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or they mostly stay quiet during sensory moments.",
+                "no": "Hard to tell, or they mostly stay quiet during sensory moments."
+              }
+            },
+            {
+              "id": "expressive-outreach.spontaneous-narrative-initiation.2",
+              "code": "EXP-5.4.2",
+              "title": {
+                "en": "Activity Reporting",
+                "no": "Activity Reporting"
+              },
+              "text": {
+                "en": "Does your child tell you what they are doing or what just finished—like saying \"I painting,\" \"All gone,\" or \"Fell down\"?",
+                "no": "Does your child tell you what they are doing or what just finished—like saying \"I painting,\" \"All gone,\" or \"Fell down\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Moves from one activity to the next without commenting on what happened.",
+                  "no": "Moves from one activity to the next without commenting on what happened."
+                },
+                "learner": {
+                  "en": "Uses a few set phrases (like \"All done\" or \"Uh-oh\") when something finishes or drops.",
+                  "no": "Uses a few set phrases (like \"All done\" or \"Uh-oh\") when something finishes or drops."
+                },
+                "expert": {
+                  "en": "Frequently shares quick updates about what they are doing or what just happened.",
+                  "no": "Frequently shares quick updates about what they are doing or what just happened."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed them commenting on their activities yet.",
+                "no": "I haven't noticed them commenting on their activities yet."
+              }
+            },
+            {
+              "id": "expressive-outreach.spontaneous-narrative-initiation.3",
+              "code": "EXP-5.4.3",
+              "title": {
+                "en": "Interrogative Initiation",
+                "no": "Interrogative Initiation"
+              },
+              "text": {
+                "en": "Does your child ever ask simple \"What\" or \"Where\" questions on their own—like \"Where's Daddy?\" or \"What's that?\"",
+                "no": "Does your child ever ask simple \"What\" or \"Where\" questions on their own—like \"Where's Daddy?\" or \"What's that?\""
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't ask \"What\" or \"Where\" questions yet.",
+                  "no": "Doesn't ask \"What\" or \"Where\" questions yet."
+                },
+                "learner": {
+                  "en": "Occasionally asks \"Where's [favorite item/person]?\" when looking for something.",
+                  "no": "Occasionally asks \"Where's [favorite item/person]?\" when looking for something."
+                },
+                "expert": {
+                  "en": "Asks \"What\" or \"Where\" questions naturally to find missing things or learn new words.",
+                  "no": "Asks \"What\" or \"Where\" questions naturally to find missing things or learn new words."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are asking a question or repeating a phrase.",
+                "no": "Hard to tell if they are asking a question or repeating a phrase."
               }
             }
           ]

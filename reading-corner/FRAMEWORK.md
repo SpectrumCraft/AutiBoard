@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.7.0-skillmapper)
+# AutiBoard skills framework (v2.8.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 67 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 77 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -809,19 +809,67 @@ Transitioning from basic needs to identifying the world and using voice independ
 
 Using communication to obtain desired items or activities
 
-**How does your child let you know what they want (food, toy, help)?**
+**When your child sees a favorite snack or toy they want, how do they ask for it?**
 
-- *Beginner:* Cries, pulls, or has a meltdown without clear signals.
-- *Learner:* Points, hands you a picture, or says a word when prompted.
-- *Expert:* Spontaneously asks using full words or short sentences ('I want juice').
+- *Beginner:* Reaches, grabs, cries, or pulls your hand toward it instead of asking.
+- *Learner:* Tries to ask when you model the word or give a small prompt ("Say cookie").
+- *Expert:* Clearly asks for it on their own using a word, sign, or picture card.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.1</code></summary>
 
-How does your child let you know what they want (food, toy, help)?
+When your child sees a favorite snack or toy they want, how do they ask for it?
 
-- *Nybegynner:* Cries, pulls, or has a meltdown without clear signals.
-- *Lærer:* Points, hands you a picture, or says a word when prompted.
-- *Ekspert:* Spontaneously asks using full words or short sentences ('I want juice').
+- *Nybegynner:* Reaches, grabs, cries, or pulls your hand toward it instead of asking.
+- *Lærer:* Tries to ask when you model the word or give a small prompt ("Say cookie").
+- *Ekspert:* Clearly asks for it on their own using a word, sign, or picture card.
+
+</details>
+
+**When your child needs help—like opening a tight jar, reaching a high toy, or getting picked up—what do they do?**
+
+- *Beginner:* Gets frustrated, throws the item, or gives up without asking for help.
+- *Learner:* Hands you the item or looks at you, and uses the word or sign when reminded.
+- *Expert:* Uses a clear word, sign, or picture (like "Help," "Open," or "Up") on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.2</code></summary>
+
+When your child needs help—like opening a tight jar, reaching a high toy, or getting picked up—what do they do?
+
+- *Nybegynner:* Gets frustrated, throws the item, or gives up without asking for help.
+- *Lærer:* Hands you the item or looks at you, and uses the word or sign when reminded.
+- *Ekspert:* Uses a clear word, sign, or picture (like "Help," "Open," or "Up") on their own.
+
+</details>
+
+**If something needed for an activity is missing (like getting a bowl of cereal without a spoon, or shoes without socks), does your child ask for it?**
+
+- *Beginner:* Stares at the bowl, eats with their hands, or walks away without asking for the missing item.
+- *Learner:* Looks around for the missing item and names it if you ask "What do you need?"
+- *Expert:* Notices what is missing and asks for it clearly on their own (e.g., "Spoon").
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.3</code></summary>
+
+If something needed for an activity is missing (like getting a bowl of cereal without a spoon, or shoes without socks), does your child ask for it?
+
+- *Nybegynner:* Stares at the bowl, eats with their hands, or walks away without asking for the missing item.
+- *Lærer:* Looks around for the missing item and names it if you ask "What do you need?"
+- *Ekspert:* Notices what is missing and asks for it clearly on their own (e.g., "Spoon").
+
+</details>
+
+**When your child wants you to do something fun with them—like pushing them on a swing, tickling, or watching them jump—how do they let you know?**
+
+- *Beginner:* Doesn't ask for playful actions or your attention yet.
+- *Learner:* Pulls you over or starts the motion, and uses a word when prompted.
+- *Expert:* Uses words, signs, or clear phrases (like "Push me" or "Watch!") on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.4</code></summary>
+
+When your child wants you to do something fun with them—like pushing them on a swing, tickling, or watching them jump—how do they let you know?
+
+- *Nybegynner:* Doesn't ask for playful actions or your attention yet.
+- *Lærer:* Pulls you over or starts the motion, and uses a word when prompted.
+- *Ekspert:* Uses words, signs, or clear phrases (like "Push me" or "Watch!") on their own.
 
 </details>
 
@@ -829,19 +877,67 @@ How does your child let you know what they want (food, toy, help)?
 
 Naming things in the world without wanting them
 
-**Does your child name things they see (a dog, a car, mum)?**
+**When your child sees everyday objects or toys around the house, do they name them just to share (not because they want them)?**
 
-- *Beginner:* Doesn't yet name things spontaneously.
-- *Learner:* Names objects when you ask 'What's that?'
-- *Expert:* Spontaneously labels things and tells you about them ('Look, big bus!').
+- *Beginner:* Doesn't name objects yet, even when asked.
+- *Learner:* Names familiar objects when you point and ask "What is that?"
+- *Expert:* Naturally names common objects (like "Ball," "Car," or "Tree") on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.1</code></summary>
 
-Does your child name things they see (a dog, a car, mum)?
+When your child sees everyday objects or toys around the house, do they name them just to share (not because they want them)?
 
-- *Nybegynner:* Doesn't yet name things spontaneously.
-- *Lærer:* Names objects when you ask 'What's that?'
-- *Ekspert:* Spontaneously labels things and tells you about them ('Look, big bus!').
+- *Nybegynner:* Doesn't name objects yet, even when asked.
+- *Lærer:* Names familiar objects when you point and ask "What is that?"
+- *Ekspert:* Naturally names common objects (like "Ball," "Car," or "Tree") on their own.
+
+</details>
+
+**While looking at books, photos, or shows together, does your child point out and name pictures they see?**
+
+- *Beginner:* Looks at pictures or flips pages without naming what is shown.
+- *Learner:* Names pictures when you point to them and ask "Who's this?"
+- *Expert:* Spontaneously names animals, objects, or characters in pictures (e.g., "Look, a lion!").
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.2</code></summary>
+
+While looking at books, photos, or shows together, does your child point out and name pictures they see?
+
+- *Nybegynner:* Looks at pictures or flips pages without naming what is shown.
+- *Lærer:* Names pictures when you point to them and ask "Who's this?"
+- *Ekspert:* Spontaneously names animals, objects, or characters in pictures (e.g., "Look, a lion!").
+
+</details>
+
+**Can your child name what someone else is doing—like saying "Jumping," "Eating," or "Daddy sleeping"?**
+
+- *Beginner:* Only names people or objects, not the actions they are doing.
+- *Learner:* Names 1 or 2 common actions when asked "What is he doing?"
+- *Expert:* Easily names everyday actions in real life or in pictures on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.3</code></summary>
+
+Can your child name what someone else is doing—like saying "Jumping," "Eating," or "Daddy sleeping"?
+
+- *Nybegynner:* Only names people or objects, not the actions they are doing.
+- *Lærer:* Names 1 or 2 common actions when asked "What is he doing?"
+- *Ekspert:* Easily names everyday actions in real life or in pictures on their own.
+
+</details>
+
+**When family members, friends, or teachers walk in (or appear in photos), does your child say their names?**
+
+- *Beginner:* Doesn't call people by their names yet.
+- *Learner:* Names 1 or 2 closest family members (like Mama or Dada), especially when prompted.
+- *Expert:* Greets or names familiar people accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.4</code></summary>
+
+When family members, friends, or teachers walk in (or appear in photos), does your child say their names?
+
+- *Nybegynner:* Doesn't call people by their names yet.
+- *Lærer:* Names 1 or 2 closest family members (like Mama or Dada), especially when prompted.
+- *Ekspert:* Greets or names familiar people accurately on their own.
 
 </details>
 
@@ -849,19 +945,51 @@ Does your child name things they see (a dog, a car, mum)?
 
 Using adjectives and descriptors to provide more detail
 
-**Can your child describe an object (its colour, size, or what it does)?**
+**Does your child add color or shape words when naming things—like saying "Red ball" or "Blue car"?**
 
-- *Beginner:* Doesn't yet describe — only names the object.
-- *Learner:* Adds one feature ('red ball', 'big dog') when prompted.
-- *Expert:* Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').
+- *Beginner:* Uses single object names only (just "Ball") without describing colors or shapes.
+- *Learner:* Names colors or shapes if you ask "What color is it?" first.
+- *Expert:* Regularly combines color or shape words with object names on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.1</code></summary>
 
-Can your child describe an object (its colour, size, or what it does)?
+Does your child add color or shape words when naming things—like saying "Red ball" or "Blue car"?
 
-- *Nybegynner:* Doesn't yet describe — only names the object.
-- *Lærer:* Adds one feature ('red ball', 'big dog') when prompted.
-- *Ekspert:* Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').
+- *Nybegynner:* Uses single object names only (just "Ball") without describing colors or shapes.
+- *Lærer:* Names colors or shapes if you ask "What color is it?" first.
+- *Ekspert:* Regularly combines color or shape words with object names on their own.
+
+</details>
+
+**Does your child use size or speed words—like big/little, tall/short, or fast/slow—when talking about things?**
+
+- *Beginner:* Doesn't use size or speed words yet.
+- *Learner:* Uses words like "big" or "fast" occasionally when copying you or answering a question.
+- *Expert:* Naturally uses size or speed words to describe toys, vehicles, or animals.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.2</code></summary>
+
+Does your child use size or speed words—like big/little, tall/short, or fast/slow—when talking about things?
+
+- *Nybegynner:* Doesn't use size or speed words yet.
+- *Lærer:* Uses words like "big" or "fast" occasionally when copying you or answering a question.
+- *Ekspert:* Naturally uses size or speed words to describe toys, vehicles, or animals.
+
+</details>
+
+**Can your child say who something belongs to—like saying "My cup," "Mommy's shoes," or "Daddy's phone"?**
+
+- *Beginner:* Doesn't use words to show who things belong to yet.
+- *Learner:* Says "Mine!" for their own things, though naming other people's items is harder.
+- *Expert:* Clearly uses names or words like "my," "mine," or "yours" to show who owns things.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.3</code></summary>
+
+Can your child say who something belongs to—like saying "My cup," "Mommy's shoes," or "Daddy's phone"?
+
+- *Nybegynner:* Doesn't use words to show who things belong to yet.
+- *Lærer:* Says "Mine!" for their own things, though naming other people's items is harder.
+- *Ekspert:* Clearly uses names or words like "my," "mine," or "yours" to show who owns things.
 
 </details>
 
@@ -869,19 +997,51 @@ Can your child describe an object (its colour, size, or what it does)?
 
 Sharing observations without a direct prompt
 
-**Does your child start conversations or tell you about their day on their own?**
+**When your child notices something loud, cold, yucky, or bright, do they comment on it out loud (like "Loud truck!" or "Cold water")?**
 
-- *Beginner:* Doesn't yet initiate — only responds when asked.
-- *Learner:* Shares short comments ('I went park').
-- *Expert:* Tells full stories or news without being asked.
+- *Beginner:* Reacts physically (covers ears, pulls away) without using words to describe it.
+- *Learner:* Comments on strong sensations (like loud noises or yummy food) every now and then.
+- *Expert:* Regularly shares short comments about sounds, smells, tastes, or textures on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.1</code></summary>
 
-Does your child start conversations or tell you about their day on their own?
+When your child notices something loud, cold, yucky, or bright, do they comment on it out loud (like "Loud truck!" or "Cold water")?
 
-- *Nybegynner:* Doesn't yet initiate — only responds when asked.
-- *Lærer:* Shares short comments ('I went park').
-- *Ekspert:* Tells full stories or news without being asked.
+- *Nybegynner:* Reacts physically (covers ears, pulls away) without using words to describe it.
+- *Lærer:* Comments on strong sensations (like loud noises or yummy food) every now and then.
+- *Ekspert:* Regularly shares short comments about sounds, smells, tastes, or textures on their own.
+
+</details>
+
+**Does your child tell you what they are doing or what just finished—like saying "I painting," "All gone," or "Fell down"?**
+
+- *Beginner:* Moves from one activity to the next without commenting on what happened.
+- *Learner:* Uses a few set phrases (like "All done" or "Uh-oh") when something finishes or drops.
+- *Expert:* Frequently shares quick updates about what they are doing or what just happened.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.2</code></summary>
+
+Does your child tell you what they are doing or what just finished—like saying "I painting," "All gone," or "Fell down"?
+
+- *Nybegynner:* Moves from one activity to the next without commenting on what happened.
+- *Lærer:* Uses a few set phrases (like "All done" or "Uh-oh") when something finishes or drops.
+- *Ekspert:* Frequently shares quick updates about what they are doing or what just happened.
+
+</details>
+
+**Does your child ever ask simple "What" or "Where" questions on their own—like "Where's Daddy?" or "What's that?"**
+
+- *Beginner:* Doesn't ask "What" or "Where" questions yet.
+- *Learner:* Occasionally asks "Where's [favorite item/person]?" when looking for something.
+- *Expert:* Asks "What" or "Where" questions naturally to find missing things or learn new words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.3</code></summary>
+
+Does your child ever ask simple "What" or "Where" questions on their own—like "Where's Daddy?" or "What's that?"
+
+- *Nybegynner:* Doesn't ask "What" or "Where" questions yet.
+- *Lærer:* Occasionally asks "Where's [favorite item/person]?" when looking for something.
+- *Ekspert:* Asks "What" or "Where" questions naturally to find missing things or learn new words.
 
 </details>
 
