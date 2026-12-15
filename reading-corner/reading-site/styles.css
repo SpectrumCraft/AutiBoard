@@ -577,3 +577,8 @@ body.q-mode .g-top { display: none; }
 }
 
 .g-brand-ic { width: 40px; height: 40px; border-radius: 10px; background: #F9DCD5; display: grid; place-items: center; }
+
+/* progress: spider chart left, pillars right; stacked on phones */
+.g-prog-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.g-prog-grid .g-dims { margin-top: 0; }
+@media (max-width: 860px) { .g-prog-grid { grid-template-columns: 1fr; gap: 8px; } }

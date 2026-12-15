@@ -399,7 +399,8 @@
     var c = card(p, L("How things look now", "Slik ser det ut nå"), L("Last check-in " + Care.fmtDate(last.completedAt) + ". The dashed line is the check-in before. The shape is your child's own profile, not a test score.",
       "Siste kartlegging " + Care.fmtDate(last.completedAt) + ". Den stiplede linjen er kartleggingen før. Formen er barnets egen profil, ikke en testskår."));
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
-    c.appendChild(svg);
+    var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
+    chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
     Care.spider(svg, rows);
     // each area: tap for its skills and their history
     var list = el("div", "g-dims");
@@ -419,7 +420,7 @@
       det.appendChild(ul);
       list.appendChild(det);
     });
-    c.appendChild(list);
+    grid.appendChild(list);
     // the plan and practice since the last check-in
     if (D.care.plan) {
       var cp = card(p, L("Practice since the last check-in", "Øving siden forrige kartlegging"), null);
@@ -615,7 +616,7 @@
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family";
-    $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today");
+    $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
