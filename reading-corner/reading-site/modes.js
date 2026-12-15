@@ -448,7 +448,7 @@
       });
       cp.appendChild(ul2);
     }
-    var row = el("div", "g-row");
+    var row = el("div", "g-row g-prog-foot");
     if (can("checkIn")) { linkBtn(row, "checkin", L("New check-in", "Ny kartlegging"), true); linkBtn(row, "checkin?view=plan", L("Change the plan", "Endre planen"), true); }
     linkBtn(row, "summary", L("Summary for a meeting", "Sammendrag til et møte"), true);
     p.appendChild(row);

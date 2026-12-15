@@ -603,3 +603,6 @@ body.q-mode .g-top { display: none; }
 .g-legend li b { margin-left: auto; font-size: .8rem; }
 .g-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .sp-note { fill: var(--ink-soft); font-weight: 400; }
+/* progress: sticky footer with the three actions */
+.g-prog-foot { position: sticky; bottom: 0; z-index: 5; justify-content: center; gap: 12px; margin: 24px -20px 0; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.05); }
+@media (max-width: 600px) { .g-prog-foot { gap: 8px; } .g-prog-foot > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; text-align: center; font-size: .85rem; } }
