@@ -1295,7 +1295,8 @@
               "unsure": {
                 "en": "I haven't tried showing movements for them to copy yet.",
                 "no": "I haven't tried showing movements for them to copy yet."
-              }
+              },
+              "img": "images/checkin/mim-4.1.1.svg"
             },
             {
               "id": "observational-learning.gross-fine-motor.2",
@@ -1326,7 +1327,8 @@
               "unsure": {
                 "en": "Hard to tell if they are trying to copy my fingers.",
                 "no": "Hard to tell if they are trying to copy my fingers."
-              }
+              },
+              "img": "images/checkin/mim-4.1.2.svg"
             },
             {
               "id": "observational-learning.gross-fine-motor.3",
@@ -1357,7 +1359,8 @@
               "unsure": {
                 "en": "We haven't played copy-the-pose games yet.",
                 "no": "We haven't played copy-the-pose games yet."
-              }
+              },
+              "img": "images/checkin/mim-4.1.3.svg"
             }
           ]
         },
@@ -1401,7 +1404,8 @@
               "unsure": {
                 "en": "Hard to tell if they are copying me or just playing normally.",
                 "no": "Hard to tell if they are copying me or just playing normally."
-              }
+              },
+              "img": "images/checkin/mim-4.2.1.svg"
             },
             {
               "id": "observational-learning.object-functional-modeling.2",
@@ -1432,7 +1436,8 @@
               "unsure": {
                 "en": "I haven't tried showing two-object actions like this yet.",
                 "no": "I haven't tried showing two-object actions like this yet."
-              }
+              },
+              "img": "images/checkin/mim-4.2.2.svg"
             },
             {
               "id": "observational-learning.object-functional-modeling.3",
@@ -1463,7 +1468,8 @@
               "unsure": {
                 "en": "We haven't used tools like stamps or rolling pins together yet.",
                 "no": "We haven't used tools like stamps or rolling pins together yet."
-              }
+              },
+              "img": "images/checkin/mim-4.2.3.svg"
             }
           ]
         },
@@ -1507,7 +1513,8 @@
               "unsure": {
                 "en": "Hard to tell if they are repeating me or making sounds on their own.",
                 "no": "Hard to tell if they are repeating me or making sounds on their own."
-              }
+              },
+              "img": "images/checkin/mim-4.3.1.svg"
             },
             {
               "id": "observational-learning.phonological-vocal-echoics.2",
@@ -1538,7 +1545,8 @@
               "unsure": {
                 "en": "I haven't noticed them repeating two-part sounds yet.",
                 "no": "I haven't noticed them repeating two-part sounds yet."
-              }
+              },
+              "img": "images/checkin/mim-4.3.2.svg"
             },
             {
               "id": "observational-learning.phonological-vocal-echoics.3",
@@ -1569,7 +1577,8 @@
               "unsure": {
                 "en": "Hard to tell if they are copying my tone of voice.",
                 "no": "Hard to tell if they are copying my tone of voice."
-              }
+              },
+              "img": "images/checkin/mim-4.3.3.svg"
             }
           ]
         },
@@ -1613,7 +1622,8 @@
               "unsure": {
                 "en": "We haven't tried copying 2- or 3-step movements yet.",
                 "no": "We haven't tried copying 2- or 3-step movements yet."
-              }
+              },
+              "img": "images/checkin/mim-4.4.1.svg"
             },
             {
               "id": "observational-learning.dynamic-sequence-observation.2",
@@ -1644,7 +1654,8 @@
               "unsure": {
                 "en": "They haven't been in many group settings lately to tell.",
                 "no": "They haven't been in many group settings lately to tell."
-              }
+              },
+              "img": "images/checkin/mim-4.4.2.svg"
             },
             {
               "id": "observational-learning.dynamic-sequence-observation.3",
@@ -1675,7 +1686,8 @@
               "unsure": {
                 "en": "Hard to tell if their play ideas came from watching someone earlier.",
                 "no": "Hard to tell if their play ideas came from watching someone earlier."
-              }
+              },
+              "img": "images/checkin/mim-4.4.3.svg"
             }
           ]
         }
@@ -1736,7 +1748,8 @@
               "unsure": {
                 "en": "Hard to tell, or I usually hand it to them before they ask.",
                 "no": "Hard to tell, or I usually hand it to them before they ask."
-              }
+              },
+              "img": "images/checkin/exp-5.1.1.svg"
             },
             {
               "id": "expressive-outreach.functional-requesting.2",
@@ -1767,7 +1780,8 @@
               "unsure": {
                 "en": "I usually step in to help before they need to ask.",
                 "no": "I usually step in to help before they need to ask."
-              }
+              },
+              "img": "images/checkin/exp-5.1.2.svg"
             },
             {
               "id": "expressive-outreach.functional-requesting.3",
@@ -1798,7 +1812,8 @@
               "unsure": {
                 "en": "We haven't had a situation like this come up lately.",
                 "no": "We haven't had a situation like this come up lately."
-              }
+              },
+              "img": "images/checkin/exp-5.1.3.svg"
             },
             {
               "id": "expressive-outreach.functional-requesting.4",
@@ -1829,7 +1844,8 @@
               "unsure": {
                 "en": "Hard to tell, or they mostly prefer playing on their own.",
                 "no": "Hard to tell, or they mostly prefer playing on their own."
-              }
+              },
+              "img": "images/checkin/exp-5.1.4.svg"
             }
           ]
         },
@@ -1873,7 +1889,8 @@
               "unsure": {
                 "en": "Hard to tell if they are naming things or asking for them.",
                 "no": "Hard to tell if they are naming things or asking for them."
-              }
+              },
+              "img": "images/checkin/exp-5.2.1.svg"
             },
             {
               "id": "expressive-outreach.environmental-identification.2",
@@ -1904,7 +1921,8 @@
               "unsure": {
                 "en": "We haven't looked at picture books together recently.",
                 "no": "We haven't looked at picture books together recently."
-              }
+              },
+              "img": "images/checkin/exp-5.2.2.svg"
             },
             {
               "id": "expressive-outreach.environmental-identification.3",
@@ -1935,7 +1953,8 @@
               "unsure": {
                 "en": "I haven't asked them to name actions yet.",
                 "no": "I haven't asked them to name actions yet."
-              }
+              },
+              "img": "images/checkin/exp-5.2.3.svg"
             },
             {
               "id": "expressive-outreach.environmental-identification.4",
@@ -1966,7 +1985,8 @@
               "unsure": {
                 "en": "Hard to tell, or they are shy around others.",
                 "no": "Hard to tell, or they are shy around others."
-              }
+              },
+              "img": "images/checkin/exp-5.2.4.svg"
             }
           ]
         },
@@ -2010,7 +2030,8 @@
               "unsure": {
                 "en": "We haven't practiced color or shape words much yet.",
                 "no": "We haven't practiced color or shape words much yet."
-              }
+              },
+              "img": "images/checkin/exp-5.3.1.svg"
             },
             {
               "id": "expressive-outreach.feature-property-description.2",
@@ -2041,7 +2062,8 @@
               "unsure": {
                 "en": "Hard to tell if they use these words on their own.",
                 "no": "Hard to tell if they use these words on their own."
-              }
+              },
+              "img": "images/checkin/exp-5.3.2.svg"
             },
             {
               "id": "expressive-outreach.feature-property-description.3",
@@ -2072,7 +2094,8 @@
               "unsure": {
                 "en": "Hard to tell, or it hasn't come up lately.",
                 "no": "Hard to tell, or it hasn't come up lately."
-              }
+              },
+              "img": "images/checkin/exp-5.3.3.svg"
             }
           ]
         },
@@ -2116,7 +2139,8 @@
               "unsure": {
                 "en": "Hard to tell, or they mostly stay quiet during sensory moments.",
                 "no": "Hard to tell, or they mostly stay quiet during sensory moments."
-              }
+              },
+              "img": "images/checkin/exp-5.4.1.svg"
             },
             {
               "id": "expressive-outreach.spontaneous-narrative-initiation.2",
@@ -2147,7 +2171,8 @@
               "unsure": {
                 "en": "I haven't noticed them commenting on their activities yet.",
                 "no": "I haven't noticed them commenting on their activities yet."
-              }
+              },
+              "img": "images/checkin/exp-5.4.2.svg"
             },
             {
               "id": "expressive-outreach.spontaneous-narrative-initiation.3",
@@ -2178,7 +2203,8 @@
               "unsure": {
                 "en": "Hard to tell if they are asking a question or repeating a phrase.",
                 "no": "Hard to tell if they are asking a question or repeating a phrase."
-              }
+              },
+              "img": "images/checkin/exp-5.4.3.svg"
             }
           ]
         }
