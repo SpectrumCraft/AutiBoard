@@ -275,7 +275,10 @@
   $("gKid").setAttribute("aria-label", L("Kid zone", "Barnesonen")); $("gKid").title = L("Kid zone", "Barnesonen");
   $("gKid").addEventListener("click", function () { goChild(); });
   $("gBack").setAttribute("aria-label", L("Back to home", "Tilbake til hjem"));
-  $("gBack").addEventListener("click", function () { showTab("today"); });
+  $("gBack").addEventListener("click", function () {
+    if (CUR === "everyday" && EVERY_CUR && EVERY_CUR[4]) { openEveryday(EVERY_CUR[4]); return; }   // a routine goes back to its page
+    showTab("today");
+  });
   $("gActs").setAttribute("aria-label", L("More activities", "Flere aktiviteter")); $("gActs").title = L("More activities", "Flere aktiviteter");
   $("gActs").addEventListener("click", function () { showTab("activities"); });
   // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
@@ -319,7 +322,7 @@
     // on settings and on Progress the gear becomes a close (X)
     var closes = name === "family" || name === "progress";
     $("gSettings").innerHTML = closes ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? L("Activity settings", "Innstillinger for aktiviteten") : L("Settings", "Innstillinger"));
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? (EVERY_CUR && EVERY_CUR[3] === "daily" ? L("Planner settings", "Innstillinger for ukeplanen") : EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "") ? L("Routine settings", "Innstillinger for rutinen") : L("Activity settings", "Innstillinger for aktiviteten")) : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
@@ -612,30 +615,70 @@
      The current step sits large in the centre with a glimpse of the one before and after.
      The child taps "I did it!", calm praise shows, then the next step. All done ends in a quiet good night.
      The gear in the header opens grown-up settings for this page (kept on this device). */
-  var BED_STEPS = [
-    ["Change into night clothes", "Ta på nattøy"], ["Go to the bathroom", "Gå på badet"], ["Use the toilet", "Gå på do"],
-    ["Brush teeth", "Puss tennene"], ["Get into bed", "Legg deg i senga"], ["Read a book", "Les en bok"], ["Say good night, lights off", "Si god natt, lyset av"]];
-  function bedSettings() {
+  /* Step-by-step picture routines the child uses (bedtime, morning, home from school).
+     Each routine: steps [en, no, emoji placeholder, picture file or null], its own keys, texts and settings. */
+  var ROUTINES = {
+    sleep: { steps: [
+        ["Change into night clothes", "Ta på nattøy", "👕", "images/bedtime/step-1.svg"], ["Go to the bathroom", "Gå på badet", "🚪", "images/bedtime/step-2.svg"],
+        ["Use the toilet", "Gå på do", "🚽", "images/bedtime/step-3.svg"], ["Brush teeth", "Puss tennene", "🪥", "images/bedtime/step-4.svg"],
+        ["Get into bed", "Legg deg i senga", "🛏️", "images/bedtime/step-5.svg"], ["Read a book", "Les en bok", "📚", "images/bedtime/step-6.svg"],
+        ["Say good night, lights off", "Si god natt, lyset av", "🌙", "images/bedtime/step-7.svg"]],
+      doneKey: "ab.bedtime", setKey: "ab.bedSettings", label: ["Bedtime picture routine", "Leggerutine i bilder"],
+      settingsTitle: ["Bedtime settings", "Innstillinger for leggetid"], stepsTitle: ["Steps in tonight's routine", "Steg i kveldens rutine"],
+      clear: ["Clear tonight's ticks", "Fjern kveldens haker"],
+      finale: ["All done!", "Ferdig!", "Good night. Sleep well.", "God natt. Sov godt."], finaleImg: "images/bedtime/cloud.svg",
+      decos: ["moon", "cloud"] },
+    morning: { steps: [
+        ["Wake up and stretch", "Våkne og strekk deg", "🌅", null], ["Use the toilet", "Gå på do", "🚽", null],
+        ["Wash face and hands", "Vask ansikt og hender", "🧼", null], ["Get dressed", "Kle på deg", "👕", null],
+        ["Eat breakfast", "Spis frokost", "🥣", null], ["Brush teeth", "Puss tennene", "🪥", null],
+        ["Pack your bag", "Pakk sekken", "🎒", null], ["Shoes and jacket on", "Sko og jakke på", "👟", null]],
+      doneKey: "ab.morning", setKey: "ab.morningSettings", label: ["Morning picture routine", "Morgenrutine i bilder"],
+      settingsTitle: ["Morning routine settings", "Innstillinger for morgenrutinen"], stepsTitle: ["Steps in the morning routine", "Steg i morgenrutinen"],
+      clear: ["Clear today's ticks", "Fjern dagens haker"],
+      finale: ["All ready!", "Klar!", "Have a good day.", "Ha en fin dag."], finaleEmoji: "☀️" },
+    home: { steps: [
+        ["Shoes and jacket off", "Sko og jakke av", "👟", null], ["Hang up your bag", "Heng opp sekken", "🎒", null],
+        ["Wash hands", "Vask hendene", "🧼", null], ["Snack and a drink", "Mellommåltid og drikke", "🍎", null],
+        ["Quiet rest time", "Rolig hvilestund", "😌", null], ["Tell a grown-up about your day", "Fortell en voksen om dagen", "💬", null],
+        ["Play time", "Lekestund", "🧸", null]],
+      doneKey: "ab.homeRoutine", setKey: "ab.homeSettings", label: ["Home from school picture routine", "Hjem fra skolen i bilder"],
+      settingsTitle: ["Home from school settings", "Innstillinger for hjem fra skolen"], stepsTitle: ["Steps in the routine", "Steg i rutinen"],
+      clear: ["Clear today's ticks", "Fjern dagens haker"],
+      finale: ["All done!", "Ferdig!", "Welcome home. Time to relax.", "Velkommen hjem. Nå kan du slappe av."], finaleEmoji: "🏠" }
+  };
+  function routineSettings(R) {
     var d = { sound: true, words: true, auto: true, hide: [] };
-    try { var sv = JSON.parse(localStorage.getItem("ab.bedSettings")); if (sv) for (var k in d) if (k in sv) d[k] = sv[k]; } catch (x) {}
-    if (localStorage.getItem("ab.bedSound") === "off" && !localStorage.getItem("ab.bedSettings")) d.sound = false;
+    try { var sv = JSON.parse(localStorage.getItem(R.setKey)); if (sv) for (var k in d) if (k in sv) d[k] = sv[k]; } catch (x) {}
+    if (R.setKey === "ab.bedSettings" && localStorage.getItem("ab.bedSound") === "off" && !localStorage.getItem(R.setKey)) d.sound = false;
     return d;
   }
-  function saveBedSettings(d) { try { localStorage.setItem("ab.bedSettings", JSON.stringify(d)); } catch (x) {} }
+  // a step's picture: the file when there is one, else a soft tile with the emoji (placeholder)
+  function stepPic(st, cls) {
+    if (st[3]) { var im = el("img", cls || ""); im.src = st[3]; im.alt = ""; im.draggable = false; return im; }
+    var t = el("span", "g-bed-ph " + (cls || ""), st[2]); t.setAttribute("aria-hidden", "true"); return t;
+  }
 
   function renderSleep() {
-    var p = $("tab-sleep"); p.textContent = ""; p.classList.remove("g-bed-finished");
-    var S = bedSettings();
-    // the steps to use, by their number in BED_STEPS (done is kept by that number too)
-    var IDS = BED_STEPS.map(function (x, i) { return i; }).filter(function (i) { return S.hide.indexOf(i) < 0; });
+    var api = renderRoutine($("tab-sleep"), "sleep", renderSleep);
+    SLEEP_GO = api.go; SLEEP_SETTINGS = api.settings;
+    return api;
+  }
+  // draws routine `rid` into panel p; returns { go, settings }. redraw() re-renders after a settings change.
+  function renderRoutine(p, rid, redraw) {
+    var R = ROUTINES[rid], STEPS_ALL = R.steps, API = {};
+    p.textContent = ""; p.classList.remove("g-bed-finished"); p.classList.add("g-routine");
+    var S = routineSettings(R);
+    // the steps to use, by their number in the routine (done is kept by that number too)
+    var IDS = STEPS_ALL.map(function (x, i) { return i; }).filter(function (i) { return S.hide.indexOf(i) < 0; });
     if (!IDS.length) IDS = [0];
-    var N = IDS.length, name = function (id) { return L(BED_STEPS[id][0], BED_STEPS[id][1]); };
+    var N = IDS.length, name = function (id) { return L(STEPS_ALL[id][0], STEPS_ALL[id][1]); };
 
     var wrap = el("div", "g-bed-show");
-    var track = el("ol", "g-bed-track"); track.setAttribute("aria-label", L("Bedtime picture routine", "Leggerutine i bilder"));
+    var track = el("ol", "g-bed-track"); track.setAttribute("aria-label", L(R.label[0], R.label[1]));
     var slides = IDS.map(function (id, i) {
       var li = el("li", "g-bed-slide");
-      var im = el("img"); im.src = "images/bedtime/step-" + (id + 1) + ".svg"; im.alt = name(id); im.draggable = false; li.appendChild(im);
+      li.appendChild(stepPic(STEPS_ALL[id])); li.setAttribute("aria-label", name(id));
       var tick = el("span", "g-bed-tick", "✓"); tick.setAttribute("aria-hidden", "true"); li.appendChild(tick);
       li.addEventListener("click", function () { if (i !== cur) go(i); });
       track.appendChild(li); return li;
@@ -655,12 +698,13 @@
       d.addEventListener("click", function () { go(i); }); dots.appendChild(d); return d;
     });
     var finale = el("div", "g-bed-finale"); finale.hidden = true;
-    var fc = el("img"); fc.src = "images/bedtime/cloud.svg"; fc.alt = ""; finale.appendChild(fc);
-    finale.appendChild(el("h2", "", L("All done!", "Ferdig!")));
-    finale.appendChild(el("p", "", L("Good night. Sleep well.", "God natt. Sov godt.")));
+    if (R.finaleImg) { var fc = el("img"); fc.src = R.finaleImg; fc.alt = ""; finale.appendChild(fc); }
+    else { var fe = el("span", "g-bed-finale-ic", R.finaleEmoji); fe.setAttribute("aria-hidden", "true"); finale.appendChild(fe); }
+    finale.appendChild(el("h2", "", L(R.finale[0], R.finale[1])));
+    finale.appendChild(el("p", "", L(R.finale[2], R.finale[3])));
     var stars = el("div", "g-bed-finale-stars", IDS.map(function () { return "★"; }).join(" ")); stars.setAttribute("aria-hidden", "true"); finale.appendChild(stars);
     var again = el("button", "g-bed-again", L("Start again", "Start på nytt")); again.type = "button"; finale.appendChild(again);
-    ["moon", "cloud"].forEach(function (n) {   // soft decorations, behind everything and not clickable
+    (R.decos || []).forEach(function (n) {   // soft decorations, behind everything and not clickable
       var d = el("img", "g-bed-deco " + n); d.src = "images/bedtime/" + n + ".svg"; d.alt = ""; d.setAttribute("aria-hidden", "true"); p.appendChild(d);
     });
     var main = el("div", "g-bed-main");
@@ -668,7 +712,7 @@
     p.appendChild(main); p.appendChild(finale);
 
     // what is done is kept for tonight only (a new day starts fresh)
-    var DONE_KEY = "ab.bedtime", today = new Date().toDateString(), done = [];
+    var DONE_KEY = R.doneKey, today = new Date().toDateString(), done = [];
     try { var sv = JSON.parse(localStorage.getItem(DONE_KEY)); if (sv && sv.day === today) done = sv.done || []; } catch (x) {}
     function save() { try { localStorage.setItem(DONE_KEY, JSON.stringify({ day: today, done: done })); } catch (x) {} }
     function isDone(i) { return done.indexOf(IDS[i]) >= 0; }
@@ -755,18 +799,18 @@
     again.addEventListener("click", restart);
     show(0);
     if (allDone()) finish();
-    SLEEP_GO = function (i, instant) {   // opening the page: first step not done yet
+    API.go = function (i, instant) {   // opening the page: first step not done yet
       if (allDone()) { finish(); return; }
       for (var k = 0; k < N; k++) if (!isDone(k)) { go(k, instant); return; }
     };
 
     /* grown-up settings for this page (the gear in the header) */
-    SLEEP_SETTINGS = function () {
+    API.settings = function () {
       var old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
       var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
-      sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Bedtime settings", "Innstillinger for leggetid"));
+      sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L(R.settingsTitle[0], R.settingsTitle[1]));
       var hd = el("div", "g-bed-sheet-head");
-      hd.appendChild(el("h2", "", L("Bedtime settings", "Innstillinger for leggetid")));
+      hd.appendChild(el("h2", "", L(R.settingsTitle[0], R.settingsTitle[1])));
       var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
       sh.appendChild(hd);
       var draft = JSON.parse(JSON.stringify(S));
@@ -781,26 +825,26 @@
       toggle("sound", L("Soft sound", "Myk lyd"), L("A quiet two-note chime when a step is done.", "En stille tone når et steg er ferdig."));
       toggle("words", L("Praise words", "Rosende ord"), L("Show words like “Well done!” next to the star. Off shows the star only.", "Vis ord som “Bra jobba!” ved stjernen. Av viser bare stjernen."));
       toggle("auto", L("Go to the next step by itself", "Gå videre av seg selv"), L("Off: your child stays on the step and swipes on when ready.", "Av: barnet blir på steget og blar videre selv."));
-      sh.appendChild(el("h3", "", L("Steps in tonight's routine", "Steg i kveldens rutine")));
+      sh.appendChild(el("h3", "", L(R.stepsTitle[0], R.stepsTitle[1])));
       var list = el("div", "g-bed-steps-opt");
-      BED_STEPS.forEach(function (st, id) {
+      STEPS_ALL.forEach(function (st, id) {
         var row = el("label", "g-bed-stepopt");
         var cb = el("input"); cb.type = "checkbox"; cb.checked = draft.hide.indexOf(id) < 0;
         cb.addEventListener("change", function () {
           var k = draft.hide.indexOf(id);
           if (cb.checked && k >= 0) draft.hide.splice(k, 1);
           if (!cb.checked && k < 0) {
-            if (draft.hide.length >= BED_STEPS.length - 1) { cb.checked = true; return; }   // keep at least one step
+            if (draft.hide.length >= STEPS_ALL.length - 1) { cb.checked = true; return; }   // keep at least one step
             draft.hide.push(id);
           }
         });
-        var im = el("img"); im.src = "images/bedtime/step-" + (id + 1) + ".svg"; im.alt = "";
+        var im = stepPic(st, "g-bed-stepopt-pic");
         row.appendChild(cb); row.appendChild(im); row.appendChild(el("span", "", name(id)));
         list.appendChild(row);
       });
       sh.appendChild(list);
       var acts = el("div", "g-bed-sheet-acts");
-      var reset = el("button", "g-bed-reset", L("Clear tonight's ticks", "Fjern kveldens haker")); reset.type = "button";
+      var reset = el("button", "g-bed-reset", L(R.clear[0], R.clear[1])); reset.type = "button";
       var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button";
       acts.appendChild(reset); acts.appendChild(ok); sh.appendChild(acts);
       bg.appendChild(sh); p.appendChild(bg);
@@ -809,9 +853,14 @@
       bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
       sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
       reset.addEventListener("click", function () { try { localStorage.removeItem(DONE_KEY); } catch (e) {} reset.textContent = L("Cleared", "Fjernet"); reset.disabled = true; });
-      ok.addEventListener("click", function () { saveBedSettings(draft); renderSleep(); SLEEP_GO(0, true); $("gSettings").focus(); });
+      ok.addEventListener("click", function () {
+        try { localStorage.setItem(R.setKey, JSON.stringify(draft)); } catch (e) {}
+        var api = redraw(); if (api && api.go) api.go(0, true);
+        $("gSettings").focus();
+      });
       x.focus();
     };
+    return API;
   }
   var SLEEP_GO = null, SLEEP_SETTINGS = null;
 
@@ -827,6 +876,9 @@
   function renderEveryday() {
     var p = $("tab-everyday"); p.textContent = "";
     if (!EVERY_CUR) return;
+    p.classList.remove("g-routine", "g-bed-finished"); p.onkeydown = null; EVERY_API = null;
+    if (/^r:/.test(EVERY_CUR[3] || "")) { EVERY_API = renderRoutine(p, EVERY_CUR[3].slice(2), renderEveryday); return EVERY_API; }
+    if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); renderWeek(p); return; }
     var box = el("div", "g-every");
     if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
     else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
@@ -834,7 +886,200 @@
     box.appendChild(el("p", "", L("We are building this activity. It will open here.", "Vi lager denne aktiviteten. Den åpnes her.")));
     p.appendChild(box);
   }
+  /* Weekly planner (inside Daily activity/routines).
+     A plan for each weekday that repeats every week, kept on this device.
+     Today's column is highlighted; on a phone the days scroll sideways and it opens at today. */
+  var WEEK_KEY = "ab.week";
+  var WEEK_ICONS = ["🍳", "🥣", "🍎", "🥪", "🍝", "🪥", "👕", "🚽", "🛁", "🏫", "🚌", "🚗", "🛒", "🛝", "⚽", "🏊", "🎨", "🧩", "📚", "🎵", "📺", "🧸", "🩺", "👵", "🐶", "🌳", "😌", "🌙"];
+  function weekData() {
+    var d = { days: [[], [], [], [], [], [], []], times: true, sunday: false };   // days[0] = Monday
+    try { var sv = JSON.parse(localStorage.getItem(WEEK_KEY)); if (sv) { if (sv.days && sv.days.length === 7) d.days = sv.days; if ("times" in sv) d.times = sv.times; if ("sunday" in sv) d.sunday = sv.sunday; } } catch (x) {}
+    return d;
+  }
+  function saveWeek(d) { try { localStorage.setItem(WEEK_KEY, JSON.stringify(d)); } catch (x) {} }
+  var DAY_NAMES = [["Monday", "Mandag"], ["Tuesday", "Tirsdag"], ["Wednesday", "Onsdag"], ["Thursday", "Torsdag"], ["Friday", "Fredag"], ["Saturday", "Lørdag"], ["Sunday", "Søndag"]];
+  function dayName(i, short) { var n = L(DAY_NAMES[i][0], DAY_NAMES[i][1]); return short ? n.slice(0, 3) : n; }
+  function todayIdx() { return (new Date().getDay() + 6) % 7; }   // Monday = 0
+  function sortDay(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.time && b.time) return a.time < b.time ? -1 : a.time > b.time ? 1 : 0;
+      if (a.time) return -1; if (b.time) return 1; return 0;
+    });
+  }
+  function renderWeek(p) {
+    var W = weekData(), T = todayIdx();
+    var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
+    var head = el("div", "g-week-head");
+    var ht = el("div"); ht.appendChild(el("h2", "", L("Weekly planner", "Ukeplan")));
+    ht.appendChild(el("p", "g-muted", L("Plan each day. The same plan repeats every week.", "Planlegg hver dag. Planen gjentas hver uke.")));
+    head.appendChild(ht);
+    var todayBtn = el("button", "g-week-today", L("Today", "I dag")); todayBtn.type = "button"; head.appendChild(todayBtn);
+    p.appendChild(head);
+    var grid = el("div", "g-week");
+    var cols = {};
+    order.forEach(function (d) {
+      var col = el("section", "g-week-day" + (d === T ? " is-today" : ""));
+      col.setAttribute("aria-label", dayName(d));
+      var h = el("div", "g-week-dhead");
+      h.appendChild(el("b", "", dayName(d)));
+      if (d === T) h.appendChild(el("span", "g-week-now", L("Today", "I dag")));
+      col.appendChild(h);
+      var list = el("ol", "g-week-list");
+      var items = sortDay(W.days[d]);
+      if (!items.length) list.appendChild(el("li", "g-week-empty", L("Nothing planned yet", "Ingenting planlagt ennå")));
+      items.forEach(function (it) {
+        var li = el("li");
+        var b = el("button", "g-week-item"); b.type = "button";
+        b.setAttribute("aria-label", (W.times && it.time ? it.time + " " : "") + it.name + ". " + L("Edit", "Endre"));
+        b.appendChild(el("span", "g-week-ic", it.icon || "⭐"));
+        var tx = el("span", "g-week-tx");
+        if (W.times && it.time) tx.appendChild(el("span", "g-week-time", it.time));
+        tx.appendChild(el("span", "g-week-name", it.name));
+        b.appendChild(tx);
+        b.addEventListener("click", function () { weekEdit(d, it); });
+        li.appendChild(b); list.appendChild(li);
+      });
+      col.appendChild(list);
+      var add = el("button", "g-week-add", "+ " + L("Add", "Legg til")); add.type = "button";
+      add.setAttribute("aria-label", L("Add to ", "Legg til på ") + dayName(d));
+      add.addEventListener("click", function () { weekEdit(d, null); });
+      col.appendChild(add);
+      grid.appendChild(col); cols[d] = col;
+    });
+    p.appendChild(grid);
+    function toToday(instant) {
+      var c = cols[T]; if (!c || grid.scrollWidth <= grid.clientWidth) return;
+      grid.scrollTo({ left: c.offsetLeft - grid.offsetLeft - 8, behavior: instant ? "auto" : "smooth" });
+    }
+    todayBtn.addEventListener("click", function () { toToday(false); cols[T].focus && cols[T].scrollIntoView({ block: "nearest" }); });
+    setTimeout(function () { toToday(true); }, 30);
+  }
+  // add or change one activity; "Also on" copies a new one to other days
+  function weekEdit(day, item) {
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var W = weekData();
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    var title = item ? L("Change activity", "Endre aktivitet") : L("Add to ", "Legg til på ") + dayName(day);
+    sh.setAttribute("aria-label", title);
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", title));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    var f = el("div", "g-week-form");
+    var nl = el("label", "g-week-field"); nl.appendChild(el("span", "", L("What", "Hva")));
+    var name = el("input"); name.type = "text"; name.maxLength = 40; name.placeholder = L("For example: Swimming", "For eksempel: Svømming"); name.value = item ? item.name : "";
+    nl.appendChild(name); f.appendChild(nl);
+    var tl = el("label", "g-week-field"); tl.appendChild(el("span", "", L("Time (if you like)", "Tid (valgfritt)")));
+    var time = el("input"); time.type = "time"; time.value = item && item.time ? item.time : ""; tl.appendChild(time); f.appendChild(tl);
+    f.appendChild(el("span", "g-week-flabel", L("Picture", "Bilde")));
+    var icons = el("div", "g-week-icons"); icons.setAttribute("role", "radiogroup"); icons.setAttribute("aria-label", L("Picture", "Bilde"));
+    var pick = item ? item.icon : WEEK_ICONS[0];
+    WEEK_ICONS.forEach(function (ic) {
+      var b = el("button", "g-week-icbtn", ic); b.type = "button"; b.setAttribute("role", "radio");
+      var sel = function () { [].forEach.call(icons.children, function (c) { c.setAttribute("aria-checked", String(c === b)); }); pick = ic; };
+      b.setAttribute("aria-checked", String(ic === pick));
+      b.addEventListener("click", sel); icons.appendChild(b);
+    });
+    f.appendChild(icons);
+    var also = [];
+    if (!item) {
+      f.appendChild(el("span", "g-week-flabel", L("Also on", "Også på")));
+      var dl = el("div", "g-week-also");
+      [0, 1, 2, 3, 4, 5, 6].forEach(function (d) {
+        if (d === day) return;
+        var lb = el("label", "g-week-chip"); var cb = el("input"); cb.type = "checkbox";
+        cb.addEventListener("change", function () { var k = also.indexOf(d); if (cb.checked && k < 0) also.push(d); if (!cb.checked && k >= 0) also.splice(k, 1); });
+        lb.appendChild(cb); lb.appendChild(el("span", "", dayName(d, true))); dl.appendChild(lb);
+      });
+      f.appendChild(dl);
+    }
+    var err = el("p", "g-week-err"); err.hidden = true; f.appendChild(err);
+    sh.appendChild(f);
+    var acts = el("div", "g-bed-sheet-acts");
+    if (item) { var del = el("button", "g-bed-reset", L("Remove", "Fjern")); del.type = "button"; acts.appendChild(del); }
+    else acts.appendChild(el("span"));
+    var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button"; acts.appendChild(ok);
+    sh.appendChild(acts);
+    bg.appendChild(sh); p.appendChild(bg);
+    function closeSheet() { bg.remove(); }
+    function redraw() { renderEveryday(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    ok.addEventListener("click", function () {
+      var n = name.value.trim();
+      if (!n) { err.textContent = L("Please write what the activity is.", "Skriv hva aktiviteten er."); err.hidden = false; name.focus(); return; }
+      if (item) {
+        W.days[day].forEach(function (it) { if (it.id === item.id) { it.name = n; it.time = time.value; it.icon = pick; } });
+      } else {
+        [day].concat(also).forEach(function (d) {
+          W.days[d].push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, time: time.value, icon: pick });
+        });
+      }
+      saveWeek(W); redraw();
+    });
+    if (del) del.addEventListener("click", function () {
+      W.days[day] = W.days[day].filter(function (it) { return it.id !== item.id; }); saveWeek(W); redraw();
+    });
+    name.focus();
+  }
+  function weekSettings() {
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var W = weekData();
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Planner settings", "Innstillinger for ukeplanen"));
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", L("Planner settings", "Innstillinger for ukeplanen")));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    function toggle(key, t, help) {
+      var row = el("label", "g-bed-opt");
+      var tx = el("span", "g-bed-opt-tx"); tx.appendChild(el("b", "", t)); tx.appendChild(el("span", "g-muted", help)); row.appendChild(tx);
+      var cb = el("input"); cb.type = "checkbox"; cb.className = "g-bed-switch"; cb.checked = !!W[key];
+      cb.addEventListener("change", function () { W[key] = cb.checked; });
+      row.appendChild(cb); sh.appendChild(row);
+    }
+    toggle("times", L("Show times", "Vis klokkeslett"), L("Off shows only the pictures and names, in the same order.", "Av viser bare bilder og navn, i samme rekkefølge."));
+    toggle("sunday", L("Week starts on Sunday", "Uken starter på søndag"), L("Off starts the week on Monday.", "Av starter uken på mandag."));
+    var acts = el("div", "g-bed-sheet-acts");
+    var clr = el("button", "g-bed-reset", L("Clear the whole week", "Tøm hele uken")); clr.type = "button";
+    var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button";
+    acts.appendChild(clr); acts.appendChild(ok); sh.appendChild(acts);
+    bg.appendChild(sh); p.appendChild(bg);
+    function closeSheet() { bg.remove(); $("gSettings").focus(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    var sure = false;
+    clr.addEventListener("click", function () {
+      if (!sure) { sure = true; clr.textContent = L("Tap again to clear everything", "Trykk igjen for å tømme alt"); return; }
+      W.days = [[], [], [], [], [], [], []]; clr.textContent = L("Cleared. Press Save.", "Tømt. Trykk Lagre."); clr.disabled = true;
+    });
+    ok.addEventListener("click", function () { saveWeek(W); renderEveryday(); $("gSettings").focus(); });
+    x.focus();
+  }
+
+  // Daily activity/routines: the child's routines as cards, then the weekly planner
+  function renderRoutineCards(p) {
+    var box = el("div", "g-routine-cards");
+    [["🌅", "Morning routine", "Morgenrutine", "r:morning", ROUTINES.morning.steps.length],
+     ["🏠", "Getting home from school", "Hjem fra skolen", "r:home", ROUTINES.home.steps.length]].forEach(function (r) {
+      var b = el("button", "g-routine-card"); b.type = "button";
+      var ic = el("span", "g-routine-ic", r[0]); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
+      var tx = el("span"); tx.appendChild(el("b", "", L(r[1], r[2]))); tx.appendChild(el("span", "g-muted", r[4] + L(" picture steps", " bildesteg"))); b.appendChild(tx);
+      var go = el("span", "g-routine-go", "›"); go.setAttribute("aria-hidden", "true"); b.appendChild(go);
+      var parent = EVERY_CUR;
+      b.addEventListener("click", function () {
+        openEveryday([r[0], r[1], r[2], r[3], parent]);
+        setTimeout(function () { if (EVERY_API && EVERY_API.go) EVERY_API.go(0, true); }, 30);
+      });
+      box.appendChild(b);
+    });
+    p.appendChild(box);
+  }
+  var EVERY_API = null;
   function everydaySettings() {
+    if (EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "")) { if (EVERY_API) EVERY_API.settings(); return; }
+    if (EVERY_CUR && EVERY_CUR[3] === "daily") { weekSettings(); return; }
     var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
     var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
     sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Activity settings", "Innstillinger for aktiviteten"));
