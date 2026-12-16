@@ -731,3 +731,30 @@ body:has(#grown.g-full #tab-sleep:not([hidden])) { background: #FBF9F6; }
 .g-bed-step img { width: 100%; aspect-ratio: 4 / 3; display: block; border-radius: 10px; }
 .g-bed-num { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: #89331D; color: #fff; font-weight: 700; font-size: .8rem; display: grid; place-items: center; }
 .g-bed-label { font-weight: 700; font-size: .9rem; color: #1B1C1A; text-align: center; line-height: 1.2; }
+
+/* Sleep page: bedtime slideshow (current step centred, neighbours peek in) */
+.g-bed-show { position: relative; margin: 12px -16px 0; }
+.g-bed-track { list-style: none; margin: 0; padding: 12px 0 16px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: calc(50% - min(32vw, 300px)); }
+.g-bed-track::-webkit-scrollbar { display: none; }
+.g-bed-slide { flex: 0 0 min(64vw, 600px); scroll-snap-align: center; background: #fff; border: 1px solid #E2C9C3; border-radius: 24px; padding: 14px;
+  transform: scale(.86); opacity: .5; transition: transform .3s ease, opacity .3s ease, box-shadow .3s ease; cursor: pointer; }
+.g-bed-slide.on { transform: none; opacity: 1; cursor: default; box-shadow: 0 10px 30px rgba(137, 51, 29, .12); }
+.g-bed-slide img { width: 100%; aspect-ratio: 4 / 3; display: block; border-radius: 14px; user-select: none; }
+.g-bed-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: #fff; color: #89331D; font-size: 2rem; line-height: 1; box-shadow: 0 4px 14px rgba(0,0,0,.12); cursor: pointer; }
+.g-bed-arrow.prev { left: max(12px, calc(50% - min(32vw, 300px) - 26px)); }
+.g-bed-arrow.next { right: max(12px, calc(50% - min(32vw, 300px) - 26px)); }
+.g-bed-arrow:disabled { opacity: 0; pointer-events: none; }
+.g-bed-cap { text-align: center; margin-top: 6px; }
+.g-bed-count { display: inline-block; background: #F3F0EC; color: #4A3833; font-weight: 700; font-size: .9rem; border-radius: 999px; padding: 5px 14px; }
+.g-bed-title { margin: 10px 0 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-size: 1.6rem; font-weight: 500; color: #1B1C1A; }
+.g-bed-dots { display: flex; justify-content: center; gap: 8px; margin: 18px 0 40px; }
+.g-bed-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #DCC3BC; cursor: pointer; }
+.g-bed-dot.on { background: #89331D; width: 26px; border-radius: 999px; }
+@media (max-width: 600px) {
+  .g-bed-track { padding-inline: 17vw; gap: 4px; }
+  .g-bed-slide { flex-basis: 66vw; padding: 10px; }
+  .g-bed-arrow { display: none; }
+  .g-bed-title { font-size: 1.3rem; }
+}

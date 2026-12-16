@@ -434,11 +434,11 @@
       var b = el("button", "g-actcard g-actcard-soon"); b.type = "button"; b.style.setProperty("--pc", "#89331D");
       b.addEventListener("click", function () {
         try { var u = JSON.parse(localStorage.getItem(USE_KEY)) || {}; u[e[1]] = (u[e[1]] || 0) + 1; localStorage.setItem(USE_KEY, JSON.stringify(u)); } catch (x) {}
-        if (e[3] === "sleep") showTab("sleep");
+        if (e[3] === "sleep") { showTab("sleep"); if (SLEEP_GO) setTimeout(function () { SLEEP_GO(0, true); }, 30); }
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("4 ideas", "4 ideer") : L("Coming soon", "Kommer snart")));
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -602,45 +602,67 @@
     actCards(p, function (id) { return !HOME_ONLY[id]; });
   }
 
-  /* Sleep & Bedtime Wind-Down: four ideas as cards (content inside each comes later) */
+  /* Sleep & Bedtime Wind-Down: the bedtime routine as a picture slideshow.
+     The current step sits large in the centre with a glimpse of the one before and after.
+     Move by swiping, the arrow buttons, the arrow keys, or tapping a neighbour. */
   function renderSleep() {
     var p = $("tab-sleep"); p.textContent = "";
-    var ITEMS = [
-      ["🖼️", "Bedtime Picture Routine", "Interactive / visual strip", "Child sees: Bedtime steps",
-        "Lets the parent tap/check off each step in order so the child sees what comes next instead of hearing repeated verbal reminders."],
-      ["🌙", "5-Minute Quiet Wind-Down (\u201cDim & Slow\u201d)", "", "Together, off screen · 5 min",
-        "Shifts energy down after play or screens using slow movements, soft voice/whispering, or cozy blanket wrap."],
-      ["🪥", "Teeth & Pajama Step-by-Step", "", "Child sees: Getting ready",
-        "Breaks two common refusal points into small visual steps with a clear \u201cAll done\u201d finish."],
-      ["📚", "My Bedtime Choice (2 Simple Options)", "", "Child sees: 2 choices",
-        "Gives controlled autonomy where it's safe, such as 2 books or 1 book + 1 song, or blue pajamas or striped pajamas, reducing power struggles."],
-    ];
-    // bedtime picture routine strip: 7 steps on one line (scrolls sideways on narrow screens)
-    var STEPS = [L("Night clothes", "Nattøy"), L("Bathroom", "Bad"), L("Toilet", "Do"), L("Brush teeth", "Puss tenner"),
-      L("Into bed", "I seng"), L("Read a book", "Les en bok"), L("Good night", "God natt")];
-    var strip = el("ol", "g-bed-strip"); strip.setAttribute("aria-label", L("Bedtime picture routine", "Leggerutine i bilder"));
-    STEPS.forEach(function (t, i) {
-      var li = el("li", "g-bed-step");
-      var im = el("img"); im.src = "images/bedtime/step-" + (i + 1) + ".svg"; im.alt = ""; li.appendChild(im);
-      li.appendChild(el("span", "g-bed-num", String(i + 1)));
-      li.appendChild(el("span", "g-bed-label", t));
-      strip.appendChild(li);
+    var STEPS = [L("Change into night clothes", "Ta på nattøy"), L("Go to the bathroom", "Gå på badet"), L("Use the toilet", "Gå på do"),
+      L("Brush teeth", "Puss tennene"), L("Get into bed", "Legg deg i senga"), L("Read a book", "Les en bok"), L("Say good night, lights off", "Si god natt, lyset av")];
+    var wrap = el("div", "g-bed-show");
+    var track = el("ol", "g-bed-track"); track.setAttribute("aria-label", L("Bedtime picture routine", "Leggerutine i bilder"));
+    var slides = STEPS.map(function (t, i) {
+      var li = el("li", "g-bed-slide");
+      var im = el("img"); im.src = "images/bedtime/step-" + (i + 1) + ".svg"; im.alt = t; im.draggable = false; li.appendChild(im);
+      li.addEventListener("click", function () { if (i !== cur) go(i); });
+      track.appendChild(li); return li;
     });
-    p.appendChild(strip);
-    var grid = el("div", "g-sleep-grid");
-    ITEMS.forEach(function (it) {
-      var c = el("div", "g-sleep-card");
-      var top = el("span", "g-sleep-ic", it[0]); top.setAttribute("aria-hidden", "true"); c.appendChild(top);
-      c.appendChild(el("h2", "", it[1]));
-      if (it[2]) c.appendChild(el("p", "g-sleep-kind", it[2]));
-      c.appendChild(el("span", "g-sleep-mode", it[3]));
-      c.appendChild(el("p", "g-sleep-label", L("How it helps", "Slik hjelper det")));
-      c.appendChild(el("p", "g-sleep-help", it[4]));
-      c.appendChild(el("span", "g-sleep-soon", L("Coming soon", "Kommer snart")));
-      grid.appendChild(c);
+    var prev = el("button", "g-bed-arrow prev", "‹"); prev.type = "button"; prev.setAttribute("aria-label", L("Previous step", "Forrige steg"));
+    var next = el("button", "g-bed-arrow next", "›"); next.type = "button"; next.setAttribute("aria-label", L("Next step", "Neste steg"));
+    wrap.appendChild(prev); wrap.appendChild(track); wrap.appendChild(next);
+    var cap = el("div", "g-bed-cap");
+    var num = el("span", "g-bed-count"), lab = el("p", "g-bed-title");
+    cap.appendChild(num); cap.appendChild(lab);
+    var dots = el("div", "g-bed-dots");
+    var dotEls = STEPS.map(function (t, i) {
+      var d = el("button", "g-bed-dot"); d.type = "button"; d.setAttribute("aria-label", L("Step ", "Steg ") + (i + 1));
+      d.addEventListener("click", function () { go(i); }); dots.appendChild(d); return d;
     });
-    p.appendChild(grid);
+    p.appendChild(wrap); p.appendChild(cap); p.appendChild(dots);
+
+    var cur = -1;
+    function show(i) {
+      if (i === cur) return; cur = i;
+      slides.forEach(function (s, k) { s.classList.toggle("on", k === i); s.setAttribute("aria-current", k === i ? "step" : "false"); });
+      dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      num.textContent = L("Step ", "Steg ") + (i + 1) + L(" of ", " av ") + STEPS.length;
+      lab.textContent = STEPS[i];
+      prev.disabled = i === 0; next.disabled = i === STEPS.length - 1;
+    }
+    function go(i, instant) {
+      i = Math.max(0, Math.min(STEPS.length - 1, i)); show(i);
+      var s = slides[i]; track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: instant ? "auto" : "smooth" });
+    }
+    var raf = 0;
+    track.addEventListener("scroll", function () {   // follow a swipe: the slide nearest the centre is current
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        slides.forEach(function (s, k) { var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+        show(best);
+      });
+    });
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () { go(cur + 1); });
+    wrap.tabIndex = -1;
+    p.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    });
+    show(0);
+    SLEEP_GO = go;
   }
+  var SLEEP_GO = null;
 
   function renderPinCard(p) {
     if (!Lock) return;
