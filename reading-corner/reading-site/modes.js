@@ -412,6 +412,20 @@
     wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
     if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
     actCards(main, function (id) { return !!HOME_ONLY[id]; });
+    // everyday-life activities: cards only for now, their content comes later
+    var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner"],
+      ["🌙", "Sleep & Bedtime Wind-Down", "Søvn og leggetid"], ["🚌", "Out & About / Community Trips", "Ute og på tur"],
+      ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet"], ["🚽", "Potty training", "Dotrening"], ["🍎", "Food", "Mat"],
+      ["➡️", "Then and now", "Først og så"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen"]];
+    var eh = el("h2", "g-home-h", L("Activities", "Aktiviteter")); eh.style.setProperty("--pc", "#89331D"); main.appendChild(eh);
+    var eg = el("div", "g-acts");
+    EVERYDAY.forEach(function (e) {
+      var b = el("div", "g-actcard g-actcard-soon"); b.style.setProperty("--pc", "#89331D");
+      var top = el("span", "g-actcard-top", e[0]); top.setAttribute("aria-hidden", "true");
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", L("Coming soon", "Kommer snart")));
+      b.appendChild(top); b.appendChild(body); eg.appendChild(b);
+    });
+    main.appendChild(eg);
     // progress panel
     var box = el("div", "g-side-card");
     var hd = el("button", "g-side-head"); hd.type = "button";

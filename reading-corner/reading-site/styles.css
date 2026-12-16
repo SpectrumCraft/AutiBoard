@@ -668,3 +668,5 @@ body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 
 #tab-activities .g-home-h:first-child { margin-top: 4px; }
 #tab-activities .g-home-h { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
 #tab-activities .g-home-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+.g-actcard-soon { cursor: default; }
+.g-actcard-soon:hover { transform: none; box-shadow: none; }
