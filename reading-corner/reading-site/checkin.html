@@ -189,7 +189,7 @@
       c.addEventListener("click", function () { var sec = document.getElementById("sec-" + k); if (sec) sec.scrollIntoView({ block: "start" }); });
       chips.appendChild(c);
     });
-    row1.appendChild(chips);
+    // sub-category chips are built (they keep the per-part counts) but not shown in the header
     top.appendChild(row1);
     var row2 = el("div", "p-row2");
     var bar = el("div", "q-bar p-bar"), fill = el("i"); bar.appendChild(fill);
