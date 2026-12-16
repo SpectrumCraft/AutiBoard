@@ -611,3 +611,8 @@ body.q-mode .g-top { display: none; }
 body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 24px; }
 .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .q-prog { max-width: 480px; }
+
+/* Progress: arrow at the end of each pillar row, straight to its questions */
+.g-dim-go { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
+  color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, #fff); text-decoration: none; transition: background .15s; }
+.g-dim-go:hover, .g-dim-go:focus-visible { background: color-mix(in srgb, var(--pc) 24%, #fff); }

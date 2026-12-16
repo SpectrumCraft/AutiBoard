@@ -365,16 +365,8 @@
       if (!items.length) card(p, L("Today's plan", "Dagens plan"), L("When a parent has made a plan, today's activities show here.", "Når en forelder har laget en plan, vises dagens aktiviteter her."));
       return;
     }
-    if (!last) {
-      // no "Your first check-in" card: the Progress card on home says Start / Continue (renderTiles)
-    } else {
-      var isDue = Date.now() >= due;
-      var c4 = card(p, isDue ? L("Time for a check-in", "Tid for kartlegging") : L("Next check-in", "Neste kartlegging"),
-        isDue ? L("It has been " + D.care.weeks + " weeks. It takes a few minutes and updates the plan. Later is fine too.", "Det har gått " + D.care.weeks + " uker. Det tar noen minutter og oppdaterer planen. Senere går også fint.")
-          : Care.fmtDate(due));
-      if (isDue || open) linkBtn(c4, "checkin", open ? L("Continue the check-in", "Fortsett kartleggingen") : L("Start the check-in", "Start kartleggingen"), !isDue);
-      if (!D.care.plan) linkBtn(c4, "checkin?view=plan", L("Make a plan", "Lag en plan"));
-    }
+    // no check-in card on home: the Progress card on home says Start / Continue (renderTiles),
+    // and the Progress page has New check-in / Change the plan
   }
   function lowEnergy() {
     var calm = D && Care.actById(D, "calm");
@@ -447,6 +439,14 @@
       bar.appendChild(fill); nm.appendChild(bar); sum.appendChild(nm);
       var w = Care.word(r.now); if (r.prev !== null && Care.step(r.prev) !== Care.step(r.now)) w = Care.word(r.prev) + " → " + w;
       sum.appendChild(el("span", "g-muted", w));
+      if (can("checkIn")) {   // arrow: straight to this pillar's questions
+        var go = el("a", "g-dim-go"); go.href = "checkin?dim=" + encodeURIComponent(r.dim.id);
+        go.setAttribute("aria-label", L("Go to the questions for ", "Gå til spørsmålene for ") + tx(r.dim.title));
+        go.title = L("Go to the questions", "Gå til spørsmålene");
+        go.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        go.addEventListener("click", function (e) { e.stopPropagation(); });
+        sum.appendChild(go);
+      }
       det.appendChild(sum);
       var ul = el("ul", "g-skills");
       r.dim.skills.forEach(function (s) {

@@ -46,6 +46,8 @@
       var open = (d.care.checkins || []).filter(function (c) { return !c.completedAt; })[0];
       // an unfinished check-in whose areas are no longer in the framework (questions were replaced) is dropped
       if (open && !open.dims.some(function (id) { return D.dims[id]; })) return Care.api("checkins/" + open.id, { method: "DELETE" }).then(chooseView).catch(oops);
+      var want = new URLSearchParams(location.search).get("dim");
+      if (want && D.dims[want]) return jumpTo(want, open);
       if (open) return resumeView(open);
       chooseView();
     }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
@@ -92,6 +94,18 @@
     }));
     c.appendChild(row);
     view.appendChild(c);
+  }
+  /* from the Progress page arrow: straight to the first question of one area.
+     An unfinished check-in keeps its answers: the area is added to it if it is not there yet. */
+  function jumpTo(dimId, open) {
+    function go() { buildQs(); at = Math.max(0, QS.findIndex(function (q) { return q.dim.id === dimId; })); question(); }
+    if (open && open.dims.indexOf(dimId) >= 0) { CI = open; return go(); }
+    if (open) return Care.api("checkins/" + open.id, { method: "PUT", json: { addDims: [dimId] } }).then(function (r) {
+      CI = open; CI.dims = r.dims; go();
+    }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
+    Care.api("checkins", { json: { dims: [dimId], version: D.fw.version } }).then(function (r) {
+      CI = { id: r.id, dims: [dimId], answers: {} }; go();
+    }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
   }
   function resumeView(open) {
     clear(L("Check-in", "Kartlegging"));
