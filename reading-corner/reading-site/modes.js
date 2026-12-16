@@ -937,6 +937,33 @@
     });
     return out;
   }
+  // this week's Oslo forecast by day (0 = Monday), cached for an hour; quietly nothing if offline
+  function weekWeather(cb) {
+    var KEY = "ab.wxWeek", now = new Date(), mon = new Date(now); mon.setHours(12, 0, 0, 0); mon.setDate(mon.getDate() - todayIdx());
+    function iso(dt) { return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+    function pick(daily) {
+      var out = {};
+      for (var k = 0; k < 7; k++) {
+        var dt = new Date(mon); dt.setDate(mon.getDate() + k);
+        var i = daily.time.indexOf(iso(dt));
+        if (i >= 0 && daily.weather_code[i] != null) out[k] = { code: daily.weather_code[i], max: daily.temperature_2m_max[i] };
+      }
+      return out;
+    }
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(KEY)); } catch (x) {}
+    if (c && c.week === iso(mon) && Date.now() - c.at < 60 * 60 * 1000) { cb(pick(c.daily)); return; }
+    if (c && c.daily) cb(pick(c.daily));
+    if (!navigator.onLine) return;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&daily=weather_code,temperature_2m_max&timezone=Europe%2FOslo&past_days=6&forecast_days=7")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.daily || !d.daily.time) return;
+        try { localStorage.setItem(KEY, JSON.stringify({ week: iso(mon), at: Date.now(), daily: d.daily })); } catch (x) {}
+        cb(pick(d.daily));
+      })
+      .catch(function () {});
+  }
   function renderWeek(p) {
     var W = weekData(), T = todayIdx();
     var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
@@ -947,12 +974,22 @@
     tb.appendChild(el("caption", "g-sr", L("Weekly planner", "Ukeplan")));
     var thead = el("thead"), hr = el("tr");
     order.forEach(function (d, ci) {
-      var th = el("th", d === T ? "is-today" : "", dayName(d)); th.scope = "col";
+      var th = el("th", d === T ? "is-today" : ""); th.scope = "col";
+      th.appendChild(el("span", "g-wday", dayName(d)));
+      var wx = el("span", "g-wday-wx"); wx.dataset.day = d; th.appendChild(wx);
       th.style.setProperty("--wc", WEEK_COLORS[ci]);
       if (d === T) th.setAttribute("aria-current", "date");
       hr.appendChild(th);
     });
     thead.appendChild(hr); tb.appendChild(thead);
+    weekWeather(function (byDay) {   // Oslo forecast icon next to each day name (this week's dates)
+      [].forEach.call(hr.querySelectorAll(".g-wday-wx"), function (sp) {
+        var w = byDay[+sp.dataset.day]; if (!w) return;
+        sp.textContent = wxIcon(w.code, true);
+        var t = wxText(w.code) + ", " + Math.round(w.max) + "°C";
+        sp.title = t; sp.setAttribute("aria-label", t); sp.setAttribute("role", "img");
+      });
+    });
     var tbody = el("tbody");
     for (var r = 0; r < WEEK_ROWS; r++) {
       var tr = el("tr");

@@ -971,3 +971,7 @@ td.is-today .g-wcell-add { background: transparent; }
 
 img.g-wcell-ic.is-pic { width: 64px; height: 48px; object-fit: contain; border-radius: 6px; }
 img.g-week-icpic.is-pic { width: 34px; height: 26px; object-fit: contain; display: block; margin: auto; }
+
+.g-wtable th { white-space: nowrap; }
+.g-wday-wx { display: inline-block; margin-left: 8px; font-size: 1.15rem; line-height: 1; vertical-align: -2px; }
+.g-wday-wx:empty { display: none; }
