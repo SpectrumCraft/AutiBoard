@@ -23,7 +23,8 @@
 
   /* every activity the plan can use: home tiles + do-together cards */
   function activities(stories, together) {
-    var out = (stories || []).map(function (s) {
+    var HIDE = { "norsk-vocab": 1 };   // still in Kid zone, but not offered as a grown-up activity or in plans
+    var out = (stories || []).filter(function (s) { return !HIDE[s.id]; }).map(function (s) {
       return { id: s.id, title: s.title, goal: s.goal || s.title, skills: s.skills || [], link: s.link || "", cover: s.cover, coverImg: s.coverImg, kind: "app" };
     });
     ((together && together.cards) || []).forEach(function (c) {
