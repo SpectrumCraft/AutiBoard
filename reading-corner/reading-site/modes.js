@@ -628,6 +628,9 @@
       var d = el("button", "g-bed-dot"); d.type = "button"; d.setAttribute("aria-label", L("Step ", "Steg ") + (i + 1));
       d.addEventListener("click", function () { go(i); }); dots.appendChild(d); return d;
     });
+    ["moon", "cloud"].forEach(function (n) {   // soft decorations, behind everything and not clickable
+      var d = el("img", "g-bed-deco " + n); d.src = "images/bedtime/" + n + ".svg"; d.alt = ""; d.setAttribute("aria-hidden", "true"); p.appendChild(d);
+    });
     p.appendChild(wrap); p.appendChild(cap); p.appendChild(dots);
 
     var cur = -1;

@@ -758,3 +758,12 @@ body:has(#grown.g-full #tab-sleep:not([hidden])) { background: #FBF9F6; }
   .g-bed-arrow { display: none; }
   .g-bed-title { font-size: 1.3rem; }
 }
+#tab-sleep { position: relative; min-height: calc(100vh - 120px); overflow: hidden; }
+#tab-sleep > :not(.g-bed-deco) { position: relative; z-index: 1; }
+.g-bed-deco { position: absolute; z-index: 0; pointer-events: none; user-select: none; opacity: .85; }
+.g-bed-deco.moon { width: clamp(90px, 12vw, 170px); left: 1%; top: 2px; }
+.g-bed-deco.cloud { width: clamp(130px, 17vw, 240px); right: 2%; top: calc(min(64vw, 600px) * .75 + 150px); }
+@media (max-width: 600px) {
+  .g-bed-deco.moon { width: 84px; left: 14px; top: calc(66vw * .75 + 200px); }
+  .g-bed-deco.cloud { width: 140px; right: 8px; top: calc(66vw * .75 + 230px); }
+}
