@@ -172,33 +172,37 @@
   /* ---------- spider chart ---------- */
   var NS = "http://www.w3.org/2000/svg";
   // one colour per pillar, in framework order
-  var PILLAR_COLORS = ["#2F80ED", "#A63DC9", "#3FA34D", "#17A2C0", "#E0315B", "#5058C8", "#EE8A17", "#24997A", "#D9A400", "#E5484D"];
+  // warm pillar palette, from the Strengths map reference design
+  var PILLAR_COLORS = ["#8B3A1F", "#CF5B35", "#D9912A", "#6E9A4B", "#3F6B55", "#075E5A", "#2F6C8E", "#4C5D9A", "#74518E", "#A14466"];
   function pillarColor(i) { return PILLAR_COLORS[i % PILLAR_COLORS.length]; }
   function spider(svg, rows, opts) {
     opts = opts || {};
     var w = svg.clientWidth || 320, mini = w < 300;
-    var pad = opts.dotsOnly ? Math.min(60, w * 0.12) : mini ? w * 0.25 : Math.min(120, w * 0.27);
-    var h = opts.dotsOnly ? Math.min(w * 0.9, 480) : Math.min(w * 0.86, 560);
-    var r = Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
+    var pad = mini ? w * 0.25 : Math.min(120, w * 0.27);
+    var h = opts.dotsOnly ? w * 0.84 : Math.min(w * 0.86, 560);
+    var r = opts.dotsOnly ? w * 0.29 : Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("height", h);
     function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * v / 3, cy + Math.sin(a) * r * v / 3]; }
     function poly(vals) { return vals.map(function (v, i) { return pt(i, v || 0).join(","); }).join(" "); }
     var o = "";
-    var gridC = opts.dotsOnly ? "#E2C9C3" : "var(--line)", spokeC = opts.dotsOnly ? "#EFE6E2" : "var(--line)";
+    var gridC = opts.dotsOnly ? "#DCC3BC" : "var(--line)", spokeC = opts.dotsOnly ? "#E9E5E3" : "var(--line)";
     for (var k = 1; k <= 3; k++) o += '<polygon points="' + poly(rows.map(function () { return k; })) + '" fill="none" stroke="' + gridC + '" stroke-width="1.2"/>';
     rows.forEach(function (row, i) { var p = pt(i, 3); o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="' + spokeC + '"/>'; });
     if (!mini) [1, 2, 3].forEach(function (k) {
-      var p = pt(0, k); o += '<text x="' + (p[0] + 6) + '" y="' + (p[1] + 4) + '" class="sp-ring">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
+      var p = pt(0, k);
+      if (opts.dotsOnly) o += '<text x="' + (p[0] + w * 0.013) + '" y="' + (p[1] + w * 0.026) + '" class="sp-ring" style="font-size:' + Math.max(11, Math.round(w * 0.021)) + 'px">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
+      else o += '<text x="' + (p[0] + 6) + '" y="' + (p[1] + 4) + '" class="sp-ring">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
     });
     if (rows.some(function (x) { return x.prev !== null; }))
       o += '<polygon points="' + poly(rows.map(function (x) { return x.prev; })) + '" fill="none" stroke="var(--ink-soft)" stroke-width="2" stroke-dasharray="5 4"/>';
     if (rows.some(function (x) { return x.now !== null; })) {
-      o += '<polygon points="' + poly(rows.map(function (x) { return x.now; })) + '" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>';
+      var shapeC = opts.dotsOnly ? "#8B3A1F" : "var(--accent)";
+      o += '<polygon points="' + poly(rows.map(function (x) { return x.now; })) + '" fill="' + shapeC + '" fill-opacity=".18" stroke="' + shapeC + '" stroke-width="2.5" stroke-linejoin="round"/>';
       rows.forEach(function (x, i) { if (x.now === null) return; var p = pt(i, x.now); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 3 : 6) + '" fill="' + pillarColor(i) + '" stroke="#fff" stroke-width="2"' + (x.faded ? ' fill-opacity=".4"' : "") + "/>"; });
     }
     if (opts.dotsOnly) {
-      rows.forEach(function (x, i) { var p = pt(i, 3.33); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="' + pillarColor(i) + '"><title>' + esc(tx(x.dim.title)) + "</title></circle>"; });
-      o += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#E2C9C3"/>';
+      rows.forEach(function (x, i) { var p = pt(i, 3.33); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.max(6, w * 0.012) + '" fill="' + pillarColor(i) + '"><title>' + esc(tx(x.dim.title)) + "</title></circle>"; });
+      o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.max(5, w * 0.011) + '" fill="#DCC3BC"/>';
       svg.innerHTML = o; svg.setAttribute("role", "img");
       svg.setAttribute("aria-label", L("Spider chart: ", "Edderkoppdiagram: ") + rows.map(function (x) { return tx(x.dim.title) + " " + word(x.now); }).join(", "));
       return;

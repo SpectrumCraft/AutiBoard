@@ -675,18 +675,19 @@ body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 
 
 /* Progress page restyle: warm page, Strengths map card, pillar rows as cards */
 body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
-.g-prog-chart { background: #fff; border: 1px solid #E6D3D0; border-radius: 20px; padding: 24px 24px 22px; }
+.g-prog-chart { background: #fff; border: 1px solid #E2C9C3; border-radius: 20px; padding: 26px 26px 30px; }
 .g-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.g-map-head h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.3rem; }
-.g-map-head p { margin: 4px 0 0; color: #56423D; }
-.g-map-pill { flex: none; background: #F3EFEA; color: #56423D; font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
-.g-prog-chart svg.spider { margin: 20px 0 12px; }
-.g-prog-chart .sp-ring { fill: #9B7F78; font-size: 11px; }
-.g-map-empty { background: #F3EFEA; border-radius: 12px; padding: 12px 16px; text-align: center; color: #56423D; margin: 0 0 4px; }
-.g-prog-chart .g-legend { border-top: 1px solid #E6D3D0; margin-top: 16px; padding-top: 16px; gap: 14px 20px; font-size: .95rem; }
-.g-prog-chart .g-legend .g-dot { flex: none; width: 12px; height: 12px; }
-.g-legend-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.g-prog-grid { gap: 32px; }
+.g-map-head h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.5rem; line-height: 1.3; color: #1B1C1A; }
+.g-map-head p { margin: 4px 0 0; color: #6B4F48; font-size: 1.05rem; }
+.g-map-pill { flex: none; background: #F3F0EC; color: #4A3833; font-weight: 700; border-radius: 999px; padding: 8px 18px; font-size: 1rem; margin-top: 8px; }
+.g-prog-chart svg.spider { margin: 8px 0 0; }
+.g-prog-chart .sp-ring { fill: #8B6B63; font-family: var(--font-en); }
+.g-map-empty { background: #F3F0EC; border-radius: 14px; padding: 14px 20px; text-align: center; color: #6B4F48; margin: 0; font-size: 1.05rem; line-height: 1.6; }
+.g-prog-chart .g-legend { border-top: 1px solid #E2C9C3; margin-top: 26px; padding-top: 22px; gap: 18px 16px; font-size: .9rem; color: #1B1C1A; }
+.g-prog-chart .g-legend li { gap: 10px; }
+.g-prog-chart .g-legend .g-dot { flex: none; width: 13px; height: 13px; }
+.g-legend-name { min-width: 0; white-space: nowrap; overflow: hidden; }
+.g-prog-grid { gap: 32px; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
 .g-prog-grid .g-dims { display: flex; flex-direction: column; gap: 12px; }
 .g-prog-grid .g-dim { background: #fff; border: 1px solid #E6D3D0; border-radius: 16px; overflow: hidden; }
 .g-prog-grid .g-dim summary { border-bottom: 0; padding: 16px 18px; min-height: 0; }
@@ -698,3 +699,16 @@ body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
 .g-prog-grid .g-dim-bar { max-width: 300px; height: 6px; background: #EDE7E2; }
 .g-prog-grid .g-dim summary > .g-muted { font-weight: 700; color: #56423D; }
 .g-prog-grid .g-dim .g-skills { padding: 0 18px 14px 50px; margin: 0; }
+@media (max-width: 860px) { .g-prog-grid { grid-template-columns: 1fr; } }
+
+/* Progress page header: back button, left-aligned title + subtitle, gear only, on the warm background */
+.g-back { background: #F3F0EC; color: #4A3833; }
+.g-on-progress .g-topbar { background: #FBF9F6; border-bottom: 0; position: static; }
+.g-on-progress .g-topbar-in { justify-content: flex-start; padding-top: 22px; padding-bottom: 10px; }
+.g-on-progress .g-brand, .g-on-progress #gKid, .g-on-progress #gActs { display: none; }
+.g-on-progress .g-top-actions { margin-left: auto; }
+.g-on-progress #gSettings { background: #F3F0EC; color: #4A3833; }
+.g-on-progress .g-top-title { position: static; transform: none; text-align: left; pointer-events: auto; white-space: normal; }
+.g-on-progress .g-top-title h1 { font-size: 1.75rem; font-weight: 600; color: #1B1C1A; line-height: 1.15; }
+.g-on-progress .g-top-title p { font-size: 1rem; color: #56423D; margin-top: 6px; }
+.g-on-progress .g-back, .g-on-progress #gSettings { width: 48px; height: 48px; }

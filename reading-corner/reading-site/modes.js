@@ -272,6 +272,8 @@
   $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
   $("gKid").setAttribute("aria-label", L("Kid zone", "Barnesonen")); $("gKid").title = L("Kid zone", "Barnesonen");
   $("gKid").addEventListener("click", function () { goChild(); });
+  $("gBack").setAttribute("aria-label", L("Back to home", "Tilbake til hjem"));
+  $("gBack").addEventListener("click", function () { showTab("today"); });
   $("gActs").setAttribute("aria-label", L("More activities", "Flere aktiviteter")); $("gActs").title = L("More activities", "Flere aktiviteter");
   $("gActs").addEventListener("click", function () { showTab("activities"); });
   // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
@@ -505,7 +507,9 @@
       if (can("checkIn")) linkBtn(c0, "checkin", L("Start the check-in", "Start kartleggingen"));
       return;
     }
-    head.appendChild(el("p", "", L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))));
+    var nChecked = rows.filter(function (r) { return r.now !== null; }).length;
+    head.appendChild(el("p", "", L("Last check-in " + Care.fmtDate(last.completedAt) + " · " + nChecked + " of " + rows.length + " pillars checked",
+      "Siste kartlegging " + Care.fmtDate(last.completedAt) + " · " + nChecked + " av " + rows.length + " områder kartlagt")));
     var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
@@ -726,6 +730,8 @@
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities");
     $("gActs").classList.toggle("on", CUR === "activities");
+    $("gBack").hidden = CUR !== "progress";
+    $("grown").classList.toggle("g-on-progress", CUR === "progress");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
