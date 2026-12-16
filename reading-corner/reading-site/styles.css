@@ -928,3 +928,14 @@ body:has(#grown.g-full #tab-sleep:not([hidden])), body:has(#grown.g-full #tab-ev
 .g-kid-card-tx b { font-size: 1.15rem; color: #1B1C1A; }
 .g-kid-card .g-side-more { margin-left: auto; font-size: 1.5rem; color: #89331D; }
 #gKid[hidden] { display: none; }
+
+/* home header greeting: Hey, name · weather */
+.g-brand.g-brand-off { display: none; }
+.g-greet { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-family: "Poppins", "Avenir Next", var(--font-en); color: var(--ink); }
+.g-greet[hidden] { display: none; }
+.g-greet-hi { font-size: 1.35rem; font-weight: 600; }
+.g-greet-dot { width: 6px; height: 6px; border-radius: 50%; background: #89331D; flex: 0 0 6px; display: none; }
+.g-greet.has-wx .g-greet-dot { display: block; }
+.g-greet-wx { display: inline-flex; align-items: center; gap: 6px; font-size: 1.05rem; font-weight: 500; color: #56423D; }
+.g-greet-wx-ic { font-size: 1.3rem; line-height: 1; }
+@media (max-width: 600px) { .g-greet { gap: 8px; } .g-greet-hi { font-size: 1.15rem; } .g-greet-wx { font-size: .95rem; } }

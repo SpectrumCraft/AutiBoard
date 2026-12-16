@@ -1237,6 +1237,65 @@
         "For ekstra trygghet kan du slå på Veiledet tilgang (Innstillinger, Tilgjengelighet, Veiledet tilgang) og trykke tre ganger på sideknappen mens AutiBoard er åpen."));
   }
 
+  /* Home header: "Hey, <name>" · Oslo weather (Open-Meteo, no key; quietly left out when it can't be reached) */
+  function greetName() {
+    var e = ME && ME.email ? String(ME.email).split("@")[0] : "";
+    var n = e.split(/[._\-+0-9]+/).filter(Boolean)[0] || "";
+    return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : "";
+  }
+  function renderGreet() {
+    var n = greetName();
+    $("gGreetHi").textContent = n ? L("Hey, ", "Hei, ") + n : L("Hey there", "Hei");
+    loadWeather();
+  }
+  var WX_KEY = "ab.wxOslo", wxBusy = false;
+  function wxIcon(code, day) {
+    if (code === 0) return day ? "☀️" : "🌙";
+    if (code <= 2) return day ? "🌤️" : "☁️";
+    if (code === 3) return "☁️";
+    if (code === 45 || code === 48) return "🌫️";
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "🌧️";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "🌨️";
+    if (code >= 95) return "⛈️";
+    return "🌡️";
+  }
+  function wxText(code) {
+    if (code === 0) return L("Clear", "Klart");
+    if (code <= 3) return L("Cloudy", "Skyet");
+    if (code === 45 || code === 48) return L("Fog", "Tåke");
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return L("Rain", "Regn");
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return L("Snow", "Snø");
+    if (code >= 95) return L("Thunder", "Torden");
+    return "";
+  }
+  function showWeather(w) {
+    var box = $("gGreetWx"); box.textContent = "";
+    if (!w) { box.hidden = true; $("gGreet").classList.remove("has-wx"); return; }
+    var ic = el("span", "g-greet-wx-ic", wxIcon(w.code, w.day)); ic.setAttribute("aria-hidden", "true");
+    box.appendChild(ic);
+    box.appendChild(el("span", "", Math.round(w.t) + "°C " + L("in Oslo", "i Oslo")));
+    box.setAttribute("aria-label", Math.round(w.t) + " °C, " + wxText(w.code) + ", Oslo");
+    box.hidden = false; $("gGreet").classList.add("has-wx");
+  }
+  function loadWeather() {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(WX_KEY)); } catch (x) {}
+    if (c && Date.now() - c.at < 30 * 60 * 1000) { showWeather(c); return; }   // fresh enough: at most one call per half hour
+    if (c) showWeather(c);
+    if (wxBusy || !navigator.onLine) return;
+    wxBusy = true;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,weather_code,is_day&timezone=Europe%2FOslo")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var cu = d && d.current; if (!cu || typeof cu.temperature_2m !== "number") return;
+        var w = { t: cu.temperature_2m, code: cu.weather_code, day: !!cu.is_day, at: Date.now() };
+        try { localStorage.setItem(WX_KEY, JSON.stringify(w)); } catch (x) {}
+        showWeather(w);
+      })
+      .catch(function () {})
+      .then(function () { wxBusy = false; });
+  }
+
   function renderHello() {
     var t = TABS.filter(function (x) { return x[0] === CUR; })[0];
     $("gPage").hidden = CUR === "today";
@@ -1250,6 +1309,8 @@
     $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || sub);
     $("gActs").classList.toggle("on", CUR === "activities");
     $("gBack").hidden = CUR !== "progress" && !sub;
+    $("gGreet").hidden = CUR !== "today"; $("gHome").classList.toggle("g-brand-off", CUR === "today");
+    if (CUR === "today") renderGreet();
     $("grown").classList.toggle("g-on-progress", CUR === "progress" || sub);   // sub-page header style
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
