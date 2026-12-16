@@ -714,3 +714,15 @@ body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
 .g-on-progress .g-back, .g-on-progress #gSettings { width: 48px; height: 48px; }
 .g-actcard-soon .g-actcard-top { height: auto; aspect-ratio: 4 / 3; }
 .g-actcard-soon .g-actcard-top.pic { background: #fff; }
+
+/* Sleep & Bedtime Wind-Down page */
+body:has(#grown.g-full #tab-sleep:not([hidden])) { background: #FBF9F6; }
+.g-sleep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 40px; }
+.g-sleep-card { background: #fff; border: 1px solid #E2C9C3; border-radius: 20px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+.g-sleep-ic { width: 52px; height: 52px; border-radius: 14px; background: #EEF0F8; display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 4px; }
+.g-sleep-card h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.2rem; line-height: 1.3; color: #1B1C1A; }
+.g-sleep-kind { margin: 0; color: #6B4F48; font-size: .95rem; }
+.g-sleep-mode { align-self: flex-start; background: #F3F0EC; color: #4A3833; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: 5px 12px; }
+.g-sleep-label { margin: 8px 0 0; font-weight: 700; font-size: .9rem; color: #4A3833; }
+.g-sleep-help { margin: 0; color: #56423D; line-height: 1.5; }
+.g-sleep-soon { margin-top: auto; padding-top: 10px; color: #8B6B63; font-size: .85rem; }

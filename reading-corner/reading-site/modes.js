@@ -266,6 +266,7 @@
     ["progress", L("Progress", "Fremgang"), L("Check-ins and how things are going", "Kartlegging og hvordan det går")],
     ["activities", L("Activities", "Aktiviteter"), L("Everything your child can do here", "Alt barnet kan gjøre her")],
     ["family", L("Settings", "Innstillinger")],
+    ["sleep", L("Sleep & Bedtime Wind-Down", "Søvn og leggetid")],
   ];
   $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
   $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
@@ -281,7 +282,7 @@
   var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $("gSettings").addEventListener("click", function () {
     if (CUR === "family") { showTab(PREV); return; }
-    if (CUR === "progress") { showTab("today"); return; }
+    if (CUR === "progress" || CUR === "sleep") { showTab("today"); return; }
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
   });
@@ -312,8 +313,9 @@
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
-    $("gSettings").innerHTML = name === "family" || name === "progress" ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : name === "progress" ? L("Close", "Lukk") : L("Settings", "Innstillinger"));
+    var closes = name === "family" || name === "progress" || name === "sleep";
+    $("gSettings").innerHTML = closes ? CLOSE : GEAR;
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
@@ -432,10 +434,11 @@
       var b = el("button", "g-actcard g-actcard-soon"); b.type = "button"; b.style.setProperty("--pc", "#89331D");
       b.addEventListener("click", function () {
         try { var u = JSON.parse(localStorage.getItem(USE_KEY)) || {}; u[e[1]] = (u[e[1]] || 0) + 1; localStorage.setItem(USE_KEY, JSON.stringify(u)); } catch (x) {}
+        if (e[3] === "sleep") showTab("sleep");
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", L("Coming soon", "Kommer snart")));
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("4 ideas", "4 ideer") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -495,7 +498,7 @@
   }
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
-    var head = $("gTopTitle"); head.textContent = ""; head.hidden = CUR !== "progress";
+    var head = CUR === "sleep" ? el("div") : $("gTopTitle"); head.textContent = ""; if (CUR !== "sleep") head.hidden = CUR !== "progress";
     head.appendChild(el("h1", "", L("Progress", "Fremgang")));
     if (!D || !D.care) {
       // the data may have been missed when the page opened (server down for a moment): try again now
@@ -597,6 +600,34 @@
     var p = $("tab-activities"); p.textContent = "";
     if (!D) { p.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
     actCards(p, function (id) { return !HOME_ONLY[id]; });
+  }
+
+  /* Sleep & Bedtime Wind-Down: four ideas as cards (content inside each comes later) */
+  function renderSleep() {
+    var p = $("tab-sleep"); p.textContent = "";
+    var ITEMS = [
+      ["🖼️", "Bedtime Picture Routine", "Interactive / visual strip", "Child sees: Bedtime steps",
+        "Lets the parent tap/check off each step in order so the child sees what comes next instead of hearing repeated verbal reminders."],
+      ["🌙", "5-Minute Quiet Wind-Down (\u201cDim & Slow\u201d)", "", "Together, off screen · 5 min",
+        "Shifts energy down after play or screens using slow movements, soft voice/whispering, or cozy blanket wrap."],
+      ["🪥", "Teeth & Pajama Step-by-Step", "", "Child sees: Getting ready",
+        "Breaks two common refusal points into small visual steps with a clear \u201cAll done\u201d finish."],
+      ["📚", "My Bedtime Choice (2 Simple Options)", "", "Child sees: 2 choices",
+        "Gives controlled autonomy where it's safe, such as 2 books or 1 book + 1 song, or blue pajamas or striped pajamas, reducing power struggles."],
+    ];
+    var grid = el("div", "g-sleep-grid");
+    ITEMS.forEach(function (it) {
+      var c = el("div", "g-sleep-card");
+      var top = el("span", "g-sleep-ic", it[0]); top.setAttribute("aria-hidden", "true"); c.appendChild(top);
+      c.appendChild(el("h2", "", it[1]));
+      if (it[2]) c.appendChild(el("p", "g-sleep-kind", it[2]));
+      c.appendChild(el("span", "g-sleep-mode", it[3]));
+      c.appendChild(el("p", "g-sleep-label", L("How it helps", "Slik hjelper det")));
+      c.appendChild(el("p", "g-sleep-help", it[4]));
+      c.appendChild(el("span", "g-sleep-soon", L("Coming soon", "Kommer snart")));
+      grid.appendChild(c);
+    });
+    p.appendChild(grid);
   }
 
   function renderPinCard(p) {
@@ -738,18 +769,19 @@
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
-    if ($("gTopTitle")) $("gTopTitle").hidden = CUR !== "progress" || !$("gTopTitle").firstChild;
-    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
+    if (CUR === "sleep") { var tt = $("gTopTitle"); tt.textContent = ""; tt.appendChild(el("h1", "", L("Sleep & Bedtime Wind-Down", "Søvn og leggetid"))); }
+    if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && CUR !== "sleep") || !$("gTopTitle").firstChild;
+    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress" || CUR === "sleep";
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
-    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities");
+    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || CUR === "sleep");
     $("gActs").classList.toggle("on", CUR === "activities");
     $("gBack").hidden = CUR !== "progress";
-    $("grown").classList.toggle("g-on-progress", CUR === "progress");
+    $("grown").classList.toggle("g-on-progress", CUR === "progress" || CUR === "sleep");   // sub-page header style
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
   }
-  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
+  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderSleep(); renderFamily(); renderHello(); }
 
   /* ---------- start ---------- */
   // left on the grown-up home for 30 minutes (or reopened later): back to the activities
