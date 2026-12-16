@@ -375,7 +375,7 @@
   }
   /* activity cards grouped by pillar (the Activities section). keep(dimId) picks the pillars to show.
      Home shows two pillars; the grid icon in the header opens the rest (renderActivities). */
-  var HOME_ONLY = { "collaborative-engagement": 1, "visual-spatial": 1 };
+  var HOME_ONLY = {};   // pillar cards all live behind the grid icon now; home has the everyday Activities cards
   var NOT_SHOWN = { "auditory-comprehension": 1 };   // left out of the activity cards (still in Progress and check-ins)
   function actCards(main, keep) {
     function dimOf(a) { var f = a.skills.filter(function (id) { return D.skills[id]; })[0]; return f ? D.skills[f].dim : null; }
@@ -411,7 +411,6 @@
     while (p.firstChild) main.appendChild(p.firstChild);   // today's plan, if there is one, stays on top
     wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
     if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
-    actCards(main, function (id) { return !!HOME_ONLY[id]; });
     // everyday-life activities: cards only for now, their content comes later
     var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner"],
       ["🌙", "Sleep & Bedtime Wind-Down", "Søvn og leggetid"], ["🚌", "Out & About / Community Trips", "Ute og på tur"],
