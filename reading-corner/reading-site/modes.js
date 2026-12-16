@@ -615,6 +615,18 @@
       ["📚", "My Bedtime Choice (2 Simple Options)", "", "Child sees: 2 choices",
         "Gives controlled autonomy where it's safe, such as 2 books or 1 book + 1 song, or blue pajamas or striped pajamas, reducing power struggles."],
     ];
+    // bedtime picture routine strip: 7 steps on one line (scrolls sideways on narrow screens)
+    var STEPS = [L("Night clothes", "Nattøy"), L("Bathroom", "Bad"), L("Toilet", "Do"), L("Brush teeth", "Puss tenner"),
+      L("Into bed", "I seng"), L("Read a book", "Les en bok"), L("Good night", "God natt")];
+    var strip = el("ol", "g-bed-strip"); strip.setAttribute("aria-label", L("Bedtime picture routine", "Leggerutine i bilder"));
+    STEPS.forEach(function (t, i) {
+      var li = el("li", "g-bed-step");
+      var im = el("img"); im.src = "images/bedtime/step-" + (i + 1) + ".svg"; im.alt = ""; li.appendChild(im);
+      li.appendChild(el("span", "g-bed-num", String(i + 1)));
+      li.appendChild(el("span", "g-bed-label", t));
+      strip.appendChild(li);
+    });
+    p.appendChild(strip);
     var grid = el("div", "g-sleep-grid");
     ITEMS.forEach(function (it) {
       var c = el("div", "g-sleep-card");
