@@ -421,8 +421,18 @@
       ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet", "safety"], ["🚽", "Potty training", "Dotrening", "potty"], ["🍎", "Food", "Mat", "food"],
       ["➡️", "Then and now", "Først og så"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"]];
     var eg = el("div", "g-acts");
+    // most-used first: taps are counted on this device; ties keep the listed order.
+    // The new order shows the next time the home page is drawn, so a card never jumps away under the finger.
+    var USE_KEY = "ab.homeUse", use = {};
+    try { use = JSON.parse(localStorage.getItem(USE_KEY)) || {}; } catch (e) {}
+    EVERYDAY = EVERYDAY.map(function (e, i) { return { e: e, i: i }; })
+      .sort(function (a, b) { return (use[b.e[1]] || 0) - (use[a.e[1]] || 0) || a.i - b.i; })
+      .map(function (x) { return x.e; });
     EVERYDAY.forEach(function (e) {
-      var b = el("div", "g-actcard g-actcard-soon"); b.style.setProperty("--pc", "#89331D");
+      var b = el("button", "g-actcard g-actcard-soon"); b.type = "button"; b.style.setProperty("--pc", "#89331D");
+      b.addEventListener("click", function () {
+        try { var u = JSON.parse(localStorage.getItem(USE_KEY)) || {}; u[e[1]] = (u[e[1]] || 0) + 1; localStorage.setItem(USE_KEY, JSON.stringify(u)); } catch (x) {}
+      });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
       var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", L("Coming soon", "Kommer snart")));
