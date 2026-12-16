@@ -509,13 +509,20 @@
     var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
+    var checked = rows.filter(function (r) { return r.now !== null; }).length;
+    var ch = el("div", "g-map-head"), cht = el("div");
+    cht.appendChild(el("h2", "", L("Strengths map", "Styrkekart")));
+    cht.appendChild(el("p", "", L("Updates live as you answer", "Oppdateres mens du svarer")));
+    ch.appendChild(cht); ch.appendChild(el("span", "g-map-pill", checked + " / " + rows.length));
+    chart.appendChild(ch);
     chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
-    Care.spider(svg, rows);
+    Care.spider(svg, rows, { dotsOnly: true });
+    if (!checked) chart.appendChild(el("p", "g-map-empty", L("Your child's strengths shape will appear here as soon as you check your first pillar.",
+      "Barnets styrkeprofil vises her så snart du har kartlagt det første området.")));
     var legend = el("ul", "g-legend");
     rows.forEach(function (r, i) {
       var li = el("li"), dot = el("span", "g-dot"); dot.style.background = Care.pillarColor(i);
-      li.appendChild(dot); li.appendChild(el("span", "", tx(r.dim.title).split(" ")[0]));
-      var v = el("b", "", r.now === null ? "–" : Care.word(r.now)); v.style.color = Care.pillarColor(i); li.appendChild(v);
+      li.appendChild(dot); var nm = el("span", "g-legend-name", tx(r.dim.title)); nm.title = tx(r.dim.title); li.appendChild(nm);
       legend.appendChild(li);
     });
     chart.appendChild(legend);

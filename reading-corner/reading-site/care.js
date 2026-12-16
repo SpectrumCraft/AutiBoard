@@ -177,15 +177,16 @@
   function spider(svg, rows, opts) {
     opts = opts || {};
     var w = svg.clientWidth || 320, mini = w < 300;
-    var pad = mini ? w * 0.25 : Math.min(120, w * 0.27);
-    var h = Math.min(w * 0.86, 560);
+    var pad = opts.dotsOnly ? Math.min(60, w * 0.12) : mini ? w * 0.25 : Math.min(120, w * 0.27);
+    var h = opts.dotsOnly ? Math.min(w * 0.9, 480) : Math.min(w * 0.86, 560);
     var r = Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("height", h);
     function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * v / 3, cy + Math.sin(a) * r * v / 3]; }
     function poly(vals) { return vals.map(function (v, i) { return pt(i, v || 0).join(","); }).join(" "); }
     var o = "";
-    for (var k = 1; k <= 3; k++) o += '<polygon points="' + poly(rows.map(function () { return k; })) + '" fill="none" stroke="var(--line)" stroke-width="1"/>';
-    rows.forEach(function (row, i) { var p = pt(i, 3); o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="var(--line)"/>'; });
+    var gridC = opts.dotsOnly ? "#E2C9C3" : "var(--line)", spokeC = opts.dotsOnly ? "#EFE6E2" : "var(--line)";
+    for (var k = 1; k <= 3; k++) o += '<polygon points="' + poly(rows.map(function () { return k; })) + '" fill="none" stroke="' + gridC + '" stroke-width="1.2"/>';
+    rows.forEach(function (row, i) { var p = pt(i, 3); o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="' + spokeC + '"/>'; });
     if (!mini) [1, 2, 3].forEach(function (k) {
       var p = pt(0, k); o += '<text x="' + (p[0] + 6) + '" y="' + (p[1] + 4) + '" class="sp-ring">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
     });
@@ -194,6 +195,13 @@
     if (rows.some(function (x) { return x.now !== null; })) {
       o += '<polygon points="' + poly(rows.map(function (x) { return x.now; })) + '" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>';
       rows.forEach(function (x, i) { if (x.now === null) return; var p = pt(i, x.now); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 3 : 6) + '" fill="' + pillarColor(i) + '" stroke="#fff" stroke-width="2"' + (x.faded ? ' fill-opacity=".4"' : "") + "/>"; });
+    }
+    if (opts.dotsOnly) {
+      rows.forEach(function (x, i) { var p = pt(i, 3.33); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="' + pillarColor(i) + '"><title>' + esc(tx(x.dim.title)) + "</title></circle>"; });
+      o += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#E2C9C3"/>';
+      svg.innerHTML = o; svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", L("Spider chart: ", "Edderkoppdiagram: ") + rows.map(function (x) { return tx(x.dim.title) + " " + word(x.now); }).join(", "));
+      return;
     }
     rows.forEach(function (x, i) { var p = pt(i, 3); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 2.5 : 4) + '" fill="' + pillarColor(i) + '"/>'; });
     rows.forEach(function (x, i) {
@@ -215,9 +223,9 @@
     svg.setAttribute("aria-label", L("Spider chart: ", "Edderkoppdiagram: ") + rows.map(function (x) { return tx(x.dim.title) + " " + word(x.now); }).join(", "));
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function spiderLive(svg, rows) {
-    spider(svg, rows);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { spider(svg, rows); }); ro.observe(svg); }
+  function spiderLive(svg, rows, opts) {
+    spider(svg, rows, opts);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { spider(svg, rows, opts); }); ro.observe(svg); }
   }
 
   /* ---------- practice notes: saved now, or queued until online ---------- */

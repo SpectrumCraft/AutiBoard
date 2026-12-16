@@ -672,3 +672,29 @@ body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 
 .g-actcard-soon:hover { transform: none; box-shadow: none; }
 /* room under the Progress page so the fixed footer never covers the last pillar */
 #tab-progress:has(.g-prog-foot) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* Progress page restyle: warm page, Strengths map card, pillar rows as cards */
+body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
+.g-prog-chart { background: #fff; border: 1px solid #E6D3D0; border-radius: 20px; padding: 24px 24px 22px; }
+.g-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.g-map-head h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.3rem; }
+.g-map-head p { margin: 4px 0 0; color: #56423D; }
+.g-map-pill { flex: none; background: #F3EFEA; color: #56423D; font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
+.g-prog-chart svg.spider { margin: 20px 0 12px; }
+.g-prog-chart .sp-ring { fill: #9B7F78; font-size: 11px; }
+.g-map-empty { background: #F3EFEA; border-radius: 12px; padding: 12px 16px; text-align: center; color: #56423D; margin: 0 0 4px; }
+.g-prog-chart .g-legend { border-top: 1px solid #E6D3D0; margin-top: 16px; padding-top: 16px; gap: 14px 20px; font-size: .95rem; }
+.g-prog-chart .g-legend .g-dot { flex: none; width: 12px; height: 12px; }
+.g-legend-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-prog-grid { gap: 32px; }
+.g-prog-grid .g-dims { display: flex; flex-direction: column; gap: 12px; }
+.g-prog-grid .g-dim { background: #fff; border: 1px solid #E6D3D0; border-radius: 16px; overflow: hidden; }
+.g-prog-grid .g-dim summary { border-bottom: 0; padding: 16px 18px; min-height: 0; }
+.g-prog-grid .g-dim .g-dim-ic { width: 14px; height: 14px; border-radius: 50%; background: var(--pc); }
+.g-prog-grid .g-dim .g-dim-ic::after { display: none; }
+.g-prog-grid .g-dim-name b { font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.12rem; }
+.g-prog-grid .g-dim summary b::after { content: " \2304"; color: #56423D; font-size: .9em; }
+.g-prog-grid .g-dim[open] summary b::after { content: " \2303"; }
+.g-prog-grid .g-dim-bar { max-width: 300px; height: 6px; background: #EDE7E2; }
+.g-prog-grid .g-dim summary > .g-muted { font-weight: 700; color: #56423D; }
+.g-prog-grid .g-dim .g-skills { padding: 0 18px 14px 50px; margin: 0; }
