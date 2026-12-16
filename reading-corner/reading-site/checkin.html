@@ -140,6 +140,7 @@
     cloud: '<path d="M17.5 19H8a5 5 0 1 1 1.3-9.8A6 6 0 0 1 20.5 12a3.5 3.5 0 0 1-3 7z"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     sprout: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/>',
   };
   function icon(name, size) { var i = el("span", "q-ic"); i.innerHTML = '<svg viewBox="0 0 24 24" width="' + (size || 24) + '" height="' + (size || 24) + '" ' + SVG + ' aria-hidden="true">' + ICONS[name] + "</svg>"; return i; }
@@ -278,7 +279,7 @@
         var lv = s.value;
         var b = el("button", "p-opt"); b.type = "button"; b.setAttribute("role", "radio");
         // line 1: icon (and the tick circle), line 2: label, line 3: description
-        var h = el("span", "p-opt-h"); h.appendChild(icon(iconFor(lv, Care.qMax(it.q)), 26)); h.appendChild(el("span", "q-radio"));
+        var h = el("span", "p-opt-h"); h.appendChild(icon(["sun", "moon", "star", "help"][n] || "help", 26));   // Expert sun, Learner moon, Beginner star, Not sure ? h.appendChild(el("span", "q-radio"));
         b.appendChild(h); b.appendChild(el("b", "p-opt-l", tx(s.label)));
         b.appendChild(el("span", "p-opt-d", lv === null ? (it.q.unsure ? tx(it.q.unsure) : L("Hard to tell.", "Vanskelig å si.")) : tx(it.q.examples[s.id])));
         b.addEventListener("click", function () { choose(it, lv); });
