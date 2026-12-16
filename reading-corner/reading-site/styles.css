@@ -975,3 +975,7 @@ img.g-week-icpic.is-pic { width: 34px; height: 26px; object-fit: contain; displa
 .g-wtable th { white-space: nowrap; }
 .g-wday-wx { display: inline-block; margin-left: 8px; font-size: 1.15rem; line-height: 1; vertical-align: -2px; }
 .g-wday-wx:empty { display: none; }
+/* bigger day weather icons on a white circle so rain and snow are easy to tell apart */
+.g-wtable th { padding: 10px 6px; }
+.g-wday-wx { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 10px; border-radius: 50%; background: #fff; font-size: 1.7rem; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.g-wday-wx:empty { display: none; }
