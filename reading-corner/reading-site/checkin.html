@@ -209,8 +209,7 @@
     var lab = el("label", "p-auto"), cb = el("input"); cb.type = "checkbox"; cb.checked = autoScroll();
     cb.addEventListener("change", function () { try { localStorage.setItem("ab.ciAuto", cb.checked ? "1" : "0"); } catch (e) {} });
     lab.appendChild(cb); lab.appendChild(el("span", "", L("Auto-scroll to next", "Rull videre automatisk")));
-    tip.appendChild(lab);
-    view.appendChild(tip);
+    tip.appendChild(lab);   // tip box not shown; auto-scroll stays on
 
     // ----- sections and question cards -----
     dim.skills.forEach(function (s, k) {
