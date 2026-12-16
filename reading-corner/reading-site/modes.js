@@ -385,9 +385,15 @@
   }
 
   var RELOADING = false, STARTED = false;   // STARTED: the first load has finished
+  var RETRY = null;
   function offlineCard() {
     var p = $("tab-progress"); p.textContent = "";
     card(p, L("Progress", "Fremgang"), L("Progress shows here when you are online.", "Fremgang vises her når du er på nett."));
+    var b = el("button", "g-btn", L("Try again", "Prøv igjen")); b.type = "button";
+    b.addEventListener("click", function () { if (CUR === "progress") renderProgress(); });
+    p.lastChild.appendChild(b);
+    // keep trying quietly while this page is open, so it fills in as soon as the app is back
+    clearTimeout(RETRY); RETRY = setTimeout(function () { if (CUR === "progress" && (!D || !D.care)) renderProgress(); }, 5000);
   }
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
@@ -400,7 +406,7 @@
         card(p, L("Progress", "Fremgang"), L("Loading progress…", "Laster fremgang…"));
         Care.load(true).then(function (d) {
           RELOADING = false;
-          if (d && d.care) { D = d; ME = d.me; renderAll(); if (CUR === "progress") renderProgress(); }
+          if (d && d.care) { D = d; ME = d.me; renderAll(); }
           else if (CUR === "progress") offlineCard();
         }).catch(function () { RELOADING = false; if (CUR === "progress") offlineCard(); });
         return;
