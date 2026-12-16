@@ -282,7 +282,8 @@
   var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $("gSettings").addEventListener("click", function () {
     if (CUR === "family") { showTab(PREV); return; }
-    if (CUR === "progress" || CUR === "sleep") { showTab("today"); return; }
+    if (CUR === "progress") { showTab("today"); return; }
+    if (CUR === "sleep") { if (SLEEP_SETTINGS) SLEEP_SETTINGS(); return; }   // this page's own grown-up settings
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
   });
@@ -313,9 +314,9 @@
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
-    var closes = name === "family" || name === "progress" || name === "sleep";
+    var closes = name === "family" || name === "progress";
     $("gSettings").innerHTML = closes ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : L("Settings", "Innstillinger"));
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
@@ -602,18 +603,35 @@
     actCards(p, function (id) { return !HOME_ONLY[id]; });
   }
 
-  /* Sleep & Bedtime Wind-Down: the bedtime routine as a picture slideshow.
+  /* Sleep & Bedtime Wind-Down: the bedtime routine as a picture slideshow the child uses.
      The current step sits large in the centre with a glimpse of the one before and after.
-     Move by swiping, the arrow buttons, the arrow keys, or tapping a neighbour. */
+     The child taps "I did it!", calm praise shows, then the next step. All done ends in a quiet good night.
+     The gear in the header opens grown-up settings for this page (kept on this device). */
+  var BED_STEPS = [
+    ["Change into night clothes", "Ta på nattøy"], ["Go to the bathroom", "Gå på badet"], ["Use the toilet", "Gå på do"],
+    ["Brush teeth", "Puss tennene"], ["Get into bed", "Legg deg i senga"], ["Read a book", "Les en bok"], ["Say good night, lights off", "Si god natt, lyset av"]];
+  function bedSettings() {
+    var d = { sound: true, words: true, auto: true, hide: [] };
+    try { var sv = JSON.parse(localStorage.getItem("ab.bedSettings")); if (sv) for (var k in d) if (k in sv) d[k] = sv[k]; } catch (x) {}
+    if (localStorage.getItem("ab.bedSound") === "off" && !localStorage.getItem("ab.bedSettings")) d.sound = false;
+    return d;
+  }
+  function saveBedSettings(d) { try { localStorage.setItem("ab.bedSettings", JSON.stringify(d)); } catch (x) {} }
+
   function renderSleep() {
-    var p = $("tab-sleep"); p.textContent = "";
-    var STEPS = [L("Change into night clothes", "Ta på nattøy"), L("Go to the bathroom", "Gå på badet"), L("Use the toilet", "Gå på do"),
-      L("Brush teeth", "Puss tennene"), L("Get into bed", "Legg deg i senga"), L("Read a book", "Les en bok"), L("Say good night, lights off", "Si god natt, lyset av")];
+    var p = $("tab-sleep"); p.textContent = ""; p.classList.remove("g-bed-finished");
+    var S = bedSettings();
+    // the steps to use, by their number in BED_STEPS (done is kept by that number too)
+    var IDS = BED_STEPS.map(function (x, i) { return i; }).filter(function (i) { return S.hide.indexOf(i) < 0; });
+    if (!IDS.length) IDS = [0];
+    var N = IDS.length, name = function (id) { return L(BED_STEPS[id][0], BED_STEPS[id][1]); };
+
     var wrap = el("div", "g-bed-show");
     var track = el("ol", "g-bed-track"); track.setAttribute("aria-label", L("Bedtime picture routine", "Leggerutine i bilder"));
-    var slides = STEPS.map(function (t, i) {
+    var slides = IDS.map(function (id, i) {
       var li = el("li", "g-bed-slide");
-      var im = el("img"); im.src = "images/bedtime/step-" + (i + 1) + ".svg"; im.alt = t; im.draggable = false; li.appendChild(im);
+      var im = el("img"); im.src = "images/bedtime/step-" + (id + 1) + ".svg"; im.alt = name(id); im.draggable = false; li.appendChild(im);
+      var tick = el("span", "g-bed-tick", "✓"); tick.setAttribute("aria-hidden", "true"); li.appendChild(tick);
       li.addEventListener("click", function () { if (i !== cur) go(i); });
       track.appendChild(li); return li;
     });
@@ -623,49 +641,174 @@
     var cap = el("div", "g-bed-cap");
     var num = el("span", "g-bed-count"), lab = el("p", "g-bed-title");
     cap.appendChild(num); cap.appendChild(lab);
+    var doneBtn = el("button", "g-bed-done"); doneBtn.type = "button";
+    var praise = el("div", "g-bed-praise"); praise.setAttribute("aria-live", "polite");
+    var undo = el("button", "g-bed-undo", L("Not done yet", "Ikke ferdig ennå")); undo.type = "button";
     var dots = el("div", "g-bed-dots");
-    var dotEls = STEPS.map(function (t, i) {
+    var dotEls = IDS.map(function (id, i) {
       var d = el("button", "g-bed-dot"); d.type = "button"; d.setAttribute("aria-label", L("Step ", "Steg ") + (i + 1));
       d.addEventListener("click", function () { go(i); }); dots.appendChild(d); return d;
     });
+    var finale = el("div", "g-bed-finale"); finale.hidden = true;
+    var fc = el("img"); fc.src = "images/bedtime/cloud.svg"; fc.alt = ""; finale.appendChild(fc);
+    finale.appendChild(el("h2", "", L("All done!", "Ferdig!")));
+    finale.appendChild(el("p", "", L("Good night. Sleep well.", "God natt. Sov godt.")));
+    var stars = el("div", "g-bed-finale-stars", IDS.map(function () { return "★"; }).join(" ")); stars.setAttribute("aria-hidden", "true"); finale.appendChild(stars);
+    var again = el("button", "g-bed-again", L("Start again", "Start på nytt")); again.type = "button"; finale.appendChild(again);
     ["moon", "cloud"].forEach(function (n) {   // soft decorations, behind everything and not clickable
       var d = el("img", "g-bed-deco " + n); d.src = "images/bedtime/" + n + ".svg"; d.alt = ""; d.setAttribute("aria-hidden", "true"); p.appendChild(d);
     });
-    p.appendChild(wrap); p.appendChild(cap); p.appendChild(dots);
+    var main = el("div", "g-bed-main");
+    main.appendChild(wrap); main.appendChild(cap); main.appendChild(doneBtn); main.appendChild(praise); main.appendChild(undo); main.appendChild(dots);
+    p.appendChild(main); p.appendChild(finale);
 
-    var cur = -1;
+    // what is done is kept for tonight only (a new day starts fresh)
+    var DONE_KEY = "ab.bedtime", today = new Date().toDateString(), done = [];
+    try { var sv = JSON.parse(localStorage.getItem(DONE_KEY)); if (sv && sv.day === today) done = sv.done || []; } catch (x) {}
+    function save() { try { localStorage.setItem(DONE_KEY, JSON.stringify({ day: today, done: done })); } catch (x) {} }
+    function isDone(i) { return done.indexOf(IDS[i]) >= 0; }
+    function allDone() { return IDS.every(function (id) { return done.indexOf(id) >= 0; }); }
+
+    var actx = null;
+    function chime(last) {   // two or three soft, low sine notes; quiet on purpose
+      if (!S.sound) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        (last ? [523.25, 659.25, 783.99] : [523.25, 659.25]).forEach(function (f, k) {
+          var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + k * 0.18;
+          o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.06, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+          o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.75);
+        });
+      } catch (x) {}
+    }
+    var PRAISE = [L("Well done!", "Bra jobba!"), L("Great job!", "Kjempebra!"), L("You did it!", "Du klarte det!"), L("Nice and calm!", "Fint og rolig!"), L("Super!", "Supert!"), L("So good!", "Så flinkt!")];
+    var busy = false, timer = 0, cur = -1;
+    function paintDone() {
+      slides.forEach(function (sl, k) { sl.classList.toggle("done", isDone(k)); });
+      dotEls.forEach(function (d, k) { d.classList.toggle("done", isDone(k)); });
+      var dn = isDone(cur);
+      doneBtn.classList.toggle("is-done", dn);
+      doneBtn.textContent = "";
+      doneBtn.appendChild(el("span", "g-bed-done-ic", "✓"));
+      doneBtn.appendChild(document.createTextNode(dn ? L("Done", "Ferdig") : L("I did it!", "Jeg klarte det!")));
+      doneBtn.setAttribute("aria-pressed", dn ? "true" : "false");
+      undo.hidden = !dn || busy;
+    }
     function show(i) {
       if (i === cur) return; cur = i;
-      slides.forEach(function (s, k) { s.classList.toggle("on", k === i); s.setAttribute("aria-current", k === i ? "step" : "false"); });
+      slides.forEach(function (sl, k) { sl.classList.toggle("on", k === i); sl.setAttribute("aria-current", k === i ? "step" : "false"); });
       dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
-      num.textContent = L("Step ", "Steg ") + (i + 1) + L(" of ", " av ") + STEPS.length;
-      lab.textContent = STEPS[i];
-      prev.disabled = i === 0; next.disabled = i === STEPS.length - 1;
+      num.textContent = L("Step ", "Steg ") + (i + 1) + L(" of ", " av ") + N;
+      lab.textContent = name(IDS[i]);
+      prev.disabled = i === 0; next.disabled = i === N - 1;
+      paintDone();
     }
+    var lockTo = -1, lockT = 0;   // while the app itself scrolls, the scroll handler must not change the step
     function go(i, instant) {
-      i = Math.max(0, Math.min(STEPS.length - 1, i)); show(i);
-      var s = slides[i]; track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: instant ? "auto" : "smooth" });
+      i = Math.max(0, Math.min(N - 1, i)); show(i);
+      lockTo = i; clearTimeout(lockT); lockT = setTimeout(function () { lockTo = -1; }, instant ? 50 : 900);
+      var sl = slides[i]; track.scrollTo({ left: sl.offsetLeft - (track.clientWidth - sl.offsetWidth) / 2, behavior: instant ? "auto" : "smooth" });
     }
     var raf = 0;
     track.addEventListener("scroll", function () {   // follow a swipe: the slide nearest the centre is current
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(function () {
+        if (lockTo >= 0) return;
         var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
-        slides.forEach(function (s, k) { var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+        slides.forEach(function (sl, k) { var d = Math.abs(sl.offsetLeft + sl.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
         show(best);
       });
     });
     prev.addEventListener("click", function () { go(cur - 1); });
     next.addEventListener("click", function () { go(cur + 1); });
-    wrap.tabIndex = -1;
-    p.addEventListener("keydown", function (e) {
+    p.onkeydown = function (e) {
+      if (e.target.closest && e.target.closest(".g-bed-sheet")) return;
       if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
       if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    };
+    doneBtn.addEventListener("click", function () {
+      if (busy || isDone(cur)) return;   // a second tap does nothing (undo is the small link below)
+      done.push(IDS[cur]); save(); paintDone();
+      var all = allDone();
+      slides[cur].classList.remove("cheer"); void slides[cur].offsetWidth; slides[cur].classList.add("cheer");
+      praise.textContent = ""; praise.appendChild(el("span", "g-bed-star", "★"));
+      if (S.words) praise.appendChild(el("span", "g-bed-praise-txt", PRAISE[done.length % PRAISE.length]));
+      praise.classList.add("show");
+      chime(all);
+      busy = true; undo.hidden = true; clearTimeout(timer);
+      timer = setTimeout(function () {
+        busy = false; praise.classList.remove("show"); paintDone();
+        if (all) { finish(); return; }
+        if (!S.auto) return;
+        for (var k = 1; k <= N; k++) { var n = (cur + k) % N; if (!isDone(n)) { go(n); return; } }
+      }, 1700);
     });
+    undo.addEventListener("click", function () { var k = done.indexOf(IDS[cur]); if (k >= 0) { done.splice(k, 1); save(); paintDone(); } });
+    function finish() { main.hidden = true; finale.hidden = false; p.classList.add("g-bed-finished"); }
+    function restart() { done = []; save(); finale.hidden = true; main.hidden = false; p.classList.remove("g-bed-finished"); cur = -1; go(0, true); }
+    again.addEventListener("click", restart);
     show(0);
-    SLEEP_GO = go;
+    if (allDone()) finish();
+    SLEEP_GO = function (i, instant) {   // opening the page: first step not done yet
+      if (allDone()) { finish(); return; }
+      for (var k = 0; k < N; k++) if (!isDone(k)) { go(k, instant); return; }
+    };
+
+    /* grown-up settings for this page (the gear in the header) */
+    SLEEP_SETTINGS = function () {
+      var old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+      var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+      sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Bedtime settings", "Innstillinger for leggetid"));
+      var hd = el("div", "g-bed-sheet-head");
+      hd.appendChild(el("h2", "", L("Bedtime settings", "Innstillinger for leggetid")));
+      var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+      sh.appendChild(hd);
+      var draft = JSON.parse(JSON.stringify(S));
+      function toggle(key, title, help) {
+        var row = el("label", "g-bed-opt");
+        var tx = el("span", "g-bed-opt-tx"); tx.appendChild(el("b", "", title)); tx.appendChild(el("span", "g-muted", help)); row.appendChild(tx);
+        var cb = el("input"); cb.type = "checkbox"; cb.className = "g-bed-switch"; cb.checked = !!draft[key];
+        cb.addEventListener("change", function () { draft[key] = cb.checked; });
+        row.appendChild(cb); sh.appendChild(row);
+      }
+      sh.appendChild(el("h3", "", L("After each step", "Etter hvert steg")));
+      toggle("sound", L("Soft sound", "Myk lyd"), L("A quiet two-note chime when a step is done.", "En stille tone når et steg er ferdig."));
+      toggle("words", L("Praise words", "Rosende ord"), L("Show words like “Well done!” next to the star. Off shows the star only.", "Vis ord som “Bra jobba!” ved stjernen. Av viser bare stjernen."));
+      toggle("auto", L("Go to the next step by itself", "Gå videre av seg selv"), L("Off: your child stays on the step and swipes on when ready.", "Av: barnet blir på steget og blar videre selv."));
+      sh.appendChild(el("h3", "", L("Steps in tonight's routine", "Steg i kveldens rutine")));
+      var list = el("div", "g-bed-steps-opt");
+      BED_STEPS.forEach(function (st, id) {
+        var row = el("label", "g-bed-stepopt");
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = draft.hide.indexOf(id) < 0;
+        cb.addEventListener("change", function () {
+          var k = draft.hide.indexOf(id);
+          if (cb.checked && k >= 0) draft.hide.splice(k, 1);
+          if (!cb.checked && k < 0) {
+            if (draft.hide.length >= BED_STEPS.length - 1) { cb.checked = true; return; }   // keep at least one step
+            draft.hide.push(id);
+          }
+        });
+        var im = el("img"); im.src = "images/bedtime/step-" + (id + 1) + ".svg"; im.alt = "";
+        row.appendChild(cb); row.appendChild(im); row.appendChild(el("span", "", name(id)));
+        list.appendChild(row);
+      });
+      sh.appendChild(list);
+      var acts = el("div", "g-bed-sheet-acts");
+      var reset = el("button", "g-bed-reset", L("Clear tonight's ticks", "Fjern kveldens haker")); reset.type = "button";
+      var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button";
+      acts.appendChild(reset); acts.appendChild(ok); sh.appendChild(acts);
+      bg.appendChild(sh); p.appendChild(bg);
+      function closeSheet() { bg.remove(); $("gSettings").focus(); }
+      x.addEventListener("click", closeSheet);
+      bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+      sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+      reset.addEventListener("click", function () { try { localStorage.removeItem(DONE_KEY); } catch (e) {} reset.textContent = L("Cleared", "Fjernet"); reset.disabled = true; });
+      ok.addEventListener("click", function () { saveBedSettings(draft); renderSleep(); SLEEP_GO(0, true); $("gSettings").focus(); });
+      x.focus();
+    };
   }
-  var SLEEP_GO = null;
+  var SLEEP_GO = null, SLEEP_SETTINGS = null;
 
   function renderPinCard(p) {
     if (!Lock) return;
@@ -812,7 +955,7 @@
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || CUR === "sleep");
     $("gActs").classList.toggle("on", CUR === "activities");
-    $("gBack").hidden = CUR !== "progress";
+    $("gBack").hidden = CUR !== "progress" && CUR !== "sleep";
     $("grown").classList.toggle("g-on-progress", CUR === "progress" || CUR === "sleep");   // sub-page header style
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
