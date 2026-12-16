@@ -517,7 +517,7 @@
     var ch = el("div", "g-map-head"), cht = el("div");
     cht.appendChild(el("h2", "", L("Strengths map", "Styrkekart")));
     cht.appendChild(el("p", "", L("Updates live as you answer", "Oppdateres mens du svarer")));
-    ch.appendChild(cht); ch.appendChild(el("span", "g-map-pill", checked + " / " + rows.length));
+    ch.appendChild(cht);
     chart.appendChild(ch);
     chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
     Care.spider(svg, rows, { dotsOnly: true });
