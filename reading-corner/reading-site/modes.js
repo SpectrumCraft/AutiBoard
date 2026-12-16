@@ -914,6 +914,7 @@
     try { var sv = JSON.parse(localStorage.getItem(WEEK_KEY)); if (sv) { if (sv.days && sv.days.length === 7) d.days = sv.days; if ("times" in sv) d.times = sv.times; if ("sunday" in sv) d.sunday = sv.sunday; } } catch (x) {}
     return d;
   }
+  weekData.fresh = function () { var keep = localStorage.getItem(WEEK_KEY); localStorage.removeItem(WEEK_KEY); var f = weekData().days; if (keep) localStorage.setItem(WEEK_KEY, keep); return f; };
   function saveWeek(d) { try { localStorage.setItem(WEEK_KEY, JSON.stringify(d)); } catch (x) {} }
   var DAY_NAMES = [["Monday", "Mandag"], ["Tuesday", "Tirsdag"], ["Wednesday", "Onsdag"], ["Thursday", "Torsdag"], ["Friday", "Fredag"], ["Saturday", "Lørdag"], ["Sunday", "Søndag"]];
   function dayName(i, short) { var n = L(DAY_NAMES[i][0], DAY_NAMES[i][1]); return short ? n.slice(0, 3) : n; }
@@ -1073,7 +1074,7 @@
     toggle("times", L("Show times", "Vis klokkeslett"), L("Off shows only the pictures and names, in the same order.", "Av viser bare bilder og navn, i samme rekkefølge."));
     toggle("sunday", L("Week starts on Sunday", "Uken starter på søndag"), L("Off starts the week on Monday.", "Av starter uken på mandag."));
     var acts = el("div", "g-bed-sheet-acts");
-    var clr = el("button", "g-bed-reset", L("Clear the whole week", "Tøm hele uken")); clr.type = "button";
+    var clr = el("button", "g-bed-reset", L("Start the week again", "Start uken på nytt")); clr.type = "button";
     var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button";
     acts.appendChild(clr); acts.appendChild(ok); sh.appendChild(acts);
     bg.appendChild(sh); p.appendChild(bg);
@@ -1083,8 +1084,9 @@
     sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
     var sure = false;
     clr.addEventListener("click", function () {
-      if (!sure) { sure = true; clr.textContent = L("Tap again to clear everything", "Trykk igjen for å tømme alt"); return; }
-      W.days = [[], [], [], [], [], [], []]; clr.textContent = L("Cleared. Press Save.", "Tømt. Trykk Lagre."); clr.disabled = true;
+      if (!sure) { sure = true; clr.textContent = L("Tap again: keeps only School and Home", "Trykk igjen: beholder bare Skole og Hjemme"); return; }
+      // back to a fresh planner: only School (Mon–Fri) and Home (weekend) in the first row
+      W.days = weekData.fresh(); clr.textContent = L("Cleared. Press Save.", "Tømt. Trykk Lagre."); clr.disabled = true;
     });
     ok.addEventListener("click", function () { saveWeek(W); renderEveryday(); $("gSettings").focus(); });
     x.focus();
