@@ -416,7 +416,6 @@
       ["🌙", "Sleep & Bedtime Wind-Down", "Søvn og leggetid"], ["🚌", "Out & About / Community Trips", "Ute og på tur"],
       ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet"], ["🚽", "Potty training", "Dotrening"], ["🍎", "Food", "Mat"],
       ["➡️", "Then and now", "Først og så"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen"]];
-    var eh = el("h2", "g-home-h", L("Activities", "Aktiviteter")); eh.style.setProperty("--pc", "#89331D"); main.appendChild(eh);
     var eg = el("div", "g-acts");
     EVERYDAY.forEach(function (e) {
       var b = el("div", "g-actcard g-actcard-soon"); b.style.setProperty("--pc", "#89331D");
