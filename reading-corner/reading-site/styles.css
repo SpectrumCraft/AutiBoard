@@ -1107,3 +1107,9 @@ body.p-mode { padding-bottom: 0; }
 .p-opt.on .p-opt-h .q-ic { background: #fff; color: #89331D; }
 .p-opt-l { font-size: 15px; color: #1B1C1A; }
 .p-say.is-on { background: #89331D; color: #fff; }
+/* question card: picture on the right, no caption under it */
+.p-card { grid-template-columns: 1fr minmax(200px, 300px); }
+.p-card .p-pic { order: 2; }
+.p-card .p-q { order: 1; }
+.p-cap { display: none; }
+@media (max-width: 860px) { .p-card { grid-template-columns: 1fr; } .p-card .p-pic { order: 0; } }
