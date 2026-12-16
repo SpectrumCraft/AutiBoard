@@ -160,6 +160,22 @@
      Sticky footer: questions remaining, Next unanswered, Continue to next pillar / Finish.
      Answers are saved the moment one is chosen. */
   var PI = 0, KEYS = null, PENDING = 0;
+  // speaker button: reads the question aloud and turns into a pause button that stops it
+  var SAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var STOP_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+  var SAYING = null;
+  function sayReset(b) { if (!b) return; b.innerHTML = SAY_ICON; b.classList.remove("is-on"); b.setAttribute("aria-label", L("Read the question aloud", "Les spørsmålet høyt")); if (SAYING === b) SAYING = null; }
+  function toggleSay(b, text) {
+    var syn = window.speechSynthesis; if (!syn) return;
+    if (SAYING === b) { syn.cancel(); sayReset(b); return; }
+    sayReset(SAYING); syn.cancel();
+    try {
+      var u = new SpeechSynthesisUtterance(text); if (window.setVoice) window.setVoice(u); u.rate = Number(localStorage.getItem("rc.rate")) || 0.9;
+      u.onend = u.onerror = function () { if (SAYING === b) sayReset(b); };
+      SAYING = b; b.innerHTML = STOP_ICON; b.classList.add("is-on"); b.setAttribute("aria-label", L("Stop reading", "Stopp opplesingen"));
+      syn.speak(u);
+    } catch (e) { sayReset(b); }
+  }
   function dimList() { return D.fw.dimensions.filter(function (d) { return CI.dims.indexOf(d.id) >= 0; }); }
   function autoScroll() { return localStorage.getItem("ab.ciAuto") !== "0"; }
   function pillar(i) {
@@ -167,6 +183,7 @@
     var dim = dims[PI];
     try { localStorage.setItem("ab.ci." + CI.id, "p" + PI); } catch (e) {}
     clear(""); document.body.classList.add("q-mode", "p-mode");
+    if (window.speechSynthesis) window.speechSynthesis.cancel(); SAYING = null;
     if (KEYS) document.removeEventListener("keydown", KEYS);
     var mine = QS.filter(function (q) { return q.dim.id === dim.id; });
     var cards = {}, active = null, chipsBy = {};
@@ -251,7 +268,7 @@
       var qrow = el("div", "p-qrow"); qrow.appendChild(el("h3", "", qtext));
       var say = el("button", "q-round q-say p-say"); say.type = "button"; say.setAttribute("aria-label", L("Read the question aloud", "Les spørsmålet høyt"));
       say.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-      say.addEventListener("click", function () { speak(qtext); });
+      say.addEventListener("click", function () { toggleSay(say, qtext); });
       qrow.appendChild(say); right.appendChild(qrow);
       var levels = D.fw.scale.filter(function (s) { return s.value !== null; }).slice().sort(function (a, b) { return b.value - a.value; })
         .concat(D.fw.scale.filter(function (s) { return s.value === null; }));

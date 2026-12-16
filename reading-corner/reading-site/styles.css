@@ -1106,3 +1106,4 @@ body.p-mode { padding-bottom: 0; }
 .p-opt-h .q-ic svg { width: 26px; height: 26px; }
 .p-opt.on .p-opt-h .q-ic { background: #fff; color: #89331D; }
 .p-opt-l { font-size: 15px; color: #1B1C1A; }
+.p-say.is-on { background: #89331D; color: #fff; }
