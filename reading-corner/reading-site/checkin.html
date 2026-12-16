@@ -317,8 +317,8 @@
     cont.appendChild(el("span", "p-short", lastP ? L("Finish", "Fullfør") : L("Next pillar", "Neste område")));
     var ar = el("span"); ar.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'; cont.appendChild(ar);
     fr.appendChild(nextU); fr.appendChild(cont); foot.appendChild(fr);
-    view.appendChild(foot);
     view.appendChild(el("p", "g-muted small p-saved", L("Answers are saved as you go. You can skip any question.", "Svarene lagres underveis. Du kan hoppe over spørsmål.")));
+    view.appendChild(foot);
 
     counts();
     setActive(firstOpen(null) || (mine[0] && mine[0].id));
