@@ -159,7 +159,7 @@
      Auto-scroll on, moves to the next unanswered question; keys 1–4 answer the active card.
      Sticky footer: questions remaining, Next unanswered, Continue to next pillar / Finish.
      Answers are saved the moment one is chosen. */
-  var PI = 0, KEYS = null;
+  var PI = 0, KEYS = null, PENDING = 0;
   function dimList() { return D.fw.dimensions.filter(function (d) { return CI.dims.indexOf(d.id) >= 0; }); }
   function autoScroll() { return localStorage.getItem("ab.ciAuto") !== "0"; }
   function pillar(i) {
@@ -198,7 +198,21 @@
     exit.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
     exit.appendChild(el("span", "", L("Save & exit", "Lagre og avslutt")));
     exit.addEventListener("click", function () { location.href = "./"; });
-    row2.appendChild(bar); row2.appendChild(cnt); row2.appendChild(exit);
+    row2.appendChild(bar); row2.appendChild(cnt);
+    // right side of the header: Save (answers already save on each tap; this confirms it) and Exit
+    var acts = el("div", "p-acts");
+    var save = el("button", "p-save"); save.type = "button";
+    save.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+    var saveT = el("span", "", L("Save", "Lagre")); save.appendChild(saveT);
+    save.addEventListener("click", function () {
+      saveT.textContent = L("Saving…", "Lagrer…");
+      (function wait() { if (PENDING > 0) return setTimeout(wait, 200); saveT.textContent = L("Saved ✓", "Lagret ✓"); setTimeout(function () { saveT.textContent = L("Save", "Lagre"); }, 2000); })();
+    });
+    var ex = el("button", "p-exit"); ex.type = "button";
+    ex.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    ex.appendChild(el("span", "", L("Exit", "Avslutt")));
+    ex.addEventListener("click", function () { (function wait() { if (PENDING > 0) return setTimeout(wait, 200); location.href = "./"; })(); });
+    acts.appendChild(save); acts.appendChild(ex); row1.appendChild(acts);
     top.appendChild(row2);
     view.appendChild(top);
 
@@ -293,9 +307,11 @@
       var old = CI.answers[it.id], had = it.id in CI.answers;
       CI.answers[it.id] = lv; paint(it.id); setActive(it.id); counts();
       var a = {}; a[it.id] = lv;
+      PENDING++;
       (function put(tries) {
-        Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).catch(function (e) {
+        Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).then(function () { PENDING--; }).catch(function (e) {
           if (tries > 0 && (!e.status || e.status >= 500)) { setTimeout(function () { put(tries - 1); }, 800); return; }
+          PENDING--;
           if (CI.answers[it.id] !== lv) return;
           if (had) CI.answers[it.id] = old; else delete CI.answers[it.id];
           paint(it.id); counts(); oops(e);

@@ -1076,3 +1076,10 @@ body.p-mode { padding-bottom: 96px; }
 body.p-mode { padding-bottom: 0; }
 .p-foot { position: static; margin: 32px 0 40px; padding: 20px 0 0; background: none; box-shadow: none; border-top: 1px solid #E4E2DF; }
 @media (max-width: 860px) { .p-foot { padding: 16px 0 0; } }
+.p-acts { margin-left: auto; display: flex; gap: 10px; }
+.p-save, .p-exit { font: inherit; font-family: "PT Sans", "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: 14px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; cursor: pointer; white-space: nowrap; }
+.p-save { background: #89331D; color: #fff; border: 0; }
+.p-save:hover { background: #742A17; }
+.p-exit { background: #F5F3F0; color: #1B1C1A; border: 1px solid #DCC0BA; }
+.p-save:focus-visible, .p-exit:focus-visible { outline: 3px solid #89331D; outline-offset: 2px; }
+@media (max-width: 860px) { .p-acts { gap: 6px; } .p-save, .p-exit { padding: 8px 12px; font-size: 13px; } .p-save svg, .p-exit svg { display: none; } }
