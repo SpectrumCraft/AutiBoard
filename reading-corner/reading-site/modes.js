@@ -419,7 +419,7 @@
     var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning", "calm"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner", "daily"],
       ["🌙", "Sleep & Bedtime Wind-Down", "Søvn og leggetid", "sleep"], ["🚌", "Out & About / Community Trips", "Ute og på tur", "out"],
       ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet", "safety"], ["🚽", "Potty training", "Dotrening", "potty"], ["🍎", "Food", "Mat", "food"],
-      ["➡️", "Then and now", "Først og så"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"]];
+      ["➡️", "Then and now", "Først og så", "then-now"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"]];
     var eg = el("div", "g-acts");
     // most-used first: taps are counted on this device; ties keep the listed order.
     // The new order shows the next time the home page is drawn, so a card never jumps away under the finger.
