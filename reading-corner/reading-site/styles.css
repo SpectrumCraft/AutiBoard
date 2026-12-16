@@ -1099,3 +1099,10 @@ body.p-mode { padding-bottom: 0; }
   .p-sec-h { align-items: center; }
   .p-sec-h p { text-align: center; }
 }
+/* answer box: icon, then label, then description */
+.p-opt { gap: 4px; }
+.p-opt-h { justify-content: space-between; margin-bottom: 4px; }
+.p-opt-h .q-ic { width: 40px; height: 40px; border-radius: 12px; background: #F5F3F0; color: #56423D; }
+.p-opt-h .q-ic svg { width: 26px; height: 26px; }
+.p-opt.on .p-opt-h .q-ic { background: #fff; color: #89331D; }
+.p-opt-l { font-size: 15px; color: #1B1C1A; }

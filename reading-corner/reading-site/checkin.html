@@ -260,8 +260,9 @@
       levels.forEach(function (s, n) {
         var lv = s.value;
         var b = el("button", "p-opt"); b.type = "button"; b.setAttribute("role", "radio");
-        var h = el("span", "p-opt-h"); h.appendChild(el("span", "p-key", String(n + 1))); h.appendChild(el("b", "", tx(s.label))); h.appendChild(el("span", "q-radio"));
-        b.appendChild(h);
+        // line 1: icon (and the tick circle), line 2: label, line 3: description
+        var h = el("span", "p-opt-h"); h.appendChild(icon(iconFor(lv, Care.qMax(it.q)), 26)); h.appendChild(el("span", "q-radio"));
+        b.appendChild(h); b.appendChild(el("b", "p-opt-l", tx(s.label)));
         b.appendChild(el("span", "p-opt-d", lv === null ? (it.q.unsure ? tx(it.q.unsure) : L("Hard to tell.", "Vanskelig å si.")) : tx(it.q.examples[s.id])));
         b.addEventListener("click", function () { choose(it, lv); });
         b.setAttribute("aria-label", (n + 1) + ". " + tx(s.label));
