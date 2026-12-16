@@ -3688,7 +3688,8 @@
               "unsure": {
                 "en": "We haven't practiced sorting letters from numbers or shapes yet.",
                 "no": "We haven't practiced sorting letters from numbers or shapes yet."
-              }
+              },
+              "img": "images/checkin/lit-1.1.svg"
             },
             {
               "id": "foundational-academics.literacy.2",
@@ -3719,7 +3720,8 @@
               "unsure": {
                 "en": "We haven't practiced matching big and small letters yet.",
                 "no": "We haven't practiced matching big and small letters yet."
-              }
+              },
+              "img": "images/checkin/lit-1.2.svg"
             },
             {
               "id": "foundational-academics.literacy.3",
@@ -3750,7 +3752,8 @@
               "unsure": {
                 "en": "I haven't checked how many letters they know out of order.",
                 "no": "I haven't checked how many letters they know out of order."
-              }
+              },
+              "img": "images/checkin/lit-1.3.svg"
             },
             {
               "id": "foundational-academics.literacy.4",
@@ -3781,7 +3784,8 @@
               "unsure": {
                 "en": "We haven't practiced letter sounds yet.",
                 "no": "We haven't practiced letter sounds yet."
-              }
+              },
+              "img": "images/checkin/lit-2.1.svg"
             },
             {
               "id": "foundational-academics.literacy.5",
@@ -3812,7 +3816,8 @@
               "unsure": {
                 "en": "We haven't tried first-sound games yet.",
                 "no": "We haven't tried first-sound games yet."
-              }
+              },
+              "img": "images/checkin/lit-2.2.svg"
             },
             {
               "id": "foundational-academics.literacy.6",
@@ -3843,7 +3848,8 @@
               "unsure": {
                 "en": "I haven't tried sound-blending games with them yet.",
                 "no": "I haven't tried sound-blending games with them yet."
-              }
+              },
+              "img": "images/checkin/lit-2.3.svg"
             },
             {
               "id": "foundational-academics.literacy.7",
@@ -3874,7 +3880,8 @@
               "unsure": {
                 "en": "They haven't started sounding out 3-letter words yet.",
                 "no": "They haven't started sounding out 3-letter words yet."
-              }
+              },
+              "img": "images/checkin/lit-3.1.svg"
             },
             {
               "id": "foundational-academics.literacy.8",
@@ -3905,7 +3912,8 @@
               "unsure": {
                 "en": "We haven't practiced sight words yet.",
                 "no": "We haven't practiced sight words yet."
-              }
+              },
+              "img": "images/checkin/lit-3.2.svg"
             },
             {
               "id": "foundational-academics.literacy.9",
@@ -3936,7 +3944,8 @@
               "unsure": {
                 "en": "Hard to tell if they read the word or just recognize the colors/logo.",
                 "no": "Hard to tell if they read the word or just recognize the colors/logo."
-              }
+              },
+              "img": "images/checkin/lit-3.3.svg"
             },
             {
               "id": "foundational-academics.literacy.10",
@@ -3967,7 +3976,8 @@
               "unsure": {
                 "en": "We haven't tried matching printed words to objects yet.",
                 "no": "We haven't tried matching printed words to objects yet."
-              }
+              },
+              "img": "images/checkin/lit-4.1.svg"
             },
             {
               "id": "foundational-academics.literacy.11",
@@ -3998,7 +4008,8 @@
               "unsure": {
                 "en": "We haven't tried written action cards yet.",
                 "no": "We haven't tried written action cards yet."
-              }
+              },
+              "img": "images/checkin/lit-4.2.svg"
             },
             {
               "id": "foundational-academics.literacy.12",
@@ -4029,7 +4040,8 @@
               "unsure": {
                 "en": "They aren't reading full sentences yet.",
                 "no": "They aren't reading full sentences yet."
-              }
+              },
+              "img": "images/checkin/lit-4.3.svg"
             }
           ]
         },
@@ -4073,7 +4085,8 @@
               "unsure": {
                 "en": "Hard to tell how high they can count consistently.",
                 "no": "Hard to tell how high they can count consistently."
-              }
+              },
+              "img": "images/checkin/num-1.1.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.2",
@@ -4104,7 +4117,8 @@
               "unsure": {
                 "en": "I haven't watched them count physical items carefully yet.",
                 "no": "I haven't watched them count physical items carefully yet."
-              }
+              },
+              "img": "images/checkin/num-1.2.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.3",
@@ -4135,7 +4149,8 @@
               "unsure": {
                 "en": "I haven't asked \"How many?\" right after they count yet.",
                 "no": "I haven't asked \"How many?\" right after they count yet."
-              }
+              },
+              "img": "images/checkin/num-1.3.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.4",
@@ -4166,7 +4181,8 @@
               "unsure": {
                 "en": "Hard to tell if they understand \"more\" vs. \"less.\"",
                 "no": "Hard to tell if they understand \"more\" vs. \"less.\""
-              }
+              },
+              "img": "images/checkin/num-2.1.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.5",
@@ -4197,7 +4213,8 @@
               "unsure": {
                 "en": "We haven't tried lining up items by size yet.",
                 "no": "We haven't tried lining up items by size yet."
-              }
+              },
+              "img": "images/checkin/num-2.2.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.6",
@@ -4228,7 +4245,8 @@
               "unsure": {
                 "en": "We haven't used words like \"first\" or \"last\" in lines yet.",
                 "no": "We haven't used words like \"first\" or \"last\" in lines yet."
-              }
+              },
+              "img": "images/checkin/num-2.3.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.7",
@@ -4259,7 +4277,8 @@
               "unsure": {
                 "en": "We haven't tried simple adding with toys yet.",
                 "no": "We haven't tried simple adding with toys yet."
-              }
+              },
+              "img": "images/checkin/num-3.1.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.8",
@@ -4290,7 +4309,8 @@
               "unsure": {
                 "en": "We haven't practiced taking-away games yet.",
                 "no": "We haven't practiced taking-away games yet."
-              }
+              },
+              "img": "images/checkin/num-3.2.svg"
             },
             {
               "id": "foundational-academics.quantitative-reasoning.9",
@@ -4321,7 +4341,8 @@
               "unsure": {
                 "en": "We haven't introduced clocks, money, or rulers yet.",
                 "no": "We haven't introduced clocks, money, or rulers yet."
-              }
+              },
+              "img": "images/checkin/num-3.3.svg"
             }
           ]
         },
@@ -4365,7 +4386,8 @@
               "unsure": {
                 "en": "They rarely hold pencils or crayons at home.",
                 "no": "They rarely hold pencils or crayons at home."
-              }
+              },
+              "img": "images/checkin/grapho-1.1.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.2",
@@ -4396,7 +4418,8 @@
               "unsure": {
                 "en": "We haven't tried tracing worksheets or lines yet.",
                 "no": "We haven't tried tracing worksheets or lines yet."
-              }
+              },
+              "img": "images/checkin/grapho-1.2.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.3",
@@ -4427,7 +4450,8 @@
               "unsure": {
                 "en": "I haven't asked them to copy shapes yet.",
                 "no": "I haven't asked them to copy shapes yet."
-              }
+              },
+              "img": "images/checkin/grapho-1.3.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.4",
@@ -4458,7 +4482,8 @@
               "unsure": {
                 "en": "They haven't started writing letters or numbers yet.",
                 "no": "They haven't started writing letters or numbers yet."
-              }
+              },
+              "img": "images/checkin/grapho-2.1.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.5",
@@ -4489,7 +4514,8 @@
               "unsure": {
                 "en": "We mostly use blank paper rather than lined paper.",
                 "no": "We mostly use blank paper rather than lined paper."
-              }
+              },
+              "img": "images/checkin/grapho-2.2.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.6",
@@ -4520,7 +4546,8 @@
               "unsure": {
                 "en": "They only write single letters or single words right now.",
                 "no": "They only write single letters or single words right now."
-              }
+              },
+              "img": "images/checkin/grapho-2.3.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.7",
@@ -4551,7 +4578,8 @@
               "unsure": {
                 "en": "We haven't tried copying words from a card yet.",
                 "no": "We haven't tried copying words from a card yet."
-              }
+              },
+              "img": "images/checkin/grapho-3.1.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.8",
@@ -4582,7 +4610,8 @@
               "unsure": {
                 "en": "We haven't practiced writing their name without an example yet.",
                 "no": "We haven't practiced writing their name without an example yet."
-              }
+              },
+              "img": "images/checkin/grapho-3.2.svg"
             },
             {
               "id": "foundational-academics.graphomotor-expression.9",
@@ -4613,7 +4642,8 @@
               "unsure": {
                 "en": "They aren't writing words independently yet.",
                 "no": "They aren't writing words independently yet."
-              }
+              },
+              "img": "images/checkin/grapho-3.3.svg"
             }
           ]
         },
@@ -4657,7 +4687,8 @@
               "unsure": {
                 "en": "We haven't tried sound-to-letter writing games yet.",
                 "no": "We haven't tried sound-to-letter writing games yet."
-              }
+              },
+              "img": "images/checkin/ortho-1.1.svg"
             },
             {
               "id": "foundational-academics.orthographic-construction.2",
@@ -4688,7 +4719,8 @@
               "unsure": {
                 "en": "We haven't practiced spelling 3-letter words yet.",
                 "no": "We haven't practiced spelling 3-letter words yet."
-              }
+              },
+              "img": "images/checkin/ortho-1.2.svg"
             },
             {
               "id": "foundational-academics.orthographic-construction.3",
@@ -4719,7 +4751,8 @@
               "unsure": {
                 "en": "I haven't noticed them sounding out words to spell yet.",
                 "no": "I haven't noticed them sounding out words to spell yet."
-              }
+              },
+              "img": "images/checkin/ortho-1.3.svg"
             },
             {
               "id": "foundational-academics.orthographic-construction.4",
@@ -4750,7 +4783,8 @@
               "unsure": {
                 "en": "We haven't tried scrambled letter games yet.",
                 "no": "We haven't tried scrambled letter games yet."
-              }
+              },
+              "img": "images/checkin/ortho-2.1.svg"
             },
             {
               "id": "foundational-academics.orthographic-construction.5",
@@ -4781,7 +4815,8 @@
               "unsure": {
                 "en": "We haven't tried fill-in-the-blank word games yet.",
                 "no": "We haven't tried fill-in-the-blank word games yet."
-              }
+              },
+              "img": "images/checkin/ortho-2.2.svg"
             }
           ]
         }
