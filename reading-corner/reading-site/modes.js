@@ -322,7 +322,7 @@
     // on settings and on Progress the gear becomes a close (X)
     var closes = name === "family" || name === "progress";
     $("gSettings").innerHTML = closes ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? (EVERY_CUR && EVERY_CUR[3] === "daily" ? L("Planner settings", "Innstillinger for ukeplanen") : EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "") ? L("Routine settings", "Innstillinger for rutinen") : L("Activity settings", "Innstillinger for aktiviteten")) : L("Settings", "Innstillinger"));
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? (EVERY_CUR && EVERY_CUR[3] === "w:planner" ? L("Planner settings", "Innstillinger for ukeplanen") : EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "") ? L("Routine settings", "Innstillinger for rutinen") : L("Activity settings", "Innstillinger for aktiviteten")) : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
@@ -886,7 +886,8 @@
     if (!EVERY_CUR) return;
     p.classList.remove("g-routine", "g-bed-finished"); p.onkeydown = null; EVERY_API = null;
     if (/^r:/.test(EVERY_CUR[3] || "")) { EVERY_API = renderRoutine(p, EVERY_CUR[3].slice(2), renderEveryday); return EVERY_API; }
-    if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); renderWeek(p); return; }
+    if (EVERY_CUR[3] === "w:planner") { renderWeek(p); return; }
+    if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); return; }
     var box = el("div", "g-every");
     if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
     else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
@@ -918,7 +919,7 @@
     var W = weekData(), T = todayIdx();
     var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
     var head = el("div", "g-week-head");
-    var ht = el("div"); ht.appendChild(el("h2", "", L("Weekly planner", "Ukeplan")));
+    var ht = el("div");
     ht.appendChild(el("p", "g-muted", L("Plan each day. The same plan repeats every week.", "Planlegg hver dag. Planen gjentas hver uke.")));
     head.appendChild(ht);
     var todayBtn = el("button", "g-week-today", L("Today", "I dag")); todayBtn.type = "button"; head.appendChild(todayBtn);
@@ -1070,10 +1071,11 @@
   function renderRoutineCards(p) {
     var box = el("div", "g-routine-cards");
     [["🌅", "Morning routine", "Morgenrutine", "r:morning", ROUTINES.morning.steps.length],
-     ["🏠", "Getting home from school", "Hjem fra skolen", "r:home", ROUTINES.home.steps.length]].forEach(function (r) {
+     ["🏠", "Getting home from school", "Hjem fra skolen", "r:home", ROUTINES.home.steps.length],
+     ["🗓️", "Weekly planner", "Ukeplan", "w:planner", 0]].forEach(function (r) {
       var b = el("button", "g-routine-card"); b.type = "button";
       var ic = el("span", "g-routine-ic", r[0]); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
-      var tx = el("span"); tx.appendChild(el("b", "", L(r[1], r[2]))); tx.appendChild(el("span", "g-muted", r[4] + L(" picture steps", " bildesteg"))); b.appendChild(tx);
+      var tx = el("span"); tx.appendChild(el("b", "", L(r[1], r[2]))); tx.appendChild(el("span", "g-muted", r[4] ? r[4] + L(" picture steps", " bildesteg") : L("Plan the week, day by day", "Planlegg uken, dag for dag"))); b.appendChild(tx);
       var go = el("span", "g-routine-go", "›"); go.setAttribute("aria-hidden", "true"); b.appendChild(go);
       var parent = EVERY_CUR;
       b.addEventListener("click", function () {
@@ -1087,7 +1089,7 @@
   var EVERY_API = null;
   function everydaySettings() {
     if (EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "")) { if (EVERY_API) EVERY_API.settings(); return; }
-    if (EVERY_CUR && EVERY_CUR[3] === "daily") { weekSettings(); return; }
+    if (EVERY_CUR && EVERY_CUR[3] === "w:planner") { weekSettings(); return; }
     var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
     var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
     sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Activity settings", "Innstillinger for aktiviteten"));
