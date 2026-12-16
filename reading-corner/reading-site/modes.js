@@ -384,11 +384,29 @@
     if (one) startRun([one], true); else goChild();
   }
 
+  var RELOADING = false, STARTED = false;   // STARTED: the first load has finished
+  function offlineCard() {
+    var p = $("tab-progress"); p.textContent = "";
+    card(p, L("Progress", "Fremgang"), L("Progress shows here when you are online.", "Fremgang vises her når du er på nett."));
+  }
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
     var head = $("gTopTitle"); head.textContent = ""; head.hidden = CUR !== "progress";
     head.appendChild(el("h1", "", L("Progress", "Fremgang")));
-    if (!D || !D.care) { card(p, L("Progress", "Fremgang"), L("Progress shows here when you are online.", "Fremgang vises her når du er på nett.")); return; }
+    if (!D || !D.care) {
+      // the data may have been missed when the page opened (server down for a moment): try again now
+      if (window.Care && STARTED && CUR === "progress" && !RELOADING) {
+        RELOADING = true;
+        card(p, L("Progress", "Fremgang"), L("Loading progress…", "Laster fremgang…"));
+        Care.load(true).then(function (d) {
+          RELOADING = false;
+          if (d && d.care) { D = d; ME = d.me; renderAll(); if (CUR === "progress") renderProgress(); }
+          else if (CUR === "progress") offlineCard();
+        }).catch(function () { RELOADING = false; if (CUR === "progress") offlineCard(); });
+        return;
+      }
+      offlineCard(); return;
+    }
     if (!D.care.consent) { card(p, L("Progress", "Fremgang"), L("Progress needs check-ins, which a parent turns on from the account page.", "Fremgang krever kartlegging, som en forelder slår på fra kontosiden.")); return; }
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
     var rows = Care.dimScores(D.fw, D.care.checkins), last = Care.lastCheckin(D);
@@ -659,9 +677,11 @@
   var profP = window.loadProfile ? window.loadProfile() : Promise.resolve({});
   Promise.all([window.Care ? Care.load() : Promise.resolve(null), profP]).then(function (r) {
     D = r[0]; ME = D && D.me; child = (r[1] && r[1].child && r[1].child.name) || "";
+    STARTED = true;
     renderAll();
     renderStrip();
   }).catch(function () {
+    STARTED = true;
     profP.then(function (pr) { child = (pr && pr.child && pr.child.name) || ""; renderAll(); });
   });
 })();
