@@ -915,48 +915,64 @@
       if (a.time) return -1; if (b.time) return 1; return 0;
     });
   }
+  // every activity sits in one of 5 rows (slot 0..4); older entries without a slot get the first free one
+  var WEEK_ROWS = 5;
+  var WEEK_COLORS = ["#8B3A1F", "#CF5B35", "#D9912A", "#6E9A4B", "#3F6B55", "#2F6C8E", "#74518E"];
+  function slotted(list) {
+    var used = {}, out = [];
+    list.forEach(function (it) { if (typeof it.slot === "number" && it.slot < WEEK_ROWS && !used[it.slot]) { used[it.slot] = 1; out.push(it); } });
+    sortDay(list).forEach(function (it) {
+      if (out.indexOf(it) >= 0) return;
+      for (var k = 0; k < WEEK_ROWS; k++) if (!used[k]) { used[k] = 1; it.slot = k; out.push(it); return; }
+    });
+    return out;
+  }
   function renderWeek(p) {
     var W = weekData(), T = todayIdx();
     var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
-    var grid = el("div", "g-week");
-    var cols = {};
-    order.forEach(function (d) {
-      var col = el("section", "g-week-day" + (d === T ? " is-today" : ""));
-      col.setAttribute("aria-label", dayName(d));
-      var h = el("div", "g-week-dhead");
-      h.appendChild(el("b", "", dayName(d)));
-      col.appendChild(h);
-      var list = el("ol", "g-week-list");
-      var items = sortDay(W.days[d]);
-      if (!items.length) list.appendChild(el("li", "g-week-empty", L("Nothing planned yet", "Ingenting planlagt ennå")));
-      items.forEach(function (it) {
-        var li = el("li");
-        var b = el("button", "g-week-item"); b.type = "button";
-        b.setAttribute("aria-label", (W.times && it.time ? it.time + " " : "") + it.name + ". " + L("Edit", "Endre"));
-        b.appendChild(el("span", "g-week-ic", it.icon || "⭐"));
-        var tx = el("span", "g-week-tx");
-        if (W.times && it.time) tx.appendChild(el("span", "g-week-time", it.time));
-        tx.appendChild(el("span", "g-week-name", it.name));
-        b.appendChild(tx);
-        b.addEventListener("click", function () { weekEdit(d, it); });
-        li.appendChild(b); list.appendChild(li);
-      });
-      col.appendChild(list);
-      var add = el("button", "g-week-add", "+ " + L("Add", "Legg til")); add.type = "button";
-      add.setAttribute("aria-label", L("Add to ", "Legg til på ") + dayName(d));
-      add.addEventListener("click", function () { weekEdit(d, null); });
-      col.appendChild(add);
-      grid.appendChild(col); cols[d] = col;
+    var cells = {};   // cells[day][slot] = item
+    order.forEach(function (d) { cells[d] = {}; slotted(W.days[d]).forEach(function (it) { cells[d][it.slot] = it; }); });
+    var wrap = el("div", "g-wtable-wrap");
+    var tb = el("table", "g-wtable");
+    tb.appendChild(el("caption", "g-sr", L("Weekly planner", "Ukeplan")));
+    var thead = el("thead"), hr = el("tr");
+    order.forEach(function (d, ci) {
+      var th = el("th", d === T ? "is-today" : "", dayName(d)); th.scope = "col";
+      th.style.setProperty("--wc", WEEK_COLORS[ci]);
+      if (d === T) th.setAttribute("aria-current", "date");
+      hr.appendChild(th);
     });
-    p.appendChild(grid);
-    function toToday(instant) {
-      var c = cols[T]; if (!c || grid.scrollWidth <= grid.clientWidth) return;
-      grid.scrollTo({ left: c.offsetLeft - grid.offsetLeft - 8, behavior: instant ? "auto" : "smooth" });
+    thead.appendChild(hr); tb.appendChild(thead);
+    var tbody = el("tbody");
+    for (var r = 0; r < WEEK_ROWS; r++) {
+      var tr = el("tr");
+      order.forEach(function (d, ci) {
+        var td = el("td", d === T ? "is-today" : ""); td.style.setProperty("--wc", WEEK_COLORS[ci]);
+        var it = cells[d][r], slot = r;
+        var b = el("button", it ? "g-wcell" : "g-wcell g-wcell-add"); b.type = "button";
+        if (it) {
+          b.appendChild(el("span", "g-wcell-ic", it.icon || "⭐"));
+          if (W.times && it.time) b.appendChild(el("span", "g-wcell-time", it.time));
+          b.appendChild(el("span", "g-wcell-name", it.name));
+          b.setAttribute("aria-label", dayName(d) + ": " + (W.times && it.time ? it.time + " " : "") + it.name + ". " + L("Edit", "Endre"));
+          b.addEventListener("click", function () { weekEdit(d, it, slot); });
+        } else {
+          var plus = el("span", "g-wcell-plus", "+"); plus.setAttribute("aria-hidden", "true"); b.appendChild(plus);
+          b.setAttribute("aria-label", L("Add to ", "Legg til på ") + dayName(d) + ", " + L("row ", "rad ") + (slot + 1));
+          b.addEventListener("click", function () { weekEdit(d, null, slot); });
+        }
+        td.appendChild(b); tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     }
-    setTimeout(function () { toToday(true); }, 30);
+    tb.appendChild(tbody); wrap.appendChild(tb); p.appendChild(wrap);
+    setTimeout(function () {   // on a narrow screen, open at today's column
+      if (wrap.scrollWidth <= wrap.clientWidth) return;
+      var th = hr.children[order.indexOf(T)]; wrap.scrollLeft = Math.max(0, th.offsetLeft - 8);
+    }, 30);
   }
   // add or change one activity; "Also on" copies a new one to other days
-  function weekEdit(day, item) {
+  function weekEdit(day, item, slot) {
     var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
     var W = weekData();
     var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
@@ -1013,8 +1029,13 @@
       if (item) {
         W.days[day].forEach(function (it) { if (it.id === item.id) { it.name = n; it.time = time.value; it.icon = pick; } });
       } else {
+        var skipped = [];
         [day].concat(also).forEach(function (d) {
-          W.days[d].push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, time: time.value, icon: pick });
+          var taken = {}; slotted(W.days[d]).forEach(function (it) { taken[it.slot] = 1; });
+          var at = d === day ? slot : (!taken[slot] ? slot : -1);
+          if (at < 0) for (var k = 0; k < WEEK_ROWS; k++) if (!taken[k]) { at = k; break; }
+          if (at < 0 || at === undefined) { skipped.push(dayName(d)); return; }   // that day is full
+          W.days[d].push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, time: time.value, icon: pick, slot: at });
         });
       }
       saveWeek(W); redraw();
