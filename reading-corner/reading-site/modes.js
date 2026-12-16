@@ -384,8 +384,9 @@
     var groups = D.fw.dimensions.map(function (d, i) { return { d: d, col: Care.pillarColor(i), items: [] }; });
     var other = { d: { title: { en: "Other", no: "Annet" } }, col: "#89331D", items: [] };
     D.acts.forEach(function (a) { var dim = dimOf(a); (dim ? groups[D.fw.dimensions.indexOf(dim)] : other).items.push(a); });
+    var HOME_SKIP = { "auditory-comprehension": 1 };   // not shown on home (still in Progress and check-ins)
     groups.concat([other]).forEach(function (g) {
-      if (!g.items.length) return;
+      if (!g.items.length || HOME_SKIP[g.d.id]) return;
       var h = el("h2", "g-home-h", tx(g.d.title)); h.style.setProperty("--pc", g.col); main.appendChild(h);
       var grid = el("div", "g-acts");
       g.items.forEach(function (a) {
