@@ -272,6 +272,8 @@
   $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
   $("gKid").setAttribute("aria-label", L("Kid zone", "Barnesonen")); $("gKid").title = L("Kid zone", "Barnesonen");
   $("gKid").addEventListener("click", function () { goChild(); });
+  $("gActs").setAttribute("aria-label", L("More activities", "Flere aktiviteter")); $("gActs").title = L("More activities", "Flere aktiviteter");
+  $("gActs").addEventListener("click", function () { showTab("activities"); });
   // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
   var GEAR = $("gSettings").innerHTML, PREV = "today";
   var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -371,22 +373,17 @@
     // no check-in card on home: the Progress card on home says Start / Continue (renderTiles),
     // and the Progress page has New check-in / Change the plan
   }
-  /* home: every activity open as cards on the left (2/3), progress per pillar on the right (1/3) */
-  function homeLayout(p) {
-    var wrap = el("div", "g-home"), main = el("div", "g-home-main"), side = el("aside", "g-home-side");
-    while (p.firstChild) main.appendChild(p.firstChild);   // today's plan, if there is one, stays on top
-    wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
-    if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
+  /* activity cards grouped by pillar (the Activities section). keep(dimId) picks the pillars to show.
+     Home shows two pillars; the grid icon in the header opens the rest (renderActivities). */
+  var HOME_ONLY = { "collaborative-engagement": 1, "visual-spatial": 1 };
+  var NOT_SHOWN = { "auditory-comprehension": 1 };   // left out of the activity cards (still in Progress and check-ins)
+  function actCards(main, keep) {
     function dimOf(a) { var f = a.skills.filter(function (id) { return D.skills[id]; })[0]; return f ? D.skills[f].dim : null; }
-    // the same cards as the Activities section: grouped by pillar, named by what they build
-    main.appendChild(el("p", "g-lead g-home-lead", L("Grouped by what they build. Together cards are done with you, away from the screen.",
-      "Gruppert etter hva de bygger. Sammen-kort gjøres sammen med deg, uten skjerm.")));
     var groups = D.fw.dimensions.map(function (d, i) { return { d: d, col: Care.pillarColor(i), items: [] }; });
-    var other = { d: { title: { en: "Other", no: "Annet" } }, col: "#89331D", items: [] };
+    var other = { d: { id: "", title: { en: "Other", no: "Annet" } }, col: "#89331D", items: [] };
     D.acts.forEach(function (a) { var dim = dimOf(a); (dim ? groups[D.fw.dimensions.indexOf(dim)] : other).items.push(a); });
-    var HOME_SKIP = { "auditory-comprehension": 1 };   // not shown on home (still in Progress and check-ins)
     groups.concat([other]).forEach(function (g) {
-      if (!g.items.length || HOME_SKIP[g.d.id]) return;
+      if (!g.items.length || NOT_SHOWN[g.d.id] || !keep(g.d.id)) return;
       var h = el("h2", "g-home-h", tx(g.d.title)); h.style.setProperty("--pc", g.col); main.appendChild(h);
       var grid = el("div", "g-acts");
       g.items.forEach(function (a) {
@@ -407,6 +404,14 @@
       });
       main.appendChild(grid);
     });
+  }
+  /* home: every activity open as cards on the left (2/3), progress per pillar on the right (1/3) */
+  function homeLayout(p) {
+    var wrap = el("div", "g-home"), main = el("div", "g-home-main"), side = el("aside", "g-home-side");
+    while (p.firstChild) main.appendChild(p.firstChild);   // today's plan, if there is one, stays on top
+    wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
+    if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
+    actCards(main, function (id) { return !!HOME_ONLY[id]; });
     // progress panel
     var box = el("div", "g-side-card");
     var hd = el("button", "g-side-head"); hd.type = "button";
@@ -555,37 +560,7 @@
   function renderActivities() {
     var p = $("tab-activities"); p.textContent = "";
     if (!D) { p.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
-    p.appendChild(el("p", "g-lead", L("Grouped by what they build. Together cards are done with you, away from the screen.",
-      "Gruppert etter hva de bygger. Sammen-kort gjøres sammen med deg, uten skjerm.")));
-    var groups = {}, order = [];
-    D.fw.dimensions.forEach(function (d) { groups[d.id] = { d: d, items: [] }; order.push(d.id); });
-    var other = { d: { title: { en: "Other", no: "Annet" } }, items: [] };
-    D.acts.forEach(function (a) {
-      var first = a.skills.filter(function (id) { return D.skills[id]; })[0];
-      (first ? groups[D.skills[first].dim.id] : other).items.push(a);
-    });
-    order.map(function (k) { return groups[k]; }).concat([other]).forEach(function (g) {
-      if (!g.items.length) return;
-      p.appendChild(el("h2", "g-group", tx(g.d.title)));
-      var ul = el("ul", "g-list");
-      g.items.forEach(function (a) {
-        var li = el("li", "g-act");
-        var cov = el("span", "g-cover"); cov.setAttribute("aria-hidden", "true");
-        if (a.coverImg) { var im = el("img"); im.src = a.coverImg; im.alt = ""; cov.appendChild(im); } else cov.textContent = a.cover || "📖";
-        var body = el("div", "g-body");
-        body.appendChild(el("b", "", tx(a.goal)));
-        if (a.kind === "together") body.appendChild(el("span", "g-muted", L("Together, off screen", "Sammen, uten skjerm") + (a.minutes ? " · " + a.minutes + " min" : "")));
-        else body.appendChild(el("span", "g-muted", L("Child sees: ", "Barnet ser: ") + tx(a.title)));
-        var tags = a.skills.filter(function (id) { return D.skills[id]; }).map(function (id) { return tx(D.skills[id].skill.title); });
-        if (tags.length) body.appendChild(el("span", "g-tags", tags.join(" · ")));
-        var go = el("button", "g-btn small", L("Open", "Åpne")); go.type = "button";
-        go.setAttribute("aria-label", L("Open ", "Åpne ") + tx(a.title));
-        go.addEventListener("click", function () { if (a.kind === "together") location.href = a.link; else openActivity(a); });
-        li.appendChild(cov); li.appendChild(body); li.appendChild(go);
-        ul.appendChild(li);
-      });
-      p.appendChild(ul);
-    });
+    actCards(p, function (id) { return !HOME_ONLY[id]; });
   }
 
   function renderPinCard(p) {
@@ -730,7 +705,8 @@
     if ($("gTopTitle")) $("gTopTitle").hidden = CUR !== "progress" || !$("gTopTitle").firstChild;
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
-    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today");
+    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities");
+    $("gActs").classList.toggle("on", CUR === "activities");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));

@@ -663,3 +663,8 @@ body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 
 .g-home-lead { margin: 0 0 4px; }
 .g-home-main .g-home-h { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
 .g-home-main .g-home-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+.g-acts-btn { background: #E4EFE9; color: #3B6754; }
+.g-acts-btn:hover, .g-acts-btn.on { background: #D2E6DB; }
+#tab-activities .g-home-h:first-child { margin-top: 4px; }
+#tab-activities .g-home-h { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+#tab-activities .g-home-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
