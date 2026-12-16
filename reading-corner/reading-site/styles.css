@@ -979,3 +979,4 @@ img.g-week-icpic.is-pic { width: 34px; height: 26px; object-fit: contain; displa
 .g-wtable th { padding: 10px 6px; }
 .g-wday-wx { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 10px; border-radius: 50%; background: #fff; font-size: 1.7rem; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .g-wday-wx:empty { display: none; }
+.g-wday-wx { background: none; box-shadow: none; border-radius: 0; width: auto; height: auto; font-size: 1.9rem; }
