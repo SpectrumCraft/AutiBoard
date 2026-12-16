@@ -281,6 +281,7 @@
   var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $("gSettings").addEventListener("click", function () {
     if (CUR === "family") { showTab(PREV); return; }
+    if (CUR === "progress") { showTab("today"); return; }
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
   });
@@ -310,8 +311,9 @@
     CUR = name;
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
-    $("gSettings").innerHTML = name === "family" ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : L("Settings", "Innstillinger"));
+    // on settings and on Progress the gear becomes a close (X)
+    $("gSettings").innerHTML = name === "family" || name === "progress" ? CLOSE : GEAR;
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : name === "progress" ? L("Close", "Lukk") : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
