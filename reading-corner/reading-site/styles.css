@@ -968,3 +968,6 @@ td.is-today .g-wcell-add { background: color-mix(in srgb, var(--wc) 5%, #fff); }
 .g-wcell-add { border-style: none; background: transparent; }
 td.is-today .g-wcell-add { background: transparent; }
 .g-wtable-wrap { border-radius: 12px; }
+
+img.g-wcell-ic.is-pic { width: 64px; height: 48px; object-fit: contain; border-radius: 6px; }
+img.g-week-icpic.is-pic { width: 34px; height: 26px; object-fit: contain; display: block; margin: auto; }

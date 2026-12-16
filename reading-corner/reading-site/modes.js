@@ -899,9 +899,18 @@
      A plan for each weekday that repeats every week, kept on this device.
      Today's column is highlighted; on a phone the days scroll sideways and it opens at today. */
   var WEEK_KEY = "ab.week";
-  var WEEK_ICONS = ["🍳", "🥣", "🍎", "🥪", "🍝", "🪥", "👕", "🚽", "🛁", "🏫", "🚌", "🚗", "🛒", "🛝", "⚽", "🏊", "🎨", "🧩", "📚", "🎵", "📺", "🧸", "🩺", "👵", "🐶", "🌳", "😌", "🌙"];
+  // "img:name" is a picture in images/planner/, anything else is an emoji
+  function weekIcon(ic, cls) {
+    if (ic && ic.indexOf("img:") === 0) { var im = el("img", cls + " is-pic"); im.src = "images/planner/" + ic.slice(4) + ".svg"; im.alt = ""; return im; }
+    return el("span", cls, ic || "⭐");
+  }
+  var WEEK_ICONS = ["img:school", "img:home", "🍳", "🥣", "🍎", "🥪", "🍝", "🪥", "👕", "🚽", "🛁", "🏫", "🚌", "🚗", "🛒", "🛝", "⚽", "🏊", "🎨", "🧩", "📚", "🎵", "📺", "🧸", "🩺", "👵", "🐶", "🌳", "😌", "🌙"];
   function weekData() {
-    var d = { days: [[], [], [], [], [], [], []], times: true, sunday: false };   // days[0] = Monday
+    // days[0] = Monday. A new planner starts with School (Mon–Fri) and Home (Sat, Sun) in the first row.
+    var d = { days: [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+      return [i < 5 ? { id: "def-school-" + i, name: L("School", "Skole"), time: "", icon: "img:school", slot: 0 }
+                    : { id: "def-home-" + i, name: L("Home", "Hjemme"), time: "", icon: "img:home", slot: 0 }];
+    }), times: true, sunday: false };
     try { var sv = JSON.parse(localStorage.getItem(WEEK_KEY)); if (sv) { if (sv.days && sv.days.length === 7) d.days = sv.days; if ("times" in sv) d.times = sv.times; if ("sunday" in sv) d.sunday = sv.sunday; } } catch (x) {}
     return d;
   }
@@ -951,7 +960,7 @@
         var it = cells[d][r], slot = r;
         var b = el("button", it ? "g-wcell" : "g-wcell g-wcell-add"); b.type = "button";
         if (it) {
-          b.appendChild(el("span", "g-wcell-ic", it.icon || "⭐"));
+          b.appendChild(weekIcon(it.icon, "g-wcell-ic"));
           if (W.times && it.time) b.appendChild(el("span", "g-wcell-time", it.time));
           b.appendChild(el("span", "g-wcell-name", it.name));
           b.setAttribute("aria-label", dayName(d) + ": " + (W.times && it.time ? it.time + " " : "") + it.name + ". " + L("Edit", "Endre"));
@@ -992,7 +1001,8 @@
     var icons = el("div", "g-week-icons"); icons.setAttribute("role", "radiogroup"); icons.setAttribute("aria-label", L("Picture", "Bilde"));
     var pick = item ? item.icon : WEEK_ICONS[0];
     WEEK_ICONS.forEach(function (ic) {
-      var b = el("button", "g-week-icbtn", ic); b.type = "button"; b.setAttribute("role", "radio");
+      var b = el("button", "g-week-icbtn"); b.appendChild(weekIcon(ic, "g-week-icpic")); b.type = "button"; b.setAttribute("role", "radio");
+      b.setAttribute("aria-label", ic === "img:school" ? L("School", "Skole") : ic === "img:home" ? L("Home", "Hjemme") : ic);
       var sel = function () { [].forEach.call(icons.children, function (c) { c.setAttribute("aria-checked", String(c === b)); }); pick = ic; };
       b.setAttribute("aria-checked", String(ic === pick));
       b.addEventListener("click", sel); icons.appendChild(b);
