@@ -604,7 +604,7 @@ body.q-mode .g-top { display: none; }
 .g-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .sp-note { fill: var(--ink-soft); font-weight: 400; }
 /* progress: sticky footer with the three actions */
-.g-prog-foot { position: sticky; bottom: 0; z-index: 5; justify-content: center; gap: 12px; margin: 24px calc(50% - 50vw) 0; width: 100vw; box-sizing: border-box; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.05); }
+.g-prog-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; justify-content: center; gap: 12px; margin: 0; width: 100%; box-sizing: border-box; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.05); }
 @media (max-width: 600px) { .g-prog-foot { gap: 8px; } .g-prog-foot > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; text-align: center; font-size: .85rem; } }
 /* Progress section uses the full screen width (capped like the top bar) */
 .grown.g-full, .grown.page.g-full { max-width: 1440px; padding-left: 24px; padding-right: 24px; }
@@ -670,3 +670,5 @@ body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 
 #tab-activities .g-home-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
 .g-actcard-soon { cursor: default; }
 .g-actcard-soon:hover { transform: none; box-shadow: none; }
+/* room under the Progress page so the fixed footer never covers the last pillar */
+#tab-progress:has(.g-prog-foot) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
