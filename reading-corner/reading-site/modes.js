@@ -446,7 +446,7 @@
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : L("Coming soon", "Kommer snart")));
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -483,6 +483,14 @@
     } else {
       box.appendChild(el("p", "g-muted g-side-note", L("Check-ins are turned on from the account page.", "Kartlegging slås på fra kontosiden.")));
     }
+    // Kids Activity: opens the Kid zone (replaces the smiley in the header)
+    var kid = el("button", "g-side-card g-kid-card"); kid.type = "button";
+    var kic = el("span", "g-kid-card-ic", "😊"); kic.setAttribute("aria-hidden", "true"); kid.appendChild(kic);
+    var ktx = el("span", "g-kid-card-tx"); ktx.appendChild(el("b", "", L("Kids Activity", "Barneaktiviteter")));
+    ktx.appendChild(el("span", "g-muted", L("Picture activities for your child", "Bildeaktiviteter for barnet"))); kid.appendChild(ktx);
+    var kgo = el("span", "g-side-more", "›"); kgo.setAttribute("aria-hidden", "true"); kid.appendChild(kgo);
+    kid.addEventListener("click", function () { goChild(); });
+    side.appendChild(kid);
     side.appendChild(box);
   }
   function lowEnergy() {

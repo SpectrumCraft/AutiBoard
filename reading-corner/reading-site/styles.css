@@ -918,3 +918,13 @@ body:has(#grown.g-full #tab-sleep:not([hidden])), body:has(#grown.g-full #tab-ev
 .g-routine-card b { display: block; font-size: 1.1rem; color: #1B1C1A; }
 .g-routine-card .g-muted { font-size: .9rem; }
 .g-routine-card .g-routine-go { margin-left: auto; color: #89331D; font-size: 1.5rem; }
+
+/* home: Kids Activity card above Progress */
+.g-home-side { display: flex; flex-direction: column; gap: 16px; }
+.g-kid-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer; padding: 16px 18px; }
+.g-kid-card:hover { border-color: #89331D; }
+.g-kid-card-ic { flex: 0 0 52px; height: 52px; border-radius: 14px; background: #FBF2EE; display: grid; place-items: center; font-size: 1.8rem; }
+.g-kid-card-tx { display: flex; flex-direction: column; gap: 2px; }
+.g-kid-card-tx b { font-size: 1.15rem; color: #1B1C1A; }
+.g-kid-card .g-side-more { margin-left: auto; font-size: 1.5rem; color: #89331D; }
+#gKid[hidden] { display: none; }
