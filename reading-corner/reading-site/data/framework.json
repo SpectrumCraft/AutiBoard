@@ -3235,7 +3235,8 @@
               "unsure": {
                 "en": "I usually handle their coat and bag for them.",
                 "no": "I usually handle their coat and bag for them."
-              }
+              },
+              "img": "images/checkin/gef-8.1.1.1.svg"
             },
             {
               "id": "environmental-flow.routine-mechanics-transitions.2",
@@ -3266,7 +3267,8 @@
               "unsure": {
                 "en": "Hard to tell, or it depends heavily on what activity they are leaving.",
                 "no": "Hard to tell, or it depends heavily on what activity they are leaving."
-              }
+              },
+              "img": "images/checkin/gef-8.1.2.svg"
             },
             {
               "id": "environmental-flow.routine-mechanics-transitions.3",
@@ -3297,7 +3299,8 @@
               "unsure": {
                 "en": "They haven't walked in a group setting recently.",
                 "no": "They haven't walked in a group setting recently."
-              }
+              },
+              "img": "images/checkin/gef-8.1.1.3.svg"
             }
           ]
         },
@@ -3341,7 +3344,8 @@
               "unsure": {
                 "en": "I haven't seen them in a group story or circle time lately.",
                 "no": "I haven't seen them in a group story or circle time lately."
-              }
+              },
+              "img": "images/checkin/gef-8.2.2.1.svg"
             },
             {
               "id": "environmental-flow.collective-instructional-response.2",
@@ -3372,7 +3376,8 @@
               "unsure": {
                 "en": "We mostly give directions directly to them by name.",
                 "no": "We mostly give directions directly to them by name."
-              }
+              },
+              "img": "images/checkin/gef-8.2.2.2.svg"
             },
             {
               "id": "environmental-flow.collective-instructional-response.3",
@@ -3403,7 +3408,8 @@
               "unsure": {
                 "en": "They haven't been in group settings where everyone answers together.",
                 "no": "They haven't been in group settings where everyone answers together."
-              }
+              },
+              "img": "images/checkin/gef-8.2.2.3.svg"
             }
           ]
         },
@@ -3447,7 +3453,8 @@
               "unsure": {
                 "en": "They haven't had many chances to watch peers in routines lately.",
                 "no": "They haven't had many chances to watch peers in routines lately."
-              }
+              },
+              "img": "images/checkin/gef-8.3.3.1.svg"
             },
             {
               "id": "environmental-flow.observational-group-learning.2",
@@ -3478,7 +3485,8 @@
               "unsure": {
                 "en": "Hard to tell if they notice others being praised.",
                 "no": "Hard to tell if they notice others being praised."
-              }
+              },
+              "img": "images/checkin/gef-8.3.3.2.svg"
             },
             {
               "id": "environmental-flow.observational-group-learning.3",
@@ -3509,7 +3517,8 @@
               "unsure": {
                 "en": "They haven't tried a shared group project recently.",
                 "no": "They haven't tried a shared group project recently."
-              }
+              },
+              "img": "images/checkin/gef-8.3.3.3.svg"
             }
           ]
         },
@@ -3553,7 +3562,8 @@
               "unsure": {
                 "en": "They haven't spent much time with new adults recently.",
                 "no": "They haven't spent much time with new adults recently."
-              }
+              },
+              "img": "images/checkin/gef-8.4.4.1.svg"
             },
             {
               "id": "environmental-flow.dynamic-skill-generalization.2",
@@ -3584,7 +3594,8 @@
               "unsure": {
                 "en": "Hard to tell, or we haven't been to many new places lately.",
                 "no": "Hard to tell, or we haven't been to many new places lately."
-              }
+              },
+              "img": "images/checkin/gef-8.4.4.2.svg"
             },
             {
               "id": "environmental-flow.dynamic-skill-generalization.3",
@@ -3615,7 +3626,8 @@
               "unsure": {
                 "en": "I haven't noticed them getting confused by different-looking objects.",
                 "no": "I haven't noticed them getting confused by different-looking objects."
-              }
+              },
+              "img": "images/checkin/gef-8.4.4.3.svg"
             }
           ]
         }
