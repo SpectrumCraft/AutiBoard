@@ -254,7 +254,7 @@
     dim.skills.forEach(function (s, k) {
       var sec = el("section", "p-sec"); sec.id = "sec-" + k;
       var sh = el("div", "p-sec-h");
-      var shl = el("div"); shl.appendChild(el("span", "p-code", (s.questions[0] && s.questions[0].code ? s.questions[0].code.replace(/\.\d+$/, "") : (PI + 1) + "." + (k + 1))));
+      var shl = el("div"); shl.appendChild(el("span", "p-code", L("Section " + (k + 1), "Del " + (k + 1))));
       shl.appendChild(el("h2", "", tx(s.title)));
       sh.appendChild(shl);
       if (s.description) sh.appendChild(el("p", "", tx(s.description)));
