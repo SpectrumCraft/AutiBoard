@@ -378,20 +378,26 @@
     wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
     if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
     function dimOf(a) { var f = a.skills.filter(function (id) { return D.skills[id]; })[0]; return f ? D.skills[f].dim : null; }
-    function section(title, list) {
-      if (!list.length) return;
-      main.appendChild(el("h2", "g-home-h", title));
+    // the same cards as the Activities section: grouped by pillar, named by what they build
+    main.appendChild(el("p", "g-lead g-home-lead", L("Grouped by what they build. Together cards are done with you, away from the screen.",
+      "Gruppert etter hva de bygger. Sammen-kort gjøres sammen med deg, uten skjerm.")));
+    var groups = D.fw.dimensions.map(function (d, i) { return { d: d, col: Care.pillarColor(i), items: [] }; });
+    var other = { d: { title: { en: "Other", no: "Annet" } }, col: "#89331D", items: [] };
+    D.acts.forEach(function (a) { var dim = dimOf(a); (dim ? groups[D.fw.dimensions.indexOf(dim)] : other).items.push(a); });
+    groups.concat([other]).forEach(function (g) {
+      if (!g.items.length) return;
+      var h = el("h2", "g-home-h", tx(g.d.title)); h.style.setProperty("--pc", g.col); main.appendChild(h);
       var grid = el("div", "g-acts");
-      list.forEach(function (a) {
-        var dim = dimOf(a), col = dim ? Care.pillarColor(D.fw.dimensions.indexOf(dim)) : "#89331D";
-        var b = el("button", "g-actcard"); b.type = "button"; b.style.setProperty("--pc", col);
+      g.items.forEach(function (a) {
+        var b = el("button", "g-actcard"); b.type = "button"; b.style.setProperty("--pc", g.col);
+        b.setAttribute("aria-label", L("Open ", "Åpne ") + tx(a.goal));
         var top = el("span", "g-actcard-top"); top.setAttribute("aria-hidden", "true");
         if (a.coverImg) { var im = el("img"); im.src = a.coverImg; im.alt = ""; top.appendChild(im); } else top.textContent = a.cover || "📖";
         var body = el("span", "g-actcard-body");
-        body.appendChild(el("b", "", tx(a.title)));
+        body.appendChild(el("b", "", tx(a.goal)));
         body.appendChild(el("span", "g-muted", a.kind === "together"
           ? L("Together, off screen", "Sammen, uten skjerm") + (a.minutes ? " · " + a.minutes + " min" : "")
-          : (dim ? tx(dim.title) : tx(a.goal))));
+          : L("Child sees: ", "Barnet ser: ") + tx(a.title)));
         var go = el("span", "g-actcard-go"); go.setAttribute("aria-hidden", "true");
         go.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
         body.appendChild(go); b.appendChild(top); b.appendChild(body);
@@ -399,9 +405,7 @@
         grid.appendChild(b);
       });
       main.appendChild(grid);
-    }
-    section(L("Activities", "Aktiviteter"), D.acts.filter(function (a) { return a.kind !== "together"; }));
-    section(L("Together, off screen", "Sammen, uten skjerm"), D.acts.filter(function (a) { return a.kind === "together"; }));
+    });
     // progress panel
     var box = el("div", "g-side-card");
     var hd = el("button", "g-side-head"); hd.type = "button";
