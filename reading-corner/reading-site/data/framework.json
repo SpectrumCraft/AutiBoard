@@ -1,6 +1,6 @@
 {
   "id": "autiboard-framework",
-  "version": "2.12.0-skillmapper",
+  "version": "2.13.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
@@ -3208,24 +3208,95 @@
           "questions": [
             {
               "id": "environmental-flow.routine-mechanics-transitions.1",
+              "code": "GEF-8.1.1.1",
+              "title": {
+                "en": "Standardized Arrival/Departure",
+                "no": "Standardized Arrival/Departure"
+              },
               "text": {
-                "en": "How does your child handle changes in routine (leaving home, ending playtime)?",
-                "no": "How does your child handle changes in routine (leaving home, ending playtime)?"
+                "en": "When arriving home or at school, how well does your child do the usual check-in steps (like taking off shoes, hanging up their coat, or putting their bag away)?",
+                "no": "When arriving home or at school, how well does your child do the usual check-in steps (like taking off shoes, hanging up their coat, or putting their bag away)?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Has strong meltdowns at any transition.",
-                  "no": "Has strong meltdowns at any transition."
+                  "en": "Walks right past without putting things away, or needs hands-on help for every step.",
+                  "no": "Walks right past without putting things away, or needs hands-on help for every step."
                 },
                 "learner": {
-                  "en": "Transitions with a warning ('5 more minutes') or visual schedule.",
-                  "no": "Transitions with a warning ('5 more minutes') or visual schedule."
+                  "en": "Does one or two steps, though they need reminders or pointing to finish the rest.",
+                  "no": "Does one or two steps, though they need reminders or pointing to finish the rest."
                 },
                 "expert": {
-                  "en": "Transitions smoothly, even with unexpected changes.",
-                  "no": "Transitions smoothly, even with unexpected changes."
+                  "en": "Completes the arrival or departure steps in order on their own with little or no reminding.",
+                  "no": "Completes the arrival or departure steps in order on their own with little or no reminding."
                 }
+              },
+              "unsure": {
+                "en": "I usually handle their coat and bag for them.",
+                "no": "I usually handle their coat and bag for them."
+              }
+            },
+            {
+              "id": "environmental-flow.routine-mechanics-transitions.2",
+              "code": "GEF-8.1.2",
+              "title": {
+                "en": "Activity Switching",
+                "no": "Activity Switching"
+              },
+              "text": {
+                "en": "When a timer goes off or you say it's time to stop a favorite activity (like screens or toys) and move to something else, how does your child react?",
+                "no": "When a timer goes off or you say it's time to stop a favorite activity (like screens or toys) and move to something else, how does your child react?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Refuses to stop, cries, throws things, or has a meltdown when asked to switch activities.",
+                  "no": "Refuses to stop, cries, throws things, or has a meltdown when asked to switch activities."
+                },
+                "learner": {
+                  "en": "Transitions with a 1- or 2-minute warning or gentle reminder, though they may hesitate or sigh.",
+                  "no": "Transitions with a 1- or 2-minute warning or gentle reminder, though they may hesitate or sigh."
+                },
+                "expert": {
+                  "en": "Stops the favorite activity calmly and moves to the next task without crying or arguing.",
+                  "no": "Stops the favorite activity calmly and moves to the next task without crying or arguing."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends heavily on what activity they are leaving.",
+                "no": "Hard to tell, or it depends heavily on what activity they are leaving."
+              }
+            },
+            {
+              "id": "environmental-flow.routine-mechanics-transitions.3",
+              "code": "GEF-8.1.1.3",
+              "title": {
+                "en": "Environmental Navigation",
+                "no": "Environmental Navigation"
+              },
+              "text": {
+                "en": "When walking from one room or place to another with family or a group (like moving from the classroom to lunch, or car to store), how well does your child stay with everyone?",
+                "no": "When walking from one room or place to another with family or a group (like moving from the classroom to lunch, or car to store), how well does your child stay with everyone?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Wanders off, bolts ahead, lags far behind, or needs hand-holding the whole way.",
+                  "no": "Wanders off, bolts ahead, lags far behind, or needs hand-holding the whole way."
+                },
+                "learner": {
+                  "en": "Stays with the group for short walks, though they need verbal reminders to keep up or stay close.",
+                  "no": "Stays with the group for short walks, though they need verbal reminders to keep up or stay close."
+                },
+                "expert": {
+                  "en": "Walks calmly alongside the group or family without wandering off or needing to hold hands constantly.",
+                  "no": "Walks calmly alongside the group or family without wandering off or needing to hold hands constantly."
+                }
+              },
+              "unsure": {
+                "en": "They haven't walked in a group setting recently.",
+                "no": "They haven't walked in a group setting recently."
               }
             }
           ]
@@ -3243,24 +3314,95 @@
           "questions": [
             {
               "id": "environmental-flow.collective-instructional-response.1",
+              "code": "GEF-8.2.2.1",
+              "title": {
+                "en": "Attending to a Group Leader",
+                "no": "Attending to a Group Leader"
+              },
               "text": {
-                "en": "Does your child follow group instructions (e.g., 'Everyone stand up')?",
-                "no": "Does your child follow group instructions (e.g., 'Everyone stand up')?"
+                "en": "During group time—like circle time, story time, or family instructions—does your child look toward and pay attention to the person speaking?",
+                "no": "During group time—like circle time, story time, or family instructions—does your child look toward and pay attention to the person speaking?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Only responds when called by name 1-on-1.",
-                  "no": "Only responds when called by name 1-on-1."
+                  "en": "Looks away, fidgets, or walks away without paying attention to the person leading the group.",
+                  "no": "Looks away, fidgets, or walks away without paying attention to the person leading the group."
                 },
                 "learner": {
-                  "en": "Follows group instructions if a peer models it first.",
-                  "no": "Follows group instructions if a peer models it first."
+                  "en": "Watches for a minute or two, though they easily get distracted and need reminders to look back.",
+                  "no": "Watches for a minute or two, though they easily get distracted and need reminders to look back."
                 },
                 "expert": {
-                  "en": "Follows group instructions independently in class or family settings.",
-                  "no": "Follows group instructions independently in class or family settings."
+                  "en": "Turns their body toward the speaker and pays attention throughout the story or group time.",
+                  "no": "Turns their body toward the speaker and pays attention throughout the story or group time."
                 }
+              },
+              "unsure": {
+                "en": "I haven't seen them in a group story or circle time lately.",
+                "no": "I haven't seen them in a group story or circle time lately."
+              }
+            },
+            {
+              "id": "environmental-flow.collective-instructional-response.2",
+              "code": "GEF-8.2.2.2",
+              "title": {
+                "en": "Universal Command Execution",
+                "no": "Universal Command Execution"
+              },
+              "text": {
+                "en": "When an adult gives a direction to the whole room—like \"Everyone wash hands\" or \"Kids, grab your shoes\"—does your child follow along without being called by name?",
+                "no": "When an adult gives a direction to the whole room—like \"Everyone wash hands\" or \"Kids, grab your shoes\"—does your child follow along without being called by name?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't respond unless an adult walks over and speaks directly to them one-on-one.",
+                  "no": "Doesn't respond unless an adult walks over and speaks directly to them one-on-one."
+                },
+                "learner": {
+                  "en": "Sometimes follows group directions if they see others moving first, though often needs their own name called.",
+                  "no": "Sometimes follows group directions if they see others moving first, though often needs their own name called."
+                },
+                "expert": {
+                  "en": "Understands the direction applies to them too and acts right away without a personal reminder.",
+                  "no": "Understands the direction applies to them too and acts right away without a personal reminder."
+                }
+              },
+              "unsure": {
+                "en": "We mostly give directions directly to them by name.",
+                "no": "We mostly give directions directly to them by name."
+              }
+            },
+            {
+              "id": "environmental-flow.collective-instructional-response.3",
+              "code": "GEF-8.2.2.3",
+              "title": {
+                "en": "Chorus Responding",
+                "no": "Chorus Responding"
+              },
+              "text": {
+                "en": "When a teacher or adult asks a question for everyone to answer together—like \"What day is today?\" or \"Ready, set...?\"—does your child join in with the group?",
+                "no": "When a teacher or adult asks a question for everyone to answer together—like \"What day is today?\" or \"Ready, set...?\"—does your child join in with the group?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Stays silent or talks off-topic instead of answering together with the group.",
+                  "no": "Stays silent or talks off-topic instead of answering together with the group."
+                },
+                "learner": {
+                  "en": "Joins in occasionally during very familiar songs or routines, though usually stays quiet.",
+                  "no": "Joins in occasionally during very familiar songs or routines, though usually stays quiet."
+                },
+                "expert": {
+                  "en": "Happily calls out the answer in unison with the other kids or family members.",
+                  "no": "Happily calls out the answer in unison with the other kids or family members."
+                }
+              },
+              "unsure": {
+                "en": "They haven't been in group settings where everyone answers together.",
+                "no": "They haven't been in group settings where everyone answers together."
               }
             }
           ]
@@ -3278,24 +3420,95 @@
           "questions": [
             {
               "id": "environmental-flow.observational-group-learning.1",
+              "code": "GEF-8.3.3.1",
+              "title": {
+                "en": "Proximity-Based Modeling",
+                "no": "Proximity-Based Modeling"
+              },
               "text": {
-                "en": "Does your child learn by watching other kids (e.g., a new game at the park)?",
-                "no": "Does your child learn by watching other kids (e.g., a new game at the park)?"
+                "en": "When your child sees other kids start a routine—like lining up at the door or opening their lunchboxes—do they copy them right away without being told?",
+                "no": "When your child sees other kids start a routine—like lining up at the door or opening their lunchboxes—do they copy them right away without being told?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Doesn't yet learn from watching others.",
-                  "no": "Doesn't yet learn from watching others."
+                  "en": "Doesn't watch or copy what other kids are doing around them.",
+                  "no": "Doesn't watch or copy what other kids are doing around them."
                 },
                 "learner": {
-                  "en": "Copies after seeing a peer do it several times.",
-                  "no": "Copies after seeing a peer do it several times."
+                  "en": "Copies peers sometimes when the routine is super familiar, though they often wait for an adult cue.",
+                  "no": "Copies peers sometimes when the routine is super familiar, though they often wait for an adult cue."
                 },
                 "expert": {
-                  "en": "Picks up new skills quickly just by watching peers.",
-                  "no": "Picks up new skills quickly just by watching peers."
+                  "en": "Notices what peers are doing and copies the routine immediately on their own.",
+                  "no": "Notices what peers are doing and copies the routine immediately on their own."
                 }
+              },
+              "unsure": {
+                "en": "They haven't had many chances to watch peers in routines lately.",
+                "no": "They haven't had many chances to watch peers in routines lately."
+              }
+            },
+            {
+              "id": "environmental-flow.observational-group-learning.2",
+              "code": "GEF-8.3.3.2",
+              "title": {
+                "en": "Rule Adoption via Observation",
+                "no": "Rule Adoption via Observation"
+              },
+              "text": {
+                "en": "If another child gets praised for following a rule (like sitting quietly or cleaning up), does your child notice and copy that good behavior too?",
+                "no": "If another child gets praised for following a rule (like sitting quietly or cleaning up), does your child notice and copy that good behavior too?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't connect seeing another child praised with what they should do themselves.",
+                  "no": "Doesn't connect seeing another child praised with what they should do themselves."
+                },
+                "learner": {
+                  "en": "Occasionally notices when a sibling or peer is praised, though they still need direct reminders.",
+                  "no": "Occasionally notices when a sibling or peer is praised, though they still need direct reminders."
+                },
+                "expert": {
+                  "en": "Picks up on what gets praised and quickly adjusts their own behavior to match.",
+                  "no": "Picks up on what gets praised and quickly adjusts their own behavior to match."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they notice others being praised.",
+                "no": "Hard to tell if they notice others being praised."
+              }
+            },
+            {
+              "id": "environmental-flow.observational-group-learning.3",
+              "code": "GEF-8.3.3.3",
+              "title": {
+                "en": "Collaborative Project Contribution",
+                "no": "Collaborative Project Contribution"
+              },
+              "text": {
+                "en": "In a small group activity where each person has a job—like one child gluing, one coloring, or building a big fort together—can your child do their part?",
+                "no": "In a small group activity where each person has a job—like one child gluing, one coloring, or building a big fort together—can your child do their part?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Tries to take over all the materials, walks away, or can't share a group task yet.",
+                  "no": "Tries to take over all the materials, walks away, or can't share a group task yet."
+                },
+                "learner": {
+                  "en": "Does their part for a minute or two if an adult helps organize who does what.",
+                  "no": "Does their part for a minute or two if an adult helps organize who does what."
+                },
+                "expert": {
+                  "en": "Understands their role, does their part, and waits for others to do theirs in a small group task.",
+                  "no": "Understands their role, does their part, and waits for others to do theirs in a small group task."
+                }
+              },
+              "unsure": {
+                "en": "They haven't tried a shared group project recently.",
+                "no": "They haven't tried a shared group project recently."
               }
             }
           ]
@@ -3313,24 +3526,95 @@
           "questions": [
             {
               "id": "environmental-flow.dynamic-skill-generalization.1",
+              "code": "GEF-8.4.4.1",
+              "title": {
+                "en": "Instructor Fluidity",
+                "no": "Instructor Fluidity"
+              },
               "text": {
-                "en": "Does your child use skills learned at home in other places (school, park, family visits)?",
-                "no": "Does your child use skills learned at home in other places (school, park, family visits)?"
+                "en": "Can your child use skills they already know (like answering questions, following directions, or asking for things) with new people—such as a grandparent, babysitter, or substitute teacher?",
+                "no": "Can your child use skills they already know (like answering questions, following directions, or asking for things) with new people—such as a grandparent, babysitter, or substitute teacher?"
               },
               "source": "skill-mapper",
               "examples": {
                 "beginner": {
-                  "en": "Skills appear only in the place where they were taught.",
-                  "no": "Skills appear only in the place where they were taught."
+                  "en": "Only responds or uses skills with one or two primary caregivers, shutting down with others.",
+                  "no": "Only responds or uses skills with one or two primary caregivers, shutting down with others."
                 },
                 "learner": {
-                  "en": "Uses skills in 1–2 familiar new settings with help.",
-                  "no": "Uses skills in 1–2 familiar new settings with help."
+                  "en": "Warms up after a while, though they hold back or need extra prompts with new people at first.",
+                  "no": "Warms up after a while, though they hold back or need extra prompts with new people at first."
                 },
                 "expert": {
-                  "en": "Uses skills flexibly across many people and places.",
-                  "no": "Uses skills flexibly across many people and places."
+                  "en": "Uses their skills just as easily with new or less familiar adults as they do with parents.",
+                  "no": "Uses their skills just as easily with new or less familiar adults as they do with parents."
                 }
+              },
+              "unsure": {
+                "en": "They haven't spent much time with new adults recently.",
+                "no": "They haven't spent much time with new adults recently."
+              }
+            },
+            {
+              "id": "environmental-flow.dynamic-skill-generalization.2",
+              "code": "GEF-8.4.4.2",
+              "title": {
+                "en": "Setting Transfer",
+                "no": "Setting Transfer"
+              },
+              "text": {
+                "en": "Does your child use skills they learned at home or therapy (like saying \"Please,\" waiting, or asking for help) out in new places like a store, park, or restaurant?",
+                "no": "Does your child use skills they learned at home or therapy (like saying \"Please,\" waiting, or asking for help) out in new places like a store, park, or restaurant?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Skills stay \"stuck\" in one familiar room and rarely show up in new places.",
+                  "no": "Skills stay \"stuck\" in one familiar room and rarely show up in new places."
+                },
+                "learner": {
+                  "en": "Uses familiar skills in calm places, though busy or new places make them forget without reminders.",
+                  "no": "Uses familiar skills in calm places, though busy or new places make them forget without reminders."
+                },
+                "expert": {
+                  "en": "Naturally uses their learned skills across new places and everyday community outings.",
+                  "no": "Naturally uses their learned skills across new places and everyday community outings."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or we haven't been to many new places lately.",
+                "no": "Hard to tell, or we haven't been to many new places lately."
+              }
+            },
+            {
+              "id": "environmental-flow.dynamic-skill-generalization.3",
+              "code": "GEF-8.4.4.3",
+              "title": {
+                "en": "Stimulus Variation",
+                "no": "Stimulus Variation"
+              },
+              "text": {
+                "en": "Does your child recognize and use everyday things even when they look very different from what they have at home (for example, knowing a beanbag, stool, or park bench is still a \"chair\")?",
+                "no": "Does your child recognize and use everyday things even when they look very different from what they have at home (for example, knowing a beanbag, stool, or park bench is still a \"chair\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only recognizes or uses the exact familiar version from home or therapy.",
+                  "no": "Only recognizes or uses the exact familiar version from home or therapy."
+                },
+                "learner": {
+                  "en": "Recognizes most variations, though unusual-looking versions (like a fancy sink or strange toilet) can confuse them.",
+                  "no": "Recognizes most variations, though unusual-looking versions (like a fancy sink or strange toilet) can confuse them."
+                },
+                "expert": {
+                  "en": "Easily recognizes and uses objects across all kinds of shapes, colors, and styles.",
+                  "no": "Easily recognizes and uses objects across all kinds of shapes, colors, and styles."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed them getting confused by different-looking objects.",
+                "no": "I haven't noticed them getting confused by different-looking objects."
               }
             }
           ]

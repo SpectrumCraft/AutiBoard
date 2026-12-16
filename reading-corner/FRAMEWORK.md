@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.12.0-skillmapper)
+# AutiBoard skills framework (v2.13.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 144 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 152 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -1515,19 +1515,51 @@ Navigating collective routines, responding to group-wide instructions, and trans
 
 Moving through the 'flow' of a school or home day with autonomy
 
-**How does your child handle changes in routine (leaving home, ending playtime)?**
+**When arriving home or at school, how well does your child do the usual check-in steps (like taking off shoes, hanging up their coat, or putting their bag away)?**
 
-- *Beginner:* Has strong meltdowns at any transition.
-- *Learner:* Transitions with a warning ('5 more minutes') or visual schedule.
-- *Expert:* Transitions smoothly, even with unexpected changes.
+- *Beginner:* Walks right past without putting things away, or needs hands-on help for every step.
+- *Learner:* Does one or two steps, though they need reminders or pointing to finish the rest.
+- *Expert:* Completes the arrival or departure steps in order on their own with little or no reminding.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.1</code></summary>
 
-How does your child handle changes in routine (leaving home, ending playtime)?
+When arriving home or at school, how well does your child do the usual check-in steps (like taking off shoes, hanging up their coat, or putting their bag away)?
 
-- *Nybegynner:* Has strong meltdowns at any transition.
-- *Lærer:* Transitions with a warning ('5 more minutes') or visual schedule.
-- *Ekspert:* Transitions smoothly, even with unexpected changes.
+- *Nybegynner:* Walks right past without putting things away, or needs hands-on help for every step.
+- *Lærer:* Does one or two steps, though they need reminders or pointing to finish the rest.
+- *Ekspert:* Completes the arrival or departure steps in order on their own with little or no reminding.
+
+</details>
+
+**When a timer goes off or you say it's time to stop a favorite activity (like screens or toys) and move to something else, how does your child react?**
+
+- *Beginner:* Refuses to stop, cries, throws things, or has a meltdown when asked to switch activities.
+- *Learner:* Transitions with a 1- or 2-minute warning or gentle reminder, though they may hesitate or sigh.
+- *Expert:* Stops the favorite activity calmly and moves to the next task without crying or arguing.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.2</code></summary>
+
+When a timer goes off or you say it's time to stop a favorite activity (like screens or toys) and move to something else, how does your child react?
+
+- *Nybegynner:* Refuses to stop, cries, throws things, or has a meltdown when asked to switch activities.
+- *Lærer:* Transitions with a 1- or 2-minute warning or gentle reminder, though they may hesitate or sigh.
+- *Ekspert:* Stops the favorite activity calmly and moves to the next task without crying or arguing.
+
+</details>
+
+**When walking from one room or place to another with family or a group (like moving from the classroom to lunch, or car to store), how well does your child stay with everyone?**
+
+- *Beginner:* Wanders off, bolts ahead, lags far behind, or needs hand-holding the whole way.
+- *Learner:* Stays with the group for short walks, though they need verbal reminders to keep up or stay close.
+- *Expert:* Walks calmly alongside the group or family without wandering off or needing to hold hands constantly.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.3</code></summary>
+
+When walking from one room or place to another with family or a group (like moving from the classroom to lunch, or car to store), how well does your child stay with everyone?
+
+- *Nybegynner:* Wanders off, bolts ahead, lags far behind, or needs hand-holding the whole way.
+- *Lærer:* Stays with the group for short walks, though they need verbal reminders to keep up or stay close.
+- *Ekspert:* Walks calmly alongside the group or family without wandering off or needing to hold hands constantly.
 
 </details>
 
@@ -1535,19 +1567,51 @@ How does your child handle changes in routine (leaving home, ending playtime)?
 
 Learning to listen when the teacher is talking to 'everyone,' not just 'me'
 
-**Does your child follow group instructions (e.g., 'Everyone stand up')?**
+**During group time—like circle time, story time, or family instructions—does your child look toward and pay attention to the person speaking?**
 
-- *Beginner:* Only responds when called by name 1-on-1.
-- *Learner:* Follows group instructions if a peer models it first.
-- *Expert:* Follows group instructions independently in class or family settings.
+- *Beginner:* Looks away, fidgets, or walks away without paying attention to the person leading the group.
+- *Learner:* Watches for a minute or two, though they easily get distracted and need reminders to look back.
+- *Expert:* Turns their body toward the speaker and pays attention throughout the story or group time.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.1</code></summary>
 
-Does your child follow group instructions (e.g., 'Everyone stand up')?
+During group time—like circle time, story time, or family instructions—does your child look toward and pay attention to the person speaking?
 
-- *Nybegynner:* Only responds when called by name 1-on-1.
-- *Lærer:* Follows group instructions if a peer models it first.
-- *Ekspert:* Follows group instructions independently in class or family settings.
+- *Nybegynner:* Looks away, fidgets, or walks away without paying attention to the person leading the group.
+- *Lærer:* Watches for a minute or two, though they easily get distracted and need reminders to look back.
+- *Ekspert:* Turns their body toward the speaker and pays attention throughout the story or group time.
+
+</details>
+
+**When an adult gives a direction to the whole room—like "Everyone wash hands" or "Kids, grab your shoes"—does your child follow along without being called by name?**
+
+- *Beginner:* Doesn't respond unless an adult walks over and speaks directly to them one-on-one.
+- *Learner:* Sometimes follows group directions if they see others moving first, though often needs their own name called.
+- *Expert:* Understands the direction applies to them too and acts right away without a personal reminder.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.2</code></summary>
+
+When an adult gives a direction to the whole room—like "Everyone wash hands" or "Kids, grab your shoes"—does your child follow along without being called by name?
+
+- *Nybegynner:* Doesn't respond unless an adult walks over and speaks directly to them one-on-one.
+- *Lærer:* Sometimes follows group directions if they see others moving first, though often needs their own name called.
+- *Ekspert:* Understands the direction applies to them too and acts right away without a personal reminder.
+
+</details>
+
+**When a teacher or adult asks a question for everyone to answer together—like "What day is today?" or "Ready, set...?"—does your child join in with the group?**
+
+- *Beginner:* Stays silent or talks off-topic instead of answering together with the group.
+- *Learner:* Joins in occasionally during very familiar songs or routines, though usually stays quiet.
+- *Expert:* Happily calls out the answer in unison with the other kids or family members.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.3</code></summary>
+
+When a teacher or adult asks a question for everyone to answer together—like "What day is today?" or "Ready, set...?"—does your child join in with the group?
+
+- *Nybegynner:* Stays silent or talks off-topic instead of answering together with the group.
+- *Lærer:* Joins in occasionally during very familiar songs or routines, though usually stays quiet.
+- *Ekspert:* Happily calls out the answer in unison with the other kids or family members.
 
 </details>
 
@@ -1555,19 +1619,51 @@ Does your child follow group instructions (e.g., 'Everyone stand up')?
 
 Picking up skills by watching peers rather than direct 1-on-1 teaching
 
-**Does your child learn by watching other kids (e.g., a new game at the park)?**
+**When your child sees other kids start a routine—like lining up at the door or opening their lunchboxes—do they copy them right away without being told?**
 
-- *Beginner:* Doesn't yet learn from watching others.
-- *Learner:* Copies after seeing a peer do it several times.
-- *Expert:* Picks up new skills quickly just by watching peers.
+- *Beginner:* Doesn't watch or copy what other kids are doing around them.
+- *Learner:* Copies peers sometimes when the routine is super familiar, though they often wait for an adult cue.
+- *Expert:* Notices what peers are doing and copies the routine immediately on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.1</code></summary>
 
-Does your child learn by watching other kids (e.g., a new game at the park)?
+When your child sees other kids start a routine—like lining up at the door or opening their lunchboxes—do they copy them right away without being told?
 
-- *Nybegynner:* Doesn't yet learn from watching others.
-- *Lærer:* Copies after seeing a peer do it several times.
-- *Ekspert:* Picks up new skills quickly just by watching peers.
+- *Nybegynner:* Doesn't watch or copy what other kids are doing around them.
+- *Lærer:* Copies peers sometimes when the routine is super familiar, though they often wait for an adult cue.
+- *Ekspert:* Notices what peers are doing and copies the routine immediately on their own.
+
+</details>
+
+**If another child gets praised for following a rule (like sitting quietly or cleaning up), does your child notice and copy that good behavior too?**
+
+- *Beginner:* Doesn't connect seeing another child praised with what they should do themselves.
+- *Learner:* Occasionally notices when a sibling or peer is praised, though they still need direct reminders.
+- *Expert:* Picks up on what gets praised and quickly adjusts their own behavior to match.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.2</code></summary>
+
+If another child gets praised for following a rule (like sitting quietly or cleaning up), does your child notice and copy that good behavior too?
+
+- *Nybegynner:* Doesn't connect seeing another child praised with what they should do themselves.
+- *Lærer:* Occasionally notices when a sibling or peer is praised, though they still need direct reminders.
+- *Ekspert:* Picks up on what gets praised and quickly adjusts their own behavior to match.
+
+</details>
+
+**In a small group activity where each person has a job—like one child gluing, one coloring, or building a big fort together—can your child do their part?**
+
+- *Beginner:* Tries to take over all the materials, walks away, or can't share a group task yet.
+- *Learner:* Does their part for a minute or two if an adult helps organize who does what.
+- *Expert:* Understands their role, does their part, and waits for others to do theirs in a small group task.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.3</code></summary>
+
+In a small group activity where each person has a job—like one child gluing, one coloring, or building a big fort together—can your child do their part?
+
+- *Nybegynner:* Tries to take over all the materials, walks away, or can't share a group task yet.
+- *Lærer:* Does their part for a minute or two if an adult helps organize who does what.
+- *Ekspert:* Understands their role, does their part, and waits for others to do theirs in a small group task.
 
 </details>
 
@@ -1575,19 +1671,51 @@ Does your child learn by watching other kids (e.g., a new game at the park)?
 
 Ensuring a skill isn't 'stuck' in the therapy room
 
-**Does your child use skills learned at home in other places (school, park, family visits)?**
+**Can your child use skills they already know (like answering questions, following directions, or asking for things) with new people—such as a grandparent, babysitter, or substitute teacher?**
 
-- *Beginner:* Skills appear only in the place where they were taught.
-- *Learner:* Uses skills in 1–2 familiar new settings with help.
-- *Expert:* Uses skills flexibly across many people and places.
+- *Beginner:* Only responds or uses skills with one or two primary caregivers, shutting down with others.
+- *Learner:* Warms up after a while, though they hold back or need extra prompts with new people at first.
+- *Expert:* Uses their skills just as easily with new or less familiar adults as they do with parents.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.1</code></summary>
 
-Does your child use skills learned at home in other places (school, park, family visits)?
+Can your child use skills they already know (like answering questions, following directions, or asking for things) with new people—such as a grandparent, babysitter, or substitute teacher?
 
-- *Nybegynner:* Skills appear only in the place where they were taught.
-- *Lærer:* Uses skills in 1–2 familiar new settings with help.
-- *Ekspert:* Uses skills flexibly across many people and places.
+- *Nybegynner:* Only responds or uses skills with one or two primary caregivers, shutting down with others.
+- *Lærer:* Warms up after a while, though they hold back or need extra prompts with new people at first.
+- *Ekspert:* Uses their skills just as easily with new or less familiar adults as they do with parents.
+
+</details>
+
+**Does your child use skills they learned at home or therapy (like saying "Please," waiting, or asking for help) out in new places like a store, park, or restaurant?**
+
+- *Beginner:* Skills stay "stuck" in one familiar room and rarely show up in new places.
+- *Learner:* Uses familiar skills in calm places, though busy or new places make them forget without reminders.
+- *Expert:* Naturally uses their learned skills across new places and everyday community outings.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.2</code></summary>
+
+Does your child use skills they learned at home or therapy (like saying "Please," waiting, or asking for help) out in new places like a store, park, or restaurant?
+
+- *Nybegynner:* Skills stay "stuck" in one familiar room and rarely show up in new places.
+- *Lærer:* Uses familiar skills in calm places, though busy or new places make them forget without reminders.
+- *Ekspert:* Naturally uses their learned skills across new places and everyday community outings.
+
+</details>
+
+**Does your child recognize and use everyday things even when they look very different from what they have at home (for example, knowing a beanbag, stool, or park bench is still a "chair")?**
+
+- *Beginner:* Only recognizes or uses the exact familiar version from home or therapy.
+- *Learner:* Recognizes most variations, though unusual-looking versions (like a fancy sink or strange toilet) can confuse them.
+- *Expert:* Easily recognizes and uses objects across all kinds of shapes, colors, and styles.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.3</code></summary>
+
+Does your child recognize and use everyday things even when they look very different from what they have at home (for example, knowing a beanbag, stool, or park bench is still a "chair")?
+
+- *Nybegynner:* Only recognizes or uses the exact familiar version from home or therapy.
+- *Lærer:* Recognizes most variations, though unusual-looking versions (like a fancy sink or strange toilet) can confuse them.
+- *Ekspert:* Easily recognizes and uses objects across all kinds of shapes, colors, and styles.
 
 </details>
 
