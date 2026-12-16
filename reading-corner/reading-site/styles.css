@@ -1151,3 +1151,15 @@ body.look-b .p-card.done .p-note { color: #1B1C1A; }
   body.look-b .p-opt-l { font-size: 12px; }
   body.look-a .p-card.on .p-opts { grid-template-columns: 1fr; }
 }
+/* option B (chosen): two cards across, each answer tile keeps its meaning; no repeated hint line */
+body.look-b .p-sec { grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); }
+body.look-b .p-note { display: none; }
+body.look-b .p-opt { align-items: stretch; text-align: left; padding: 12px; justify-content: flex-start; }
+body.look-b .p-opt-h { justify-content: flex-start; }
+body.look-b .p-opt-d { display: block; font-size: 13px; line-height: 18px; }
+body.look-b .p-opt-l { font-size: 15px; }
+@media (max-width: 1240px) { body.look-b .p-sec { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  body.look-b .p-opts { grid-template-columns: 1fr 1fr; }
+  body.look-b .p-opt-l { font-size: 14px; }
+}

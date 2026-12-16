@@ -164,7 +164,7 @@
   var LOOK = (function () {
     var q = new URLSearchParams(location.search).get("look");
     if (q === "a" || q === "b" || q === "now") { try { sessionStorage.setItem("ab.ciLook", q); } catch (e) {} }
-    var v = q || sessionStorage.getItem("ab.ciLook") || "now";
+    var v = q || sessionStorage.getItem("ab.ciLook") || "b";   // B (picture cards) is the chosen design
     return v === "now" ? "" : v;
   })();
   // speaker button: reads the question aloud and turns into a pause button that stops it
