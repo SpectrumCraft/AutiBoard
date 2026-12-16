@@ -270,6 +270,8 @@
   $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
   $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
   $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
+  $("gKid").setAttribute("aria-label", L("Kid zone", "Barnesonen")); $("gKid").title = L("Kid zone", "Barnesonen");
+  $("gKid").addEventListener("click", function () { goChild(); });
   // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
   var GEAR = $("gSettings").innerHTML, PREV = "today";
   var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -303,7 +305,7 @@
     if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
     CUR = name;
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
-    $("homeCards").hidden = name !== "today";
+    $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     $("gSettings").innerHTML = name === "family" ? CLOSE : GEAR;
     $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : L("Settings", "Innstillinger"));
     renderHello();
@@ -325,8 +327,9 @@
   function button(parent, text, cls, fn) { var b = el("button", "g-btn" + (cls ? " " + cls : ""), text); b.type = "button"; b.addEventListener("click", fn); parent.appendChild(b); return b; }
   var can = function (k) { return !ME || !ME.can || ME.can[k]; };        // offline: show everything; the server still checks
 
-  function renderToday() {
-    var p = $("tab-today"); p.textContent = "";
+  function renderToday() { var p = $("tab-today"); todayCards(p); homeLayout(p); }
+  function todayCards(p) {
+    p.textContent = "";
     var items = D ? Care.todayItems(D) : [];
     var name = child || L("your child", "barnet");
     if (items.length) {
@@ -348,7 +351,7 @@
       c.appendChild(row);
       var r = run();
       if (r && r.i > 0 && r.i < r.items.length) c.appendChild(el("p", "g-muted", L("Started today: " + r.i + " of " + r.items.length + " done. Start continues where you left off.", "Startet i dag: " + r.i + " av " + r.items.length + " ferdig. Start fortsetter der dere slapp.")));
-    }   // no plan: the Kid zone card below starts the activities
+    }   // no plan: the Kid zone button in the header starts the activities
     // check-in status
     if (!D || !D.care) return;
     if (!D.care.consent) {
@@ -367,6 +370,72 @@
     }
     // no check-in card on home: the Progress card on home says Start / Continue (renderTiles),
     // and the Progress page has New check-in / Change the plan
+  }
+  /* home: every activity open as cards on the left (2/3), progress per pillar on the right (1/3) */
+  function homeLayout(p) {
+    var wrap = el("div", "g-home"), main = el("div", "g-home-main"), side = el("aside", "g-home-side");
+    while (p.firstChild) main.appendChild(p.firstChild);   // today's plan, if there is one, stays on top
+    wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
+    if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
+    function dimOf(a) { var f = a.skills.filter(function (id) { return D.skills[id]; })[0]; return f ? D.skills[f].dim : null; }
+    function section(title, list) {
+      if (!list.length) return;
+      main.appendChild(el("h2", "g-home-h", title));
+      var grid = el("div", "g-acts");
+      list.forEach(function (a) {
+        var dim = dimOf(a), col = dim ? Care.pillarColor(D.fw.dimensions.indexOf(dim)) : "#89331D";
+        var b = el("button", "g-actcard"); b.type = "button"; b.style.setProperty("--pc", col);
+        var top = el("span", "g-actcard-top"); top.setAttribute("aria-hidden", "true");
+        if (a.coverImg) { var im = el("img"); im.src = a.coverImg; im.alt = ""; top.appendChild(im); } else top.textContent = a.cover || "📖";
+        var body = el("span", "g-actcard-body");
+        body.appendChild(el("b", "", tx(a.title)));
+        body.appendChild(el("span", "g-muted", a.kind === "together"
+          ? L("Together, off screen", "Sammen, uten skjerm") + (a.minutes ? " · " + a.minutes + " min" : "")
+          : (dim ? tx(dim.title) : tx(a.goal))));
+        var go = el("span", "g-actcard-go"); go.setAttribute("aria-hidden", "true");
+        go.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+        body.appendChild(go); b.appendChild(top); b.appendChild(body);
+        b.addEventListener("click", function () { if (a.kind === "together") location.href = a.link; else openActivity(a); });
+        grid.appendChild(b);
+      });
+      main.appendChild(grid);
+    }
+    section(L("Activities", "Aktiviteter"), D.acts.filter(function (a) { return a.kind !== "together"; }));
+    section(L("Together, off screen", "Sammen, uten skjerm"), D.acts.filter(function (a) { return a.kind === "together"; }));
+    // progress panel
+    var box = el("div", "g-side-card");
+    var hd = el("button", "g-side-head"); hd.type = "button";
+    hd.appendChild(el("h2", "", L("Progress", "Fremgang")));
+    var arr = el("span", "g-side-more", L("See all", "Se alt")); hd.appendChild(arr);
+    hd.addEventListener("click", function () { showTab("progress"); });
+    box.appendChild(hd);
+    var okCare = D.care && D.care.consent && can("seeProgress");
+    var rows = okCare ? Care.dimScores(D.fw, D.care.checkins) : null;
+    var ul = el("ul", "g-side-dims");
+    D.fw.dimensions.forEach(function (dim, i) {
+      var r = rows ? rows[i] : null, pct = r && r.now !== null ? Math.round(r.now / 3 * 100) : null;
+      var li = el("li"); li.style.setProperty("--pc", Care.pillarColor(i));
+      var a = el("a", "g-side-dim"); a.href = can("checkIn") ? "checkin?dim=" + encodeURIComponent(dim.id) : "#";
+      if (!can("checkIn")) a.addEventListener("click", function (e) { e.preventDefault(); showTab("progress"); });
+      a.appendChild(el("span", "g-dim-ic"));
+      var t = el("span", "g-side-txt"); t.appendChild(el("b", "", tx(dim.title)));
+      var bar = el("span", "g-dim-bar"), f = el("span"); f.style.width = (pct || 0) + "%"; bar.appendChild(f); t.appendChild(bar);
+      a.appendChild(t);
+      a.appendChild(el("span", "g-side-pct", pct === null ? "–" : pct + "%"));
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (okCare) {
+      var last = Care.lastCheckin(D), open = (D.care.checkins || []).some(function (x) { return !x.completedAt; });
+      box.appendChild(el("p", "g-muted g-side-note", last ? L("Last check-in ", "Siste kartlegging ") + Care.fmtDate(last.completedAt)
+        : L("No check-in yet. Tap a pillar to start with its questions.", "Ingen kartlegging ennå. Trykk på et område for å starte med spørsmålene.")));
+      if (can("checkIn")) linkBtn(box, "checkin", open ? L("Continue the check-in", "Fortsett kartleggingen") : L("New check-in", "Ny kartlegging"), true);
+    } else if (D.care === null) {
+      box.appendChild(el("p", "g-muted g-side-note", L("Progress shows here when you are online.", "Fremgang vises her når du er på nett.")));
+    } else {
+      box.appendChild(el("p", "g-muted g-side-note", L("Check-ins are turned on from the account page.", "Kartlegging slås på fra kontosiden.")));
+    }
+    side.appendChild(box);
   }
   function lowEnergy() {
     var calm = D && Care.actById(D, "calm");
@@ -656,7 +725,7 @@
     if ($("gTopTitle")) $("gTopTitle").hidden = CUR !== "progress" || !$("gTopTitle").firstChild;
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
-    $("grown").classList.toggle("g-full", CUR === "progress");
+    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));

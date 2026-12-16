@@ -616,3 +616,47 @@ body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 
 .g-dim-go { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
   color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, #fff); text-decoration: none; transition: background .15s; }
 .g-dim-go:hover, .g-dim-go:focus-visible { background: color-mix(in srgb, var(--pc) 24%, #fff); }
+
+/* header: Kid zone + settings side by side */
+.g-top-actions { display: flex; align-items: center; gap: 10px; }
+.g-kid-btn { background: #FBE6DF; color: #89331D; }
+.g-kid-btn:hover { background: #F6D5CA; }
+
+/* home: activities 2/3, progress 1/3 */
+.g-home { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 32px; align-items: start; margin-top: 8px; }
+.g-home-main > .g-card:first-child { margin-top: 0; }
+.g-home-h { font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 600; font-size: 1.3rem; margin: 8px 0 14px; }
+.g-home-main .g-home-h ~ .g-home-h { margin-top: 32px; }
+.g-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.g-actcard { font: inherit; text-align: left; padding: 0; border: 1px solid #E6D3D0; border-radius: 16px; background: #fff; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+.g-actcard:hover { box-shadow: 0 4px 16px rgba(137, 51, 29, .10); transform: translateY(-2px); }
+.g-actcard:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.g-actcard-top { flex: none; height: 120px; overflow: hidden; position: relative; display: grid; place-items: center; font-size: 3rem; background: color-mix(in srgb, var(--pc) 16%, #fff); }
+.g-actcard-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-actcard-body { position: relative; padding: 14px 56px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+.g-actcard-body b { font-size: 1.08rem; line-height: 1.3; }
+.g-actcard-body .g-muted { font-size: .92rem; }
+.g-actcard-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: var(--pc); }
+.g-home-side { position: sticky; top: 84px; }
+.g-side-card { background: #fff; border: 1px solid #E6D3D0; border-radius: 16px; padding: 18px 18px 20px; }
+.g-side-head { all: unset; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; width: 100%; margin-bottom: 8px; }
+.g-side-head h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 600; font-size: 1.2rem; }
+.g-side-more { color: #3B6754; font-weight: 700; font-size: .95rem; }
+.g-side-head:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.g-side-dims { list-style: none; margin: 0; padding: 0; }
+.g-side-dim { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-radius: 10px; color: inherit; text-decoration: none; }
+.g-side-dim:hover { background: color-mix(in srgb, var(--pc) 7%, #fff); }
+.g-side-dim .g-dim-ic { width: 32px; height: 32px; }
+.g-side-dim .g-dim-ic::after { inset: 11px; }
+.g-side-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.g-side-txt b { font-size: .95rem; line-height: 1.25; }
+.g-side-txt .g-dim-bar { max-width: none; }
+.g-side-pct { flex: none; min-width: 38px; text-align: right; font-weight: 700; font-size: .9rem; color: var(--pc); }
+.g-side-note { margin: 12px 0 10px; font-size: .92rem; }
+@media (max-width: 900px) {
+  .g-home { grid-template-columns: 1fr; }
+  .g-home-side { position: static; }
+}
+@media (max-width: 520px) { .g-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .g-actcard-top { height: 90px; } }
