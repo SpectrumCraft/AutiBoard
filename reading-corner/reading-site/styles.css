@@ -858,3 +858,12 @@ body:has(#grown.g-full #tab-sleep:not([hidden])) { background: #FBF9F6; }
 .g-bed-reset:disabled { color: #8B6B63; text-decoration: none; }
 .g-bed-save { min-height: 48px; padding: 0 32px; border-radius: 999px; border: 0; background: #89331D; color: #fff; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
 @media (max-width: 600px) { .g-on-progress .g-top-title h1 { font-size: 1.3rem; } }
+
+/* everyday activity pages (not built yet) */
+#tab-everyday { min-height: calc(100vh - 120px); }
+.g-every { max-width: 520px; margin: 24px auto 40px; text-align: center; }
+.g-every img { width: min(420px, 100%); border-radius: 24px; background: #fff; border: 1px solid #E2C9C3; }
+.g-every-ic { display: inline-grid; place-items: center; width: 160px; height: 160px; border-radius: 40px; background: #fff; border: 1px solid #E2C9C3; font-size: 4.5rem; }
+.g-every h2 { margin: 22px 0 6px; font: 600 1.6rem/1.2 "Poppins", "Avenir Next", var(--font-en); color: #1B1C1A; }
+.g-every p { margin: 0; color: #56423D; font-size: 1.05rem; }
+.g-bed-sheet > .g-muted { margin: 14px 0 4px; line-height: 1.5; }

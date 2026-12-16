@@ -267,6 +267,7 @@
     ["activities", L("Activities", "Aktiviteter"), L("Everything your child can do here", "Alt barnet kan gjøre her")],
     ["family", L("Settings", "Innstillinger")],
     ["sleep", L("Sleep & Bedtime Wind-Down", "Søvn og leggetid")],
+    ["everyday", L("Activity", "Aktivitet")],
   ];
   $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
   $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
@@ -284,6 +285,7 @@
     if (CUR === "family") { showTab(PREV); return; }
     if (CUR === "progress") { showTab("today"); return; }
     if (CUR === "sleep") { if (SLEEP_SETTINGS) SLEEP_SETTINGS(); return; }   // this page's own grown-up settings
+    if (CUR === "everyday") { everydaySettings(); return; }
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
   });
@@ -310,13 +312,14 @@
   var CUR = "today";
   function showTab(name) {
     if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
+    if (name === "everyday" && !EVERY_CUR) name = "today";
     CUR = name;
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
     var closes = name === "family" || name === "progress";
     $("gSettings").innerHTML = closes ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : L("Settings", "Innstillinger"));
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? L("Activity settings", "Innstillinger for aktiviteten") : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
@@ -436,6 +439,7 @@
       b.addEventListener("click", function () {
         try { var u = JSON.parse(localStorage.getItem(USE_KEY)) || {}; u[e[1]] = (u[e[1]] || 0) + 1; localStorage.setItem(USE_KEY, JSON.stringify(u)); } catch (x) {}
         if (e[3] === "sleep") { showTab("sleep"); if (SLEEP_GO) setTimeout(function () { SLEEP_GO(0, true); }, 30); }
+        else openEveryday(e);
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
@@ -499,7 +503,8 @@
   }
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
-    var head = CUR === "sleep" ? el("div") : $("gTopTitle"); head.textContent = ""; if (CUR !== "sleep") head.hidden = CUR !== "progress";
+    var sub = CUR === "sleep" || CUR === "everyday";
+    var head = sub ? el("div") : $("gTopTitle"); head.textContent = ""; if (!sub) head.hidden = CUR !== "progress";
     head.appendChild(el("h1", "", L("Progress", "Fremgang")));
     if (!D || !D.care) {
       // the data may have been missed when the page opened (server down for a moment): try again now
@@ -810,6 +815,41 @@
   }
   var SLEEP_GO = null, SLEEP_SETTINGS = null;
 
+  /* The other everyday activities (home page cards): one page each, same header as Sleep.
+     For now the page shows the card's picture and "Coming soon"; the gear says settings will come. */
+  var EVERY_CUR = null;
+  try { EVERY_CUR = JSON.parse(sessionStorage.getItem("ab.every")); } catch (x) {}
+  function everydayName() { return EVERY_CUR ? L(EVERY_CUR[1], EVERY_CUR[2]) : L("Activity", "Aktivitet"); }
+  function openEveryday(e) {
+    EVERY_CUR = e; try { sessionStorage.setItem("ab.every", JSON.stringify(e)); } catch (x) {}
+    renderEveryday(); showTab("everyday");
+  }
+  function renderEveryday() {
+    var p = $("tab-everyday"); p.textContent = "";
+    if (!EVERY_CUR) return;
+    var box = el("div", "g-every");
+    if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
+    else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
+    box.appendChild(el("h2", "", L("Coming soon", "Kommer snart")));
+    box.appendChild(el("p", "", L("We are building this activity. It will open here.", "Vi lager denne aktiviteten. Den åpnes her.")));
+    p.appendChild(box);
+  }
+  function everydaySettings() {
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Activity settings", "Innstillinger for aktiviteten"));
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", everydayName()));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    sh.appendChild(el("p", "g-muted", L("Settings for this activity will be here once the activity is ready.", "Innstillinger for denne aktiviteten kommer når aktiviteten er klar.")));
+    bg.appendChild(sh); p.appendChild(bg);
+    function closeSheet() { bg.remove(); $("gSettings").focus(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    x.focus();
+  }
+
   function renderPinCard(p) {
     if (!Lock) return;
     var has = Lock.hasPin();
@@ -949,19 +989,20 @@
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
-    if (CUR === "sleep") { var tt = $("gTopTitle"); tt.textContent = ""; tt.appendChild(el("h1", "", L("Sleep & Bedtime Wind-Down", "Søvn og leggetid"))); }
-    if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && CUR !== "sleep") || !$("gTopTitle").firstChild;
-    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress" || CUR === "sleep";
+    var sub = CUR === "sleep" || CUR === "everyday";   // activity pages: back arrow, own title, gear
+    if (sub) { var tt = $("gTopTitle"); tt.textContent = ""; tt.appendChild(el("h1", "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName())); }
+    if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && !sub) || !$("gTopTitle").firstChild;
+    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress" || sub;
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
-    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || CUR === "sleep");
+    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || sub);
     $("gActs").classList.toggle("on", CUR === "activities");
-    $("gBack").hidden = CUR !== "progress" && CUR !== "sleep";
-    $("grown").classList.toggle("g-on-progress", CUR === "progress" || CUR === "sleep");   // sub-page header style
+    $("gBack").hidden = CUR !== "progress" && !sub;
+    $("grown").classList.toggle("g-on-progress", CUR === "progress" || sub);   // sub-page header style
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
   }
-  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderSleep(); renderFamily(); renderHello(); }
+  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderSleep(); renderEveryday(); renderFamily(); renderHello(); }
 
   /* ---------- start ---------- */
   // left on the grown-up home for 30 minutes (or reopened later): back to the activities
