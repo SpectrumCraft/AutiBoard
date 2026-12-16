@@ -1072,3 +1072,7 @@ body.p-mode { padding-bottom: 96px; }
   .p-left { font-size: 13px; }
 }
 .p-cont, .p-nextu { white-space: nowrap; }
+/* check-in pillar footer sits at the end of the page, not stuck to the screen */
+body.p-mode { padding-bottom: 0; }
+.p-foot { position: static; margin: 32px 0 40px; padding: 20px 0 0; background: none; box-shadow: none; border-top: 1px solid #E4E2DF; }
+@media (max-width: 860px) { .p-foot { padding: 16px 0 0; } }
