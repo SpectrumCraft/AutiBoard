@@ -918,12 +918,6 @@
   function renderWeek(p) {
     var W = weekData(), T = todayIdx();
     var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
-    var head = el("div", "g-week-head");
-    var ht = el("div");
-    ht.appendChild(el("p", "g-muted", L("Plan each day. The same plan repeats every week.", "Planlegg hver dag. Planen gjentas hver uke.")));
-    head.appendChild(ht);
-    var todayBtn = el("button", "g-week-today", L("Today", "I dag")); todayBtn.type = "button"; head.appendChild(todayBtn);
-    p.appendChild(head);
     var grid = el("div", "g-week");
     var cols = {};
     order.forEach(function (d) {
@@ -931,7 +925,6 @@
       col.setAttribute("aria-label", dayName(d));
       var h = el("div", "g-week-dhead");
       h.appendChild(el("b", "", dayName(d)));
-      if (d === T) h.appendChild(el("span", "g-week-now", L("Today", "I dag")));
       col.appendChild(h);
       var list = el("ol", "g-week-list");
       var items = sortDay(W.days[d]);
@@ -960,7 +953,6 @@
       var c = cols[T]; if (!c || grid.scrollWidth <= grid.clientWidth) return;
       grid.scrollTo({ left: c.offsetLeft - grid.offsetLeft - 8, behavior: instant ? "auto" : "smooth" });
     }
-    todayBtn.addEventListener("click", function () { toToday(false); cols[T].focus && cols[T].scrollIntoView({ block: "nearest" }); });
     setTimeout(function () { toToday(true); }, 30);
   }
   // add or change one activity; "Also on" copies a new one to other days
