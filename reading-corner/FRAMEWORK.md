@@ -2311,7 +2311,7 @@ Self-care and motor skills for independence across environments.
 
 Large body movements, balance, and coordination
 
-**When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?**
+**When it is time to undress, can your child take off simple, unfastened clothes on their own—like socks, hats, open jackets, or pull-on pants?**
 
 - *Beginner:* Needs an adult to take off almost all of their clothes.
 - *Learner:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
@@ -2319,7 +2319,7 @@ Large body movements, balance, and coordination
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.1</code></summary>
 
-When it is time to undress, can your child take off simple unfastened clothes on their own—like socks, hats, open jackets, or elastic-waist pants?
+When it is time to undress, can your child take off simple, unfastened clothes on their own—like socks, hats, open jackets, or pull-on pants?
 
 - *Nybegynner:* Needs an adult to take off almost all of their clothes.
 - *Lærer:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
