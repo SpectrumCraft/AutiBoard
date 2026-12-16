@@ -416,14 +416,15 @@
     wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
     if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
     // everyday-life activities: cards only for now, their content comes later
-    var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner"],
-      ["🌙", "Sleep & Bedtime Wind-Down", "Søvn og leggetid"], ["🚌", "Out & About / Community Trips", "Ute og på tur"],
-      ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet"], ["🚽", "Potty training", "Dotrening"], ["🍎", "Food", "Mat"],
-      ["➡️", "Then and now", "Først og så"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen"]];
+    var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning", "calm"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner", "daily"],
+      ["🌙", "Sleep & Bedtime Wind-Down", "Søvn og leggetid", "sleep"], ["🚌", "Out & About / Community Trips", "Ute og på tur", "out"],
+      ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet", "safety"], ["🚽", "Potty training", "Dotrening", "potty"], ["🍎", "Food", "Mat", "food"],
+      ["➡️", "Then and now", "Først og så"], ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"]];
     var eg = el("div", "g-acts");
     EVERYDAY.forEach(function (e) {
       var b = el("div", "g-actcard g-actcard-soon"); b.style.setProperty("--pc", "#89331D");
-      var top = el("span", "g-actcard-top", e[0]); top.setAttribute("aria-hidden", "true");
+      var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
+      if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
       var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });

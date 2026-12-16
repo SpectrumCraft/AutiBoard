@@ -712,3 +712,5 @@ body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
 .g-on-progress .g-top-title h1 { font-size: 1.75rem; font-weight: 600; color: #1B1C1A; line-height: 1.15; }
 .g-on-progress .g-top-title p { font-size: 1rem; color: #56423D; margin-top: 6px; }
 .g-on-progress .g-back, .g-on-progress #gSettings { width: 48px; height: 48px; }
+.g-actcard-soon .g-actcard-top { height: auto; aspect-ratio: 4 / 3; }
+.g-actcard-soon .g-actcard-top.pic { background: #fff; }
