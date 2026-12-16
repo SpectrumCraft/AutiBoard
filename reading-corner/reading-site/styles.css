@@ -1083,3 +1083,7 @@ body.p-mode { padding-bottom: 0; }
 .p-exit { background: #F5F3F0; color: #1B1C1A; border: 1px solid #DCC0BA; }
 .p-save:focus-visible, .p-exit:focus-visible { outline: 3px solid #89331D; outline-offset: 2px; }
 @media (max-width: 860px) { .p-acts { gap: 6px; } .p-save, .p-exit { padding: 8px 12px; font-size: 13px; } .p-save svg, .p-exit svg { display: none; } }
+/* check-in answers: all four in one row on wider screens */
+.p-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .p-opts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .p-opts { grid-template-columns: 1fr; } }
