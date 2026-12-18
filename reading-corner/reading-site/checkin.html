@@ -440,9 +440,8 @@
     var ICON_SEARCH = '<svg viewBox="0 0 24 24" width="16" height="16" ' + SVG + ' aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     var side = el("aside", "c-side"); side.id = "c-side"; side.setAttribute("aria-label", L("Check-in pillars", "Områder i kartleggingen"));
     var sh = el("div", "c-side-h");
-    var child = (D.me && D.me.family && D.me.family.childName) || "";
-    var av = el("span", "c-av", (child || L("Check-in", "K")).charAt(0).toUpperCase()); sh.appendChild(av);
-    sh.appendChild(el("span", "c-who", child ? L(child + "'s check-in", "Kartlegging for " + child) : L("Check-in", "Kartlegging")));
+    var av = el("span", "c-av", L("S", "F")); sh.appendChild(av);
+    sh.appendChild(el("span", "c-who", L("Skill check-in", "Ferdighetskartlegging")));
     var shut = svgBtn("c-side-x", ICON_X, L("Close outline", "Lukk oversikten"));
     shut.addEventListener("click", function () { document.body.classList.remove("c-side-open"); });
     sh.appendChild(shut);

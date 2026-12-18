@@ -1385,3 +1385,12 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 .c-pcs-t .c-bar { margin-top: 4px; }
 .c-pcard-side .c-chev { color: #444; }
 @media (max-width: 960px) { .c-side { display: none; } body.c-side-open .c-side { display: flex; } }
+/* check-in look C: slimmer header on the question side */
+.c-top { padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+.c-hcat { font-size: 17px; line-height: 1.25; }
+.c-hsub { font-size: 13px; }
+.c-htitle { gap: 0; }
+.c-x { width: 36px; height: 36px; }
+.c-x svg { width: 18px; height: 18px; }
+.c-saved { font-size: 13px; }
+@media (max-width: 960px) { .c-top { padding-top: 8px; padding-bottom: 8px; gap: 8px; } .c-olb { padding: 6px 12px; } }
