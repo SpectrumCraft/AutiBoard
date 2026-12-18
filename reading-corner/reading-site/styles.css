@@ -1421,3 +1421,6 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 /* check-in look C: PILLARS label in capitals, no arrow */
 .c-group { text-transform: uppercase; letter-spacing: .6px; font-size: 12px; padding: 6px 10px; }
 .c-group .c-chev { display: none; }
+/* check-in look C: more room between the progress text and its bar */
+.c-prog { gap: 10px; }
+.c-side-foot { padding: 12px 14px 14px; }
