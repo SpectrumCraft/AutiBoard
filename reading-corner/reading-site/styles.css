@@ -1502,3 +1502,5 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 /* Progress: a thin line between the strengths map and the pillar list */
 #tab-progress .g-prog-chart { border-right: 1px solid #E6E6E6; padding-right: 32px; align-self: stretch; }
 @media (max-width: 860px) { #tab-progress .g-prog-chart { border-right: 0; padding-right: 0; border-bottom: 1px solid #E6E6E6; padding-bottom: 20px; } }
+/* Progress: no legend under the strengths map */
+#tab-progress .g-prog-chart .g-legend { display: none; }
