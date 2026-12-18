@@ -457,7 +457,6 @@
     if (home) hb.setAttribute("aria-current", "page");
     var hi = el("span", "c-ic"); hi.innerHTML = ICON_HOME; hb.appendChild(hi);
     hb.appendChild(el("span", "c-lab", L("Summary", "Oversikt")));
-    hb.appendChild(el("span", "c-n", answered(QS) + "/" + QS.length));
     hb.addEventListener("click", function () { document.body.classList.remove("c-side-open"); summary(); });
     nav1.appendChild(hb); side.appendChild(nav1);
     side.appendChild(el("div", "c-div"));
