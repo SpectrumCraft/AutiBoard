@@ -1556,3 +1556,5 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 #tab-progress .g-prog { margin-top: 16px; }
 #tab-progress .g-prog-chart svg.spider { margin-top: 0; }
 @media (max-width: 600px) { #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-center { position: static; transform: none; margin-left: auto; font-size: 14px; } }
+/* Progress: when the answers were last updated, under the pillar table */
+#tab-progress .g-dims-upd { margin: 12px 4px 0; font-size: 12px; font-style: italic; color: #757575; }
