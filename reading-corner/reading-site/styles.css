@@ -1458,3 +1458,5 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 .c-prog-r b { font-weight: 600; color: #1E1E1E; }
 .c-prog-r span { color: #757575; }
 .c-prog .c-bar.small { height: 4px; }
+/* check-in look C: no line above Previous / Skip */
+.c-foot { border-top: 0; padding-top: 0; }
