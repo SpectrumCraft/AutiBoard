@@ -625,7 +625,7 @@
     var updP = el("p", "g-dims-upd");
     if (ts) updP.appendChild(el("span", "", L("Last updated " + ts, "Sist oppdatert " + ts)));
     // Update now: continues the open check-in, or starts a new one (checkin.html decides)
-    if (can("checkIn")) { var upA = el("a", "g-dims-upd-go", L("Update now", "Oppdater nå")); upA.href = "checkin"; updP.appendChild(upA); }
+    if (can("checkIn")) { var upA = el("a", "g-dims-upd-go", L("Update now", "Oppdater nå")); upA.href = "checkin?go=1"; updP.appendChild(upA); }
     if (updP.childNodes.length) list.appendChild(updP);
     grid.appendChild(list);
     // the plan and practice since the last check-in

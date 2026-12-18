@@ -46,7 +46,13 @@
       if (open && !open.dims.some(function (id) { return D.dims[id]; })) return Care.api("checkins/" + open.id, { method: "DELETE" }).then(chooseView).catch(oops);
       var want = new URLSearchParams(location.search).get("dim");
       // every check-in covers all 10 pillars: an unfinished one that has fewer gets the rest added (answers kept)
-      var go = function (o) { if (want && D.dims[want]) return jumpTo(want, o); if (o) return resumeView(o); chooseView(); };
+      // ?go=1 (Update now on the Progress page): straight to the questions, no start / continue page
+      var direct = new URLSearchParams(location.search).get("go") === "1";
+      var go = function (o) {
+        if (want && D.dims[want]) return jumpTo(want, o);
+        if (direct) { if (o) { CI = o; buildQs(); return continueAt(true); } return startNew(); }
+        if (o) return resumeView(o); chooseView();
+      };
       if (open && allDims().some(function (id) { return open.dims.indexOf(id) < 0; }))
         return Care.api("checkins/" + open.id, { method: "PUT", json: { addDims: allDims() } }).then(function (r) { open.dims = r.dims; go(open); }).catch(oops);
       go(open);
@@ -75,14 +81,15 @@
     c.appendChild(el("p", "", L("The check-in goes through all " + n + " questions across the " + D.fw.dimensions.length + " pillars. You can skip any question, and pause at any time: your answers are saved as you go.",
       "Kartleggingen går gjennom alle " + n + " spørsmålene i de " + D.fw.dimensions.length + " områdene. Du kan hoppe over spørsmål og ta pause når som helst: svarene lagres underveis.")));
     var row = el("div", "g-row");
-    row.appendChild(btn(L("Start", "Start"), "", function () {
-      var dims = allDims();
-      Care.api("checkins", { json: { dims: dims, version: D.fw.version } }).then(function (r) {
-        CI = { id: r.id, dims: dims, answers: {} }; buildQs(); pillar(0);
-      }).catch(oops);
-    }));
+    row.appendChild(btn(L("Start", "Start"), "", startNew));
     c.appendChild(row);
     view.appendChild(c);
+  }
+  function startNew() {
+    var dims = allDims();
+    Care.api("checkins", { json: { dims: dims, version: D.fw.version } }).then(function (r) {
+      CI = { id: r.id, dims: dims, answers: {} }; buildQs(); pillar(0);
+    }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
   }
   /* from the Progress page arrow: straight to the first question of one area.
      An unfinished check-in keeps its answers: the area is added to it if it is not there yet. */
@@ -103,22 +110,28 @@
     var c = el("div", "g-card");
     c.appendChild(el("p", "", L("You have an unfinished check-in: " + done + " of " + QS.length + " questions answered.", "Du har en uferdig kartlegging: " + done + " av " + QS.length + " spørsmål besvart.")));
     var row = el("div", "g-row");
-    row.appendChild(btn(L("Continue", "Fortsett"), "", function () {
-      // pick up where the parent left off: the last screen they were on, else just after their last answer
-      // the pillar they were last on, else the first pillar with an unanswered question
-      var dims = dimList(), seen = localStorage.getItem("ab.ci." + CI.id) || "", p = -1;
-      if (seen === "home" && LOOK === "c") return summary();
-      if (/^q\d+$/.test(seen) && LOOK === "c") return oneQ(Math.min(QS.length - 1, parseInt(seen.slice(1), 10)));
-      if (/^p\d+$/.test(seen)) p = parseInt(seen.slice(1), 10);
-      if (p < 0) p = Math.max(0, dims.findIndex(function (d) { return QS.some(function (q) { return q.dim.id === d.id && !(q.id in CI.answers); }); }));
-      pillar(p);
-    }));
+    row.appendChild(btn(L("Continue", "Fortsett"), "", function () { continueAt(); }));
     row.appendChild(btn(L("Start again", "Start på nytt"), "plain", function () {
       if (!confirm(L("Start again? This clears the answers you have saved so far.", "Starte på nytt? Dette sletter svarene du har lagret så langt."))) return;
       Care.api("checkins/" + CI.id, { method: "DELETE" }).then(chooseView).catch(oops);
     }));
     c.appendChild(row);
     view.appendChild(c);
+  }
+  // pick up where the parent left off: the last screen they were on, else
+  // the pillar they were last on, else the first pillar with an unanswered question
+  function continueAt(toQuestion) {
+    var dims = dimList(), seen = localStorage.getItem("ab.ci." + CI.id) || "", p = -1;
+    if (/^q\d+$/.test(seen) && LOOK === "c") return oneQ(Math.min(QS.length - 1, parseInt(seen.slice(1), 10)));
+    if (seen === "home" && LOOK === "c" && toQuestion !== true) return summary();
+    if (seen === "home" && LOOK === "c") {
+      // Update now: the first unanswered question instead of the summary page
+      var u = QS.findIndex(function (q) { return !(q.id in CI.answers); });
+      return oneQ(u < 0 ? 0 : u);
+    }
+    if (/^p\d+$/.test(seen)) p = parseInt(seen.slice(1), 10);
+    if (p < 0) p = Math.max(0, dims.findIndex(function (d) { return QS.some(function (q) { return q.dim.id === d.id && !(q.id in CI.answers); }); }));
+    pillar(p);
   }
   function buildQs() {
     QS = [];
