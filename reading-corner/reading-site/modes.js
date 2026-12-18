@@ -536,15 +536,18 @@
     if (!D.care.consent) { card(p, L("Progress", "Fremgang"), L("Progress needs check-ins, which a parent turns on from the account page.", "Fremgang krever kartlegging, som en forelder slår på fra kontosiden.")); return; }
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
     var rows = Care.dimScores(D.fw, D.care.checkins), last = Care.lastCheckin(D);
-    if (!last) {
+    var openCi = (D.care.checkins || []).filter(function (x) { return !x.completedAt; })[0];
+    var openN = openCi ? Object.keys(openCi.answers || {}).length : 0;
+    if (!last && !openN) {
       var c0 = card(p, L("Progress over time", "Fremgang over tid"), L("After the first check-in, a chart of your child across ten areas shows here, and how it changes from one check-in to the next.",
         "Etter den første kartleggingen vises et diagram over barnet innen ti områder her, og hvordan det endrer seg fra gang til gang."));
       if (can("checkIn")) linkBtn(c0, "checkin", L("Start the check-in", "Start kartleggingen"));
       return;
     }
     var nChecked = rows.filter(function (r) { return r.now !== null; }).length;
-    head.appendChild(el("p", "", L("Last check-in " + Care.fmtDate(last.completedAt) + " · " + nChecked + " of " + rows.length + " pillars checked",
-      "Siste kartlegging " + Care.fmtDate(last.completedAt) + " · " + nChecked + " av " + rows.length + " områder kartlagt")));
+    head.appendChild(el("p", "", (openN ? L("Check-in in progress (" + openN + " answers so far)", "Kartlegging pågår (" + openN + " svar så langt)")
+      : L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))) + " · " +
+      L(nChecked + " of " + rows.length + " pillars checked", nChecked + " av " + rows.length + " områder kartlagt")));
     var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
@@ -602,7 +605,7 @@
       var ul2 = el("ul", "g-skills");
       D.care.plan.focus.forEach(function (f) {
         var sk = D.skills[f.skill]; if (!sk) return;
-        var n = Care.practiceCounts(D, f.skill, last.completedAt);
+        var n = Care.practiceCounts(D, f.skill, last ? last.completedAt : 0);
         var li = el("li"); li.appendChild(el("span", "", tx(sk.skill.title)));
         li.appendChild(el("span", "g-muted", L("alone " + n.alone + " · with help " + n.help + " · not today " + n["not-today"], "selv " + n.alone + " · med hjelp " + n.help + " · ikke i dag " + n["not-today"])));
         ul2.appendChild(li);
