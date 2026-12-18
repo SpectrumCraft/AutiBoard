@@ -1323,3 +1323,21 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 .c-mix { color: #3A2C28; }
 .c-pgo { font-weight: 700; font-size: 14px; color: #89331D; }
 @media (max-width: 960px) { .c-stats { grid-template-columns: 1fr 1fr; } }
+/* check-in look C: header across the question side only (category, part below it, save state and close) */
+.c-main { padding-top: 0; }
+.c-top { position: sticky; top: 0; z-index: 10; background: #FAF8F5; margin: 0 -40px; padding: 18px 40px; border-bottom: 1px solid #E8DAD5; justify-content: flex-start; }
+.c-htitle { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin-right: auto; }
+.c-hcat { font-family: "Poppins", "Avenir Next", system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; color: #1B1C1A; }
+.c-hsub { font-size: 15px; font-weight: 700; color: #3B6754; }
+.c-meta { align-items: center; }
+.c-meta .c-bar { flex: 1; max-width: 220px; }
+.c-sum { padding-top: 32px; margin-top: 0; }
+@media (max-width: 960px) {
+  .c-top { margin: 0 -20px; padding: 12px 20px; gap: 12px; flex-wrap: wrap; }
+  .c-olb { margin-right: 0; order: 0; }
+  .c-htitle { order: 3; width: 100%; }
+  .c-saved { margin-left: auto; }
+  .c-hcat { font-size: 18px; }
+  .c-hsub { font-size: 14px; }
+}
+@media (max-width: 960px) and (max-width: 480px) { .c-meta { flex-direction: row; } .c-saved span { display: none; } }
