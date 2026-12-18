@@ -617,6 +617,7 @@
     function summaryBody() {
       var b = el("div", "c-body c-sum");
       var done = answered(QS), total = QS.length, left = total - done;
+      b.appendChild(el("h1", "c-qt", L("Summary", "Oversikt")));
       var unsure = QS.filter(function (q) { return q.id in CI.answers && CI.answers[q.id] === null; }).length;
       b.appendChild(el("p", "c-lead", left ? L(done + " of " + total + " questions answered. About " + Math.max(1, Math.round(left / 4)) + " min left. You can stop at any time: answers are saved as you go.",
         done + " av " + total + " spørsmål besvart. Omtrent " + Math.max(1, Math.round(left / 4)) + " min igjen. Du kan stoppe når som helst: svarene lagres underveis.")
