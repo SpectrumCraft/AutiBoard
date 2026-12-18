@@ -1495,3 +1495,7 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 #tab-progress .g-dim-name b { flex: 1; min-width: 0; }
 #tab-progress .g-dim-name .g-dim-bar { flex: none; width: 40%; max-width: 220px; height: 8px; border-radius: 4px; }
 #tab-progress .g-dim .g-skills { padding: 0 4px 14px 32px; }
+/* Progress header: title only, back and close 20px from the edges */
+#grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-title p { display: none; }
+#grown.g-on-progress:has(#tab-progress:not([hidden])) .g-topbar-in { max-width: none; padding-left: 20px; padding-right: 20px; }
+@media (max-width: 600px) { #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-topbar-in { padding-left: 20px; padding-right: 20px; } }
