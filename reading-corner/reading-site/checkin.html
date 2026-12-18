@@ -440,7 +440,10 @@
     var ICON_SEARCH = '<svg viewBox="0 0 24 24" width="16" height="16" ' + SVG + ' aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     var side = el("aside", "c-side"); side.id = "c-side"; side.setAttribute("aria-label", L("Check-in pillars", "Områder i kartleggingen"));
     var sh = el("div", "c-side-h");
-    var av = el("span", "c-av", L("S", "F")); sh.appendChild(av);
+    // back (top left): waits for answers still saving, then goes home
+    var bk = svgBtn("c-back", '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>', L("Back to home", "Tilbake til start"));
+    bk.addEventListener("click", function () { (function wait() { if (PENDING > 0) return setTimeout(wait, 200); location.href = "./"; })(); });
+    sh.appendChild(bk);
     sh.appendChild(el("span", "c-who", L("Skill check-in", "Ferdighetskartlegging")));
     var shut = svgBtn("c-side-x", ICON_X, L("Close outline", "Lukk oversikten"));
     shut.addEventListener("click", function () { document.body.classList.remove("c-side-open"); });
@@ -537,10 +540,10 @@
     }
     top.appendChild(ht);
     var saved = el("span", "c-saved"); saved.innerHTML = ICON_CLOUD; var savedT = el("span", "", L("Saved automatically", "Lagres automatisk")); saved.appendChild(savedT);
-    top.appendChild(saved);
+    // save state and close are not shown in the header (answers still save on each tap; back is top left)
     var x = svgBtn("c-x", ICON_X, L("Save and close", "Lagre og lukk"));
     x.addEventListener("click", function () { (function wait() { if (PENDING > 0) return setTimeout(wait, 200); location.href = "./"; })(); });
-    top.appendChild(x);
+
     main.appendChild(top);
     if (home) { main.appendChild(summaryBody()); wrap.appendChild(main); view.appendChild(wrap); return; }
 
@@ -552,13 +555,13 @@
     var mb = el("span", "c-bar small"), mf = el("i"); mf.style.width = Math.round(qn / dimQs.length * 100) + "%"; mb.appendChild(mf);
     meta.appendChild(mb);
     meta.appendChild(el("span", "c-of", L("Question " + (dimQs.indexOf(it) + 1) + " of " + dimQs.length, "Spørsmål " + (dimQs.indexOf(it) + 1) + " av " + dimQs.length)));
-    body.appendChild(meta);
+
 
     var qtext = tx(it.q.text);
     var head = el("div", "c-head" + (it.q.img ? "" : " no-img"));
     if (it.q.img) { var ph = el("div", "c-img"); var im = el("img"); im.src = it.q.img; im.alt = ""; ph.appendChild(im); head.appendChild(ph); }
     var hq = el("div", "c-hq");
-    hq.appendChild(el("span", "c-code", (it.q.code ? it.q.code + " · " : "") + tx(it.q.title)));
+
     var h1 = el("h2", "c-qt", qtext); h1.id = "c-qt"; hq.appendChild(h1);
     var say = svgBtn("q-round q-say c-say", SAY_ICON, L("Read the question aloud", "Les spørsmålet høyt"));
     say.addEventListener("click", function () { toggleSay(say, qtext); });
