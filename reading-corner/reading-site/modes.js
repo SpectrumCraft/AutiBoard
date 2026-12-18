@@ -446,7 +446,7 @@
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : L("Coming soon", "Kommer snart")));
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : e[3] === "out" ? L("Preview trips before you go", "Forbered turer før dere drar") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -888,6 +888,7 @@
     if (/^r:/.test(EVERY_CUR[3] || "")) { EVERY_API = renderRoutine(p, EVERY_CUR[3].slice(2), renderEveryday); return EVERY_API; }
     if (EVERY_CUR[3] === "w:planner") { renderWeek(p); return; }
     if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); return; }
+    if (EVERY_CUR[3] === "out") { renderOutWelcome(p); return; }
     var box = el("div", "g-every");
     if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
     else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
@@ -1221,6 +1222,67 @@
       exs.appendChild(c);
     });
     p.appendChild(exs);
+  }
+  /* Out & About / Community Trips: first page (welcome), from Ashlesha's mockup.
+     Explains the trip library in three steps and why a short preview helps.
+     The trip templates and the trip builder come next; for now the chips and the button say so. */
+  var OUT_ICONS = {
+    compass: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+    sliders: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><path d="M15 5v4M9 10v4M17 15v4"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    sprout: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6"/><path d="M12 14c0-4 2.5-7 6-8 .5 4-2 8-6 8z"/><path d="M12 14c0-4-2.5-7-6-8-.5 4 2 8 6 8z"/><path d="M12 14c-1.5-2-1.5-5 0-8 1.5 3 1.5 6 0 8z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+  function renderOutWelcome(p) {
+    var w = el("div", "g-out");
+    var hero = el("section", "g-out-hero");
+    var pic = el("img", "g-out-pic"); pic.src = "images/home-acts/out.svg"; pic.alt = ""; hero.appendChild(pic);
+    var ht = el("div", "g-out-hero-tx");
+    ht.appendChild(el("p", "g-out-eyebrow", L("Your Out & About Library", "Ditt bibliotek for turer")));
+    ht.appendChild(el("h2", "g-out-title", L("Build a personal library of everyday trips", "Lag ditt eget bibliotek med hverdagsturer")));
+    ht.appendChild(el("p", "g-out-lead", L("Save the places your family visits most\u2014especially spots with waiting, bright lights, loud sounds, or tough transitions.",
+      "Lagre stedene familien besøker oftest, særlig steder med venting, sterkt lys, høye lyder eller vanskelige overganger.")));
+    hero.appendChild(ht); w.appendChild(hero);
+
+    var steps = el("ol", "g-out-steps");
+    [["compass", "1. Pick a place", "1. Velg et sted", "Choose from 16 ready-made templates on the left\u2014like Doctor, Dentist, Grocery store, or Playground.",
+       "Velg blant 16 ferdige maler til venstre, som Lege, Tannlege, Butikk eller Lekeplass."],
+     ["sliders", "2. Make it yours", "2. Gjør den til din", "Add your local clinic or store name, comfort items, and sensory notes. Everything saves automatically.",
+       "Legg til navnet på legekontoret eller butikken, trøstegjenstander og notater om sanseinntrykk. Alt lagres automatisk."],
+     ["eye", "3. Preview together", "3. Se gjennom sammen", "Walk through the 4-step visual preview with your child before leaving so nothing feels like a surprise.",
+       "Gå gjennom forhåndsvisningen med 4 bilder sammen med barnet før dere drar, så ingenting kommer som en overraskelse."]].forEach(function (s) {
+      var li = el("li", "g-out-step g-out-" + s[0]);
+      var ic = el("span", "g-out-ic"); ic.innerHTML = OUT_ICONS[s[0]]; ic.setAttribute("aria-hidden", "true"); li.appendChild(ic);
+      li.appendChild(el("h3", "", L(s[1], s[2])));
+      li.appendChild(el("p", "", L(s[3], s[4])));
+      steps.appendChild(li);
+    });
+    w.appendChild(steps);
+
+    var why = el("section", "g-out-why");
+    var wic = el("span", "g-out-ic"); wic.innerHTML = OUT_ICONS.sprout; wic.setAttribute("aria-hidden", "true"); why.appendChild(wic);
+    var wt = el("div");
+    wt.appendChild(el("h3", "", L("Why a 60-second preview helps", "Hvorfor en forhåndsvisning på 60 sekunder hjelper")));
+    wt.appendChild(el("p", "", L("When your child knows what comes next\u2014waiting in line, a buzzing clipper, or a 2-minute warning before leaving the park\u2014outings feel predictable, making the difference between a calm trip and an early exit.",
+      "Når barnet vet hva som kommer, som å vente i kø, en summende hårklipper eller et varsel to minutter før dere går fra parken, blir turen forutsigbar. Det kan være forskjellen på en rolig tur og en tidlig hjemreise.")));
+    why.appendChild(wt); w.appendChild(why);
+
+    var foot = el("div", "g-out-foot");
+    var pop = el("div", "g-out-popular");
+    pop.appendChild(el("span", "g-muted", L("Popular first trips:", "Populære første turer:")));
+    var note = el("p", "g-out-note g-muted"); note.setAttribute("role", "status");
+    function soon() { note.textContent = L("Trip templates are coming next. They will open here.", "Turmalene kommer snart. De åpnes her."); }
+    [["Doctor / Clinic", "Lege / legekontor"], ["Grocery store", "Butikk"], ["Playground", "Lekeplass"]].forEach(function (c) {
+      var b = el("button", "g-out-chip", L(c[0], c[1])); b.type = "button"; b.addEventListener("click", soon); pop.appendChild(b);
+    });
+    foot.appendChild(pop);
+    var add = el("button", "g-btn g-out-add"); add.type = "button";
+    add.appendChild(el("span", "", L("Add your first trip", "Legg til din første tur")));
+    var ar = el("span", "g-out-arrow"); ar.innerHTML = OUT_ICONS.arrow; ar.setAttribute("aria-hidden", "true"); add.appendChild(ar);
+    add.addEventListener("click", soon);
+    foot.appendChild(add);
+    w.appendChild(foot); w.appendChild(note);
+    p.appendChild(w);
   }
   var EVERY_API = null;
   function everydaySettings() {
