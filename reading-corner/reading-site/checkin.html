@@ -607,7 +607,7 @@
     var lab = el("label", "c-auto"), cb = el("input"); cb.type = "checkbox"; cb.checked = autoScroll();
     cb.addEventListener("change", function () { try { localStorage.setItem("ab.ciAuto", cb.checked ? "1" : "0"); } catch (e) {} });
     lab.appendChild(cb); lab.appendChild(el("span", "", L("Auto-advance (keys 1–4)", "Gå videre automatisk (tast 1–4)")));
-    foot.appendChild(lab);
+    // the Auto-advance checkbox is not shown: answering always moves on, and keys 1–4 still answer
     body.appendChild(foot);
     main.appendChild(body);
     wrap.appendChild(main);
@@ -686,7 +686,7 @@
           paint(); oops(e);
         });
       })(3);
-      if (autoScroll() && !last) setTimeout(function () { if (QS[idx] === it && document.body.classList.contains("c-mode")) oneQ(idx + 1); }, 350);
+      if (!last) setTimeout(function () { if (QS[idx] === it && document.body.classList.contains("c-mode")) oneQ(idx + 1); }, 350);
       else oneQ(idx);   // refresh counts and the outline
     }
     KEYS = function (e) {
