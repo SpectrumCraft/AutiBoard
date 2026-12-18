@@ -519,6 +519,7 @@
     var sub = CUR === "sleep" || CUR === "everyday";
     var head = sub ? el("div") : $("gTopTitle"); head.textContent = ""; if (!sub) head.hidden = CUR !== "progress";
     head.appendChild(el("h1", "", L("Progress", "Fremgang")));
+    if (!sub) head.appendChild(el("span", "g-top-center", L("Strengths map", "Styrkekart")));   // centred in the header on Progress
     if (!D || !D.care) {
       // the data may have been missed when the page opened (server down for a moment): try again now
       if (window.Care && STARTED && CUR === "progress" && !RELOADING) {
