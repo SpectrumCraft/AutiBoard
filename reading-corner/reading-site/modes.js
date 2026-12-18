@@ -1469,7 +1469,12 @@
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
     var sub = CUR === "sleep" || CUR === "everyday";   // activity pages: back arrow, own title, gear
-    if (sub) { var tt = $("gTopTitle"); tt.textContent = ""; tt.appendChild(el("h1", "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName())); }
+    if (sub) {
+      var tt = $("gTopTitle"); tt.textContent = "";
+      // Out & About shows no title in the header (on request); it stays for screen readers
+      var noTitle = CUR === "everyday" && EVERY_CUR && EVERY_CUR[3] === "out";
+      tt.appendChild(el("h1", noTitle ? "g-sr" : "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName()));
+    }
     if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && !sub) || !$("gTopTitle").firstChild;
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress" || sub;
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
