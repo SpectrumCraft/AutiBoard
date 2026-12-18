@@ -1482,3 +1482,16 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-title { flex: 1; min-width: 0; }
 #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-actions { flex: none; }
 @media (max-width: 600px) { #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-topbar-in { padding-left: 12px; padding-right: 12px; } }
+/* Progress page: white page, no box around the strengths map, pillars as a plain list with separators and a progress bar on the right */
+body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not([hidden])) { background: #fff; }
+#tab-progress .g-prog-chart { background: none; border: 0; border-radius: 0; padding: 0; }
+#tab-progress .g-prog-grid .g-dims { gap: 0; }
+#tab-progress .g-prog-grid .g-dim { background: none; border: 0; border-radius: 0; border-bottom: 1px solid #E6E6E6; overflow: visible; }
+#tab-progress .g-prog-grid .g-dim:first-child { border-top: 1px solid #E6E6E6; }
+#tab-progress .g-prog-grid .g-dim summary { padding: 16px 4px; gap: 14px; }
+#tab-progress .g-dim summary > .g-muted, #tab-progress .g-dim-go { display: none; }
+#tab-progress .g-dim summary b::after { content: none; }
+#tab-progress .g-dim-name { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+#tab-progress .g-dim-name b { flex: 1; min-width: 0; }
+#tab-progress .g-dim-name .g-dim-bar { flex: none; width: 40%; max-width: 220px; height: 8px; border-radius: 4px; }
+#tab-progress .g-dim .g-skills { padding: 0 4px 14px 32px; }
