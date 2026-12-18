@@ -1429,3 +1429,12 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
   .g-places-saved { justify-content: center; }
   .g-places-foot .g-out-add { width: 100%; }
 }
+/* check-in look C: slimmer header on the question side */
+.c-top { padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+.c-hcat { font-size: 17px; line-height: 1.25; }
+.c-hsub { font-size: 13px; }
+.c-htitle { gap: 0; }
+.c-x { width: 36px; height: 36px; }
+.c-x svg { width: 18px; height: 18px; }
+.c-saved { font-size: 13px; }
+@media (max-width: 960px) { .c-top { padding-top: 8px; padding-bottom: 8px; gap: 8px; } .c-olb { padding: 6px 12px; } }
