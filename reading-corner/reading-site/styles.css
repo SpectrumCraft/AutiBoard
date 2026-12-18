@@ -1506,3 +1506,17 @@ body.pg-mode .g-prog-foot { display: none; }
 .pg-body .g-dim-go { width: 32px; height: 32px; }
 .pg-body .g-dim-go svg { width: 16px; height: 16px; }
 .pg-body .g-skills { font-size: 14px; }
+/* Progress: slim white header over the content, max 60px, with small line icons like the question pages */
+.pg-top { display: flex !important; position: sticky; top: 0; z-index: 10; align-items: center; gap: 12px; height: 56px; max-height: 60px; min-height: 0; padding: 0 24px; margin: 0 -40px; background: #fff; border-bottom: 1px solid #E6E6E6; }
+.pg-htitle { margin: 0 auto 0 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #1E1E1E; }
+.pg-hacts { display: flex; align-items: center; gap: 4px; }
+.pg-hbtn { width: 36px; height: 36px; border-radius: 8px; border: 0; background: none; color: #1E1E1E; display: grid; place-items: center; cursor: pointer; }
+.pg-hbtn:hover { background: #F5F5F5; }
+.pg-hbtn:focus-visible { outline: 2px solid #89331D; outline-offset: 1px; }
+.pg-top .c-olb { display: none; }
+.pg-body { padding-top: 28px; }
+@media (max-width: 960px) {
+  .pg-top { margin: 0 -20px; padding: 0 12px; }
+  .pg-top .c-olb { display: inline-flex; margin-right: 0; padding: 6px 10px; }
+  .pg-body { padding-top: 16px; }
+}
