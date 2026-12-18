@@ -1401,9 +1401,7 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 @media (max-width: 600px) { .g-out { margin-top: 8px; } .g-out-add { width: 100%; } }
 
 /* Out & About: place picker (renderOutPlaces in modes.js) */
-.g-places { max-width: 1000px; margin: 0 auto 48px; color: #1B1C1A; text-align: center; position: relative; }
-.g-places-saved { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 0 0 4px; color: #56423D; font-size: .95rem; }
-.g-places-saved svg { color: #3F6B55; }
+.g-places { max-width: 1000px; margin: -58px auto 48px; color: #1B1C1A; text-align: center; position: relative; }
 .g-places-title { margin: 0 0 8px; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 "Poppins", "Avenir Next", var(--font-en); }
 .g-places-lead { margin: 0 0 22px; color: #56423D; font-size: 1.1rem; }
 .g-places-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-bottom: 26px; }
@@ -1424,9 +1422,9 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 .g-out-add:disabled { opacity: .45; cursor: default; }
 @media (max-width: 820px) { .g-places-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
 @media (max-width: 560px) {
+  .g-places { margin-top: -4px; }
   .g-places-grid { grid-template-columns: repeat(2, 1fr); }
   .g-place { padding: 22px 8px 12px; gap: 10px; }
-  .g-places-saved { justify-content: center; }
   .g-places-foot .g-out-add { width: 100%; }
 }
 /* check-in look C: slimmer header on the question side */

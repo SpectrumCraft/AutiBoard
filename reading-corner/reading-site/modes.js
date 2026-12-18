@@ -1253,7 +1253,7 @@
     p.appendChild(w);
   }
   /* Out & About: "Which places do you visit most?" (opened by "Add your first trip"), from Ashlesha's mockup.
-     Tap a place to add it to the family's library; picks save at once on this device (ab.outPlaces).
+     Tap a place to add it to the family's library; picks save at once on this device (ab.outPlaces). No back arrow, only the close (X).
      The trip library itself comes next. */
   var OUT_CATS = [["all", "All places", "Alle steder"], ["med", "Medical & Care", "Helse og omsorg"], ["errand", "Errands & Food", "Ærender og mat"],
     ["play", "Play & Social", "Lek og sosialt"], ["travel", "Travel & Commuting", "Reise og transport"]];
@@ -1268,10 +1268,6 @@
   }
   function renderOutPlaces(p) {
     var w = el("div", "g-places");
-    var saved = el("p", "g-places-saved");
-    saved.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9.5a4 4 0 01-.5 8.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg>';
-    saved.appendChild(el("span", "", L("Saved automatically", "Lagres automatisk")));
-    w.appendChild(saved);
     w.appendChild(el("h2", "g-places-title", L("Which places do you visit most?", "Hvilke steder besøker dere oftest?")));
     w.appendChild(el("p", "g-places-lead", L("Tap any place to add it to your personal visual preview library.", "Trykk på et sted for å legge det til i ditt eget bibliotek med bildeforberedelser.")));
     var tabs = el("div", "g-places-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", L("Show places", "Vis steder"));
@@ -1556,7 +1552,7 @@
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || sub);
     $("gActs").classList.toggle("on", CUR === "activities");
-    $("gBack").hidden = (CUR !== "progress" && !sub) || (CUR === "everyday" && EVERY_CUR && EVERY_CUR[3] === "out");   // Out & About first page: close only
+    $("gBack").hidden = (CUR !== "progress" && !sub) || (CUR === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || ""));   // Out & About pages: close only
     $("gGreet").hidden = CUR !== "today"; $("gHome").classList.toggle("g-brand-off", CUR === "today");
     if (CUR === "today") renderGreet();
     $("grown").classList.toggle("g-on-progress", CUR === "progress" || sub);   // sub-page header style
