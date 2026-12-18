@@ -33,7 +33,7 @@
   var view = $("view"), D = null, CI = null, QS = [];
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function btn(text, cls, fn) { var b = el("button", "g-btn" + (cls ? " " + cls : ""), text); b.type = "button"; b.addEventListener("click", fn); return b; }
-  function clear(title) { view.textContent = ""; $("title").textContent = title; document.body.classList.remove("q-mode", "p-mode"); window.scrollTo(0, 0); }
+  function clear(title) { view.textContent = ""; $("title").textContent = title; document.body.classList.remove("q-mode", "p-mode", "c-mode", "look-c", "c-side-open"); window.scrollTo(0, 0); }
   function oops(e) { var p = el("p", "g-err", (e && e.message && !/^\d+$/.test(e.message)) ? e.message : L("Something went wrong. Check the connection and try again.", "Noe gikk galt. Sjekk nettet og prøv igjen.")); view.appendChild(p); }
   $("back").textContent = "← " + L("Home", "Hjem");
 
@@ -109,6 +109,7 @@
       // pick up where the parent left off: the last screen they were on, else just after their last answer
       // the pillar they were last on, else the first pillar with an unanswered question
       var dims = dimList(), seen = localStorage.getItem("ab.ci." + CI.id) || "", p = -1;
+      if (/^q\d+$/.test(seen) && LOOK === "c") return oneQ(Math.min(QS.length - 1, parseInt(seen.slice(1), 10)));
       if (/^p\d+$/.test(seen)) p = parseInt(seen.slice(1), 10);
       if (p < 0) p = Math.max(0, dims.findIndex(function (d) { return QS.some(function (q) { return q.dim.id === d.id && !(q.id in CI.answers); }); }));
       pillar(p);
@@ -163,8 +164,8 @@
   var PI = 0, KEYS = null, PENDING = 0;
   var LOOK = (function () {
     var q = new URLSearchParams(location.search).get("look");
-    if (q === "a" || q === "b" || q === "now") { try { sessionStorage.setItem("ab.ciLook", q); } catch (e) {} }
-    var v = q || sessionStorage.getItem("ab.ciLook") || "b";   // B (picture cards) is the chosen design
+    if (q === "a" || q === "b" || q === "c" || q === "now") { try { sessionStorage.setItem("ab.ciLook", q); } catch (e) {} }
+    var v = q || sessionStorage.getItem("ab.ciLook") || "c";   // C (outline + one question per screen) is the chosen design; ?look=b shows the picture cards
     return v === "now" ? "" : v;
   })();
   // speaker button: reads the question aloud and turns into a pause button that stops it
@@ -186,6 +187,12 @@
   function dimList() { return D.fw.dimensions.filter(function (d) { return CI.dims.indexOf(d.id) >= 0; }); }
   function autoScroll() { return localStorage.getItem("ab.ciAuto") !== "0"; }
   function pillar(i) {
+    if (LOOK === "c") {   // C: open the pillar at its first unanswered question (else its first)
+      var dd = dimList()[Math.max(0, Math.min(dimList().length - 1, i))];
+      var ix = QS.findIndex(function (q) { return q.dim.id === dd.id && !(q.id in CI.answers); });
+      if (ix < 0) ix = QS.findIndex(function (q) { return q.dim.id === dd.id; });
+      return oneQ(Math.max(0, ix));
+    }
     var dims = dimList(); PI = Math.max(0, Math.min(dims.length - 1, i));
     var dim = dims[PI];
     try { localStorage.setItem("ab.ci." + CI.id, "p" + PI); } catch (e) {}
@@ -376,6 +383,191 @@
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;
       var n = parseInt(e.key, 10); if (!(n >= 1 && n <= 4) || !active || !cards[active]) return;
       var b = cards[active].btns[n - 1]; if (b) { e.preventDefault(); choose(cards[active].it, b._lv); }
+    };
+    document.addEventListener("keydown", KEYS);
+  }
+
+  /* ---------- 2c. one question per screen, with the outline beside it ----------
+     Left: "Assessment outline" (answered / total), every pillar as a fold-out row; the open pillar
+     lists its parts and each question (dot = current, ring = open, tick = answered). Right: part
+     and "Question N of M" (in this pillar), picture, code and question, four numbered answer cards,
+     then Previous, Skip for now and Auto-advance (keys 1–4). Top right: save state and close.
+     Answers are saved the moment one is chosen. */
+  var OPEN_DIMS = {}, SHOWN = -1;
+  function oneQ(idx) {
+    idx = Math.max(0, Math.min(QS.length - 1, idx));
+    var it = QS[idx], dims = dimList();
+    PI = dims.findIndex(function (d) { return d.id === it.dim.id; });
+    if (idx !== SHOWN) OPEN_DIMS[it.dim.id] = true;   // a new question opens its pillar; the parent can still fold it
+    SHOWN = idx;
+    try { localStorage.setItem("ab.ci." + CI.id, "q" + idx); } catch (e) {}
+    clear(""); document.body.classList.add("q-mode", "p-mode", "c-mode");
+    document.body.classList.remove("look-a", "look-b"); document.body.classList.add("look-c");
+    if (window.speechSynthesis) window.speechSynthesis.cancel(); SAYING = null;
+    if (KEYS) document.removeEventListener("keydown", KEYS);
+    var ICON_X = '<svg viewBox="0 0 24 24" width="22" height="22" ' + SVG + ' aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    var ICON_CLOUD = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="M17.5 19H8a5 5 0 1 1 1.3-9.8A6 6 0 0 1 20.5 12a3.5 3.5 0 0 1-3 7z"/><path d="m9.5 14 2 2 3.5-3.5"/></svg>';
+    var ICON_CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    var ICON_LEFT = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+    var ICON_RIGHT = '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    var ICON_LIST = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+    function answered(list) { return list.filter(function (q) { return q.id in CI.answers; }).length; }
+    function svgBtn(cls, html, label) { var b = el("button", cls); b.type = "button"; b.innerHTML = html; if (label) b.setAttribute("aria-label", label); return b; }
+
+    var wrap = el("div", "c-wrap");
+
+    // ----- outline -----
+    var side = el("aside", "c-side"); side.id = "c-side"; side.setAttribute("aria-label", L("Assessment outline", "Oversikt"));
+    var sh = el("div", "c-side-h");
+    sh.appendChild(el("h2", "", L("Assessment outline", "Oversikt")));
+    sh.appendChild(el("span", "c-n", answered(QS) + " / " + QS.length));
+    var shut = svgBtn("c-side-x", ICON_X, L("Close outline", "Lukk oversikten"));
+    shut.addEventListener("click", function () { document.body.classList.remove("c-side-open"); });
+    sh.appendChild(shut);
+    side.appendChild(sh);
+    var tree = el("nav", "c-tree");
+    dims.forEach(function (d, di) {
+      var mine = QS.filter(function (q) { return q.dim.id === d.id; });
+      var open = !!OPEN_DIMS[d.id], cur = d.id === it.dim.id;
+      var row = el("button", "c-dim" + (open ? " open" : "") + (cur ? " cur" : "")); row.type = "button";
+      row.setAttribute("aria-expanded", String(open));
+      var ch = el("span", "c-chev"); ch.innerHTML = ICON_CHEV; row.appendChild(ch);
+      row.appendChild(el("span", "c-lab", (di + 1) + ". " + tx(d.title)));
+      row.appendChild(el("span", "c-n", answered(mine) + "/" + mine.length));
+      row.addEventListener("click", function () { OPEN_DIMS[d.id] = !OPEN_DIMS[d.id]; oneQ(idx); });
+      tree.appendChild(row);
+      if (!open) return;
+      var box = el("div", "c-dim-body");
+      d.skills.forEach(function (s, k) {
+        var qs = mine.filter(function (q) { return q.skill.id === s.id; });
+        if (!qs.length) return;
+        var sr = el("div", "c-skill");
+        var sch = el("span", "c-chev small"); sch.innerHTML = ICON_CHEV; sr.appendChild(sch);
+        sr.appendChild(el("span", "c-lab", (di + 1) + "." + (k + 1) + " · " + tx(s.title)));
+        sr.appendChild(el("span", "c-n", answered(qs) + "/" + qs.length));
+        box.appendChild(sr);
+        var ul = el("ul", "c-qs");
+        qs.forEach(function (q) {
+          var j = QS.indexOf(q), li = el("li"), a = el("button", "c-q"); a.type = "button";
+          var state = j === idx ? "cur" : (q.id in CI.answers ? "done" : "");
+          if (state) a.classList.add(state);
+          if (j === idx) a.setAttribute("aria-current", "step");
+          a.appendChild(el("span", "c-dot"));
+          a.appendChild(el("span", "", tx(q.q.title) || tx(q.q.text)));
+          a.addEventListener("click", function () { document.body.classList.remove("c-side-open"); oneQ(j); });
+          li.appendChild(a); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      });
+      tree.appendChild(box);
+    });
+    side.appendChild(tree);
+    wrap.appendChild(side);
+
+    // ----- question -----
+    var main = el("section", "c-main");
+    var top = el("div", "c-top");
+    var olb = svgBtn("c-olb", ICON_LIST, L("Show the outline", "Vis oversikten"));
+    olb.appendChild(el("span", "", answered(QS) + " / " + QS.length));
+    olb.addEventListener("click", function () { document.body.classList.add("c-side-open"); });
+    top.appendChild(olb);
+    var saved = el("span", "c-saved"); saved.innerHTML = ICON_CLOUD; var savedT = el("span", "", L("Saved automatically", "Lagres automatisk")); saved.appendChild(savedT);
+    top.appendChild(saved);
+    var x = svgBtn("c-x", ICON_X, L("Save and close", "Lagre og lukk"));
+    x.addEventListener("click", function () { (function wait() { if (PENDING > 0) return setTimeout(wait, 200); location.href = "./"; })(); });
+    top.appendChild(x);
+    main.appendChild(top);
+
+    var body = el("div", "c-body");
+    var dimQs = QS.filter(function (q) { return q.dim.id === it.dim.id; });
+    var k = it.dim.skills.indexOf(it.skill);
+    var meta = el("div", "c-meta");
+    meta.appendChild(el("span", "c-sec", L("Section ", "Del ") + (PI + 1) + "." + (k + 1) + " · " + tx(it.skill.title)));
+    meta.appendChild(el("span", "c-of", L("Question " + (dimQs.indexOf(it) + 1) + " of " + dimQs.length, "Spørsmål " + (dimQs.indexOf(it) + 1) + " av " + dimQs.length)));
+    body.appendChild(meta);
+
+    var qtext = tx(it.q.text);
+    var head = el("div", "c-head" + (it.q.img ? "" : " no-img"));
+    if (it.q.img) { var ph = el("div", "c-img"); var im = el("img"); im.src = it.q.img; im.alt = ""; ph.appendChild(im); head.appendChild(ph); }
+    var hq = el("div", "c-hq");
+    hq.appendChild(el("span", "c-code", (it.q.code ? it.q.code + " · " : "") + tx(it.q.title)));
+    var h1 = el("h1", "c-qt", qtext); h1.id = "c-qt"; hq.appendChild(h1);
+    var say = svgBtn("q-round q-say c-say", SAY_ICON, L("Read the question aloud", "Les spørsmålet høyt"));
+    say.addEventListener("click", function () { toggleSay(say, qtext); });
+    hq.appendChild(say);
+    head.appendChild(hq);
+    body.appendChild(head);
+
+    var levels = D.fw.scale.filter(function (s) { return s.value !== null; }).slice().sort(function (a, b) { return b.value - a.value; })
+      .concat(D.fw.scale.filter(function (s) { return s.value === null; }));
+    var opts = el("div", "c-opts"); opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-labelledby", "c-qt");
+    var btns = [];
+    levels.forEach(function (s, n) {
+      var lv = s.value;
+      var b = el("button", "c-opt"); b.type = "button"; b.setAttribute("role", "radio");
+      b.appendChild(el("span", "c-key", String(n + 1)));
+      var t = el("span", "c-opt-t");
+      t.appendChild(el("b", "", tx(s.label)));
+      t.appendChild(el("span", "", lv === null ? (it.q.unsure ? tx(it.q.unsure) : L("Hard to tell.", "Vanskelig å si.")) : tx(it.q.examples[s.id])));
+      b.appendChild(t);
+      b.appendChild(el("span", "q-radio"));
+      b._lv = lv;
+      b.addEventListener("click", function () { choose(lv); });
+      btns.push(b); opts.appendChild(b);
+    });
+    body.appendChild(opts);
+    function paint() {
+      var has = it.id in CI.answers, v = CI.answers[it.id];
+      btns.forEach(function (b) { var on = has && b._lv === v; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
+    }
+    paint();
+
+    var last = idx === QS.length - 1;
+    var foot = el("div", "c-foot");
+    var prev = el("button", "c-prev"); prev.type = "button"; prev.innerHTML = ICON_LEFT; prev.appendChild(el("span", "", L("Previous", "Forrige")));
+    prev.disabled = idx === 0;
+    prev.addEventListener("click", function () { oneQ(idx - 1); });
+    foot.appendChild(prev);
+    var nxt = el("button", last ? "c-finish" : "c-skip"); nxt.type = "button";
+    nxt.appendChild(el("span", "", last ? L("Finish check-in", "Fullfør kartleggingen") : (it.id in CI.answers ? L("Next", "Neste") : L("Skip for now", "Hopp over"))));
+    var ar = el("span"); ar.innerHTML = ICON_RIGHT; nxt.appendChild(ar);
+    nxt.addEventListener("click", function () { if (last) finish(); else oneQ(idx + 1); });
+    foot.appendChild(nxt);
+    var lab = el("label", "c-auto"), cb = el("input"); cb.type = "checkbox"; cb.checked = autoScroll();
+    cb.addEventListener("change", function () { try { localStorage.setItem("ab.ciAuto", cb.checked ? "1" : "0"); } catch (e) {} });
+    lab.appendChild(cb); lab.appendChild(el("span", "", L("Auto-advance (keys 1–4)", "Gå videre automatisk (tast 1–4)")));
+    foot.appendChild(lab);
+    body.appendChild(foot);
+    main.appendChild(body);
+    wrap.appendChild(main);
+    view.appendChild(wrap);
+    var cq = side.querySelector(".c-q.cur"); if (cq && cq.scrollIntoView) { try { cq.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+
+    function choose(lv) {
+      var old = CI.answers[it.id], had = it.id in CI.answers;
+      CI.answers[it.id] = lv; paint();
+      var a = {}; a[it.id] = lv;
+      PENDING++; savedT.textContent = L("Saving…", "Lagrer…");
+      (function put(tries) {
+        Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).then(function () {
+          PENDING--; if (!PENDING) savedT.textContent = L("Saved automatically", "Lagres automatisk");
+        }).catch(function (e) {
+          if (tries > 0 && (!e.status || e.status >= 500)) { setTimeout(function () { put(tries - 1); }, 800); return; }
+          PENDING--; savedT.textContent = L("Not saved", "Ikke lagret");
+          if (CI.answers[it.id] !== lv) return;
+          if (had) CI.answers[it.id] = old; else delete CI.answers[it.id];
+          paint(); oops(e);
+        });
+      })(3);
+      if (autoScroll() && !last) setTimeout(function () { if (QS[idx] === it && document.body.classList.contains("c-mode")) oneQ(idx + 1); }, 350);
+      else oneQ(idx);   // refresh counts and the outline
+    }
+    KEYS = function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;
+      if (e.key === "ArrowLeft" && idx > 0) { e.preventDefault(); return oneQ(idx - 1); }
+      if (e.key === "ArrowRight" && !last) { e.preventDefault(); return oneQ(idx + 1); }
+      var n = parseInt(e.key, 10); if (!(n >= 1 && n <= btns.length)) return;
+      e.preventDefault(); choose(btns[n - 1]._lv);
     };
     document.addEventListener("keydown", KEYS);
   }
