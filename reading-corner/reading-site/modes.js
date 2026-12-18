@@ -1129,24 +1129,98 @@
     x.focus();
   }
 
-  // Daily activity/routines: the child's routines as cards, then the weekly planner
+  /* Daily activity/routines landing page.
+     First visit: a short welcome that explains picture strips with an example, the weekly planner ready to use,
+     and example routines a parent adds with one tap. Added routines move up into "Your routines".
+     Which routines are added is kept on this device (ab.myRoutines); a routine already used counts as added. */
+  var ROUTINE_EXAMPLES = [
+    ["morning", "🌅", "Morning routine", "Morgenrutine", "Every school day, from waking up to leaving the house", "Hver skoledag, fra du våkner til du går ut døra"],
+    ["home", "🏠", "Getting home from school", "Hjem fra skolen", "Every school day, from the front door to play time", "Hver skoledag, fra ytterdøra til lekestund"]];
+  function myRoutines() {
+    var a = null; try { a = JSON.parse(localStorage.getItem("ab.myRoutines")); } catch (x) {}
+    if (Array.isArray(a)) return a;
+    // families who used a routine before this page existed keep it
+    return ROUTINE_EXAMPLES.filter(function (r) { return localStorage.getItem(ROUTINES[r[0]].doneKey) || localStorage.getItem(ROUTINES[r[0]].setKey); }).map(function (r) { return r[0]; });
+  }
+  function saveMyRoutines(a) { try { localStorage.setItem("ab.myRoutines", JSON.stringify(a)); } catch (x) {} }
+  function routineStrip(steps, n) {
+    var s = el("div", "g-strip"); s.setAttribute("aria-hidden", "true");
+    steps.slice(0, n).forEach(function (st, i) {
+      if (i) s.appendChild(el("span", "g-strip-arrow", "›"));
+      if (i === n - 1 && steps.length > n) { s.appendChild(el("span", "g-strip-more", "+" + (steps.length - i))); return; }
+      var c = el("span", "g-strip-step"); c.appendChild(el("span", "g-strip-pic", st[2])); c.appendChild(el("span", "g-strip-word", L(st[0], st[1]))); s.appendChild(c);
+    });
+    return s;
+  }
   function renderRoutineCards(p) {
-    var box = el("div", "g-routine-cards");
-    [["🌅", "Morning routine", "Morgenrutine", "r:morning", ROUTINES.morning.steps.length],
-     ["🏠", "Getting home from school", "Hjem fra skolen", "r:home", ROUTINES.home.steps.length],
-     ["🗓️", "Weekly planner", "Ukeplan", "w:planner", 0]].forEach(function (r) {
+    var mine = myRoutines(), first = !mine.length, parent = EVERY_CUR;
+    function open(r) {
+      openEveryday([r[0], r[1], r[2], r[3], parent]);
+      setTimeout(function () { if (EVERY_API && EVERY_API.go) EVERY_API.go(0, true); }, 30);
+    }
+    function openCard(r, sub, badge) {
       var b = el("button", "g-routine-card"); b.type = "button";
       var ic = el("span", "g-routine-ic", r[0]); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
-      var tx = el("span"); tx.appendChild(el("b", "", L(r[1], r[2]))); tx.appendChild(el("span", "g-muted", r[4] ? r[4] + L(" picture steps", " bildesteg") : L("Plan the week, day by day", "Planlegg uken, dag for dag"))); b.appendChild(tx);
+      var tx = el("span"); var t = el("b", "", L(r[1], r[2])); tx.appendChild(t);
+      if (badge) t.appendChild(el("span", "g-routine-badge", badge));
+      tx.appendChild(el("span", "g-muted", sub)); b.appendChild(tx);
       var go = el("span", "g-routine-go", "›"); go.setAttribute("aria-hidden", "true"); b.appendChild(go);
-      var parent = EVERY_CUR;
-      b.addEventListener("click", function () {
-        openEveryday([r[0], r[1], r[2], r[3], parent]);
-        setTimeout(function () { if (EVERY_API && EVERY_API.go) EVERY_API.go(0, true); }, 30);
-      });
-      box.appendChild(b);
+      b.addEventListener("click", function () { open(r); });
+      return b;
+    }
+    var planner = ["🗓️", "Weekly planner", "Ukeplan", "w:planner"];
+
+    if (first) {
+      var w = el("section", "g-routine-intro");
+      w.appendChild(el("h2", "", L("Picture strips for your child's day", "Bildestriper for barnets dag")));
+      w.appendChild(el("p", "", L("A picture strip shows the steps of a routine one picture at a time, so your child can see what comes next. Make strips for things you do every day, like the morning, and plan the whole week in the weekly planner.",
+        "En bildestripe viser stegene i en rutine, ett bilde om gangen, så barnet ser hva som kommer etterpå. Lag striper for ting dere gjør hver dag, som morgenen, og planlegg hele uka i ukeplanen.")));
+      var ex = el("div", "g-routine-example");
+      ex.appendChild(el("span", "g-routine-example-label", L("For example, a morning strip:", "For eksempel en morgenstripe:")));
+      ex.appendChild(routineStrip(ROUTINES.morning.steps, 6));
+      w.appendChild(ex);
+      var how = el("ol", "g-routine-how");
+      [["Pick an example below, or start with the weekly planner.", "Velg et eksempel under, eller begynn med ukeplanen."],
+       ["Change the steps so they fit your child, using the gear.", "Endre stegene så de passer barnet, med tannhjulet."],
+       ["Open it with your child and tap \"I did it!\" after each step.", "Åpne den sammen med barnet og trykk «Jeg klarte det!» etter hvert steg."]].forEach(function (h) { how.appendChild(el("li", "", L(h[0], h[1]))); });
+      w.appendChild(how);
+      p.appendChild(w);
+    }
+
+    // ready to use: the weekly planner, plus any routines the family added
+    p.appendChild(el("h3", "g-routine-h", first ? L("Ready to use", "Klar til bruk") : L("Your routines", "Rutinene dine")));
+    var box = el("div", "g-routine-cards");
+    box.appendChild(openCard(planner, L("Plan the week, day by day", "Planlegg uka, dag for dag"), first ? L("Ready", "Klar") : null));
+    ROUTINE_EXAMPLES.forEach(function (e) {
+      if (mine.indexOf(e[0]) < 0) return;
+      box.appendChild(openCard([e[1], e[2], e[3], "r:" + e[0]], ROUTINES[e[0]].steps.length + L(" picture steps", " bildesteg")));
     });
     p.appendChild(box);
+
+    // examples not added yet
+    var left = ROUTINE_EXAMPLES.filter(function (e) { return mine.indexOf(e[0]) < 0; });
+    if (!left.length) return;
+    p.appendChild(el("h3", "g-routine-h", first ? L("Start from an example", "Begynn med et eksempel") : L("Add another routine", "Legg til en rutine til")));
+    p.appendChild(el("p", "g-muted g-routine-sub", L("Add one, then change the steps to fit your child.", "Legg til en, og endre stegene så de passer barnet.")));
+    var exs = el("div", "g-routine-cards");
+    left.forEach(function (e) {
+      var c = el("div", "g-routine-excard");
+      var hd = el("div", "g-routine-exhead");
+      var ic = el("span", "g-routine-ic", e[1]); ic.setAttribute("aria-hidden", "true"); hd.appendChild(ic);
+      var tx = el("span"); tx.appendChild(el("b", "", L(e[2], e[3]))); tx.appendChild(el("span", "g-muted", L(e[4], e[5]))); hd.appendChild(tx);
+      c.appendChild(hd);
+      c.appendChild(routineStrip(ROUTINES[e[0]].steps, 4));
+      var add = el("button", "g-btn small", L("+ Add", "+ Legg til")); add.type = "button";
+      add.setAttribute("aria-label", L("Add " + e[2], "Legg til " + e[3].toLowerCase()));
+      add.addEventListener("click", function () {
+        var m = myRoutines(); if (m.indexOf(e[0]) < 0) m.push(e[0]); saveMyRoutines(m);
+        renderEveryday();
+        var nb = $("tab-everyday").querySelectorAll(".g-routine-card"); if (nb.length) nb[nb.length - 1].focus();
+      });
+      c.appendChild(add);
+      exs.appendChild(c);
+    });
+    p.appendChild(exs);
   }
   var EVERY_API = null;
   function everydaySettings() {

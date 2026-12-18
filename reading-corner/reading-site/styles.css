@@ -1173,3 +1173,32 @@ body.look-b .p-opt-h .q-ic svg { width: 20px; height: 20px; }
 body.look-b .p-qrow h3 { font-size: 16px; }
 @media (max-width: 1240px) { body.look-b .p-sec { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) { body.look-b .p-sec { grid-template-columns: 1fr; } }
+
+/* Daily page: first-time welcome, picture strip examples */
+.g-routine-intro { background: #FBF2EE; border: 1px solid #E2C9C3; border-radius: 20px; padding: 20px 22px; margin: 8px 0 22px; }
+.g-routine-intro h2 { margin: 0 0 6px; font-size: 1.35rem; color: #1B1C1A; }
+.g-routine-intro > p { margin: 0 0 14px; color: #56423D; max-width: 62ch; line-height: 1.45; }
+.g-routine-example { background: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+.g-routine-example-label { display: block; font-weight: 700; font-size: .95rem; color: #56423D; margin-bottom: 8px; }
+.g-routine-how { margin: 0; padding-left: 1.3em; color: #1B1C1A; line-height: 1.6; }
+.g-routine-h { margin: 6px 0 8px; font-size: 1.15rem; color: #1B1C1A; }
+.g-routine-sub { margin: -4px 0 10px; }
+.g-routine-badge { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: #E3F1E4; color: #24603A; font-size: .78rem; font-weight: 700; vertical-align: middle; }
+.g-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.g-strip-step { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 78px; }
+.g-strip-pic { display: grid; place-items: center; width: 64px; height: 52px; border-radius: 12px; background: linear-gradient(180deg, #F6F1EC 0 70%, #EDE3DA 70%); font-size: 1.7rem; }
+.g-strip-word { font-size: .78rem; text-align: center; color: #56423D; line-height: 1.2; }
+.g-strip-arrow { color: #B9918A; font-size: 1.3rem; font-weight: 700; align-self: flex-start; margin-top: 14px; }
+.g-routine-excard { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px dashed #D3B0A8; border-radius: 18px; padding: 14px 16px; }
+.g-routine-exhead { display: flex; align-items: center; gap: 14px; }
+.g-routine-exhead .g-routine-ic { flex: 0 0 56px; height: 56px; border-radius: 14px; background: #FBF2EE; display: grid; place-items: center; font-size: 1.9rem; }
+.g-routine-exhead b { display: block; font-size: 1.1rem; color: #1B1C1A; }
+.g-routine-exhead .g-muted { font-size: .9rem; }
+.g-routine-excard .g-btn { align-self: flex-start; }
+.g-strip-more { flex: 0 0 auto; align-self: flex-start; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: #F6F1EC; color: #56423D; font-weight: 700; }
+.g-routine-excard .g-strip-step { width: 66px; }
+.g-routine-excard .g-strip-pic { width: 56px; height: 46px; font-size: 1.5rem; }
+.g-routine-excard .g-strip-more { width: 46px; height: 46px; }
+.g-routine-cards:has(.g-routine-excard), .g-routine-cards:has(.g-routine-badge) { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.g-routine-badge { white-space: nowrap; }
+@media (max-width: 420px) { .g-routine-cards:has(.g-routine-excard), .g-routine-cards:has(.g-routine-badge) { grid-template-columns: 1fr; } }
