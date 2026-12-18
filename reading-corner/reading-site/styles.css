@@ -1399,3 +1399,33 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 .g-out-arrow { display: inline-flex; }
 .g-out-note { margin: 12px 0 0; min-height: 1.4em; }
 @media (max-width: 600px) { .g-out { margin-top: 8px; } .g-out-add { width: 100%; } }
+
+/* Out & About: place picker (renderOutPlaces in modes.js) */
+.g-places { max-width: 1000px; margin: 0 auto 48px; color: #1B1C1A; text-align: center; position: relative; }
+.g-places-saved { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 0 0 4px; color: #56423D; font-size: .95rem; }
+.g-places-saved svg { color: #3F6B55; }
+.g-places-title { margin: 0 0 8px; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 "Poppins", "Avenir Next", var(--font-en); }
+.g-places-lead { margin: 0 0 22px; color: #56423D; font-size: 1.1rem; }
+.g-places-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-bottom: 26px; }
+.g-places-tab { font: inherit; color: #56423D; background: none; border: 1.5px solid transparent; border-radius: 999px; padding: 6px 14px; min-height: 40px; cursor: pointer; }
+.g-places-tab:hover { background: #F4F2EF; }
+.g-places-tab.on { color: #89331D; background: #FBE5E0; border-color: #C9776A; }
+.g-places-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.g-place { position: relative; font: inherit; color: #1B1C1A; background: #fff; border: 1.5px solid #E2C9C3; border-radius: 18px; padding: 26px 12px 16px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; transition: background .15s, border-color .15s; }
+.g-place:hover { border-color: #C9A39A; }
+.g-place.on { background: #F8DCD6; border-color: #89331D; }
+.g-place-pic { width: min(120px, 70%); aspect-ratio: 1; border-radius: 14px; display: block; }
+.g-place-name { font-size: 1rem; }
+.g-place-check { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #8C7A6B; background: #fff; color: transparent; display: grid; place-items: center; }
+.g-place.on .g-place-check { background: #89331D; border-color: #89331D; color: #fff; }
+.g-places-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 28px; padding-top: 22px; border-top: 1.5px solid #E2C9C3; }
+.g-places-count { margin: 0; font-weight: 700; color: #56423D; font-size: 1.05rem; }
+.g-out-add:disabled { opacity: .45; cursor: default; }
+@media (max-width: 820px) { .g-places-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+@media (max-width: 560px) {
+  .g-places-grid { grid-template-columns: repeat(2, 1fr); }
+  .g-place { padding: 22px 8px 12px; gap: 10px; }
+  .g-places-saved { justify-content: center; }
+  .g-places-foot .g-out-add { width: 100%; }
+}

@@ -288,6 +288,7 @@
     if (CUR === "family") { showTab(PREV); return; }
     if (CUR === "progress") { showTab("today"); return; }
     if (CUR === "sleep") { if (SLEEP_SETTINGS) SLEEP_SETTINGS(); return; }   // this page's own grown-up settings
+    if (CUR === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || "")) { showTab("today"); return; }
     if (CUR === "everyday") { everydaySettings(); return; }
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
@@ -320,7 +321,8 @@
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
-    var closes = name === "family" || name === "progress";
+    var outPg = name === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || "");   // Out & About: a close (X) instead of the gear
+    var closes = name === "family" || name === "progress" || outPg;
     $("gSettings").innerHTML = closes ? CLOSE : GEAR;
     $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? (EVERY_CUR && EVERY_CUR[3] === "w:planner" ? L("Planner settings", "Innstillinger for ukeplanen") : EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "") ? L("Routine settings", "Innstillinger for rutinen") : L("Activity settings", "Innstillinger for aktiviteten")) : L("Settings", "Innstillinger"));
     renderHello();
@@ -889,6 +891,7 @@
     if (EVERY_CUR[3] === "w:planner") { renderWeek(p); return; }
     if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); return; }
     if (EVERY_CUR[3] === "out") { renderOutWelcome(p); return; }
+    if (EVERY_CUR[3] === "out:places") { renderOutPlaces(p); return; }
     var box = el("div", "g-every");
     if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
     else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
@@ -1241,14 +1244,87 @@
     hero.appendChild(ht); w.appendChild(hero);
 
     var foot = el("div", "g-out-foot");
-    var note = el("p", "g-out-note g-muted"); note.setAttribute("role", "status");
-    function soon() { note.textContent = L("Trip templates are coming next. They will open here.", "Turmalene kommer snart. De åpnes her."); }
     var add = el("button", "g-btn g-out-add"); add.type = "button";
     add.appendChild(el("span", "", L("Add your first trip", "Legg til din første tur")));
     var ar = el("span", "g-out-arrow"); ar.innerHTML = OUT_ICONS.arrow; ar.setAttribute("aria-hidden", "true"); add.appendChild(ar);
-    add.addEventListener("click", soon);
+    add.addEventListener("click", openOutPlaces);
     foot.appendChild(add);
+    w.appendChild(foot);
+    p.appendChild(w);
+  }
+  /* Out & About: "Which places do you visit most?" (opened by "Add your first trip"), from Ashlesha's mockup.
+     Tap a place to add it to the family's library; picks save at once on this device (ab.outPlaces).
+     The trip library itself comes next. */
+  var OUT_CATS = [["all", "All places", "Alle steder"], ["med", "Medical & Care", "Helse og omsorg"], ["errand", "Errands & Food", "Ærender og mat"],
+    ["play", "Play & Social", "Lek og sosialt"], ["travel", "Travel & Commuting", "Reise og transport"]];
+  var OUT_PLACES = [["doctor", "med", "Doctor / Clinic", "Lege / legekontor"], ["dentist", "med", "Dentist", "Tannlege"], ["haircut", "med", "Haircuts", "Frisør"], ["pharmacy", "med", "Pharmacy", "Apotek"],
+    ["grocery", "errand", "Grocery store", "Matbutikk"], ["restaurant", "errand", "Restaurants & Cafés", "Restauranter og kafeer"], ["carwash", "errand", "Car wash & Gas", "Bilvask og bensinstasjon"], ["post", "errand", "Post office / Bank", "Post / bank"],
+    ["playground", "play", "Playgrounds", "Lekeplasser"], ["library", "play", "Public library", "Bibliotek"], ["pool", "play", "Pool / Play center", "Svømmehall / lekeland"], ["relatives", "play", "Relatives' homes", "Hjemme hos familie"],
+    ["party", "play", "Birthday parties", "Bursdager"], ["bus", "travel", "Bus & Train", "Buss og tog"], ["car", "travel", "Car rides", "Biltur"], ["school", "travel", "School drop-off", "Levering på skolen"]];
+  var OUT_KEY = "ab.outPlaces", OUT_CAT = "all";
+  function outPlaces() { var a = null; try { a = JSON.parse(localStorage.getItem(OUT_KEY)); } catch (x) {} return Array.isArray(a) ? a : []; }
+  function openOutPlaces() {
+    openEveryday(["🚌", "Out & About / Community Trips", "Ute og på tur", "out:places", EVERY_CUR]);
+  }
+  function renderOutPlaces(p) {
+    var w = el("div", "g-places");
+    var saved = el("p", "g-places-saved");
+    saved.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9.5a4 4 0 01-.5 8.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg>';
+    saved.appendChild(el("span", "", L("Saved automatically", "Lagres automatisk")));
+    w.appendChild(saved);
+    w.appendChild(el("h2", "g-places-title", L("Which places do you visit most?", "Hvilke steder besøker dere oftest?")));
+    w.appendChild(el("p", "g-places-lead", L("Tap any place to add it to your personal visual preview library.", "Trykk på et sted for å legge det til i ditt eget bibliotek med bildeforberedelser.")));
+    var tabs = el("div", "g-places-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", L("Show places", "Vis steder"));
+    var grid = el("div", "g-places-grid");
+    var count = el("p", "g-places-count"); count.setAttribute("aria-live", "polite");
+    var go = el("button", "g-btn g-out-add"); go.type = "button";
+    var note = el("p", "g-out-note g-muted"); note.setAttribute("role", "status");
+    function sync() {
+      var n = outPlaces().length;
+      count.textContent = n === 1 ? L("1 place selected", "1 sted valgt") : L(n + " places selected", n + " steder valgt");
+      go.disabled = !n;
+    }
+    function draw() {
+      grid.textContent = "";
+      var mine = outPlaces();
+      OUT_PLACES.forEach(function (pl) {
+        if (OUT_CAT !== "all" && pl[1] !== OUT_CAT) return;
+        var on = mine.indexOf(pl[0]) >= 0;
+        var b = el("button", "g-place" + (on ? " on" : "")); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+        var chk = el("span", "g-place-check"); chk.setAttribute("aria-hidden", "true");
+        chk.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>';
+        b.appendChild(chk);
+        var im = el("img", "g-place-pic"); im.src = "images/places/" + pl[0] + ".svg"; im.alt = ""; b.appendChild(im);
+        b.appendChild(el("span", "g-place-name", L(pl[2], pl[3])));
+        b.addEventListener("click", function () {
+          var m = outPlaces(), i = m.indexOf(pl[0]);
+          if (i >= 0) m.splice(i, 1); else m.push(pl[0]);
+          try { localStorage.setItem(OUT_KEY, JSON.stringify(m)); } catch (x) {}
+          var now = i < 0; b.classList.toggle("on", now); b.setAttribute("aria-pressed", now ? "true" : "false");
+          note.textContent = ""; sync();
+        });
+        grid.appendChild(b);
+      });
+    }
+    OUT_CATS.forEach(function (c) {
+      var t = el("button", "g-places-tab" + (OUT_CAT === c[0] ? " on" : ""), L(c[1], c[2])); t.type = "button";
+      t.setAttribute("aria-pressed", OUT_CAT === c[0] ? "true" : "false");
+      t.addEventListener("click", function () {
+        OUT_CAT = c[0];
+        [].forEach.call(tabs.children, function (x) { var on = x === t; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        draw();
+      });
+      tabs.appendChild(t);
+    });
+    w.appendChild(tabs); w.appendChild(grid);
+    var foot = el("div", "g-places-foot");
+    foot.appendChild(count);
+    go.appendChild(el("span", "", L("Open my trip library", "Åpne turbiblioteket")));
+    var ar = el("span", "g-out-arrow"); ar.innerHTML = OUT_ICONS.arrow; ar.setAttribute("aria-hidden", "true"); go.appendChild(ar);
+    go.addEventListener("click", function () { note.textContent = L("Your trip library is coming next. It will open here.", "Turbiblioteket kommer snart. Det åpnes her."); });
+    foot.appendChild(go);
     w.appendChild(foot); w.appendChild(note);
+    draw(); sync();
     p.appendChild(w);
   }
   var EVERY_API = null;
@@ -1472,7 +1548,7 @@
     if (sub) {
       var tt = $("gTopTitle"); tt.textContent = "";
       // Out & About shows no title in the header (on request); it stays for screen readers
-      var noTitle = CUR === "everyday" && EVERY_CUR && EVERY_CUR[3] === "out";
+      var noTitle = CUR === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || "");
       tt.appendChild(el("h1", noTitle ? "g-sr" : "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName()));
     }
     if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && !sub) || !$("gTopTitle").firstChild;
@@ -1480,7 +1556,7 @@
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || sub);
     $("gActs").classList.toggle("on", CUR === "activities");
-    $("gBack").hidden = CUR !== "progress" && !sub;
+    $("gBack").hidden = (CUR !== "progress" && !sub) || (CUR === "everyday" && EVERY_CUR && EVERY_CUR[3] === "out");   // Out & About first page: close only
     $("gGreet").hidden = CUR !== "today"; $("gHome").classList.toggle("g-brand-off", CUR === "today");
     if (CUR === "today") renderGreet();
     $("grown").classList.toggle("g-on-progress", CUR === "progress" || sub);   // sub-page header style
