@@ -707,10 +707,7 @@
     var rows = Care.dimScores(D.fw, cis);
     var ov = el("div", "c-map-ov"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", L("Strengths map", "Styrkekart"));
     var box = el("div", "c-map-box");
-    var hd = el("div", "c-map-h"), ht = el("div");
-    ht.appendChild(el("h2", "", L("Strengths map", "Styrkekart")));
-    ht.appendChild(el("p", "", L("From the answers so far", "Ut fra svarene så langt")));
-    hd.appendChild(ht);
+    var hd = el("div", "c-map-h");   // full screen: only a close icon, top right
     var x = el("button", "c-map-x"); x.type = "button"; x.setAttribute("aria-label", L("Close", "Lukk"));
     x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     hd.appendChild(x); box.appendChild(hd);

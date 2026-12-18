@@ -1560,3 +1560,9 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 #tab-progress .g-dims-upd { margin: 12px 4px 0; font-size: 12px; font-style: italic; color: #757575; }
 #tab-progress .g-dims-upd { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 #tab-progress .g-dims-upd-go { font-style: normal; font-weight: 600; color: #8B3A1F; text-decoration: underline; text-underline-offset: 2px; }
+/* Strengths map pop-up: full screen, white, only a close icon top right */
+.c-map-ov { padding: 0; background: #fff; place-items: stretch; }
+.c-map-box { width: 100%; max-height: none; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 64px max(24px, calc((100vw - 1200px) / 2)) 32px; align-content: center; }
+.c-map-h { position: fixed; top: 10px; right: 20px; z-index: 2; }
+.c-map-box svg.spider { width: 100%; max-height: calc(100dvh - 120px); }
+@media (max-width: 700px) { .c-map-box { padding: 56px 16px 24px; align-content: start; } .c-map-h { right: 12px; } }
