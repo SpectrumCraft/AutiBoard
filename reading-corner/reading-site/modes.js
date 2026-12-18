@@ -558,7 +558,7 @@
     ch.appendChild(cht);
     chart.appendChild(ch);
     chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
-    Care.spider(svg, rows, { dotsOnly: true });
+    Care.spider(svg, rows, { dotsOnly: true, big: true });
     if (!checked) chart.appendChild(el("p", "g-map-empty", L("Your child's strengths shape will appear here as soon as you check your first pillar.",
       "Barnets styrkeprofil vises her så snart du har kartlagt det første området.")));
     var legend = el("ul", "g-legend");
@@ -569,14 +569,31 @@
     });
     chart.appendChild(legend);
     // each area: tap for its skills and their history
-    var list = el("div", "g-dims");
+    var list = el("div", "g-dims g-dims-table");
+    // table header: Pillar · Answered · Progress
+    var th = el("div", "g-dims-head"); th.setAttribute("aria-hidden", "true");
+    th.appendChild(el("span", "", "")); th.appendChild(el("span", "", L("Pillar", "Område")));
+    th.appendChild(el("span", "", L("Answered", "Besvart"))); th.appendChild(el("span", "", L("Progress", "Fremgang")));
+    list.appendChild(th);
+    var ALLCI = Care.withOpen(D.care.checkins);
+    function answeredIn(dim) {   // answers in the latest check-in that has any for this pillar
+      var qs = []; dim.skills.forEach(function (s) { qs = qs.concat(s.questions); });
+      for (var k = ALLCI.length - 1; k >= 0; k--) {
+        var n = qs.filter(function (q) { return q.id in (ALLCI[k].answers || {}); }).length;
+        if (n) return [n, qs.length];
+      }
+      return [0, qs.length];
+    }
     rows.forEach(function (r, i) {
       var det = el("details", "g-dim"), sum = el("summary"), col = Care.pillarColor(i);
       det.style.setProperty("--pc", col);
       var ic = el("span", "g-dim-ic"); ic.setAttribute("aria-hidden", "true"); sum.appendChild(ic);
-      var nm = el("span", "g-dim-name"); nm.appendChild(el("b", "", tx(r.dim.title)));
-      var bar = el("span", "g-dim-bar"), fill = el("span"); fill.style.width = (r.now === null ? 0 : Math.round(r.now / 3 * 100)) + "%";
-      bar.appendChild(fill); nm.appendChild(bar); sum.appendChild(nm);
+      var nm = el("span", "g-dim-name"); nm.appendChild(el("b", "", tx(r.dim.title))); sum.appendChild(nm);
+      var an = answeredIn(r.dim); sum.appendChild(el("span", "g-dim-ans", an[0] + " / " + an[1]));
+      var pct = r.now === null ? 0 : Math.round(r.now / 3 * 100);
+      var pc = el("span", "g-dim-prog");
+      var bar = el("span", "g-dim-bar"), fill = el("span"); fill.style.width = pct + "%";
+      bar.appendChild(fill); pc.appendChild(bar); pc.appendChild(el("span", "g-dim-pct", r.now === null ? "–" : pct + "%")); sum.appendChild(pc);
       var w = Care.word(r.now); if (r.prev !== null && Care.step(r.prev) !== Care.step(r.now)) w = Care.word(r.prev) + " → " + w;
       sum.appendChild(el("span", "g-muted", w));
       if (can("checkIn")) {   // arrow: straight to this pillar's questions
