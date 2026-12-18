@@ -616,6 +616,13 @@
       det.appendChild(ul);
       list.appendChild(det);
     });
+    // when the answers behind this page last changed (the newest answer, or the last check-in finished)
+    var upd = 0; (D.care.checkins || []).forEach(function (c) { upd = Math.max(upd, c.updatedAt || 0, c.completedAt || 0); });
+    if (upd) {
+      var when = new Date(upd), loc = window.LANG === "no" ? "nb-NO" : "en-GB";
+      var ts; try { ts = when.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }) + ", " + when.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }); } catch (e) { ts = when.toString(); }
+      list.appendChild(el("p", "g-dims-upd", L("Last updated " + ts, "Sist oppdatert " + ts)));
+    }
     grid.appendChild(list);
     // the plan and practice since the last check-in
     if (D.care.plan) {
