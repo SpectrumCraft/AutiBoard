@@ -1466,3 +1466,43 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 /* check-in look C: more room between the progress text and its bar */
 .c-prog { gap: 10px; }
 .c-side-foot { padding: 12px 14px 14px; }
+
+/* ---------- Progress page in the check-in style: clean left panel + content area ---------- */
+body.pg-mode { background: #FAF8F5; }
+body.pg-mode #grown { max-width: none; padding: 0; margin: 0; }
+body.pg-mode .g-topbar, body.pg-mode .g-head, body.pg-mode #homeCards { display: none !important; }
+body.pg-mode #tab-progress { padding: 0 !important; margin: 0; max-width: none; }
+body.pg-mode .g-prog-foot { display: none; }
+.pg-wrap .c-main { padding-top: 0; }
+.pg-body { max-width: 1120px; margin: 0 auto; padding: 40px 0 48px; width: 100%; }
+.pg-body > .c-qt { margin: 0 0 6px; }
+.pg-side a.c-item { text-decoration: none; }
+.pg-side .c-nav { margin-top: 4px; }
+.pg-side .c-tree { display: flex; flex-direction: column; }
+.pg-dim .c-ic { color: var(--pc, #444); }
+.pg-dim .c-n { font-size: 12px; }
+.pg-body .g-prog { margin: 8px 0 24px; }
+.pg-body .g-prog-grid { gap: 24px; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+.pg-body .g-prog-chart { border-color: #E8DAD5; border-radius: 16px; padding: 22px 22px 24px; }
+.pg-body .g-map-head h2 { font-size: 18px; font-weight: 600; }
+.pg-body .g-map-head p { font-size: 14px; }
+.pg-body .g-prog-chart .g-legend { border-top-color: #E8DAD5; font-size: 13px; }
+.pg-body .g-prog-grid .g-dims { gap: 10px; }
+.pg-body .g-prog-grid .g-dim { border-color: #E8DAD5; border-radius: 14px; }
+.pg-body .g-prog-grid .g-dim > summary { padding-top: 12px; padding-bottom: 12px; }
+.pg-body .g-card { background: #fff; border: 1px solid #E8DAD5; border-radius: 16px; box-shadow: none; }
+@media (max-width: 960px) {
+  .pg-top { display: flex; position: static; border-bottom: 0; padding: 12px 20px 0; margin: 0 -20px; }
+  .pg-top .c-htitle { display: none; }
+  .pg-body { padding: 12px 0 32px; }
+  .pg-body .g-prog-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 961px) { .pg-top { display: none; } }
+/* Progress (check-in style): the left panel already names each pillar with its colour, so no legend; tighter pillar cards */
+.pg-body .g-prog-chart .g-legend { display: none; }
+.pg-body .g-prog-grid .g-dim summary { padding: 12px 14px; gap: 12px; }
+.pg-body .g-prog-grid .g-dim-name b { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.pg-body .g-dim summary > .g-muted { font-size: 13px; }
+.pg-body .g-dim-go { width: 32px; height: 32px; }
+.pg-body .g-dim-go svg { width: 16px; height: 16px; }
+.pg-body .g-skills { font-size: 14px; }

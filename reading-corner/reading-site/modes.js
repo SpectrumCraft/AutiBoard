@@ -318,6 +318,7 @@
     if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
     if (name === "everyday" && !EVERY_CUR) name = "today";
     CUR = name;
+    document.body.classList.remove("pg-mode", "c-side-open");
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
@@ -545,9 +546,79 @@
       return;
     }
     var nChecked = rows.filter(function (r) { return r.now !== null; }).length;
-    head.appendChild(el("p", "", (openN ? L("Check-in in progress (" + openN + " answers so far)", "Kartlegging pågår (" + openN + " svar så langt)")
+    // layout like the check-in: a clean left panel (back, pages, pillars, progress) and the content beside it
+    if (CUR === "progress") { document.body.classList.add("pg-mode"); head.hidden = true; }
+    var SV = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+    var ico = function (path, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" ' + SV + ' aria-hidden="true">' + path + "</svg>"; };
+    var PIC = ['<path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M2 20a6 6 0 0 1 12 0M14 14.5a6 6 0 0 1 8 5.5"/>',
+      '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      '<path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 11a2.5 2.5 0 0 1-5 0"/><path d="M9 9a3 3 0 0 1 6 0c0 2-2 2.5-2 4"/>',
+      '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/>',
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+      '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+      '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 8v4M12 12l-5 3M12 12l5 3"/>',
+      '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+      '<path d="M20.4 6.6 16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3L3.6 6.6l2 3.4H8v11h8V10h2.4z"/>'];
+    var wrap = el("div", "c-wrap pg-wrap"), side = el("aside", "c-side pg-side"), mainP = el("section", "c-main pg-main");
+    side.setAttribute("aria-label", L("Progress pages and pillars", "Sider og områder"));
+    var sh = el("div", "c-side-h");
+    var bk = el("button", "c-back"); bk.type = "button"; bk.innerHTML = ico('<path d="M19 12H5M11 18l-6-6 6-6"/>'); bk.setAttribute("aria-label", L("Back to home", "Tilbake til start"));
+    bk.addEventListener("click", function () { showTab("today"); });
+    sh.appendChild(bk); sh.appendChild(el("span", "c-who", L("Progress", "Fremgang")));
+    var shut = el("button", "c-side-x"); shut.type = "button"; shut.innerHTML = ico('<path d="M6 6l12 12M18 6 6 18"/>'); shut.setAttribute("aria-label", L("Close the panel", "Lukk panelet"));
+    shut.addEventListener("click", function () { document.body.classList.remove("c-side-open"); });
+    sh.appendChild(shut); side.appendChild(sh);
+    var nav = el("nav", "c-nav");
+    function navItem(label, path, href, cur) {
+      var a = el(href ? "a" : "button", "c-item" + (cur ? " cur" : "")); if (href) a.href = href; else a.type = "button";
+      var i = el("span", "c-ic"); i.innerHTML = ico(path); a.appendChild(i); a.appendChild(el("span", "c-lab", label)); nav.appendChild(a); return a;
+    }
+    var ov = navItem(L("Overview", "Oversikt"), '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>', null, true);
+    ov.addEventListener("click", function () { document.body.classList.remove("c-side-open"); window.scrollTo(0, 0); });
+    if (can("checkIn")) {
+      navItem(openN ? L("Continue the check-in", "Fortsett kartleggingen") : L("New check-in", "Ny kartlegging"), '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', "checkin");
+      navItem(L("Plan", "Plan"), '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', "checkin?view=plan");
+    }
+    navItem(L("Summary for a meeting", "Sammendrag til et møte"), '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>', "summary");
+    side.appendChild(nav);
+    side.appendChild(el("div", "c-div"));
+    side.appendChild(el("div", "c-group", L("Pillars", "Områder")));
+    var tree = el("nav", "c-tree");
+    var dets = [];
+    rows.forEach(function (r, i) {
+      var b = el("button", "c-item c-dim pg-dim"); b.type = "button"; b.style.setProperty("--pc", Care.pillarColor(i));
+      var ic = el("span", "c-ic"); ic.innerHTML = ico(PIC[i] || PIC[0], 18); b.appendChild(ic);
+      b.appendChild(el("span", "c-lab", tx(r.dim.title)));
+      b.appendChild(el("span", "c-n", r.now === null ? "–" : Care.word(r.now)));
+      b.addEventListener("click", function () {
+        document.body.classList.remove("c-side-open");
+        var d = dets[i]; if (!d) return; d.open = true; d.scrollIntoView({ block: "center" });
+      });
+      tree.appendChild(b);
+    });
+    side.appendChild(tree);
+    var foot = el("div", "c-side-foot"), pr = el("div", "c-prog"), prr = el("div", "c-prog-r");
+    prr.appendChild(el("b", "", L("Pillars checked", "Områder kartlagt"))); prr.appendChild(el("span", "", L(nChecked + " of " + rows.length, nChecked + " av " + rows.length)));
+    pr.appendChild(prr); var pb = el("span", "c-bar small"), pf = el("i"); pf.style.width = Math.round(nChecked / rows.length * 100) + "%"; pb.appendChild(pf); pr.appendChild(pb);
+    foot.appendChild(pr); side.appendChild(foot);
+    wrap.appendChild(side);
+    var top = el("div", "c-top pg-top");
+    var olb = el("button", "c-olb"); olb.type = "button"; olb.innerHTML = ico('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>');
+    olb.appendChild(el("span", "", L("Pillars", "Områder"))); olb.addEventListener("click", function () { document.body.classList.add("c-side-open"); });
+    top.appendChild(olb); mainP.appendChild(top);
+    var body = el("div", "c-body pg-body");
+    body.appendChild(el("h1", "c-qt", L("Progress", "Fremgang")));
+    body.appendChild(el("p", "c-lead", (openN ? L("Check-in in progress (" + openN + " answers so far)", "Kartlegging pågår (" + openN + " svar så langt)")
       : L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))) + " · " +
       L(nChecked + " of " + rows.length + " pillars checked", nChecked + " av " + rows.length + " områder kartlagt")));
+    var stats = el("div", "c-stats");
+    var cnt = function (k) { return rows.filter(function (r) { return Care.step(r.now) === k; }).length; };
+    [[nChecked + " / " + rows.length, L("Pillars checked", "Områder kartlagt")], [cnt(3), L("Expert", "Ekspert")], [cnt(2), L("Learner", "Lærer")], [cnt(1), L("Beginner", "Nybegynner")]]
+      .forEach(function (x) { var c = el("div", "c-stat"); c.appendChild(el("b", "", String(x[0]))); c.appendChild(el("span", "", x[1])); stats.appendChild(c); });
+    body.appendChild(stats);
+    mainP.appendChild(body); wrap.appendChild(mainP); p.appendChild(wrap);
+    p = body;   // the chart, the pillar list and the plan go into the content area
     var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
@@ -572,6 +643,7 @@
     var list = el("div", "g-dims");
     rows.forEach(function (r, i) {
       var det = el("details", "g-dim"), sum = el("summary"), col = Care.pillarColor(i);
+      if (typeof dets !== "undefined") dets[i] = det;
       det.style.setProperty("--pc", col);
       var ic = el("span", "g-dim-ic"); ic.setAttribute("aria-hidden", "true"); sum.appendChild(ic);
       var nm = el("span", "g-dim-name"); nm.appendChild(el("b", "", tx(r.dim.title)));
