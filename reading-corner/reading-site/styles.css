@@ -1451,3 +1451,10 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
   .c-top .c-htitle { display: none; }
   .c-body { padding-top: 12px; }
 }
+/* check-in look C: progress at the bottom of the panel is plain text, one line and a thin bar */
+.c-side-foot { padding: 10px 14px 12px; }
+.c-prog { display: flex; flex-direction: column; gap: 6px; }
+.c-prog-r { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+.c-prog-r b { font-weight: 600; color: #1E1E1E; }
+.c-prog-r span { color: #757575; }
+.c-prog .c-bar.small { height: 4px; }
