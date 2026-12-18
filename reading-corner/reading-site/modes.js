@@ -617,12 +617,16 @@
       list.appendChild(det);
     });
     // when the answers behind this page last changed (the newest answer, or the last check-in finished)
-    var upd = 0; (D.care.checkins || []).forEach(function (c) { upd = Math.max(upd, c.updatedAt || 0, c.completedAt || 0); });
+    var upd = 0, ts = ""; (D.care.checkins || []).forEach(function (c) { upd = Math.max(upd, c.updatedAt || 0, c.completedAt || 0); });
     if (upd) {
       var when = new Date(upd), loc = window.LANG === "no" ? "nb-NO" : "en-GB";
-      var ts; try { ts = when.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }) + ", " + when.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }); } catch (e) { ts = when.toString(); }
-      list.appendChild(el("p", "g-dims-upd", L("Last updated " + ts, "Sist oppdatert " + ts)));
+      try { ts = when.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }) + ", " + when.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }); } catch (e) { ts = when.toString(); }
     }
+    var updP = el("p", "g-dims-upd");
+    if (ts) updP.appendChild(el("span", "", L("Last updated " + ts, "Sist oppdatert " + ts)));
+    // Update now: continues the open check-in, or starts a new one (checkin.html decides)
+    if (can("checkIn")) { var upA = el("a", "g-dims-upd-go", L("Update now", "Oppdater nå")); upA.href = "checkin"; updP.appendChild(upA); }
+    if (updP.childNodes.length) list.appendChild(updP);
     grid.appendChild(list);
     // the plan and practice since the last check-in
     if (D.care.plan) {
@@ -637,10 +641,6 @@
       });
       cp.appendChild(ul2);
     }
-    var row = el("div", "g-row g-prog-foot");
-    if (can("checkIn")) { linkBtn(row, "checkin", L("New check-in", "Ny kartlegging"), true); }
-    linkBtn(row, "summary", L("Summary for a meeting", "Sammendrag til et møte"), true);
-    p.appendChild(row);
   }
 
   function renderActivities() {

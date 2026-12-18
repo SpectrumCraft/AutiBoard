@@ -1558,3 +1558,5 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 @media (max-width: 600px) { #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-center { position: static; transform: none; margin-left: auto; font-size: 14px; } }
 /* Progress: when the answers were last updated, under the pillar table */
 #tab-progress .g-dims-upd { margin: 12px 4px 0; font-size: 12px; font-style: italic; color: #757575; }
+#tab-progress .g-dims-upd { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+#tab-progress .g-dims-upd-go { font-style: normal; font-weight: 600; color: #8B3A1F; text-decoration: underline; text-underline-offset: 2px; }
