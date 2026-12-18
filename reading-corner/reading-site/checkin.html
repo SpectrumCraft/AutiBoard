@@ -521,6 +521,11 @@
 
     // ----- question -----
     var main = el("section", "c-main");
+    // top right: spider-web button opens the strengths map with the answers so far
+    var web = svgBtn("c-web", '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M12 3l8.6 6.2-3.3 10.3H6.7L3.4 9.2z"/><path d="M12 7.5l4.3 3.1-1.6 5.1H9.3l-1.6-5.1z"/><path d="M12 3v9M20.6 9.2 12 12M17.3 19.5 12 12M6.7 19.5 12 12M3.4 9.2 12 12"/></svg>', L("Show the strengths map", "Vis styrkekartet"));
+    web.title = L("Strengths map", "Styrkekart");
+    web.addEventListener("click", showMap);
+    main.appendChild(web);
     var top = el("div", "c-top");
     var olb = svgBtn("c-olb", ICON_LIST, L("Show the outline", "Vis oversikten"));
     olb.appendChild(el("span", "", answered(QS) + " / " + QS.length));
@@ -695,6 +700,40 @@
       e.preventDefault(); choose(btns[n - 1]._lv);
     };
     document.addEventListener("keydown", KEYS);
+  }
+
+  /* strengths map in a pop-up: completed check-ins plus the answers given so far in this one */
+  function showMap() {
+    var cis = (D.care && D.care.checkins || []).filter(function (c) { return c.completedAt; })
+      .concat([{ id: CI.id, answers: CI.answers, startedAt: Date.now() }]);
+    var rows = Care.dimScores(D.fw, cis);
+    var ov = el("div", "c-map-ov"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", L("Strengths map", "Styrkekart"));
+    var box = el("div", "c-map-box");
+    var hd = el("div", "c-map-h"), ht = el("div");
+    ht.appendChild(el("h2", "", L("Strengths map", "Styrkekart")));
+    ht.appendChild(el("p", "", L("From the answers so far", "Ut fra svarene så langt")));
+    hd.appendChild(ht);
+    var x = el("button", "c-map-x"); x.type = "button"; x.setAttribute("aria-label", L("Close", "Lukk"));
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    hd.appendChild(x); box.appendChild(hd);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
+    box.appendChild(svg);
+    var ul = el("ul", "c-map-list");
+    rows.forEach(function (r, i) {
+      var li = el("li"), dot = el("span", "c-map-dot"); dot.style.background = Care.pillarColor(i);
+      li.appendChild(dot); li.appendChild(el("span", "", tx(r.dim.title)));
+      li.appendChild(el("b", "", r.now === null ? "–" : Math.round(r.now / 3 * 100) + "%"));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    ov.appendChild(box); document.body.appendChild(ov);
+    Care.spider(svg, rows, { dotsOnly: true, big: true });
+    function close() { ov.remove(); document.removeEventListener("keydown", esc, true); }
+    function esc(e) { if (e.key === "Escape") { e.stopPropagation(); close(); } }
+    x.addEventListener("click", close);
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+    document.addEventListener("keydown", esc, true);
+    x.focus();
   }
 
   /* ---------- 3. result ---------- */

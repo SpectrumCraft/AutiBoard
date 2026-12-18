@@ -1528,3 +1528,31 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 @media (max-width: 860px) { #tab-progress .g-prog-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { #tab-progress .g-dims-head { font-size: 10px; letter-spacing: .2px; } #tab-progress .g-dims-head, #tab-progress .g-dims-table .g-dim summary { grid-template-columns: 12px minmax(0, 1fr) 58px 84px; } }
 @media (min-width: 601px) { #tab-progress .g-dims-head, #tab-progress .g-dims-table .g-dim summary { grid-template-columns: 12px minmax(0, 1fr) 68px 150px; column-gap: 12px; } }
+/* check-in: spider-web button top right, and the strengths map pop-up */
+.c-main { position: relative; }
+.c-web { position: absolute; top: 16px; right: 20px; z-index: 5; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E6E6E6; background: #fff; color: #89331D; display: grid; place-items: center; cursor: pointer; }
+.c-web:hover { background: #FBEAE5; border-color: #F2CFC6; }
+.c-web:focus-visible { outline: 2px solid #89331D; outline-offset: 2px; }
+@media (max-width: 960px) { .c-web { top: 10px; right: 16px; width: 36px; height: 36px; } }
+.c-map-ov { position: fixed; inset: 0; z-index: 60; background: rgba(27, 28, 26, .4); display: grid; place-items: center; padding: 20px; }
+.c-map-box { background: #fff; border-radius: 16px; width: min(880px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 20px 24px 24px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 28px; align-items: center; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+.c-map-h { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.c-map-h h2 { margin: 0; font-family: "Poppins", "Avenir Next", system-ui, sans-serif; font-weight: 600; font-size: 20px; color: #1B1C1A; }
+.c-map-h p { margin: 2px 0 0; font-size: 14px; color: #757575; }
+.c-map-x { width: 36px; height: 36px; border-radius: 8px; border: 0; background: none; color: #1E1E1E; display: grid; place-items: center; cursor: pointer; flex: none; }
+.c-map-x:hover { background: #F5F5F5; }
+.c-map-box svg.spider { margin: 0; }
+.c-map-list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.c-map-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #EFEFEF; color: #1E1E1E; }
+.c-map-list li span:nth-child(2) { flex: 1; min-width: 0; }
+.c-map-list b { font-weight: 600; font-size: 13px; color: #3A2C28; font-variant-numeric: tabular-nums; }
+.c-map-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+@media (max-width: 700px) { .c-map-box { grid-template-columns: 1fr; padding: 16px; } }
+@media (max-width: 960px) { .c-web { z-index: 20; } }
+/* Progress: "Strengths map" sits in the centre of the header; the chart moves up */
+.g-top-center { display: none; }
+#grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-center { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #1E1E1E; white-space: nowrap; pointer-events: none; }
+#tab-progress .g-map-head { display: none; }
+#tab-progress .g-prog { margin-top: 16px; }
+#tab-progress .g-prog-chart svg.spider { margin-top: 0; }
+@media (max-width: 600px) { #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-center { position: static; transform: none; margin-left: auto; font-size: 14px; } }
