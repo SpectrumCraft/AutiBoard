@@ -606,9 +606,17 @@
     var top = el("div", "c-top pg-top");
     var olb = el("button", "c-olb"); olb.type = "button"; olb.innerHTML = ico('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>');
     olb.appendChild(el("span", "", L("Pillars", "Områder"))); olb.addEventListener("click", function () { document.body.classList.add("c-side-open"); });
-    top.appendChild(olb); mainP.appendChild(top);
+    top.appendChild(olb);
+    // slim white header (max 60px): page title left, small line icons right (activities, kid zone, close)
+    top.appendChild(el("h1", "pg-htitle", L("Progress", "Fremgang")));
+    var hacts = el("div", "pg-hacts");
+    function hBtn(path, label, fn) { var b = el("button", "pg-hbtn"); b.type = "button"; b.innerHTML = ico(path, 18); b.setAttribute("aria-label", label); b.title = label; b.addEventListener("click", fn); hacts.appendChild(b); }
+    hBtn('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', L("Activities", "Aktiviteter"), function () { showTab("activities"); });
+    hBtn('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/>', L("Kid zone", "Barnesonen"), function () { goChild(); });
+    hBtn('<path d="M6 6l12 12M18 6 6 18"/>', L("Close", "Lukk"), function () { showTab("today"); });
+    top.appendChild(hacts);
+    mainP.appendChild(top);
     var body = el("div", "c-body pg-body");
-    body.appendChild(el("h1", "c-qt", L("Progress", "Fremgang")));
     body.appendChild(el("p", "c-lead", (openN ? L("Check-in in progress (" + openN + " answers so far)", "Kartlegging pågår (" + openN + " svar så langt)")
       : L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))) + " · " +
       L(nChecked + " of " + rows.length + " pillars checked", nChecked + " av " + rows.length + " områder kartlagt")));
