@@ -56,6 +56,15 @@ The deploy command already applies `migrations/0002_caregivers.sql` (new caregiv
 2. **Optional: stop adding people in Cloudflare by hand.** In Zero Trust → Access → Applications → AutiBoard → Policies, change the `Parents` policy's include rule from **Emails** to **Everyone** (login method still One-time PIN). Anyone with an email can then get a code, but the Worker only lets in people who are in a family or invited to start one; everyone else sees "Starting a new family needs an invitation". Do this only after step 1, and after the live-site sign-in issue (pages opening without asking for a code) is fixed.
 3. Owners invite the other parent or a caregiver on the account page, and choose whether each caregiver can see progress.
 
+## Weekly planner helper (AI chat)
+
+The **Plan with the helper** button on the weekly planner chats with Claude (Anthropic) to suggest a week. It needs an Anthropic API key, kept as a Worker secret (never in `wrangler.jsonc`):
+
+1. Get a key at console.anthropic.com → API keys.
+2. Cloudflare dashboard → Workers & Pages → autiboard → Settings → Variables and Secrets → **Add** → type **Secret**, name `ANTHROPIC_API_KEY`, paste the key. (Or `npx wrangler secret put ANTHROPIC_API_KEY`.)
+
+Without the key the helper says "The planner helper isn't set up yet." and everything else works. Only the chat text and the planner (activity names, times, pictures) are sent; no child name, email or family data. Only parents can use it. Mention Anthropic as a processor in the privacy notice before turning it on.
+
 ## Local development
 
 `cp .dev.vars.example .dev.vars`, then `npx wrangler d1 migrations apply autiboard --local` and `npx wrangler dev`. You are signed in as the `DEV_EMAIL` in `.dev.vars`.
