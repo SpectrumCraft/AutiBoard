@@ -1499,3 +1499,6 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-top-title p { display: none; }
 #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-topbar-in { max-width: none; padding-left: 20px; padding-right: 20px; }
 @media (max-width: 600px) { #grown.g-on-progress:has(#tab-progress:not([hidden])) .g-topbar-in { padding-left: 20px; padding-right: 20px; } }
+/* Progress: a thin line between the strengths map and the pillar list */
+#tab-progress .g-prog-chart { border-right: 1px solid #E6E6E6; padding-right: 32px; align-self: stretch; }
+@media (max-width: 860px) { #tab-progress .g-prog-chart { border-right: 0; padding-right: 0; border-bottom: 1px solid #E6E6E6; padding-bottom: 20px; } }
