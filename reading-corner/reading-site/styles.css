@@ -1504,3 +1504,27 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 @media (max-width: 860px) { #tab-progress .g-prog-chart { border-right: 0; padding-right: 0; border-bottom: 1px solid #E6E6E6; padding-bottom: 20px; } }
 /* Progress: no legend under the strengths map */
 #tab-progress .g-prog-chart .g-legend { display: none; }
+/* Progress: pillars as a table (Pillar · Answered · Progress), one pillar per row */
+#tab-progress .g-dims-table { display: block; }
+#tab-progress .g-dims-head, #tab-progress .g-dims-table .g-dim summary { display: grid; grid-template-columns: 14px minmax(0, 1fr) 90px minmax(140px, 220px); align-items: center; column-gap: 16px; }
+#tab-progress .g-dims-head { padding: 0 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #757575; border-bottom: 1px solid #E6E6E6; }
+#tab-progress .g-prog-grid .g-dim:first-of-type { border-top: 0; }
+#tab-progress .g-dims-table .g-dim summary { padding: 14px 4px; }
+#tab-progress .g-dims-table .g-dim .g-dim-ic { width: 12px; height: 12px; }
+#tab-progress .g-dim-name { display: block; }
+#tab-progress .g-dim-name b { display: block; font-weight: 400; }
+#tab-progress .g-dim-ans { font-size: 14px; color: #3A2C28; font-variant-numeric: tabular-nums; }
+#tab-progress .g-dim-prog { display: flex; align-items: center; gap: 10px; }
+#tab-progress .g-dim-prog .g-dim-bar { flex: 1; width: auto; max-width: none; height: 8px; border-radius: 4px; }
+#tab-progress .g-dim-pct { width: 38px; text-align: right; font-size: 13px; color: #3A2C28; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  #tab-progress .g-dims-head, #tab-progress .g-dims-table .g-dim summary { grid-template-columns: 12px minmax(0, 1fr) 52px 96px; column-gap: 10px; }
+  #tab-progress .g-dim-pct { display: none; }
+}
+/* Progress: Strengths map title centred over the chart */
+#tab-progress .g-map-head { justify-content: center; text-align: center; }
+/* Progress: more room for the strengths map than for the pillar table */
+#tab-progress .g-prog-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; }
+@media (max-width: 860px) { #tab-progress .g-prog-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { #tab-progress .g-dims-head { font-size: 10px; letter-spacing: .2px; } #tab-progress .g-dims-head, #tab-progress .g-dims-table .g-dim summary { grid-template-columns: 12px minmax(0, 1fr) 58px 84px; } }
+@media (min-width: 601px) { #tab-progress .g-dims-head, #tab-progress .g-dims-table .g-dim summary { grid-template-columns: 12px minmax(0, 1fr) 68px 150px; column-gap: 12px; } }

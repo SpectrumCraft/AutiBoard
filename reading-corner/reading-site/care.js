@@ -186,8 +186,8 @@
     opts = opts || {};
     var w = svg.clientWidth || 320, mini = w < 300;
     var pad = mini ? w * 0.25 : Math.min(120, w * 0.27);
-    var h = opts.dotsOnly ? w * 0.84 : Math.min(w * 0.86, 560);
-    var r = opts.dotsOnly ? w * 0.29 : Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
+    var h = opts.dotsOnly ? w * (opts.big ? 0.9 : 0.84) : Math.min(w * 0.86, 560);
+    var r = opts.dotsOnly ? w * (opts.big ? 0.34 : 0.29) : Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("height", h);
     function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * v / 3, cy + Math.sin(a) * r * v / 3]; }
     function poly(vals) { return vals.map(function (v, i) { return pt(i, v || 0).join(","); }).join(" "); }
