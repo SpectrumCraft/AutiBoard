@@ -510,15 +510,13 @@
     buildTree("");
     sin.addEventListener("input", function () { buildTree(sin.value); });
     side.appendChild(tree);
-    // bottom: overall progress, opens the summary
-    var pc = el("button", "c-pcard-side"); pc.type = "button";
-    var pct = el("span", "c-pcs-t");
-    pct.appendChild(el("b", "", L("Your progress", "Fremdrift")));
-    pct.appendChild(el("span", "", L(answered(QS) + " of " + QS.length + " answered", answered(QS) + " av " + QS.length + " besvart")));
-    var pbar = el("span", "c-bar small"), pfill = el("i"); pfill.style.width = Math.round(answered(QS) / QS.length * 100) + "%"; pbar.appendChild(pfill); pct.appendChild(pbar);
-    pc.appendChild(pct);
-    var pcc = el("span", "c-chev"); pcc.innerHTML = ICON_CHEV; pc.appendChild(pcc);
-    pc.addEventListener("click", function () { document.body.classList.remove("c-side-open"); summary(); });
+    // bottom: overall progress, as plain text with a thin bar (not a button)
+    var pc = el("div", "c-prog");
+    var pr = el("div", "c-prog-r");
+    pr.appendChild(el("b", "", L("Your progress", "Fremdrift")));
+    pr.appendChild(el("span", "", L(answered(QS) + " of " + QS.length + " answered", answered(QS) + " av " + QS.length + " besvart")));
+    pc.appendChild(pr);
+    var pbar = el("span", "c-bar small"), pfill = el("i"); pfill.style.width = Math.round(answered(QS) / QS.length * 100) + "%"; pbar.appendChild(pfill); pc.appendChild(pbar);
     var sfoot = el("div", "c-side-foot"); sfoot.appendChild(pc); side.appendChild(sfoot);
     wrap.appendChild(side);
 
