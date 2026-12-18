@@ -23,9 +23,8 @@
 <script src="data.js"></script>
 <script src="care.js"></script>
 <script>
-/* Check-in (one pillar per page), its result, and the suggested plan.
-   checkin.html          → choose areas, or continue an unfinished check-in
-   checkin.html?view=plan → suggest / change the plan from the latest check-in */
+/* Check-in (one pillar per page), and its result.
+   checkin.html          → choose areas, or continue an unfinished check-in */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -42,7 +41,6 @@
       D = d;
       var can = (d.me && d.me.can) || {};
       if (!can.checkIn) return blocked(can);
-      if (new URLSearchParams(location.search).get("view") === "plan") return planView(Care.lastCheckin(D));
       var open = (d.care.checkins || []).filter(function (c) { return !c.completedAt; })[0];
       // an unfinished check-in whose areas are no longer in the framework (questions were replaced) is dropped
       if (open && !open.dims.some(function (id) { return D.dims[id]; })) return Care.api("checkins/" + open.id, { method: "DELETE" }).then(chooseView).catch(oops);
@@ -761,49 +759,8 @@
     });
     view.appendChild(ul);
     var row = el("div", "g-row");
-    row.appendChild(btn(L("See the suggested plan", "Se forslaget til plan"), "", function () { planView(Care.lastCheckin(D)); }));
     var h = el("a", "g-btn plain", L("Home", "Hjem")); h.href = "./"; row.appendChild(h);
     view.appendChild(row);
-  }
-
-  /* ---------- 4. plan ---------- */
-  function planView(ci) {
-    clear(L("Plan for the next weeks", "Plan for de neste ukene"));
-    if (!ci) { var c0 = el("div", "g-card"); c0.appendChild(el("p", "", L("Do a check-in first. The plan is suggested from it.", "Gjør en kartlegging først. Planen foreslås ut fra den."))); c0.appendChild(btn(L("Start a check-in", "Start en kartlegging"), "", chooseView)); view.appendChild(c0); return; }
-    var s = Care.suggest(D), pick = s.pick.slice();
-    // keep the current plan's choices if it was made from this check-in
-    if (D.care.plan && D.care.plan.checkinId === ci.id) pick = D.care.plan.focus.map(function (f) {
-      return s.all.filter(function (c) { return c.skill === f.skill; })[0] || { skill: f.skill, reason: f.reason, activities: f.activities, dim: D.skills[f.skill] ? D.skills[f.skill].dim.id : "" };
-    });
-    function render() {
-      view.querySelectorAll(".g-focus, .g-planbar, .g-empty").forEach(function (n) { n.remove(); });
-      if (!pick.length) view.appendChild(el("p", "g-card g-empty", L("Nothing to suggest yet: every answered skill is either Expert or not checked. Check more areas, or add a skill yourself.", "Ingenting å foreslå ennå: alle besvarte ferdigheter er enten «Ekspert» eller ikke kartlagt. Kartlegg flere områder.")));
-      pick.forEach(function (f, i) {
-        var sk = D.skills[f.skill]; if (!sk) return;
-        var c = el("div", "g-card g-focus");
-        c.appendChild(el("h2", "", tx(sk.skill.title)));
-        c.appendChild(el("p", "g-muted", tx(sk.dim.title) + " · " + L("Why: ", "Hvorfor: ") + tx(f.reason)));
-        var acts = f.activities.map(function (id) { return Care.actById(D, id); }).filter(Boolean);
-        c.appendChild(el("p", "", acts.length ? acts.map(function (a) { return tx(a.title) + (a.kind === "together" ? L(" (together, off screen)", " (sammen, uten skjerm)") : ""); }).join(" · ")
-          : L("No matching activity yet: practise it in daily life.", "Ingen aktivitet passer ennå: øv på det i hverdagen.")));
-        var row = el("div", "g-row");
-        var others = s.all.filter(function (c) { return !pick.some(function (p) { return p.skill === c.skill; }); });
-        if (others.length) row.appendChild(btn(L("Swap", "Bytt"), "plain small", function () { pick[i] = others[0]; render(); }));
-        row.appendChild(btn(L("Remove", "Fjern"), "plain small", function () { pick.splice(i, 1); render(); }));
-        c.appendChild(row);
-        view.appendChild(c);
-      });
-      var bar = el("div", "g-row g-planbar");
-      var more = s.all.filter(function (c) { return !pick.some(function (p) { return p.skill === c.skill; }); });
-      if (pick.length < 3 && more.length) bar.appendChild(btn(L("Add a skill", "Legg til en ferdighet"), "plain", function () { pick.push(more[0]); render(); }));
-      bar.appendChild(btn(L("Use this plan", "Bruk denne planen"), "", function () {
-        Care.api("plans", { json: { checkinId: ci.id, focus: pick.map(function (f) { return { skill: f.skill, reason: f.reason, activities: f.activities }; }) } })
-          .then(function () { try { sessionStorage.setItem("ab.tab", "today"); } catch (e) {} location.href = "./"; }).catch(oops);
-      }));
-      view.appendChild(bar);
-    }
-    view.appendChild(el("p", "g-lead", L("Up to three skills to practise until the next check-in. Swap or remove any of them; your choice wins.", "Opptil tre ferdigheter å øve på frem til neste kartlegging. Bytt eller fjern hvilken som helst; ditt valg gjelder.")));
-    render();
   }
 
   start();

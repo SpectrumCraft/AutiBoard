@@ -386,7 +386,7 @@
       return;
     }
     // no check-in card on home: the Progress card on home says Start / Continue (renderTiles),
-    // and the Progress page has New check-in / Change the plan
+    // and the Progress page has New check-in
   }
   /* activity cards grouped by pillar (the Activities section). keep(dimId) picks the pillars to show.
      Home shows two pillars; the grid icon in the header opens the rest (renderActivities). */
@@ -638,7 +638,7 @@
       cp.appendChild(ul2);
     }
     var row = el("div", "g-row g-prog-foot");
-    if (can("checkIn")) { linkBtn(row, "checkin", L("New check-in", "Ny kartlegging"), true); linkBtn(row, "checkin?view=plan", L("Change the plan", "Endre planen"), true); }
+    if (can("checkIn")) { linkBtn(row, "checkin", L("New check-in", "Ny kartlegging"), true); }
     linkBtn(row, "summary", L("Summary for a meeting", "Sammendrag til et møte"), true);
     p.appendChild(row);
   }
