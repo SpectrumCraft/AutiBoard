@@ -980,3 +980,45 @@ img.g-week-icpic.is-pic { width: 34px; height: 26px; object-fit: contain; displa
 .g-wday-wx { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 10px; border-radius: 50%; background: #fff; font-size: 1.7rem; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .g-wday-wx:empty { display: none; }
 .g-wday-wx { background: none; box-shadow: none; border-radius: 0; width: auto; height: auto; font-size: 1.9rem; }
+
+/* weekly planner: helper and print buttons above the table */
+.g-wbar { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin: 4px 0 4px; }
+.g-wbar-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #DCC3BC; background: #fff; color: #4A3833; font: inherit; font-weight: 700; cursor: pointer; }
+.g-wbar-btn:hover { border-color: #89331D; }
+.g-wbar-ai { background: #89331D; border-color: #89331D; color: #fff; }
+.g-wprint-title { display: none; }
+/* planner helper chat */
+.g-chat-sheet { width: min(640px, 100%); display: flex; flex-direction: column; }
+.g-chat-log { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 12px; max-height: 50vh; overflow-y: auto; padding: 2px; }
+.g-chat-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+.g-chat-msg p { margin: 0; white-space: pre-wrap; }
+.g-chat-msg.is-ai { align-self: flex-start; background: #F3F0EC; color: #1B1C1A; border-bottom-left-radius: 4px; }
+.g-chat-msg.is-me { align-self: flex-end; background: #89331D; color: #fff; border-bottom-right-radius: 4px; }
+.g-chat-wait { color: #8B6B63; font-style: italic; }
+.g-chat-plan { margin-top: 10px; background: #fff; border: 1.5px solid #DCC3BC; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.g-chat-day { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; align-items: start; font-size: .92rem; }
+.g-chat-day > span { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.g-chat-item { display: inline-flex; align-items: center; gap: 4px; }
+.g-chat-ic { font-size: 1.1rem; line-height: 1; }
+img.g-chat-ic.is-pic { width: 22px; height: 18px; object-fit: contain; }
+.g-chat-use { margin-top: 10px; min-height: 44px; padding: 0 22px; font-size: 1rem; }
+.g-chat-use:disabled { background: #3F6B55; cursor: default; }
+.g-chat-form { display: flex; gap: 10px; align-items: flex-end; }
+.g-chat-input { flex: 1; min-height: 48px; border: 1.5px solid #DCC3BC; border-radius: 12px; padding: 10px 14px; font: inherit; resize: vertical; }
+.g-chat-note { font-size: .82rem; margin: 10px 0 2px; }
+.g-chat-sheet > .g-bed-reset { align-self: flex-start; }
+
+/* printing the weekly planner: only the table, on one landscape page */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html, body.g-printing-week { background: #fff !important; }
+  body.g-printing-week > :not(#gPrint) { display: none !important; }
+  #gPrint .g-wprint { margin: 0; overflow: visible; padding: 0; }
+  .g-wprint-title { display: block; margin: 0 0 8px; text-align: center; font: 700 1.6rem/1.2 "Poppins", "Avenir Next", sans-serif; color: #1B1C1A; }
+  .g-wprint .g-wtable { min-width: 0; }
+  .g-wprint .g-wcell-plus { display: none; }
+  .g-wprint .g-wcell { min-height: 110px; }
+  .g-wprint th, .g-wprint td, .g-wprint .g-wcell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .g-wprint th.is-today, .g-wprint td.is-today { text-decoration: none; box-shadow: none; background: #fff; }
+  .g-wprint th.is-today { background: var(--wc); }
+}

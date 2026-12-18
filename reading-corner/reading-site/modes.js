@@ -969,7 +969,17 @@
     var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
     var cells = {};   // cells[day][slot] = item
     order.forEach(function (d) { cells[d] = {}; slotted(W.days[d]).forEach(function (it) { cells[d][it.slot] = it; }); });
-    var wrap = el("div", "g-wtable-wrap");
+    // grown-up tools above the table: plan with the AI helper, print
+    var bar = el("div", "g-wbar");
+    var ai = el("button", "g-wbar-btn g-wbar-ai"); ai.type = "button";
+    ai.appendChild(el("span", "", "✨")).setAttribute("aria-hidden", "true"); ai.appendChild(document.createTextNode(" " + L("Plan with the helper", "Planlegg med hjelperen")));
+    ai.addEventListener("click", weekChat);
+    var pr = el("button", "g-wbar-btn"); pr.type = "button";
+    pr.appendChild(el("span", "", "🖨️")).setAttribute("aria-hidden", "true"); pr.appendChild(document.createTextNode(" " + L("Print", "Skriv ut")));
+    pr.addEventListener("click", function () { window.print(); });
+    bar.appendChild(ai); bar.appendChild(pr); p.appendChild(bar);
+    var wrap = el("div", "g-wtable-wrap g-wprint");
+    wrap.appendChild(el("h2", "g-wprint-title", child ? L(child + "'s week", "Uka til " + child) : L("Our week", "Uka vår")));
     var tb = el("table", "g-wtable");
     tb.appendChild(el("caption", "g-sr", L("Weekly planner", "Ukeplan")));
     var thead = el("thead"), hr = el("tr");
@@ -1017,6 +1027,112 @@
       if (wrap.scrollWidth <= wrap.clientWidth) return;
       var th = hr.children[order.indexOf(T)]; wrap.scrollLeft = Math.max(0, th.offsetLeft - 8);
     }, 30);
+  }
+  // printing on the planner page (Print button or Ctrl+P) prints only a copy of the table, on its own
+  window.addEventListener("beforeprint", function () {
+    var src = CUR === "everyday" && $("tab-everyday").querySelector(".g-wprint"); if (!src) return;
+    var old = $("gPrint"); if (old) old.remove();
+    var box = el("div"); box.id = "gPrint"; box.appendChild(src.cloneNode(true));
+    document.body.appendChild(box); document.body.classList.add("g-printing-week");
+  });
+  window.addEventListener("afterprint", function () {
+    var old = $("gPrint"); if (old) old.remove(); document.body.classList.remove("g-printing-week");
+  });
+  /* AI helper: a chat that suggests a week. The parent sees the suggestion and taps
+     "Use this plan" to replace the planner; nothing changes before that.
+     Only the chat and the planner itself go to the server (no names). The chat is kept for this visit. */
+  var CHAT_KEY = "ab.weekChat";
+  function weekChat() {
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var msgs = [];
+    try { msgs = JSON.parse(sessionStorage.getItem(CHAT_KEY)) || []; } catch (x) {}
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet g-chat-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Planner helper", "Planleggingshjelper"));
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", L("Planner helper", "Planleggingshjelper")));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    var log = el("div", "g-chat-log"); log.setAttribute("aria-live", "polite"); sh.appendChild(log);
+    var form = el("form", "g-chat-form");
+    var inp = el("textarea", "g-chat-input"); inp.rows = 2; inp.maxLength = 2000;
+    inp.placeholder = L("For example: School Mon–Fri 8–14, swimming on Wednesday at 17, grandma on Sunday", "For eksempel: Skole man–fre 8–14, svømming onsdag kl. 17, besøk hos bestemor på søndag");
+    inp.setAttribute("aria-label", L("Message to the helper", "Melding til hjelperen"));
+    var send = el("button", "g-bed-save", L("Send", "Send")); send.type = "submit";
+    form.appendChild(inp); form.appendChild(send); sh.appendChild(form);
+    var note = el("p", "g-muted g-chat-note", L("Don't write your child's name or health details. Your messages and the planner are sent to an AI service to make suggestions.", "Ikke skriv barnets navn eller helseopplysninger. Meldingene og ukeplanen sendes til en KI-tjeneste for å lage forslag."));
+    sh.appendChild(note);
+    var reset = el("button", "g-bed-reset", L("Start a new chat", "Start en ny samtale")); reset.type = "button"; sh.appendChild(reset);
+    bg.appendChild(sh); p.appendChild(bg);
+
+    function bubble(m, i) {
+      var b = el("div", "g-chat-msg " + (m.role === "user" ? "is-me" : "is-ai"));
+      b.appendChild(el("p", "", m.text));
+      if (m.plan && m.plan.days) {
+        var pv = el("div", "g-chat-plan");
+        var order = weekData().sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
+        order.forEach(function (d) {
+          var row = el("div", "g-chat-day"); row.appendChild(el("b", "", dayName(d, true)));
+          var list = el("span");
+          (m.plan.days[d] || []).forEach(function (it) {
+            var c = el("span", "g-chat-item"); c.appendChild(weekIcon(it.icon, "g-chat-ic"));
+            c.appendChild(document.createTextNode((it.time ? it.time + " " : "") + it.name)); list.appendChild(c);
+          });
+          if (!(m.plan.days[d] || []).length) list.appendChild(el("span", "g-muted", "–"));
+          row.appendChild(list); pv.appendChild(row);
+        });
+        b.appendChild(pv);
+        var use = el("button", "g-bed-save g-chat-use", m.used ? L("Added to the planner ✓", "Lagt inn i ukeplanen ✓") : L("Use this plan", "Bruk denne planen"));
+        use.type = "button"; use.disabled = !!m.used;
+        use.addEventListener("click", function () {
+          var W = weekData();
+          W.days = m.plan.days.map(function (day) {
+            return day.slice(0, WEEK_ROWS).map(function (it, k) {
+              return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: it.name, time: it.time || "", icon: it.icon, slot: k };
+            });
+          });
+          saveWeek(W);
+          msgs.forEach(function (o) { delete o.used; }); msgs[i].used = true; keep();
+          renderEveryday(); weekChat();
+        });
+        b.appendChild(use);
+      }
+      return b;
+    }
+    function draw() {
+      log.textContent = "";
+      if (!msgs.length) log.appendChild(bubble({ role: "assistant", text: L("Hi! Tell me about your child's usual week: school days, activities, visits, and anything that should happen at the same time each day. I'll suggest a picture plan you can check before using it.", "Hei! Fortell meg om en vanlig uke for barnet: skoledager, aktiviteter, besøk og det som skal skje til samme tid hver dag. Jeg foreslår en bildeplan som du kan se over før du bruker den.") }, -1));
+      msgs.forEach(function (m, i) { log.appendChild(bubble(m, i)); });
+      log.scrollTop = log.scrollHeight;
+    }
+    function keep() { try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-30))); } catch (x) {} }
+    function busy(on) {
+      send.disabled = on; inp.disabled = on;
+      var w = log.querySelector(".g-chat-wait"); if (w) w.remove();
+      if (on) { log.appendChild(el("div", "g-chat-msg is-ai g-chat-wait", L("Thinking…", "Tenker…"))); log.scrollTop = log.scrollHeight; }
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = inp.value.trim(); if (!t) return;
+      if (!navigator.onLine) { draw(); log.appendChild(el("p", "g-week-err", L("The helper needs the internet.", "Hjelperen trenger internett."))); return; }
+      msgs.push({ role: "user", text: t }); keep(); inp.value = ""; draw(); busy(true);
+      var week = weekData().days.map(function (day) { return slotted(day).map(function (it) { return { name: it.name, time: it.time || "", icon: it.icon }; }); });
+      Care.api("planner-chat", { json: {
+        lang: window.LANG === "no" ? "no" : "en", week: week,
+        messages: msgs.map(function (m) { return { role: m.role, text: m.text }; })
+      } }).then(function (d) {
+        msgs.push({ role: "assistant", text: d.reply || "", plan: d.plan || null }); keep(); busy(false); draw();
+      }).catch(function (er) {
+        busy(false); draw();
+        log.appendChild(el("p", "g-week-err", er && er.message && er.status ? er.message : L("Couldn't reach the helper. Try again.", "Fikk ikke kontakt med hjelperen. Prøv igjen.")));
+        log.scrollTop = log.scrollHeight;
+      }).then(function () { inp.focus(); });
+    });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : send.click(); } });
+    reset.addEventListener("click", function () { msgs = []; keep(); draw(); inp.focus(); });
+    function closeSheet() { bg.remove(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    draw(); inp.focus();
   }
   // add or change one activity; "Also on" copies a new one to other days
   function weekEdit(day, item, slot) {

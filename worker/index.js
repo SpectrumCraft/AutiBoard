@@ -10,6 +10,8 @@
    Data: D1 (binding DB) and R2 (binding PHOTOS), both EU jurisdiction.
    ===================================================================== */
 
+import { plannerChat } from "./planner-ai.js";
+
 const CONSENT_VERSION = "2026-12";           // bump when privacy.html changes in a way parents must re-accept
 const MAX_PHOTO = 5 * 1024 * 1024;
 const MAX_VALUE = 256 * 1024;                // one progress key
@@ -139,6 +141,11 @@ async function api(req, env, url) {
     parent(ctx);
     await env.DB.prepare("DELETE FROM progress WHERE family_id = ? AND key LIKE 'ld\\_%' ESCAPE '\\'").bind(fam).run();
     return json(await meFull(env, ctx));
+  }
+  if (p === "/api/planner-chat" && m === "POST") {
+    parent(ctx);
+    const r = await plannerChat(env, await body(req));
+    return json(r.data, r.status);
   }
   if (p === "/api/progress" && m === "GET") return json(await getProgress(env, ctx));
   if (p === "/api/progress" && m === "PUT") return json(await putProgress(env, ctx, await body(req)));
