@@ -1341,3 +1341,47 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
   .c-hsub { font-size: 14px; }
 }
 @media (max-width: 960px) and (max-width: 480px) { .c-meta { flex-direction: row; } .c-saved span { display: none; } }
+/* check-in look C: left panel in a clean file-browser style (white, thin dividers, icon rows, soft filled highlight) */
+.c-side { background: #fff; border-right: 1px solid #E6E6E6; padding: 12px 10px 0; font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14px; color: #1E1E1E; display: flex; flex-direction: column; }
+.c-side-h { display: flex; align-items: center; gap: 10px; padding: 6px 8px 10px; margin: 0; border: 0; }
+.c-av { width: 26px; height: 26px; border-radius: 99px; background: #3B6754; color: #fff; font-weight: 600; font-size: 13px; display: grid; place-items: center; flex: none; }
+.c-who { font-weight: 600; font-size: 15px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-search { display: flex; align-items: center; gap: 8px; background: #F5F5F5; border-radius: 8px; padding: 0 10px; height: 36px; margin: 0 2px 8px; color: #757575; cursor: text; }
+.c-search input { border: 0; background: none; outline: 0; font: inherit; font-size: 14px; color: #1E1E1E; flex: 1; min-width: 0; }
+.c-search:focus-within { box-shadow: 0 0 0 2px #DCC0BA inset; }
+.c-nav { display: flex; flex-direction: column; gap: 2px; }
+.c-item { font: inherit; font-size: 14px; font-weight: 400; color: #1E1E1E; background: none; border: 0; border-radius: 8px; display: flex; align-items: center; gap: 12px; padding: 0 10px; min-height: 36px; width: 100%; text-align: left; cursor: pointer; }
+.c-item:hover { background: #F5F5F5; }
+.c-item .c-ic { display: inline-grid; place-items: center; color: #444; flex: none; width: 20px; }
+.c-item .c-lab { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-item .c-n { margin-left: 0; font-size: 12px; color: #8A8A8A; font-weight: 400; }
+.c-item.cur, .c-home.cur { background: #FBEAE5; color: #1E1E1E; border-color: transparent; font-weight: 600; }
+.c-item.cur .c-ic, .c-home.cur .c-home-ic { color: #89331D; }
+.c-dim { border: 0; }
+.c-dim .c-chev { color: #9A9A9A; order: 4; }
+.c-dim.open .c-chev { transform: rotate(90deg); color: #9A9A9A; }
+.c-dim.cur { background: #FBEAE5; }
+.c-div { height: 1px; background: #E6E6E6; margin: 10px -10px; }
+.c-group { display: flex; align-items: center; gap: 4px; padding: 6px 4px; font-weight: 600; font-size: 13px; color: #1E1E1E; }
+.c-group .c-chev { color: #8A8A8A; transform: rotate(90deg); }
+.c-group .c-chev svg { width: 12px; height: 12px; }
+.c-tree { gap: 2px; flex: 1; overflow-y: auto; margin: 0 -10px; padding: 0 10px 12px; }
+.c-dim-body { margin: 2px 0 8px 19px; padding-left: 12px; border-left: 1px solid #E6E6E6; }
+.c-skill { padding: 8px 6px 4px; font-size: 12px; font-weight: 600; color: #757575; gap: 8px; }
+.c-skill .c-n { color: #9A9A9A; font-weight: 400; }
+.c-qs { margin: 0; padding: 0; border: 0; }
+.c-q { font-size: 13.5px; color: #1E1E1E; border-radius: 8px; padding: 0 8px; min-height: 32px; }
+.c-q:hover { background: #F5F5F5; }
+.c-dot { width: 7px; height: 7px; border: 1.5px solid #B3B3B3; }
+.c-q.done .c-dot { background: #3B6754; border-color: #3B6754; }
+.c-q.cur { background: #FBEAE5; color: #1E1E1E; font-weight: 600; }
+.c-none { color: #757575; font-size: 13px; padding: 8px 10px; margin: 0; }
+.c-side-foot { border-top: 1px solid #E6E6E6; margin: 0 -10px; padding: 12px 10px 16px; background: #fff; }
+.c-pcard-side { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 1px solid #E6E6E6; border-radius: 12px; padding: 12px 14px; cursor: pointer; color: #1E1E1E; }
+.c-pcard-side:hover { background: #FAFAFA; }
+.c-pcs-t { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.c-pcs-t b { font-weight: 600; font-size: 14px; }
+.c-pcs-t > span:not(.c-bar) { font-size: 13px; color: #757575; }
+.c-pcs-t .c-bar { margin-top: 4px; }
+.c-pcard-side .c-chev { color: #444; }
+@media (max-width: 960px) { .c-side { display: none; } body.c-side-open .c-side { display: flex; } }

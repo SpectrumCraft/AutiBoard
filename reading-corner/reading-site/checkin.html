@@ -423,57 +423,101 @@
 
     var wrap = el("div", "c-wrap");
 
-    // ----- outline -----
+    // ----- outline (styled like a file-browser sidebar: name, search, Summary, then the pillars) -----
+    var PILLAR_IC = [
+      '<path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M2 20a6 6 0 0 1 12 0M14 14.5a6 6 0 0 1 8 5.5"/>',
+      '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      '<path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 11a2.5 2.5 0 0 1-5 0"/><path d="M9 9a3 3 0 0 1 6 0c0 2-2 2.5-2 4"/>',
+      '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/>',
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+      '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+      '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 8v4M12 12l-5 3M12 12l5 3"/>',
+      '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+      '<path d="M20.4 6.6 16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3L3.6 6.6l2 3.4H8v11h8V10h2.4z"/>'
+    ];
+    function pic(i) { return '<svg viewBox="0 0 24 24" width="18" height="18" ' + SVG + ' aria-hidden="true">' + (PILLAR_IC[i] || PILLAR_IC[0]) + "</svg>"; }
+    var ICON_SEARCH = '<svg viewBox="0 0 24 24" width="16" height="16" ' + SVG + ' aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     var side = el("aside", "c-side"); side.id = "c-side"; side.setAttribute("aria-label", L("Check-in pillars", "Områder i kartleggingen"));
     var sh = el("div", "c-side-h");
-    var hb = el("button", "c-home" + (home ? " cur" : "")); hb.type = "button";
-    if (home) hb.setAttribute("aria-current", "page");
-    var hi = el("span", "c-home-ic"); hi.innerHTML = ICON_HOME; hb.appendChild(hi);
-    hb.appendChild(el("span", "c-lab", L("Summary", "Oversikt")));
-    hb.appendChild(el("span", "c-n", answered(QS) + " / " + QS.length));
-    hb.addEventListener("click", function () { document.body.classList.remove("c-side-open"); summary(); });
-    sh.appendChild(hb);
+    var child = (D.me && D.me.family && D.me.family.childName) || "";
+    var av = el("span", "c-av", (child || L("Check-in", "K")).charAt(0).toUpperCase()); sh.appendChild(av);
+    sh.appendChild(el("span", "c-who", child ? L(child + "'s check-in", "Kartlegging for " + child) : L("Check-in", "Kartlegging")));
     var shut = svgBtn("c-side-x", ICON_X, L("Close outline", "Lukk oversikten"));
     shut.addEventListener("click", function () { document.body.classList.remove("c-side-open"); });
     sh.appendChild(shut);
     side.appendChild(sh);
+    var sb = el("label", "c-search"); var sbi = el("span"); sbi.innerHTML = ICON_SEARCH; sb.appendChild(sbi);
+    var sin = el("input"); sin.type = "search"; sin.placeholder = L("Search questions", "Søk i spørsmål"); sin.setAttribute("aria-label", L("Search questions", "Søk i spørsmål"));
+    sb.appendChild(sin); side.appendChild(sb);
+    var nav1 = el("nav", "c-nav");
+    var hb = el("button", "c-item c-home" + (home ? " cur" : "")); hb.type = "button";
+    if (home) hb.setAttribute("aria-current", "page");
+    var hi = el("span", "c-ic"); hi.innerHTML = ICON_HOME; hb.appendChild(hi);
+    hb.appendChild(el("span", "c-lab", L("Summary", "Oversikt")));
+    hb.appendChild(el("span", "c-n", answered(QS) + "/" + QS.length));
+    hb.addEventListener("click", function () { document.body.classList.remove("c-side-open"); summary(); });
+    nav1.appendChild(hb); side.appendChild(nav1);
+    side.appendChild(el("div", "c-div"));
+    var gl = el("div", "c-group"); var gch = el("span", "c-chev small"); gch.innerHTML = ICON_CHEV; gl.appendChild(gch);
+    gl.appendChild(el("span", "", L("Pillars", "Områder"))); side.appendChild(gl);
     var tree = el("nav", "c-tree");
-    dims.forEach(function (d, di) {
-      var mine = QS.filter(function (q) { return q.dim.id === d.id; });
-      var open = !!OPEN_DIMS[d.id], cur = !home && d.id === it.dim.id;
-      var row = el("button", "c-dim" + (open ? " open" : "") + (cur ? " cur" : "")); row.type = "button";
-      row.setAttribute("aria-expanded", String(open));
-      var ch = el("span", "c-chev"); ch.innerHTML = ICON_CHEV; row.appendChild(ch);
-      row.appendChild(el("span", "c-lab", (di + 1) + ". " + tx(d.title)));
-      row.appendChild(el("span", "c-n", answered(mine) + "/" + mine.length));
-      row.addEventListener("click", function () { OPEN_DIMS[d.id] = !OPEN_DIMS[d.id]; oneQ(idx); });
-      tree.appendChild(row);
-      if (!open) return;
-      var box = el("div", "c-dim-body");
-      d.skills.forEach(function (s, k) {
-        var qs = mine.filter(function (q) { return q.skill.id === s.id; });
-        if (!qs.length) return;
-        var sr = el("div", "c-skill");
-        var sch = el("span", "c-chev small"); sch.innerHTML = ICON_CHEV; sr.appendChild(sch);
-        sr.appendChild(el("span", "c-lab", (di + 1) + "." + (k + 1) + " · " + tx(s.title)));
-        sr.appendChild(el("span", "c-n", answered(qs) + "/" + qs.length));
-        box.appendChild(sr);
-        var ul = el("ul", "c-qs");
-        qs.forEach(function (q) {
-          var j = QS.indexOf(q), li = el("li"), a = el("button", "c-q"); a.type = "button";
-          var state = j === idx ? "cur" : (q.id in CI.answers ? "done" : "");
-          if (state) a.classList.add(state);
-          if (j === idx) a.setAttribute("aria-current", "step");
-          a.appendChild(el("span", "c-dot"));
-          a.appendChild(el("span", "", tx(q.q.title) || tx(q.q.text)));
-          a.addEventListener("click", function () { document.body.classList.remove("c-side-open"); oneQ(j); });
-          li.appendChild(a); ul.appendChild(li);
+    function qBtn(q) {
+      var j = QS.indexOf(q), a = el("button", "c-q"); a.type = "button";
+      var state = j === idx ? "cur" : (q.id in CI.answers ? "done" : "");
+      if (state) a.classList.add(state);
+      if (j === idx) a.setAttribute("aria-current", "step");
+      a.appendChild(el("span", "c-dot"));
+      a.appendChild(el("span", "", tx(q.q.title) || tx(q.q.text)));
+      a.addEventListener("click", function () { document.body.classList.remove("c-side-open"); oneQ(j); });
+      return a;
+    }
+    function buildTree(find) {
+      tree.textContent = "";
+      find = (find || "").trim().toLowerCase();
+      dims.forEach(function (d, di) {
+        var mine = QS.filter(function (q) { return q.dim.id === d.id; });
+        var hit = find ? mine.filter(function (q) { return (tx(q.q.title) + " " + tx(q.q.text) + " " + tx(q.skill.title) + " " + (q.q.code || "")).toLowerCase().indexOf(find) >= 0; }) : mine;
+        if (find && !hit.length) return;
+        var open = find ? true : !!OPEN_DIMS[d.id], cur = !home && d.id === it.dim.id;
+        var row = el("button", "c-item c-dim" + (open ? " open" : "") + (cur ? " cur" : "")); row.type = "button";
+        row.setAttribute("aria-expanded", String(open));
+        var ic = el("span", "c-ic"); ic.innerHTML = pic(di); row.appendChild(ic);
+        row.appendChild(el("span", "c-lab", tx(d.title)));
+        row.appendChild(el("span", "c-n", answered(mine) + "/" + mine.length));
+        var ch = el("span", "c-chev"); ch.innerHTML = ICON_CHEV; row.appendChild(ch);
+        row.addEventListener("click", function () { OPEN_DIMS[d.id] = !OPEN_DIMS[d.id]; if (find) { sin.value = ""; } oneQ(idx); });
+        tree.appendChild(row);
+        if (!open) return;
+        var box = el("div", "c-dim-body");
+        d.skills.forEach(function (s, k) {
+          var qs = hit.filter(function (q) { return q.skill.id === s.id; });
+          if (!qs.length) return;
+          var sr = el("div", "c-skill");
+          sr.appendChild(el("span", "c-lab", (di + 1) + "." + (k + 1) + " " + tx(s.title)));
+          sr.appendChild(el("span", "c-n", answered(qs) + "/" + qs.length));
+          box.appendChild(sr);
+          var ul = el("ul", "c-qs");
+          qs.forEach(function (q) { var li = el("li"); li.appendChild(qBtn(q)); ul.appendChild(li); });
+          box.appendChild(ul);
         });
-        box.appendChild(ul);
+        tree.appendChild(box);
       });
-      tree.appendChild(box);
-    });
+      if (find && !tree.firstChild) tree.appendChild(el("p", "c-none", L("No questions match.", "Ingen spørsmål passer.")));
+    }
+    buildTree("");
+    sin.addEventListener("input", function () { buildTree(sin.value); });
     side.appendChild(tree);
+    // bottom: overall progress, opens the summary
+    var pc = el("button", "c-pcard-side"); pc.type = "button";
+    var pct = el("span", "c-pcs-t");
+    pct.appendChild(el("b", "", L("Your progress", "Fremdrift")));
+    pct.appendChild(el("span", "", L(answered(QS) + " of " + QS.length + " answered", answered(QS) + " av " + QS.length + " besvart")));
+    var pbar = el("span", "c-bar small"), pfill = el("i"); pfill.style.width = Math.round(answered(QS) / QS.length * 100) + "%"; pbar.appendChild(pfill); pct.appendChild(pbar);
+    pc.appendChild(pct);
+    var pcc = el("span", "c-chev"); pcc.innerHTML = ICON_CHEV; pc.appendChild(pcc);
+    pc.addEventListener("click", function () { document.body.classList.remove("c-side-open"); summary(); });
+    var sfoot = el("div", "c-side-foot"); sfoot.appendChild(pc); side.appendChild(sfoot);
     wrap.appendChild(side);
 
     // ----- question -----
