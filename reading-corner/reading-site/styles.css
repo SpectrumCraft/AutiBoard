@@ -1566,3 +1566,9 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 .c-map-h { position: fixed; top: 10px; right: 20px; z-index: 2; }
 .c-map-box svg.spider { width: 100%; max-height: calc(100dvh - 120px); }
 @media (max-width: 700px) { .c-map-box { padding: 56px 16px 24px; align-content: start; } .c-map-h { right: 12px; } }
+/* Update now: a real button, right-aligned with the table */
+#tab-progress .g-dims-upd { justify-content: space-between; align-items: center; }
+#tab-progress .g-dims-upd-go { margin-left: auto; font-style: normal; font-size: 14px; font-weight: 600; text-decoration: none; color: #fff; background: #8B3A1F; border-radius: 999px; padding: 9px 18px; line-height: 1.2; white-space: nowrap; }
+#tab-progress .g-dims-upd-go:hover { background: #73301A; }
+#tab-progress .g-dims-upd-go:focus-visible { outline: 2px solid #8B3A1F; outline-offset: 2px; }
+#tab-progress .g-dims-upd { margin-right: 0; }
