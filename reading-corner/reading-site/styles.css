@@ -1436,3 +1436,9 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 .c-x svg { width: 18px; height: 18px; }
 .c-saved { font-size: 13px; }
 @media (max-width: 960px) { .c-top { padding-top: 8px; padding-bottom: 8px; gap: 8px; } .c-olb { padding: 6px 12px; } }
+/* check-in look C: back button top left of the panel; header without save state and close */
+.c-back { width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; color: #1E1E1E; display: grid; place-items: center; cursor: pointer; flex: none; margin-left: -4px; }
+.c-back:hover { background: #F5F5F5; }
+.c-back:focus-visible { outline: 2px solid #89331D; outline-offset: 1px; }
+.c-top { min-height: 56px; }
+.c-body { padding-top: 24px; }
