@@ -1388,26 +1388,12 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 
 /* Out & About / Community Trips: welcome page (renderOutWelcome in modes.js) */
 .g-out { max-width: 1040px; margin: 8px auto 40px; color: #1B1C1A; }
-.g-out-hero { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 36px; align-items: center; margin-bottom: 28px; }
+.g-out-hero { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 36px; align-items: center; margin-bottom: 32px; }
 .g-out-pic { width: 100%; border-radius: 20px; border: 1.5px solid #E2C9C3; background: #FAF8F5; display: block; }
 .g-out-eyebrow { margin: 0 0 6px; color: #3F6B55; font-weight: 700; font-size: 1.05rem; }
 .g-out-title { margin: 0 0 10px; font: 600 clamp(1.7rem, 3.6vw, 2.6rem)/1.15 "Poppins", "Avenir Next", var(--font-en); color: #1B1C1A; letter-spacing: -.01em; }
 .g-out-lead { margin: 0; color: #56423D; font-size: 1.15rem; line-height: 1.6; max-width: 58ch; }
-.g-out-steps { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.g-out-step { background: #fff; border: 1.5px solid #E2C9C3; border-radius: 20px; padding: 24px 24px 26px; }
-.g-out-step h3 { margin: 16px 0 8px; font-size: 1.15rem; }
-.g-out-step p { margin: 0; color: #56423D; line-height: 1.6; }
-.g-out-ic { display: grid; place-items: center; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; background: #F1EEEA; color: #89331D; }
-.g-out-eye .g-out-ic { color: #3F6B55; }
-.g-out-why { display: flex; gap: 22px; align-items: flex-start; background: #F4F2EF; border: 1.5px solid #E2C9C3; border-radius: 20px; padding: 24px; margin-bottom: 32px; }
-.g-out-why .g-out-ic { background: #C9EBD9; color: #3F6B55; }
-.g-out-why h3 { margin: 8px 0 8px; font-size: 1.15rem; }
-.g-out-why p { margin: 0; color: #56423D; line-height: 1.6; }
-.g-out-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-top: 1.5px solid #E2C9C3; padding-top: 18px; }
-.g-out-popular { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.g-out-popular .g-muted { margin-right: 2px; }
-.g-out-chip { font: inherit; color: #1B1C1A; background: #F4F2EF; border: 1.5px solid #E2C9C3; border-radius: 999px; padding: 6px 16px; min-height: 40px; cursor: pointer; }
-.g-out-chip:hover { background: #EDE8E3; }
+.g-out-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; border-top: 1.5px solid #E2C9C3; padding-top: 18px; }
 .g-out-add { background: #89331D; color: #fff; gap: 10px; padding: 12px 26px; min-height: 52px; font-size: 1.05rem; }
 .g-out-add:hover { background: #742A17; }
 .g-out-arrow { display: inline-flex; }
@@ -1415,10 +1401,5 @@ body.c-mode .grown.page { max-width: none; padding: 0; }
 @media (max-width: 820px) {
   .g-out-hero { grid-template-columns: 1fr; gap: 18px; }
   .g-out-pic { max-width: 340px; }
-  .g-out-steps { grid-template-columns: 1fr; gap: 14px; }
-  .g-out-step { padding: 18px 20px; display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; }
-  .g-out-step .g-out-ic { grid-row: span 2; }
-  .g-out-step h3 { margin: 4px 0 4px; }
-  .g-out-why { padding: 18px 20px; gap: 16px; }
   .g-out-add { width: 100%; }
 }
