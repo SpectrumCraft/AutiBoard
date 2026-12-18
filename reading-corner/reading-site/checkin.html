@@ -483,6 +483,16 @@
     olb.appendChild(el("span", "", answered(QS) + " / " + QS.length));
     olb.addEventListener("click", function () { document.body.classList.add("c-side-open"); });
     top.appendChild(olb);
+    // header of the question side: the pillar (category) name, and the part (sub-category) just below it
+    var ht = el("div", "c-htitle");
+    if (home) {
+      ht.appendChild(el("h1", "c-hcat", L("Summary", "Oversikt")));
+      ht.appendChild(el("span", "c-hsub", L("Check-in overview", "Oversikt over kartleggingen")));
+    } else {
+      ht.appendChild(el("h1", "c-hcat", (PI + 1) + ". " + tx(it.dim.title)));
+      ht.appendChild(el("span", "c-hsub", (PI + 1) + "." + (it.dim.skills.indexOf(it.skill) + 1) + " · " + tx(it.skill.title)));
+    }
+    top.appendChild(ht);
     var saved = el("span", "c-saved"); saved.innerHTML = ICON_CLOUD; var savedT = el("span", "", L("Saved automatically", "Lagres automatisk")); saved.appendChild(savedT);
     top.appendChild(saved);
     var x = svgBtn("c-x", ICON_X, L("Save and close", "Lagre og lukk"));
@@ -495,7 +505,9 @@
     var dimQs = QS.filter(function (q) { return q.dim.id === it.dim.id; });
     var k = it.dim.skills.indexOf(it.skill);
     var meta = el("div", "c-meta");
-    meta.appendChild(el("span", "c-sec", L("Section ", "Del ") + (PI + 1) + "." + (k + 1) + " · " + tx(it.skill.title)));
+    var qn = dimQs.indexOf(it) + 1;
+    var mb = el("span", "c-bar small"), mf = el("i"); mf.style.width = Math.round(qn / dimQs.length * 100) + "%"; mb.appendChild(mf);
+    meta.appendChild(mb);
     meta.appendChild(el("span", "c-of", L("Question " + (dimQs.indexOf(it) + 1) + " of " + dimQs.length, "Spørsmål " + (dimQs.indexOf(it) + 1) + " av " + dimQs.length)));
     body.appendChild(meta);
 
@@ -504,7 +516,7 @@
     if (it.q.img) { var ph = el("div", "c-img"); var im = el("img"); im.src = it.q.img; im.alt = ""; ph.appendChild(im); head.appendChild(ph); }
     var hq = el("div", "c-hq");
     hq.appendChild(el("span", "c-code", (it.q.code ? it.q.code + " · " : "") + tx(it.q.title)));
-    var h1 = el("h1", "c-qt", qtext); h1.id = "c-qt"; hq.appendChild(h1);
+    var h1 = el("h2", "c-qt", qtext); h1.id = "c-qt"; hq.appendChild(h1);
     var say = svgBtn("q-round q-say c-say", SAY_ICON, L("Read the question aloud", "Les spørsmålet høyt"));
     say.addEventListener("click", function () { toggleSay(say, qtext); });
     hq.appendChild(say);
@@ -560,8 +572,6 @@
       var b = el("div", "c-body c-sum");
       var done = answered(QS), total = QS.length, left = total - done;
       var unsure = QS.filter(function (q) { return q.id in CI.answers && CI.answers[q.id] === null; }).length;
-      b.appendChild(el("span", "c-sec", L("Check-in", "Kartlegging")));
-      b.appendChild(el("h1", "c-qt", L("Summary", "Oversikt")));
       b.appendChild(el("p", "c-lead", left ? L(done + " of " + total + " questions answered. About " + Math.max(1, Math.round(left / 4)) + " min left. You can stop at any time: answers are saved as you go.",
         done + " av " + total + " spørsmål besvart. Omtrent " + Math.max(1, Math.round(left / 4)) + " min igjen. Du kan stoppe når som helst: svarene lagres underveis.")
         : L("All " + total + " questions are answered. Finish the check-in to see the result.", "Alle " + total + " spørsmålene er besvart. Fullfør kartleggingen for å se resultatet.")));
