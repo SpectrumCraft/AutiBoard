@@ -1572,3 +1572,8 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 #tab-progress .g-dims-upd-go:hover { background: #73301A; }
 #tab-progress .g-dims-upd-go:focus-visible { outline: 2px solid #8B3A1F; outline-offset: 2px; }
 #tab-progress .g-dims-upd { margin-right: 0; }
+/* header icons everywhere: small line icons like the Skill check-in, no circle behind them */
+#grown .g-topbar .g-icon-btn { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 8px; background: none; color: #1E1E1E; box-shadow: none; }
+#grown .g-topbar .g-icon-btn:hover { background: #F5F5F5; }
+#grown .g-topbar .g-icon-btn svg { width: 20px; height: 20px; stroke-width: 1.8; }
+#grown .g-topbar .g-top-actions { gap: 4px; }
