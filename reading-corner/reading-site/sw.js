@@ -5,7 +5,7 @@
      offline fallback, refreshed as files are fetched.
    - Old caches are deleted on activate.
    VERSION and SHELL are filled in by reading-corner/tools/build_sw.py. */
-const VERSION = "320116ef";
+const VERSION = "9774f6e4";
 const SHELL_CACHE = "autiboard-shell-" + VERSION;
 const RUNTIME_CACHE = "autiboard-runtime-v2";
 const SHELL = [
