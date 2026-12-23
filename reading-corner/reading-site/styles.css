@@ -1719,3 +1719,10 @@ body:has(#grown.g-out-page:not([hidden])) { overflow-x: clip; }
 .g-actcard-soon .g-actcard-top.pic img { object-fit: contain; }
 /* home cards: picture and heading only */
 .g-actcard-soon .g-actcard-body > .g-muted { display: none; }
+/* home, two columns: the Progress panel runs as tall as the cards, pillars spread out so its bottom lines up with the last card row */
+@media (min-width: 901px) {
+  .g-home { align-items: stretch; }
+  .g-home-side { position: static; }
+  .g-home-side > .g-side-card { flex: 1; display: flex; flex-direction: column; }
+  .g-home-side .g-side-dims { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+}
