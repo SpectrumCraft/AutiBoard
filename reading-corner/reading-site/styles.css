@@ -1714,3 +1714,8 @@ body:has(#grown.g-out-page:not([hidden])) { overflow-x: clip; }
 /* home: more room between the header and the cards */
 .g-home { margin-top: 32px; }
 @media (max-width: 600px) { .g-home { margin-top: 24px; } }
+/* home cards: square pictures, shown whole */
+.g-actcard-soon .g-actcard-top { aspect-ratio: 1 / 1; }
+.g-actcard-soon .g-actcard-top.pic img { object-fit: contain; }
+/* home cards: picture and heading only */
+.g-actcard-soon .g-actcard-body > .g-muted { display: none; }

@@ -451,8 +451,9 @@
         else openEveryday(e);
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
-      if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + (e[3] === "kids" ? ".jpg" : ".svg"); im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "kids" ? L("Picture activities for your child", "Bildeaktiviteter for barnet") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : e[3] === "out" ? L("Preview trips before you go", "Forbered turer før dere drar") : L("Coming soon", "Kommer snart")));
+      if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".jpg"; /* square pictures on the home cards */ im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]).replace("/", "/\u200b")));   /* may wrap after the slash on a phone */
+      body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "kids" ? L("Picture activities for your child", "Bildeaktiviteter for barnet") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : e[3] === "out" ? L("Preview trips before you go", "Forbered turer før dere drar") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
