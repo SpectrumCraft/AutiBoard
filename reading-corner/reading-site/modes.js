@@ -429,8 +429,8 @@
     wrap.appendChild(main); wrap.appendChild(side); p.appendChild(wrap);
     if (!D) { main.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
     // everyday-life activities: cards only for now, their content comes later
-    var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning", "calm"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner", "daily"],
-      ["🚌", "Out & About / Community Trips", "Ute og på tur", "out"],
+    var EVERYDAY = [["🫧", "Calm corner", "Rolig hjørne", "calm"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner", "daily"],
+      ["🚌", "Everyday trips", "Hverdagsturer", "out"],
       ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet", "safety"],
       ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"],
       ["😊", "Kids activity", "Barneaktiviteter", "kids"]];   // opens the Kid zone
@@ -1269,7 +1269,7 @@
     var hero = el("section", "g-out-hero");
     // decorative scenes on both sides of the banner (CSS backgrounds: images/out/out-banner-left.svg and -right.svg)
     var ht = el("div", "g-out-hero-tx");
-    ht.appendChild(el("p", "g-out-eyebrow", L("Your Out & About Library", "Ditt bibliotek for turer")));
+    ht.appendChild(el("p", "g-out-eyebrow", L("Your everyday trips library", "Ditt bibliotek med hverdagsturer")));
     ht.appendChild(el("h2", "g-out-title", L("Build a library of everyday trips", "Lag et bibliotek med hverdagsturer")));
     ht.appendChild(el("p", "g-out-lead", L("Save the places your family visits most\u2014especially spots with waiting, bright lights, loud sounds, or tough transitions.",
       "Lagre stedene familien besøker oftest, særlig steder med venting, sterkt lys, høye lyder eller vanskelige overganger.")));
@@ -1379,12 +1379,12 @@
   function placeOf(id) { return OUT_PLACES.filter(function (p) { return p[0] === id; })[0] || OUT_PLACES[0]; }
   function tripDraft() { var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch (x) {} return d; }
   function saveDraft(d) { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (x) {} }
-  function outBack() { openEveryday(EVERY_CUR && EVERY_CUR[4] ? EVERY_CUR[4] : ["🚌", "Out & About / Community Trips", "Ute og på tur", "out"]); }
+  function outBack() { openEveryday(EVERY_CUR && EVERY_CUR[4] ? EVERY_CUR[4] : ["🚌", "Everyday trips", "Hverdagsturer", "out"]); }
   function startTrip(place, trip) {
     // trip: an existing trip to change; otherwise a new, empty draft
     saveDraft(trip ? JSON.parse(JSON.stringify(trip)) : { place: place, name: "", hard: [], help: [], after: "", step: 0 });   // "Often here" marks the usual hard moments; nothing is picked for the parent
     var d = tripDraft(); d.step = 0; saveDraft(d);
-    openEveryday(["🚌", "Out & About / Community Trips", "Ute og på tur", "out:build", EVERY_CUR]);
+    openEveryday(["🚌", "Everyday trips", "Hverdagsturer", "out:build", EVERY_CUR]);
   }
   // write the picture steps from the answers
   function tripSteps(d) {
@@ -1508,7 +1508,7 @@
   function tripName(t) { return t.name || L(placeOf(t.place)[2], placeOf(t.place)[3]); }
   function openTrip(id, parentIsOut) {
     var parent = EVERY_CUR && /^out:/.test(EVERY_CUR[3] || "") ? EVERY_CUR[4] : EVERY_CUR;
-    openEveryday(["🚌", "Out & About / Community Trips", "Ute og på tur", "out:trip:" + id + ":0", parent]);
+    openEveryday(["🚌", "Everyday trips", "Hverdagsturer", "out:trip:" + id + ":0", parent]);
   }
   // preview: one big picture step at a time, to go through with the child
   function renderOutTrip(p) {
@@ -1520,7 +1520,7 @@
     var top = el("div", "g-prev-top");
     top.appendChild(el("h2", "g-prev-title", tripName(t)));
     var edit = el("button", "g-prev-edit", L("Change steps", "Endre steg")); edit.type = "button";
-    edit.addEventListener("click", function () { var d = JSON.parse(JSON.stringify(t)); d.step = 3; saveDraft(d); openEveryday(["🚌", "Out & About / Community Trips", "Ute og på tur", "out:build", EVERY_CUR[4]]); });
+    edit.addEventListener("click", function () { var d = JSON.parse(JSON.stringify(t)); d.step = 3; saveDraft(d); openEveryday(["🚌", "Everyday trips", "Hverdagsturer", "out:build", EVERY_CUR[4]]); });
     top.appendChild(edit); w.appendChild(top);
     var bar = el("div", "g-prev-bar"); bar.setAttribute("aria-hidden", "true");
     for (var k = 0; k < n; k++) bar.appendChild(el("span", k < i ? "done" : k === i ? "on" : ""));
