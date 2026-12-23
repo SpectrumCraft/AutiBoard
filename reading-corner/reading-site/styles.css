@@ -1582,3 +1582,20 @@ body:has(#grown.g-full #tab-progress:not([hidden])), body:has(#tab-progress:not(
 /* home header: same slim height and line as the Strengths map (Progress) header */
 #grown:not(.g-out-page) .g-topbar { border-bottom-color: #E6E6E6; }
 #grown:not(.g-out-page) .g-topbar-in { height: 56px; max-height: 60px; padding-top: 0; padding-bottom: 0; }
+/* Daily activity/routines page: same slim white header as the Strengths map page */
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-topbar { background: #fff; border-bottom: 1px solid #E6E6E6; position: sticky; top: 0; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-topbar-in { height: 56px; max-height: 60px; padding-top: 0; padding-bottom: 0; gap: 10px; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-back,
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) #gSettings { width: 36px; height: 36px; border-radius: 8px; background: none; color: #1E1E1E; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-back:hover,
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) #gSettings:hover { background: #F5F5F5; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-back svg,
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) #gSettings svg { width: 20px; height: 20px; stroke-width: 1.8; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-top-title h1 { font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.25; color: #1E1E1E; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-back { padding: 0; min-height: 0; flex: none; justify-content: center; display: grid; place-items: center; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) #gSettings { flex: none; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-top-title { flex: 1; min-width: 0; }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-top-actions { flex: none; }
+@media (max-width: 600px) { #grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-topbar-in { padding-left: 12px; padding-right: 12px; } }
+#grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-topbar-in { max-width: none; padding-left: 20px; padding-right: 20px; }
+@media (max-width: 600px) { #grown.g-on-progress:has(#tab-everyday:not([hidden]) .g-routine-card) .g-topbar-in { padding-left: 20px; padding-right: 20px; } }
