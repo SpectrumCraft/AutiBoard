@@ -1711,3 +1711,6 @@ body:has(#grown.g-out-page:not([hidden])) { overflow-x: clip; }
   .g-trip-step-acts { grid-column: 1 / -1; justify-content: flex-end; }
   .g-prev-pic { width: 160px; height: 160px; font-size: 5.5rem; }
 }
+/* home: more room between the header and the cards */
+.g-home { margin-top: 32px; }
+@media (max-width: 600px) { .g-home { margin-top: 24px; } }

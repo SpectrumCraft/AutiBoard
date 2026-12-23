@@ -432,7 +432,8 @@
     var EVERYDAY = [["🫧", "Calm-Down & Sensory Overload", "Roe ned og sanseoverbelastning", "calm"], ["🗓️", "Daily activity/routines", "Daglige aktiviteter og rutiner", "daily"],
       ["🚌", "Out & About / Community Trips", "Ute og på tur", "out"],
       ["🛑", "Safety & Impulsivity", "Sikkerhet og impulsivitet", "safety"],
-      ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"]];
+      ["🎲", "Simple kids parent game", "Enkel lek for barn og voksen", "game"],
+      ["😊", "Kids activity", "Barneaktiviteter", "kids"]];   // opens the Kid zone
     var eg = el("div", "g-acts");
     // most-used first: taps are counted on this device; ties keep the listed order.
     // The new order shows the next time the home page is drawn, so a card never jumps away under the finger.
@@ -445,12 +446,13 @@
       var b = el("button", "g-actcard g-actcard-soon"); b.type = "button"; b.style.setProperty("--pc", "#89331D");
       b.addEventListener("click", function () {
         try { var u = JSON.parse(localStorage.getItem(USE_KEY)) || {}; u[e[1]] = (u[e[1]] || 0) + 1; localStorage.setItem(USE_KEY, JSON.stringify(u)); } catch (x) {}
-        if (e[3] === "sleep") { showTab("sleep"); if (SLEEP_GO) setTimeout(function () { SLEEP_GO(0, true); }, 30); }
+        if (e[3] === "kids") goChild();
+        else if (e[3] === "sleep") { showTab("sleep"); if (SLEEP_GO) setTimeout(function () { SLEEP_GO(0, true); }, 30); }
         else openEveryday(e);
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
-      if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : e[3] === "out" ? L("Preview trips before you go", "Forbered turer før dere drar") : L("Coming soon", "Kommer snart")));
+      if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + (e[3] === "kids" ? ".jpg" : ".svg"); im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "kids" ? L("Picture activities for your child", "Bildeaktiviteter for barnet") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : e[3] === "out" ? L("Preview trips before you go", "Forbered turer før dere drar") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -477,24 +479,13 @@
       li.appendChild(a); ul.appendChild(li);
     });
     box.appendChild(ul);
-    if (okCare) {
-      var last = Care.lastCheckin(D), open = (D.care.checkins || []).some(function (x) { return !x.completedAt; });
-      box.appendChild(el("p", "g-muted g-side-note", last ? L("Last check-in ", "Siste kartlegging ") + Care.fmtDate(last.completedAt)
-        : L("No check-in yet. Tap a pillar to start with its questions.", "Ingen kartlegging ennå. Trykk på et område for å starte med spørsmålene.")));
-      if (can("checkIn")) linkBtn(box, "checkin", open ? L("Continue the check-in", "Fortsett kartleggingen") : L("New check-in", "Ny kartlegging"), true);
-    } else if (D.care === null) {
+    // the check-in starts from a pillar row here, or Update now on the Progress page
+    if (okCare) { /* nothing under the list */ }
+    else if (D.care === null) {
       box.appendChild(el("p", "g-muted g-side-note", L("Progress shows here when you are online.", "Fremgang vises her når du er på nett.")));
     } else {
       box.appendChild(el("p", "g-muted g-side-note", L("Check-ins are turned on from the account page.", "Kartlegging slås på fra kontosiden.")));
     }
-    // Kids Activity: opens the Kid zone (replaces the smiley in the header)
-    var kid = el("button", "g-side-card g-kid-card"); kid.type = "button";
-    var kic = el("span", "g-kid-card-ic", "😊"); kic.setAttribute("aria-hidden", "true"); kid.appendChild(kic);
-    var ktx = el("span", "g-kid-card-tx"); ktx.appendChild(el("b", "", L("Kids Activity", "Barneaktiviteter")));
-    ktx.appendChild(el("span", "g-muted", L("Picture activities for your child", "Bildeaktiviteter for barnet"))); kid.appendChild(ktx);
-    var kgo = el("span", "g-side-more", "›"); kgo.setAttribute("aria-hidden", "true"); kid.appendChild(kgo);
-    kid.addEventListener("click", function () { goChild(); });
-    side.appendChild(kid);
     side.appendChild(box);
   }
   function lowEnergy() {
