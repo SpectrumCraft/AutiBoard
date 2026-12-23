@@ -9,16 +9,16 @@
 <link rel="manifest" href="manifest.json">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
-  body { margin: 0; background: #FFFFFF; color: #2E3A44; font: 1.05rem/1.5 "Andika", "Segoe UI", system-ui, sans-serif; }
+  body { margin: 0; background: #FFFFFF; color: #2E3A44; font: 1.05rem/1.5 "Inter", "Segoe UI", system-ui, sans-serif; }
   main { max-width: 640px; margin: 0 auto; padding: 16px; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   h1 { font-size: 1.6rem; margin: 8px 0; }
   h2 { font-size: 1.2rem; margin: 0 0 8px; }
-  section { background: #FFFDF9; border: 2px solid #E3DACB; border-radius: 20px; padding: 18px; margin: 14px 0; }
+  section { background: #FFFDF9; border: 2px solid #E3DACB; border-radius: 8px; padding: 18px; margin: 14px 0; }
   .muted { color: #5E6B75; font-size: .95rem; }
   label.check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
   label.check input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
-  input[type=text], input[type=email] { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #E3DACB; border-radius: 12px; background: #fff; }
+  input[type=text], input[type=email] { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #E3DACB; border-radius: 8px; background: #fff; }
   input:focus-visible, button:focus-visible, a:focus-visible { outline: 4px solid #2F5F98; outline-offset: 2px; }
   button, .btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 48px; cursor: pointer; background: #5F8B78; color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
   button.plain { background: #F1ECE3; color: #2E3A44; }
@@ -30,18 +30,19 @@
   .langs button { background: transparent; color: #2E3A44; min-height: 40px; padding: 6px 14px; }
   .langs button[aria-pressed=true] { background: #2E3A44; color: #fff; }
   .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 10px 0; }
-  .photos figure { margin: 0; background: #F1ECE3; border-radius: 14px; overflow: hidden; text-align: center; font-size: .9rem; }
+  .photos figure { margin: 0; background: #F1ECE3; border-radius: 8px; overflow: hidden; text-align: center; font-size: .9rem; }
   .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
   .photos button { min-height: 36px; padding: 4px 12px; margin: 4px 0 8px; font-size: .9rem; }
   ul.members { padding: 0; list-style: none; margin: 8px 0; }
   ul.members li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #E3DACB; flex-wrap: wrap; }
   ul.members .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  select { font: inherit; padding: 8px 10px; min-height: 44px; border: 2px solid #E3DACB; border-radius: 12px; background: #fff; }
+  select { font: inherit; padding: 8px 10px; min-height: 44px; border: 2px solid #E3DACB; border-radius: 8px; background: #fff; }
   label.check.small { font-size: .95rem; }
   .msg { min-height: 1.4em; font-weight: 700; margin: 8px 0 0; }
   .msg.err { color: #B23A3A; }
   .msg.ok { color: #3E6B57; }
   [hidden] { display: none !important; }
+  h1, h2 { font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; word-spacing: .08em; }
 </style>
 </head>
 <body>

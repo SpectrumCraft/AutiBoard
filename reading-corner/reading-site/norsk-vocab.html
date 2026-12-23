@@ -33,7 +33,7 @@
   .chip b { color: var(--ink); }
   .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .topic {
-    width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px;
     display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; min-height: 110px;
   }
   .topic:hover { border-color: var(--blue); box-shadow: 0 6px 18px rgba(0,32,91,.08); }
@@ -65,7 +65,7 @@
   .card.flipped { transform: rotateY(180deg); }
   .face {
     position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    background: var(--panel); border-radius: 28px; box-shadow: 0 10px 34px rgba(27,36,64,.10); border: 1px solid var(--line);
+    background: var(--panel); border-radius: 8px; box-shadow: 0 10px 34px rgba(27,36,64,.10); border: 1px solid var(--line);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 26px 22px; overflow: hidden;
   }
   .face::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(90deg, var(--red) 0 30%, #fff 30% 36%, var(--blue) 36% 46%, #fff 46% 52%, var(--red) 52%); }
@@ -81,15 +81,15 @@
   .status.learning { background: var(--amber-bg); color: var(--amber); }
   .back .small-no { font-size: clamp(1.2rem, 3.4vw, 1.6rem); font-weight: 700; color: var(--blue); }
   .back .meaning { font-size: clamp(1.8rem, 5.6vw, 2.8rem); font-weight: 700; line-height: 1.15; }
-  .gram { font-size: .95rem; color: var(--ink-soft); background: var(--blue-soft); border-radius: 12px; padding: 6px 12px; }
+  .gram { font-size: .95rem; color: var(--ink-soft); background: var(--blue-soft); border-radius: 8px; padding: 6px 12px; }
   .ex { max-width: 620px; border-left: 4px solid var(--red); text-align: left; padding: 6px 0 6px 14px; }
   .ex .n { font-size: 1.15rem; font-weight: 700; }
   .ex .e { color: var(--ink-soft); margin-top: 2px; }
   .say { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 16px; min-height: 44px; font-weight: 700; color: var(--blue); }
 
   .actions { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 10px; align-items: stretch; }
-  .nav { width: 60px; min-height: 60px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); font-size: 22px; color: var(--ink-soft); }
-  .mark { min-height: 60px; border-radius: 18px; border: 2px solid; font-size: 1.1rem; font-weight: 700; background: var(--panel); }
+  .nav { width: 60px; min-height: 60px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-size: 22px; color: var(--ink-soft); }
+  .mark { min-height: 60px; border-radius: 8px; border: 2px solid; font-size: 1.1rem; font-weight: 700; background: var(--panel); }
   .mark.again { border-color: var(--amber); color: var(--amber); }
   .mark.know { border-color: var(--green); background: var(--green); color: #fff; }
   .keys { text-align: center; font-size: .8rem; color: var(--ink-soft); }

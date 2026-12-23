@@ -5,7 +5,7 @@
      offline fallback, refreshed as files are fetched.
    - Old caches are deleted on activate.
    VERSION and SHELL are filled in by reading-corner/tools/build_sw.py. */
-const VERSION = "bd6dc5cc";
+const VERSION = "7c682282";
 const SHELL_CACHE = "autiboard-shell-" + VERSION;
 const RUNTIME_CACHE = "autiboard-runtime-v2";
 const SHELL = [
@@ -48,11 +48,15 @@ const SHELL = [
   "fonts/andika-latin-ext-0.woff2",
   "fonts/andika-latin-ext-2.woff2",
   "fonts/fonts.css",
+  "fonts/inter-latin-ext.woff2",
+  "fonts/inter-latin.woff2",
   "fonts/noto-sans-devanagari-devanagari-4.woff2",
   "fonts/noto-sans-devanagari-latin-6.woff2",
   "fonts/noto-sans-devanagari-latin-ext-5.woff2",
   "fonts/nunito-latin-8.woff2",
   "fonts/nunito-latin-ext-7.woff2",
+  "fonts/plus-jakarta-sans-latin-ext.woff2",
+  "fonts/plus-jakarta-sans-latin.woff2",
   "games.html",
   "gate.js",
   "i-see.html",

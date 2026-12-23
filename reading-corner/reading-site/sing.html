@@ -31,7 +31,7 @@
   .gear { width: 40px; height: 40px; font-size: 18px; opacity: .55; }
   .stars { font-weight: 800; color: var(--ink-soft); min-width: 56px; text-align: right; }
 
-  .card { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: clamp(16px, 3vw, 28px);
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: clamp(16px, 3vw, 28px);
           display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.5vh, 22px); }
   .scene { font-size: clamp(64px, 14vh, 120px); line-height: 1; }
   .line { margin: 0; text-align: center; font-weight: 800; line-height: 1.3; font-size: clamp(1.6rem, 4.6vw, 2.6rem); max-width: 860px; }
@@ -44,11 +44,11 @@
   .btn.sage { background: var(--sage); color: var(--ink); }
   .btn.lav { border-color: var(--lav); background: var(--lav-bg); }
   .turn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px;
-          background: var(--lav-bg); border-radius: 22px; padding: 12px 18px; width: 100%; }
+          background: var(--lav-bg); border-radius: 8px; padding: 12px 18px; width: 100%; }
   .turn p { margin: 0; font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.3rem); text-align: center; }
 
   .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 22px); }
-  .choice { border: 3px solid var(--line); background: var(--card); border-radius: 26px; padding: 14px 8px 12px;
+  .choice { border: 3px solid var(--line); background: var(--card); border-radius: 8px; padding: 14px 8px 12px;
             display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 150px; transition: transform .2s, border-color .2s; }
   .choice .e { font-size: clamp(56px, 11vh, 92px); line-height: 1; }
   .choice .w { font-weight: 800; font-size: clamp(1.3rem, 3.6vw, 1.8rem); }
@@ -71,7 +71,7 @@
 
   /* grown-up panel */
   .panel { position: fixed; inset: 0; background: rgba(45,49,66,.35); display: grid; place-items: center; padding: 16px; z-index: 30; }
-  .sheet { background: var(--card); border-radius: 24px; width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; padding: 20px 22px; }
+  .sheet { background: var(--card); border-radius: 8px; width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; padding: 20px 22px; }
   .sheet h2 { margin: 0 0 12px; font-size: 1.4rem; } .sheet h3 { margin: 18px 0 8px; font-size: 1.1rem; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-weight: 700; }
   .seg { display: flex; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
@@ -81,12 +81,12 @@
   .list input[type=checkbox] { width: 22px; height: 22px; accent-color: #6F9F94; }
   .list .del { margin-left: auto; border: 0; background: transparent; font-size: 1.1rem; }
   .form { display: grid; gap: 8px; }
-  .form input { font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; width: 100%; }
+  .form input { font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px; width: 100%; }
   .form .two { display: grid; grid-template-columns: 1fr 90px; gap: 8px; }
   .hint { color: var(--ink-soft); font-size: .92rem; margin: 4px 0 0; }
 
   @media (max-width: 520px) {
-    .choice { min-height: 120px; padding: 10px 4px; border-radius: 20px; }
+    .choice { min-height: 120px; padding: 10px 4px; border-radius: 8px; }
     .round { width: 48px; height: 48px; font-size: 20px; }
   }
 </style>

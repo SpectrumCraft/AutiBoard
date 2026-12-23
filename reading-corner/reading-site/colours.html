@@ -43,7 +43,7 @@
   .table {
     flex: 1; min-height: 0;
     display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
-    border: 2px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--panel);
+    border: 2px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel);
   }
   .cell {
     border: 0; background: transparent; padding: 4px; min-height: 0;
@@ -63,14 +63,14 @@
 
   /* ---------- one colour: big word + circle ---------- */
   .detail {
-    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 4vh, 36px); padding: 16px;
   }
   .spell { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(5px, 1.6vw, 16px); }
   .letter {
     --lw: clamp(36px, min(12vw, calc((100vw - 120px) / 7)), 120px);
     width: var(--lw); height: calc(var(--lw) * 1.2); padding: 0;
-    border-radius: clamp(10px, 1.6vw, 18px); border: 3px solid var(--line); background: #fff;
+    border-radius: 8px; border: 3px solid var(--line); background: #fff;
     font-size: calc(var(--lw) * .78); font-weight: 700; line-height: 1;
     -webkit-text-stroke: .04em var(--edge); paint-order: stroke fill;
   }
@@ -78,7 +78,7 @@
   .row { display: flex; align-items: center; justify-content: center; gap: .45em; max-width: 100%;
          font-size: clamp(2.2rem, min(11vw, 17vh), 9rem); }
   .word {
-    border: 0; background: transparent; border-radius: 18px; padding: 0 .1em;
+    border: 0; background: transparent; border-radius: 8px; padding: 0 .1em;
     font-size: 1em; font-weight: 700; line-height: 1.1; white-space: nowrap;
     color: #1E1E1E; text-transform: uppercase; letter-spacing: .03em;
   }
@@ -86,7 +86,7 @@
 
   .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .nav {
-    width: 96px; height: 76px; flex: none; border-radius: 24px;
+    width: 96px; height: 76px; flex: none; border-radius: 8px;
     border: 2px solid var(--line); background: var(--panel); font-size: 32px; color: var(--ink-soft);
   }
   .nav.next { background: var(--accent); border-color: var(--accent); color: #fff; }

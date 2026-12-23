@@ -55,13 +55,13 @@
 
   /* objects */
   .tray {
-    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+    flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: 12px;
   }
   .row5 { display: flex; justify-content: center; gap: var(--gap); }
   .obj {
     width: var(--obj); height: var(--obj); padding: 0; border: 0; background: transparent;
-    position: relative; display: grid; place-items: center; border-radius: 18px;
+    position: relative; display: grid; place-items: center; border-radius: 8px;
   }
   .obj img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
   .obj .emo { font-size: calc(var(--obj) * .82); line-height: 1; }
@@ -77,7 +77,7 @@
   .answers { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   .num {
     width: clamp(72px, 20vw, 130px); height: clamp(84px, 16vh, 120px);
-    border-radius: 26px; border: 3px solid var(--blue); background: var(--panel);
+    border-radius: 8px; border: 3px solid var(--blue); background: var(--panel);
     font-size: clamp(2.6rem, 8vw, 3.6rem); font-weight: 700; color: var(--blue);
   }
   .num.right { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 0 0 6px var(--yellow); }
