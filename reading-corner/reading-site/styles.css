@@ -1719,5 +1719,3 @@ body:has(#grown.g-out-page:not([hidden])) { overflow-x: clip; }
 .g-actcard-soon .g-actcard-top.pic img { object-fit: contain; }
 /* home cards: picture and heading only */
 .g-actcard-soon .g-actcard-body > .g-muted { display: none; }
-/* home cards: wide pictures (1376 x 768), shown whole */
-.g-actcard-soon .g-actcard-top { aspect-ratio: 1376 / 768; }
